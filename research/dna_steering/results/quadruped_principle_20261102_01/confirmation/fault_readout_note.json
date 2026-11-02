@@ -1,0 +1,7 @@
+{
+  "classification": "paired descriptive readout; quadruped added after test, hexapod before test",
+  "new_simulations": 0,
+  "training_updates": 0,
+  "purpose": "separate contact-induced harm from normal turn/speed settling in the same time window",
+  "interval": "95% seed/base paired; descriptive"
+}

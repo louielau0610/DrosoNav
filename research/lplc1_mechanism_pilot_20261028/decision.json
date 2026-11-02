@@ -1,0 +1,76 @@
+{
+  "mechanism_gate_passed": false,
+  "next_stage": "do_not_upgrade_to_network_training",
+  "calibration_budget_met_by_all": false,
+  "criteria": [
+    {
+      "criterion": "D 碰撞相对 B0 改善至少 3pp 且区间支持改善",
+      "passed": false,
+      "evidence": "M−B0=+0.00pp，95% [+0.00,+0.00]pp"
+    },
+    {
+      "criterion": "D 碰撞相对 B2 改善至少 3pp 且区间支持改善",
+      "passed": false,
+      "evidence": "M−B2=+0.00pp，95% [+0.00,+0.00]pp"
+    },
+    {
+      "criterion": "M 对 A0 的独立优势",
+      "passed": false,
+      "evidence": "碰撞差 +0.00pp [+0.00,+0.00]；误减速差 +0.00pp"
+    },
+    {
+      "criterion": "M 对 A1 的独立优势",
+      "passed": false,
+      "evidence": "碰撞差 +0.00pp [+0.00,+0.00]；误减速差 +0.00pp"
+    },
+    {
+      "criterion": "误减速增加≤2pp",
+      "passed": true,
+      "evidence": "+0.00pp"
+    },
+    {
+      "criterion": "受限完成时间增加≤5%",
+      "passed": true,
+      "evidence": "+0.00%"
+    },
+    {
+      "criterion": "超时率不增加",
+      "passed": true,
+      "evidence": "M=3.33%，B2=3.33%"
+    },
+    {
+      "criterion": "C 碰撞实用恶化≤1pp",
+      "passed": true,
+      "evidence": "相对 B0/B2 最大差 +0.00pp"
+    },
+    {
+      "criterion": "模块 p95≤5ms 且总控制 p95≤50ms",
+      "passed": true,
+      "evidence": "0.0196 / 0.9487ms"
+    },
+    {
+      "criterion": "校准的共同 5% 误减速预算可实现",
+      "passed": false,
+      "evidence": "至少一个配置超出；不能称严格匹配"
+    }
+  ],
+  "exact_outcome_comparisons": [
+    {
+      "comparator": "B1",
+      "identical_all_primary_episode_outcomes": false
+    },
+    {
+      "comparator": "B2",
+      "identical_all_primary_episode_outcomes": false
+    },
+    {
+      "comparator": "A0",
+      "identical_all_primary_episode_outcomes": false
+    },
+    {
+      "comparator": "A1",
+      "identical_all_primary_episode_outcomes": false
+    }
+  ],
+  "note": "Absence of a significant effect is not a proof of mathematical equivalence."
+}

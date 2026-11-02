@@ -1,0 +1,43 @@
+{
+  "version": "dna-steering-structure-physiology-v1",
+  "animals": 20,
+  "observed_left_cell_kernels": 23,
+  "shape_prior_vs_generic": {
+    "reference": "generic_two_pole",
+    "candidate": "shape_constrained",
+    "animals": 20,
+    "delta_NMSE": 0.05597182849716633,
+    "ci95_low": 0.014140529474437285,
+    "ci95_high": 0.10311185592299292
+  },
+  "summary": [
+    {
+      "model": "generic_two_pole",
+      "animals": 20,
+      "mean_NMSE": 0.9093630060705393,
+      "median_NMSE": 0.9423359727426694,
+      "mean_R2": 0.016761405479990683,
+      "mean_correlation": 0.28105194480872636,
+      "mean_RMSE_deg_s": 113.02182099801237
+    },
+    {
+      "model": "shape_constrained",
+      "animals": 20,
+      "mean_NMSE": 0.9653348345677057,
+      "median_NMSE": 0.9819105543470921,
+      "mean_R2": -0.04871544926914593,
+      "mean_correlation": 0.17405209284982334,
+      "mean_RMSE_deg_s": 118.03733707176976
+    },
+    {
+      "model": "static",
+      "animals": 20,
+      "mean_NMSE": 0.9739013418863369,
+      "median_NMSE": 0.9872680550473791,
+      "mean_R2": -0.05511954981569511,
+      "mean_correlation": 0.14214426118607437,
+      "mean_RMSE_deg_s": 118.35842802918144
+    }
+  ],
+  "scope": "Exploratory fixed-prefix pilot, animal-grouped nested selection; not new closed-loop confirmation"
+}

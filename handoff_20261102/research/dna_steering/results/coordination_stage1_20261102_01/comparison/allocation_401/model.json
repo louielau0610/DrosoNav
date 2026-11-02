@@ -1,0 +1,11 @@
+{
+  "name": "allocation_401",
+  "kind": "allocation",
+  "seed": 401,
+  "objective": "normalized",
+  "updates": 240,
+  "selected_update": 240,
+  "normalized_dev": 22.380635261069983,
+  "seconds": 1054.9957558999304,
+  "parameters": 4
+}

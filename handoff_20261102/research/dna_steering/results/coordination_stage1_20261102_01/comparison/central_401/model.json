@@ -1,0 +1,12 @@
+{
+  "name": "central_401",
+  "kind": "central",
+  "seed": 401,
+  "objective": "normalized",
+  "updates": 480,
+  "selected_update": 460,
+  "normalized_dev": 3.1638726425007917,
+  "seconds": 521.5522335001733,
+  "parameters": 756,
+  "executed_optimizer_updates": 480
+}

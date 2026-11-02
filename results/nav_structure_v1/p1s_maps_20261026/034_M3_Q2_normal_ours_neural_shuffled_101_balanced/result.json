@@ -1,0 +1,109 @@
+{
+  "success": 1,
+  "failure_reason": null,
+  "contact_episode_count": 0,
+  "collision": 0,
+  "arrival_time": 34.277,
+  "time_cost": 34.277,
+  "stagnant_time_s": 0.14000000000000012,
+  "successful_path_length_m": 3.361498599292098,
+  "decision_reasons": {
+    "compute_deadline": 1,
+    "model": 634,
+    "clearance_slow": 51,
+    "goal_reached": 1,
+    "goal_latched": 39
+  },
+  "protection_reason_fraction": {
+    "compute_deadline": 0.0013774104683195593,
+    "model": 0.8732782369146006,
+    "clearance_slow": 0.07024793388429752,
+    "goal_reached": 0.0013774104683195593,
+    "goal_latched": 0.05371900826446281
+  },
+  "compute_p95_s": 0.013020209750038703,
+  "compute_deadline_fraction": 0.0013774104683195593,
+  "perturbation": {
+    "protocol": {
+      "kind": "none"
+    },
+    "perturbation_triggered": false,
+    "actual_start_s": null,
+    "actual_restore_s": null,
+    "trigger_pose": null
+  },
+  "recovery_motion_s": null,
+  "recovery_motion_observed": false,
+  "goal_progress_5s": null,
+  "phase_control": {
+    "before": {
+      "frames": 726,
+      "model_calls": 686,
+      "reason_fraction": {
+        "compute_deadline": 0.0013774104683195593,
+        "model": 0.8732782369146006,
+        "clearance_slow": 0.07024793388429752,
+        "goal_reached": 0.0013774104683195593,
+        "goal_latched": 0.05371900826446281
+      }
+    },
+    "during": {
+      "frames": 0,
+      "model_calls": 0,
+      "reason_fraction": {}
+    },
+    "after": {
+      "frames": 0,
+      "model_calls": 0,
+      "reason_fraction": {}
+    }
+  },
+  "scan_streams": {
+    "raw_count": 726,
+    "forwarded_count": 726,
+    "raw_max_gap_s": 0.05000000000000426,
+    "forwarded_max_gap_s": 0.05000000000000426
+  },
+  "status": "arrived",
+  "trial_valid": true,
+  "error": null,
+  "reached": true,
+  "layout_route_valid": true,
+  "arrival_elapsed_s": 34.277,
+  "startup_state": {
+    "ros_time_s": 38.85,
+    "raw_scan_messages": 730,
+    "scan_stamp_s": 38.8,
+    "odom_stamp_s": 38.832,
+    "monitored_collisions": 5,
+    "goal_subscribers": 2,
+    "all_decision_messages": 753,
+    "gate_messages": 1951
+  },
+  "arrival_hold_s": 2.0,
+  "arrival_hold_passed": true,
+  "sim_elapsed_s": 36.277,
+  "contact_metrics": {
+    "contact_messages": {
+      "/contact_audit": 3660
+    },
+    "contact_coverage_verified": true,
+    "contact_episodes": 0,
+    "contact_hit_samples": 0,
+    "ground_pairs_excluded": 14640,
+    "contact_max_gap_s": {
+      "/contact_audit": 0.010000000000005116
+    },
+    "contact_last_stamp_s": {
+      "/contact_audit": 38.85
+    },
+    "minimum_monitored_collisions": 5
+  },
+  "odom_coverage_verified": true,
+  "raw_scan_coverage_verified": true,
+  "fault": "none",
+  "fault_stop_wall_s": null,
+  "fault_stop_passed": null,
+  "final_distance": 0.24611484247433277,
+  "world_odometry_motion": 2.3350907397857377
+}

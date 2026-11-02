@@ -1,0 +1,1016 @@
+[
+  {
+    "success": 1,
+    "failure_reason": null,
+    "contact_episode_count": 0,
+    "collision": 0,
+    "arrival_time": 15.959000000000001,
+    "time_cost": 15.959000000000001,
+    "stagnant_time_s": 0.06000000000000005,
+    "successful_path_length_m": 2.2817735430923562,
+    "decision_reasons": {
+      "model": 289,
+      "clearance_slow": 30,
+      "goal_reached": 1,
+      "goal_latched": 39
+    },
+    "protection_reason_fraction": {
+      "model": 0.8050139275766016,
+      "clearance_slow": 0.08356545961002786,
+      "goal_reached": 0.002785515320334262,
+      "goal_latched": 0.10863509749303621
+    },
+    "compute_p95_s": 0.0035363588000009816,
+    "compute_deadline_fraction": 0.0,
+    "perturbation": {
+      "protocol": {
+        "kind": "none"
+      },
+      "perturbation_triggered": false,
+      "actual_start_s": null,
+      "actual_restore_s": null,
+      "trigger_pose": null
+    },
+    "recovery_motion_s": null,
+    "recovery_motion_observed": false,
+    "goal_progress_5s": null,
+    "phase_control": {
+      "before": {
+        "frames": 359,
+        "model_calls": 319,
+        "reason_fraction": {
+          "model": 0.8050139275766016,
+          "clearance_slow": 0.08356545961002786,
+          "goal_reached": 0.002785515320334262,
+          "goal_latched": 0.10863509749303621
+        }
+      },
+      "during": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      },
+      "after": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      }
+    },
+    "scan_streams": {
+      "raw_count": 359,
+      "forwarded_count": 359,
+      "raw_max_gap_s": 0.05000000000000071,
+      "forwarded_max_gap_s": 0.05000000000000071
+    },
+    "status": "arrived",
+    "trial_valid": true,
+    "error": null,
+    "reached": true,
+    "layout_route_valid": true,
+    "arrival_elapsed_s": 15.959000000000001,
+    "arrival_hold_s": 2.0,
+    "arrival_hold_passed": true,
+    "sim_elapsed_s": 17.959000000000003,
+    "contact_metrics": {
+      "contact_messages": {
+        "/contact_audit": 1829
+      },
+      "contact_coverage_verified": true,
+      "contact_episodes": 0,
+      "contact_hit_samples": 0,
+      "ground_pairs_excluded": 7316,
+      "contact_max_gap_s": {
+        "/contact_audit": 0.010000000000001563
+      },
+      "contact_last_stamp_s": {
+        "/contact_audit": 20.33
+      },
+      "minimum_monitored_collisions": 5
+    },
+    "odom_coverage_verified": true,
+    "raw_scan_coverage_verified": true,
+    "fault": "none",
+    "fault_stop_wall_s": null,
+    "fault_stop_passed": null,
+    "final_distance": 0.2433049753320984,
+    "world_odometry_motion": 2.2669845477589674,
+    "task_id": "M0_Q0_normal",
+    "profile": "dwa_local",
+    "graph_seed": null,
+    "dwa_preset": "balanced",
+    "batch_id": "nav_structure_v1_p1",
+    "scene": "M0",
+    "perturbation_condition": "none",
+    "sim_seed": 51001,
+    "driver_error": null,
+    "resolved_config": {
+      "profile": "dwa_local",
+      "mode": "gazebo",
+      "scan_frame": "base_scan",
+      "odom_topic": "/odom_world",
+      "compute_deadline_s": 0.045,
+      "dwa_preset": "balanced",
+      "planned_scan_availability": false,
+      "planner_bundle": ""
+    }
+  },
+  {
+    "success": 1,
+    "failure_reason": null,
+    "contact_episode_count": 0,
+    "collision": 0,
+    "arrival_time": 17.089,
+    "time_cost": 17.089,
+    "stagnant_time_s": 0.06000000000000005,
+    "successful_path_length_m": 2.5482764256423387,
+    "decision_reasons": {
+      "model": 342,
+      "goal_reached": 1,
+      "goal_latched": 39
+    },
+    "protection_reason_fraction": {
+      "model": 0.8952879581151832,
+      "goal_reached": 0.002617801047120419,
+      "goal_latched": 0.10209424083769633
+    },
+    "compute_p95_s": 0.0010696717500046297,
+    "compute_deadline_fraction": 0.0,
+    "perturbation": {
+      "protocol": {
+        "kind": "none"
+      },
+      "perturbation_triggered": false,
+      "actual_start_s": null,
+      "actual_restore_s": null,
+      "trigger_pose": null
+    },
+    "recovery_motion_s": null,
+    "recovery_motion_observed": false,
+    "goal_progress_5s": null,
+    "phase_control": {
+      "before": {
+        "frames": 382,
+        "model_calls": 342,
+        "reason_fraction": {
+          "model": 0.8952879581151832,
+          "goal_reached": 0.002617801047120419,
+          "goal_latched": 0.10209424083769633
+        }
+      },
+      "during": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      },
+      "after": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      }
+    },
+    "scan_streams": {
+      "raw_count": 382,
+      "forwarded_count": 382,
+      "raw_max_gap_s": 0.05000000000000071,
+      "forwarded_max_gap_s": 0.05000000000000071
+    },
+    "status": "arrived",
+    "trial_valid": true,
+    "error": null,
+    "reached": true,
+    "layout_route_valid": true,
+    "arrival_elapsed_s": 17.089,
+    "arrival_hold_s": 2.0,
+    "arrival_hold_passed": true,
+    "sim_elapsed_s": 19.089,
+    "contact_metrics": {
+      "contact_messages": {
+        "/contact_audit": 1939
+      },
+      "contact_coverage_verified": true,
+      "contact_episodes": 0,
+      "contact_hit_samples": 0,
+      "ground_pairs_excluded": 7756,
+      "contact_max_gap_s": {
+        "/contact_audit": 0.010000000000001563
+      },
+      "contact_last_stamp_s": {
+        "/contact_audit": 22.88
+      },
+      "minimum_monitored_collisions": 5
+    },
+    "odom_coverage_verified": true,
+    "raw_scan_coverage_verified": true,
+    "fault": "none",
+    "fault_stop_wall_s": null,
+    "fault_stop_passed": null,
+    "final_distance": 0.23904081945270955,
+    "world_odometry_motion": 2.4011961217286486,
+    "task_id": "M0_Q0_normal",
+    "profile": "simple",
+    "graph_seed": null,
+    "dwa_preset": "balanced",
+    "batch_id": "nav_structure_v1_p1",
+    "scene": "M0",
+    "perturbation_condition": "none",
+    "sim_seed": 51001,
+    "driver_error": null,
+    "resolved_config": {
+      "profile": "simple",
+      "mode": "gazebo",
+      "scan_frame": "base_scan",
+      "odom_topic": "/odom_world",
+      "compute_deadline_s": 0.045,
+      "dwa_preset": "balanced",
+      "planned_scan_availability": false,
+      "planner_bundle": ""
+    }
+  },
+  {
+    "success": 1,
+    "failure_reason": null,
+    "contact_episode_count": 0,
+    "collision": 0,
+    "arrival_time": 20.29,
+    "time_cost": 20.29,
+    "stagnant_time_s": 0.18000000000000016,
+    "successful_path_length_m": 2.328489847114703,
+    "decision_reasons": {
+      "missing_sensor": 2,
+      "compute_deadline": 1,
+      "model": 404,
+      "goal_reached": 1,
+      "goal_latched": 39
+    },
+    "protection_reason_fraction": {
+      "missing_sensor": 0.0044742729306487695,
+      "compute_deadline": 0.0022371364653243847,
+      "model": 0.9038031319910514,
+      "goal_reached": 0.0022371364653243847,
+      "goal_latched": 0.087248322147651
+    },
+    "compute_p95_s": 0.01169106699999247,
+    "compute_deadline_fraction": 0.0022371364653243847,
+    "perturbation": {
+      "protocol": {
+        "kind": "none"
+      },
+      "perturbation_triggered": false,
+      "actual_start_s": null,
+      "actual_restore_s": null,
+      "trigger_pose": null
+    },
+    "recovery_motion_s": null,
+    "recovery_motion_observed": false,
+    "goal_progress_5s": null,
+    "phase_control": {
+      "before": {
+        "frames": 447,
+        "model_calls": 405,
+        "reason_fraction": {
+          "missing_sensor": 0.0044742729306487695,
+          "compute_deadline": 0.0022371364653243847,
+          "model": 0.9038031319910514,
+          "goal_reached": 0.0022371364653243847,
+          "goal_latched": 0.087248322147651
+        }
+      },
+      "during": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      },
+      "after": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      }
+    },
+    "scan_streams": {
+      "raw_count": 446,
+      "forwarded_count": 446,
+      "raw_max_gap_s": 0.05000000000000071,
+      "forwarded_max_gap_s": 0.05000000000000071
+    },
+    "status": "arrived",
+    "trial_valid": true,
+    "error": null,
+    "reached": true,
+    "layout_route_valid": true,
+    "arrival_elapsed_s": 20.29,
+    "arrival_hold_s": 2.0,
+    "arrival_hold_passed": true,
+    "sim_elapsed_s": 22.29,
+    "contact_metrics": {
+      "contact_messages": {
+        "/contact_audit": 2262
+      },
+      "contact_coverage_verified": true,
+      "contact_episodes": 0,
+      "contact_hit_samples": 0,
+      "ground_pairs_excluded": 9048,
+      "contact_max_gap_s": {
+        "/contact_audit": 0.010000000000001563
+      },
+      "contact_last_stamp_s": {
+        "/contact_audit": 26.27
+      },
+      "minimum_monitored_collisions": 5
+    },
+    "odom_coverage_verified": true,
+    "raw_scan_coverage_verified": true,
+    "fault": "none",
+    "fault_stop_wall_s": null,
+    "fault_stop_passed": null,
+    "final_distance": 0.24660580929498466,
+    "world_odometry_motion": 2.2624026346921244,
+    "task_id": "M0_Q0_normal",
+    "profile": "ours_neural_v9",
+    "graph_seed": 0,
+    "dwa_preset": "balanced",
+    "batch_id": "nav_structure_v1_p1",
+    "scene": "M0",
+    "perturbation_condition": "none",
+    "sim_seed": 51001,
+    "driver_error": null,
+    "resolved_config": {
+      "profile": "ours_neural_v9",
+      "mode": "gazebo",
+      "scan_frame": "base_scan",
+      "odom_topic": "/odom_world",
+      "compute_deadline_s": 0.045,
+      "dwa_preset": "balanced",
+      "planned_scan_availability": false,
+      "planner_bundle": ""
+    }
+  },
+  {
+    "success": 1,
+    "failure_reason": null,
+    "contact_episode_count": 0,
+    "collision": 0,
+    "arrival_time": 16.752,
+    "time_cost": 16.752,
+    "stagnant_time_s": 0.040000000000000036,
+    "successful_path_length_m": 2.286629858980001,
+    "decision_reasons": {
+      "model": 287,
+      "clearance_slow": 48,
+      "goal_reached": 1,
+      "goal_latched": 39
+    },
+    "protection_reason_fraction": {
+      "model": 0.7653333333333333,
+      "clearance_slow": 0.128,
+      "goal_reached": 0.0026666666666666666,
+      "goal_latched": 0.104
+    },
+    "compute_p95_s": 0.003851183300000116,
+    "compute_deadline_fraction": 0.0,
+    "perturbation": {
+      "protocol": {
+        "kind": "none"
+      },
+      "perturbation_triggered": false,
+      "actual_start_s": null,
+      "actual_restore_s": null,
+      "trigger_pose": null
+    },
+    "recovery_motion_s": null,
+    "recovery_motion_observed": false,
+    "goal_progress_5s": null,
+    "phase_control": {
+      "before": {
+        "frames": 375,
+        "model_calls": 335,
+        "reason_fraction": {
+          "model": 0.7653333333333333,
+          "clearance_slow": 0.128,
+          "goal_reached": 0.0026666666666666666,
+          "goal_latched": 0.104
+        }
+      },
+      "during": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      },
+      "after": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      }
+    },
+    "scan_streams": {
+      "raw_count": 375,
+      "forwarded_count": 375,
+      "raw_max_gap_s": 0.05000000000000071,
+      "forwarded_max_gap_s": 0.05000000000000071
+    },
+    "status": "arrived",
+    "trial_valid": true,
+    "error": null,
+    "reached": true,
+    "layout_route_valid": true,
+    "arrival_elapsed_s": 16.752,
+    "arrival_hold_s": 2.0,
+    "arrival_hold_passed": true,
+    "sim_elapsed_s": 18.752,
+    "contact_metrics": {
+      "contact_messages": {
+        "/contact_audit": 1905
+      },
+      "contact_coverage_verified": true,
+      "contact_episodes": 0,
+      "contact_hit_samples": 0,
+      "ground_pairs_excluded": 7620,
+      "contact_max_gap_s": {
+        "/contact_audit": 0.010000000000001563
+      },
+      "contact_last_stamp_s": {
+        "/contact_audit": 21.64
+      },
+      "minimum_monitored_collisions": 5
+    },
+    "odom_coverage_verified": true,
+    "raw_scan_coverage_verified": true,
+    "fault": "none",
+    "fault_stop_wall_s": null,
+    "fault_stop_passed": null,
+    "final_distance": 0.24399365385093977,
+    "world_odometry_motion": 2.260913299289174,
+    "task_id": "M0_Q1_normal",
+    "profile": "dwa_local",
+    "graph_seed": null,
+    "dwa_preset": "balanced",
+    "batch_id": "nav_structure_v1_p1",
+    "scene": "M0",
+    "perturbation_condition": "none",
+    "sim_seed": 51002,
+    "driver_error": null,
+    "resolved_config": {
+      "profile": "dwa_local",
+      "mode": "gazebo",
+      "scan_frame": "base_scan",
+      "odom_topic": "/odom_world",
+      "compute_deadline_s": 0.045,
+      "dwa_preset": "balanced",
+      "planned_scan_availability": false,
+      "planner_bundle": ""
+    }
+  },
+  {
+    "success": 1,
+    "failure_reason": null,
+    "contact_episode_count": 0,
+    "collision": 0,
+    "arrival_time": 20.334,
+    "time_cost": 20.334,
+    "stagnant_time_s": 0.1399999999999988,
+    "successful_path_length_m": 2.3277412372171904,
+    "decision_reasons": {
+      "compute_deadline": 1,
+      "model": 406,
+      "goal_reached": 1,
+      "goal_latched": 39
+    },
+    "protection_reason_fraction": {
+      "compute_deadline": 0.0022371364653243847,
+      "model": 0.9082774049217002,
+      "goal_reached": 0.0022371364653243847,
+      "goal_latched": 0.087248322147651
+    },
+    "compute_p95_s": 0.01215349479998906,
+    "compute_deadline_fraction": 0.0022371364653243847,
+    "perturbation": {
+      "protocol": {
+        "kind": "none"
+      },
+      "perturbation_triggered": false,
+      "actual_start_s": null,
+      "actual_restore_s": null,
+      "trigger_pose": null
+    },
+    "recovery_motion_s": null,
+    "recovery_motion_observed": false,
+    "goal_progress_5s": null,
+    "phase_control": {
+      "before": {
+        "frames": 447,
+        "model_calls": 407,
+        "reason_fraction": {
+          "compute_deadline": 0.0022371364653243847,
+          "model": 0.9082774049217002,
+          "goal_reached": 0.0022371364653243847,
+          "goal_latched": 0.087248322147651
+        }
+      },
+      "during": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      },
+      "after": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      }
+    },
+    "scan_streams": {
+      "raw_count": 447,
+      "forwarded_count": 447,
+      "raw_max_gap_s": 0.05000000000000071,
+      "forwarded_max_gap_s": 0.05000000000000071
+    },
+    "status": "arrived",
+    "trial_valid": true,
+    "error": null,
+    "reached": true,
+    "layout_route_valid": true,
+    "arrival_elapsed_s": 20.334,
+    "arrival_hold_s": 2.0,
+    "arrival_hold_passed": true,
+    "sim_elapsed_s": 22.334,
+    "contact_metrics": {
+      "contact_messages": {
+        "/contact_audit": 2264
+      },
+      "contact_coverage_verified": true,
+      "contact_episodes": 0,
+      "contact_hit_samples": 0,
+      "ground_pairs_excluded": 9056,
+      "contact_max_gap_s": {
+        "/contact_audit": 0.010000000000001563
+      },
+      "contact_last_stamp_s": {
+        "/contact_audit": 31.11
+      },
+      "minimum_monitored_collisions": 5
+    },
+    "odom_coverage_verified": true,
+    "raw_scan_coverage_verified": true,
+    "fault": "none",
+    "fault_stop_wall_s": null,
+    "fault_stop_passed": null,
+    "final_distance": 0.24665782911028322,
+    "world_odometry_motion": 2.2578861650190283,
+    "task_id": "M0_Q1_normal",
+    "profile": "ours_neural_v9",
+    "graph_seed": 0,
+    "dwa_preset": "balanced",
+    "batch_id": "nav_structure_v1_p1",
+    "scene": "M0",
+    "perturbation_condition": "none",
+    "sim_seed": 51002,
+    "driver_error": null,
+    "resolved_config": {
+      "profile": "ours_neural_v9",
+      "mode": "gazebo",
+      "scan_frame": "base_scan",
+      "odom_topic": "/odom_world",
+      "compute_deadline_s": 0.045,
+      "dwa_preset": "balanced",
+      "planned_scan_availability": false,
+      "planner_bundle": ""
+    }
+  },
+  {
+    "success": 1,
+    "failure_reason": null,
+    "contact_episode_count": 0,
+    "collision": 0,
+    "arrival_time": 17.135,
+    "time_cost": 17.135,
+    "stagnant_time_s": 0.08000000000000007,
+    "successful_path_length_m": 2.5429414069468175,
+    "decision_reasons": {
+      "model": 343,
+      "goal_reached": 1,
+      "goal_latched": 39
+    },
+    "protection_reason_fraction": {
+      "model": 0.8955613577023499,
+      "goal_reached": 0.0026109660574412533,
+      "goal_latched": 0.10182767624020887
+    },
+    "compute_p95_s": 0.0012472963999925924,
+    "compute_deadline_fraction": 0.0,
+    "perturbation": {
+      "protocol": {
+        "kind": "none"
+      },
+      "perturbation_triggered": false,
+      "actual_start_s": null,
+      "actual_restore_s": null,
+      "trigger_pose": null
+    },
+    "recovery_motion_s": null,
+    "recovery_motion_observed": false,
+    "goal_progress_5s": null,
+    "phase_control": {
+      "before": {
+        "frames": 383,
+        "model_calls": 343,
+        "reason_fraction": {
+          "model": 0.8955613577023499,
+          "goal_reached": 0.0026109660574412533,
+          "goal_latched": 0.10182767624020887
+        }
+      },
+      "during": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      },
+      "after": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      }
+    },
+    "scan_streams": {
+      "raw_count": 383,
+      "forwarded_count": 383,
+      "raw_max_gap_s": 0.05000000000000071,
+      "forwarded_max_gap_s": 0.05000000000000071
+    },
+    "status": "arrived",
+    "trial_valid": true,
+    "error": null,
+    "reached": true,
+    "layout_route_valid": true,
+    "arrival_elapsed_s": 17.135,
+    "arrival_hold_s": 2.0,
+    "arrival_hold_passed": true,
+    "sim_elapsed_s": 19.135,
+    "contact_metrics": {
+      "contact_messages": {
+        "/contact_audit": 1943
+      },
+      "contact_coverage_verified": true,
+      "contact_episodes": 0,
+      "contact_hit_samples": 0,
+      "ground_pairs_excluded": 7772,
+      "contact_max_gap_s": {
+        "/contact_audit": 0.010000000000001563
+      },
+      "contact_last_stamp_s": {
+        "/contact_audit": 24.86
+      },
+      "minimum_monitored_collisions": 5
+    },
+    "odom_coverage_verified": true,
+    "raw_scan_coverage_verified": true,
+    "fault": "none",
+    "fault_stop_wall_s": null,
+    "fault_stop_passed": null,
+    "final_distance": 0.23636609513959753,
+    "world_odometry_motion": 2.38952263993909,
+    "task_id": "M0_Q1_normal",
+    "profile": "simple",
+    "graph_seed": null,
+    "dwa_preset": "balanced",
+    "batch_id": "nav_structure_v1_p1",
+    "scene": "M0",
+    "perturbation_condition": "none",
+    "sim_seed": 51002,
+    "driver_error": null,
+    "resolved_config": {
+      "profile": "simple",
+      "mode": "gazebo",
+      "scan_frame": "base_scan",
+      "odom_topic": "/odom_world",
+      "compute_deadline_s": 0.045,
+      "dwa_preset": "balanced",
+      "planned_scan_availability": false,
+      "planner_bundle": ""
+    }
+  },
+  {
+    "success": 1,
+    "failure_reason": null,
+    "contact_episode_count": 0,
+    "collision": 0,
+    "arrival_time": 20.537,
+    "time_cost": 20.537,
+    "stagnant_time_s": 0.14000000000000012,
+    "successful_path_length_m": 2.342637720955571,
+    "decision_reasons": {
+      "compute_deadline": 1,
+      "model": 410,
+      "goal_reached": 1,
+      "goal_latched": 39
+    },
+    "protection_reason_fraction": {
+      "compute_deadline": 0.0022172949002217295,
+      "model": 0.9090909090909091,
+      "goal_reached": 0.0022172949002217295,
+      "goal_latched": 0.08647450110864745
+    },
+    "compute_p95_s": 0.011303387500007034,
+    "compute_deadline_fraction": 0.0022172949002217295,
+    "perturbation": {
+      "protocol": {
+        "kind": "none"
+      },
+      "perturbation_triggered": false,
+      "actual_start_s": null,
+      "actual_restore_s": null,
+      "trigger_pose": null
+    },
+    "recovery_motion_s": null,
+    "recovery_motion_observed": false,
+    "goal_progress_5s": null,
+    "phase_control": {
+      "before": {
+        "frames": 451,
+        "model_calls": 411,
+        "reason_fraction": {
+          "compute_deadline": 0.0022172949002217295,
+          "model": 0.9090909090909091,
+          "goal_reached": 0.0022172949002217295,
+          "goal_latched": 0.08647450110864745
+        }
+      },
+      "during": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      },
+      "after": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      }
+    },
+    "scan_streams": {
+      "raw_count": 451,
+      "forwarded_count": 451,
+      "raw_max_gap_s": 0.05000000000000071,
+      "forwarded_max_gap_s": 0.05000000000000071
+    },
+    "status": "arrived",
+    "trial_valid": true,
+    "error": null,
+    "reached": true,
+    "layout_route_valid": true,
+    "arrival_elapsed_s": 20.537,
+    "arrival_hold_s": 2.0,
+    "arrival_hold_passed": true,
+    "sim_elapsed_s": 22.538,
+    "contact_metrics": {
+      "contact_messages": {
+        "/contact_audit": 2286
+      },
+      "contact_coverage_verified": true,
+      "contact_episodes": 0,
+      "contact_hit_samples": 0,
+      "ground_pairs_excluded": 9144,
+      "contact_max_gap_s": {
+        "/contact_audit": 0.010000000000001563
+      },
+      "contact_last_stamp_s": {
+        "/contact_audit": 26.36
+      },
+      "minimum_monitored_collisions": 5
+    },
+    "odom_coverage_verified": true,
+    "raw_scan_coverage_verified": true,
+    "fault": "none",
+    "fault_stop_wall_s": null,
+    "fault_stop_passed": null,
+    "final_distance": 0.24712389345980001,
+    "world_odometry_motion": 2.263055034230321,
+    "task_id": "M0_Q2_normal",
+    "profile": "ours_neural_v9",
+    "graph_seed": 0,
+    "dwa_preset": "balanced",
+    "batch_id": "nav_structure_v1_p1",
+    "scene": "M0",
+    "perturbation_condition": "none",
+    "sim_seed": 51003,
+    "driver_error": null,
+    "resolved_config": {
+      "profile": "ours_neural_v9",
+      "mode": "gazebo",
+      "scan_frame": "base_scan",
+      "odom_topic": "/odom_world",
+      "compute_deadline_s": 0.045,
+      "dwa_preset": "balanced",
+      "planned_scan_availability": false,
+      "planner_bundle": ""
+    }
+  },
+  {
+    "success": 1,
+    "failure_reason": null,
+    "contact_episode_count": 0,
+    "collision": 0,
+    "arrival_time": 17.1,
+    "time_cost": 17.1,
+    "stagnant_time_s": 0.08000000000000007,
+    "successful_path_length_m": 2.546902368275427,
+    "decision_reasons": {
+      "model": 342,
+      "goal_reached": 1,
+      "goal_latched": 39
+    },
+    "protection_reason_fraction": {
+      "model": 0.8952879581151832,
+      "goal_reached": 0.002617801047120419,
+      "goal_latched": 0.10209424083769633
+    },
+    "compute_p95_s": 0.000888132850001,
+    "compute_deadline_fraction": 0.0,
+    "perturbation": {
+      "protocol": {
+        "kind": "none"
+      },
+      "perturbation_triggered": false,
+      "actual_start_s": null,
+      "actual_restore_s": null,
+      "trigger_pose": null
+    },
+    "recovery_motion_s": null,
+    "recovery_motion_observed": false,
+    "goal_progress_5s": null,
+    "phase_control": {
+      "before": {
+        "frames": 382,
+        "model_calls": 342,
+        "reason_fraction": {
+          "model": 0.8952879581151832,
+          "goal_reached": 0.002617801047120419,
+          "goal_latched": 0.10209424083769633
+        }
+      },
+      "during": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      },
+      "after": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      }
+    },
+    "scan_streams": {
+      "raw_count": 382,
+      "forwarded_count": 382,
+      "raw_max_gap_s": 0.05000000000000071,
+      "forwarded_max_gap_s": 0.05000000000000071
+    },
+    "status": "arrived",
+    "trial_valid": true,
+    "error": null,
+    "reached": true,
+    "layout_route_valid": true,
+    "arrival_elapsed_s": 17.1,
+    "arrival_hold_s": 2.0,
+    "arrival_hold_passed": true,
+    "sim_elapsed_s": 19.1,
+    "contact_metrics": {
+      "contact_messages": {
+        "/contact_audit": 1943
+      },
+      "contact_coverage_verified": true,
+      "contact_episodes": 0,
+      "contact_hit_samples": 0,
+      "ground_pairs_excluded": 7772,
+      "contact_max_gap_s": {
+        "/contact_audit": 0.010000000000001563
+      },
+      "contact_last_stamp_s": {
+        "/contact_audit": 21.62
+      },
+      "minimum_monitored_collisions": 5
+    },
+    "odom_coverage_verified": true,
+    "raw_scan_coverage_verified": true,
+    "fault": "none",
+    "fault_stop_wall_s": null,
+    "fault_stop_passed": null,
+    "final_distance": 0.23964901257808466,
+    "world_odometry_motion": 2.372974056845886,
+    "task_id": "M0_Q2_normal",
+    "profile": "simple",
+    "graph_seed": null,
+    "dwa_preset": "balanced",
+    "batch_id": "nav_structure_v1_p1",
+    "scene": "M0",
+    "perturbation_condition": "none",
+    "sim_seed": 51003,
+    "driver_error": null,
+    "resolved_config": {
+      "profile": "simple",
+      "mode": "gazebo",
+      "scan_frame": "base_scan",
+      "odom_topic": "/odom_world",
+      "compute_deadline_s": 0.045,
+      "dwa_preset": "balanced",
+      "planned_scan_availability": false,
+      "planner_bundle": ""
+    }
+  },
+  {
+    "success": 0,
+    "failure_reason": "infrastructure_failure",
+    "contact_episode_count": 0,
+    "collision": 0,
+    "arrival_time": null,
+    "time_cost": 60.0,
+    "stagnant_time_s": 0,
+    "successful_path_length_m": null,
+    "decision_reasons": {},
+    "protection_reason_fraction": {},
+    "compute_p95_s": null,
+    "compute_deadline_fraction": 0.0,
+    "perturbation": {
+      "protocol": {
+        "kind": "none"
+      },
+      "perturbation_triggered": false,
+      "actual_start_s": null,
+      "actual_restore_s": null,
+      "trigger_pose": null
+    },
+    "recovery_motion_s": null,
+    "recovery_motion_observed": false,
+    "goal_progress_5s": null,
+    "phase_control": {
+      "before": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      },
+      "during": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      },
+      "after": {
+        "frames": 0,
+        "model_calls": 0,
+        "reason_fraction": {}
+      }
+    },
+    "scan_streams": {
+      "raw_count": 0,
+      "forwarded_count": 0,
+      "raw_max_gap_s": 0.0,
+      "forwarded_max_gap_s": 0.0
+    },
+    "status": "not_started",
+    "trial_valid": false,
+    "error": null,
+    "reached": false,
+    "layout_route_valid": true,
+    "arrival_elapsed_s": null,
+    "arrival_hold_s": 2.0,
+    "arrival_hold_passed": null,
+    "sim_elapsed_s": null,
+    "contact_metrics": {
+      "contact_messages": {
+        "/contact_audit": 14558
+      },
+      "contact_coverage_verified": false,
+      "contact_episodes": 0,
+      "contact_hit_samples": 0,
+      "ground_pairs_excluded": 58232,
+      "contact_max_gap_s": {
+        "/contact_audit": 0.010000000000019327
+      },
+      "contact_last_stamp_s": {
+        "/contact_audit": 149.02
+      },
+      "minimum_monitored_collisions": 0
+    },
+    "odom_coverage_verified": false,
+    "raw_scan_coverage_verified": false,
+    "fault": "none",
+    "fault_stop_wall_s": null,
+    "fault_stop_passed": null,
+    "final_distance": null,
+    "world_odometry_motion": 0.0,
+    "task_id": "M0_Q2_normal",
+    "profile": "dwa_local",
+    "graph_seed": null,
+    "dwa_preset": "balanced",
+    "batch_id": "nav_structure_v1_p1",
+    "scene": "M0",
+    "perturbation_condition": "none",
+    "sim_seed": 51003,
+    "driver_error": null,
+    "resolved_config": {
+      "profile": "dwa_local",
+      "mode": "gazebo",
+      "scan_frame": "base_scan",
+      "odom_topic": "/odom_world",
+      "compute_deadline_s": 0.045,
+      "dwa_preset": "balanced",
+      "planned_scan_availability": false,
+      "planner_bundle": ""
+    }
+  }
+]

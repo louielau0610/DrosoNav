@@ -1,0 +1,33 @@
+{
+  "version": 9,
+  "model": "lif/csr/full",
+  "graph": "original",
+  "training_episodes": 400,
+  "training_feature_samples": 800,
+  "test_episodes": 200,
+  "test_feature_samples": 400,
+  "training_seed": 27001,
+  "test_seed": 28002,
+  "checkpoints": [
+    15,
+    30
+  ],
+  "feature_mode": "state_ema",
+  "passive_voltage_tau": 0.2,
+  "readout": "fixed RBF gamma1 ridge.0001; actual passive voltage,current,adaptation; no angles",
+  "gates": {
+    "mae_max": 0.2,
+    "sign_accuracy_min": 0.9,
+    "straight_max": 0.1,
+    "cancel_max": 0.1
+  },
+  "encoding": "fixed original IO/CX.drive, both phases10x5ms; shared direct sensory/odom target comparison",
+  "change": "F(actual neural response)-F(goal-aligned neural response), same graph and sensory drive; original no-visual reference preserved; no analytic motor output. Reuse v8 readout for development; fresh paired holdoutseed29002 before qualification.",
+  "pool_dimension": 27,
+  "selected_kernel": "rbf.1",
+  "selected_target": "unclipped",
+  "selected_ridge": 0.0001,
+  "validation_mae": 0.16453215440741353,
+  "primary_pair_reference": true,
+  "time_samples_per_episode": 2
+}

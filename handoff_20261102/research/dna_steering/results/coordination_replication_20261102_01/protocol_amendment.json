@@ -1,0 +1,13 @@
+{
+  "stage": "before_independent_test",
+  "reason": "Add a full-current-state functional feedforward comparator to distinguish recurrence from omitted proprioception",
+  "added_method": "functional_state",
+  "parameters": 161,
+  "methods_total": 9,
+  "planned_fits": 45,
+  "main_comparisons": ["roles-generic", "roles-functional_ff", "roles-functional_state"],
+  "main_interval_confidence": 0.9833333333333333,
+  "old_protocol_preserved": true,
+  "bio_architecture_changed": false,
+  "test_used_for_amendment": false
+}

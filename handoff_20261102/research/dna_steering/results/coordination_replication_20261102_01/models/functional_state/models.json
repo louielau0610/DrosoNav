@@ -1,0 +1,47 @@
+[
+  {
+    "kind": "functional_state",
+    "seed": 501,
+    "updates": 720,
+    "selected_update": 720,
+    "dev_objective": 3.19606638897676,
+    "parameters": 161,
+    "effective_parameters": 161
+  },
+  {
+    "kind": "functional_state",
+    "seed": 502,
+    "updates": 720,
+    "selected_update": 720,
+    "dev_objective": 3.3596029478358105,
+    "parameters": 161,
+    "effective_parameters": 161
+  },
+  {
+    "kind": "functional_state",
+    "seed": 503,
+    "updates": 720,
+    "selected_update": 660,
+    "dev_objective": 3.228951675700955,
+    "parameters": 161,
+    "effective_parameters": 161
+  },
+  {
+    "kind": "functional_state",
+    "seed": 504,
+    "updates": 720,
+    "selected_update": 720,
+    "dev_objective": 3.1673381268192315,
+    "parameters": 161,
+    "effective_parameters": 161
+  },
+  {
+    "kind": "functional_state",
+    "seed": 505,
+    "updates": 720,
+    "selected_update": 660,
+    "dev_objective": 3.3025277615670348,
+    "parameters": 161,
+    "effective_parameters": 161
+  }
+]

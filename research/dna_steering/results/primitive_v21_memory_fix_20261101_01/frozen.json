@@ -1,0 +1,39 @@
+{
+  "version": "primitive-recruitment-v2.1",
+  "models": [
+    {
+      "name": "memoryless_301",
+      "kind": "memoryless",
+      "seed": 301,
+      "selected_update": 60,
+      "dev_objective": 0.18351175557472743,
+      "parameters": 218,
+      "updates": 60,
+      "seconds": 55.08207989996299
+    },
+    {
+      "name": "memoryless_302",
+      "kind": "memoryless",
+      "seed": 302,
+      "selected_update": 60,
+      "dev_objective": 0.18755251479160506,
+      "parameters": 218,
+      "updates": 60,
+      "seconds": 54.81052540009841
+    }
+  ],
+  "config": {
+    "dt": 0.02,
+    "duration": 6.0,
+    "amplitude": 0.06,
+    "extension": 0.04,
+    "motor_speed": 1.5,
+    "drag": 0.3,
+    "yaw_drag": 0.01
+  },
+  "test_id_seed": 221301,
+  "test_ood_seed": 221401,
+  "test_per_family": 8,
+  "status": "frozen_before_test",
+  "primary": "joint heading/speed tracking plus work; all methods retained"
+}

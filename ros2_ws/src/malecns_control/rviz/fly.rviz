@@ -1,0 +1,58 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Global Options:
+    Fixed Frame: odom
+    Background Color: 48; 48; 48
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Grid
+      Cell Size: 1
+      Plane Cell Count: 20
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: TF
+      Marker Scale: 0.6
+    - Class: rviz_default_plugins/LaserScan
+      Enabled: true
+      Name: LaserScan
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+      Size (m): 0.05
+      Color: 0; 220; 255
+      Style: Spheres
+    - Class: rviz_default_plugins/Odometry
+      Enabled: true
+      Name: Odometry
+      Topic:
+        Value: /odom
+      Keep: 300
+      Shape:
+        Color: 255; 180; 40
+        Shaft Length: 0.2
+        Head Length: 0.08
+        Shaft Radius: 0.02
+        Head Radius: 0.05
+    - Class: malecns_rviz/LeftAlignedText
+      Enabled: true
+      Name: Navigation model and time
+      Topic:
+        Value: /fly_brain/navigation_status
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: World
+      Topic:
+        Value: /world_markers
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 12
+      Focal Point: {X: 2.5, Y: 0.5, Z: 0}
+      Pitch: 1.2
+      Yaw: 3.1

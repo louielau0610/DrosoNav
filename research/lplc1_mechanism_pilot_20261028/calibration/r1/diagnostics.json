@@ -1,0 +1,110 @@
+{
+  "noise_on_shared_nominal_safe_replay": {
+    "C": {
+      "visible": 10028,
+      "active": 1938,
+      "noise_only": 1744,
+      "saturated": 64,
+      "active_fraction": 0.19325887514958118,
+      "noise_only_fraction": 0.17391304347826086,
+      "saturated_fraction": 0.006382130035899481
+    },
+    "D": {
+      "visible": 10028,
+      "active": 1938,
+      "noise_only": 1744,
+      "saturated": 64,
+      "active_fraction": 0.19325887514958118,
+      "noise_only_fraction": 0.17391304347826086,
+      "saturated_fraction": 0.006382130035899481
+    }
+  },
+  "selected_closed_loop": [
+    {
+      "model": "B0",
+      "condition": "C",
+      "no_feasible_fraction": 0.08829264157341472,
+      "no_feasible_resolved_by_removing_uncertainty_fraction": 0.04382841641234317,
+      "false_slow": 0.047619047619047616
+    },
+    {
+      "model": "B0",
+      "condition": "D",
+      "no_feasible_fraction": 0.28481572792211896,
+      "no_feasible_resolved_by_removing_uncertainty_fraction": 0.22962892723939565,
+      "false_slow": 0.7619047619047619
+    },
+    {
+      "model": "B1",
+      "condition": "C",
+      "no_feasible_fraction": 0.08829264157341472,
+      "no_feasible_resolved_by_removing_uncertainty_fraction": 0.04382841641234317,
+      "false_slow": 0.047619047619047616
+    },
+    {
+      "model": "B1",
+      "condition": "D",
+      "no_feasible_fraction": 0.28481572792211896,
+      "no_feasible_resolved_by_removing_uncertainty_fraction": 0.22962892723939565,
+      "false_slow": 0.7619047619047619
+    },
+    {
+      "model": "B2",
+      "condition": "C",
+      "no_feasible_fraction": 0.08808268118407622,
+      "no_feasible_resolved_by_removing_uncertainty_fraction": 0.043509697175910175,
+      "false_slow": 0.047619047619047616
+    },
+    {
+      "model": "B2",
+      "condition": "D",
+      "no_feasible_fraction": 0.28481572792211896,
+      "no_feasible_resolved_by_removing_uncertainty_fraction": 0.22962892723939565,
+      "false_slow": 0.7619047619047619
+    },
+    {
+      "model": "M",
+      "condition": "C",
+      "no_feasible_fraction": 0.08829264157341472,
+      "no_feasible_resolved_by_removing_uncertainty_fraction": 0.04382841641234317,
+      "false_slow": 0.047619047619047616
+    },
+    {
+      "model": "M",
+      "condition": "D",
+      "no_feasible_fraction": 0.28481572792211896,
+      "no_feasible_resolved_by_removing_uncertainty_fraction": 0.22962892723939565,
+      "false_slow": 0.7619047619047619
+    },
+    {
+      "model": "A0",
+      "condition": "C",
+      "no_feasible_fraction": 0.08829264157341472,
+      "no_feasible_resolved_by_removing_uncertainty_fraction": 0.04382841641234317,
+      "false_slow": 0.047619047619047616
+    },
+    {
+      "model": "A0",
+      "condition": "D",
+      "no_feasible_fraction": 0.28481572792211896,
+      "no_feasible_resolved_by_removing_uncertainty_fraction": 0.22962892723939565,
+      "false_slow": 0.7619047619047619
+    },
+    {
+      "model": "A1",
+      "condition": "C",
+      "no_feasible_fraction": 0.08828141555414283,
+      "no_feasible_resolved_by_removing_uncertainty_fraction": 0.04382284382284382,
+      "false_slow": 0.047619047619047616
+    },
+    {
+      "model": "A1",
+      "condition": "D",
+      "no_feasible_fraction": 0.28476151341783357,
+      "no_feasible_resolved_by_removing_uncertainty_fraction": 0.22957296835983185,
+      "false_slow": 0.7619047619047619
+    }
+  ],
+  "interpretation": "Noise-only means measured L>0 but analytical noiseless e<=0.5, not every harmless expansion.",
+  "test_data_used": false
+}

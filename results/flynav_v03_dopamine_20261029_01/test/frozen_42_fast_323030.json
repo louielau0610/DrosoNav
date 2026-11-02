@@ -1,0 +1,1503 @@
+{
+  "scene": {
+    "seed": 323030,
+    "positions": [
+      [
+        3.754588750843732,
+        -0.04744888505039124
+      ],
+      [
+        3.3977495643459106,
+        0.7961334458302876
+      ]
+    ],
+    "velocity": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "radii": [
+      0.2839973646088927,
+      0.2742037215054351
+    ],
+    "phase": [
+      [
+        6.225798322993464,
+        6.063204238789191,
+        4.677980361118874
+      ],
+      [
+        5.083974620198163,
+        5.928880664785972,
+        0.5427311198762502
+      ]
+    ],
+    "goal": [
+      5.0,
+      -0.3919863264174054
+    ]
+  },
+  "trajectory": [
+    {
+      "step": 0,
+      "x": 0.0,
+      "y": 0.0,
+      "action": 7,
+      "credit_action": null,
+      "requested": [
+        0.0,
+        0.0
+      ],
+      "executed": [
+        0.0,
+        0.0
+      ],
+      "measured": [
+        0.0,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 0.07289997301995754
+    },
+    {
+      "step": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 7,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.0,
+        0.0
+      ],
+      "measured": [
+        0.0,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.062200112268329
+    },
+    {
+      "step": 2,
+      "x": 0.009000000000000001,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.15,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.258999980986118
+    },
+    {
+      "step": 3,
+      "x": 0.032999999999999995,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.30000000000000004,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.70329998806119
+    },
+    {
+      "step": 4,
+      "x": 0.07200000000000001,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.4500000000000002,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.716500088572502
+    },
+    {
+      "step": 5,
+      "x": 0.12600000000000003,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.6000000000000003,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.627899879589677
+    },
+    {
+      "step": 6,
+      "x": 0.1935999995231629,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.988800019025803
+    },
+    {
+      "step": 7,
+      "x": 0.26359999833107,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.530399952083826
+    },
+    {
+      "step": 8,
+      "x": 0.33359999713897703,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.352300178259611
+    },
+    {
+      "step": 9,
+      "x": 0.403599995946884,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.07360003516078
+    },
+    {
+      "step": 10,
+      "x": 0.473599994754791,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.610400095582008
+    },
+    {
+      "step": 11,
+      "x": 0.543599993562698,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.2146001085639
+    },
+    {
+      "step": 12,
+      "x": 0.6135999923706049,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.165799805894494
+    },
+    {
+      "step": 13,
+      "x": 0.6835999911785119,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.903200065717101
+    },
+    {
+      "step": 14,
+      "x": 0.7535999899864189,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.630299966782331
+    },
+    {
+      "step": 15,
+      "x": 0.8235999887943258,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.612100061029196
+    },
+    {
+      "step": 16,
+      "x": 0.8935999876022328,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.365000089630485
+    },
+    {
+      "step": 17,
+      "x": 0.9635999864101398,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.653299909085035
+    },
+    {
+      "step": 18,
+      "x": 1.0335999852180469,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.710899882018566
+    },
+    {
+      "step": 19,
+      "x": 1.1035999840259538,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.558000162243843
+    },
+    {
+      "step": 20,
+      "x": 1.1735999828338608,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.175499996170402
+    },
+    {
+      "step": 21,
+      "x": 1.2435999816417678,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.719699949026108
+    },
+    {
+      "step": 22,
+      "x": 1.3135999804496747,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.253500055521727
+    },
+    {
+      "step": 23,
+      "x": 1.3835999792575817,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.30609999038279
+    },
+    {
+      "step": 24,
+      "x": 1.4535999780654887,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.36519985832274
+    },
+    {
+      "step": 25,
+      "x": 1.5235999768733957,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.690299957990646
+    },
+    {
+      "step": 26,
+      "x": 1.5935999756813026,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.1370999366045
+    },
+    {
+      "step": 27,
+      "x": 1.6635999744892096,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.03510002233088
+    },
+    {
+      "step": 28,
+      "x": 1.7335999732971166,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.515899958088994
+    },
+    {
+      "step": 29,
+      "x": 1.8035999721050235,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.228299863636494
+    },
+    {
+      "step": 30,
+      "x": 1.8735999709129305,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 10.627000126987696
+    },
+    {
+      "step": 31,
+      "x": 1.9435999697208375,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.392599903047085
+    },
+    {
+      "step": 32,
+      "x": 2.0135999685287445,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.351200053468347
+    },
+    {
+      "step": 33,
+      "x": 2.0835999673366525,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.916499817743897
+    },
+    {
+      "step": 34,
+      "x": 2.1535999661445606,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.525100097060204
+    },
+    {
+      "step": 35,
+      "x": 2.2235999649524687,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 10.984400054439902
+    },
+    {
+      "step": 36,
+      "x": 2.293599963760377,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 10.819500079378486
+    },
+    {
+      "step": 37,
+      "x": 2.363599962568285,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.126700021326542
+    },
+    {
+      "step": 38,
+      "x": 2.433599961376193,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.191900052130222
+    },
+    {
+      "step": 39,
+      "x": 2.503599960184101,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.393100023269653
+    },
+    {
+      "step": 40,
+      "x": 2.573599958992009,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.904999846592546
+    },
+    {
+      "step": 41,
+      "x": 2.643599957799917,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.447799857705832
+    },
+    {
+      "step": 42,
+      "x": 2.7135999566078253,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.846199795603752
+    },
+    {
+      "step": 43,
+      "x": 2.7835999554157334,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.552599957212806
+    },
+    {
+      "step": 44,
+      "x": 2.8535999542236414,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 12.52550003118813
+    },
+    {
+      "step": 45,
+      "x": 2.9235999530315495,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.279199970886111
+    },
+    {
+      "step": 46,
+      "x": 2.9935999518394576,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.120100039988756
+    },
+    {
+      "step": 47,
+      "x": 3.0635999506473657,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.825300054624677
+    },
+    {
+      "step": 48,
+      "x": 3.1335999494552738,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.13910018466413
+    },
+    {
+      "step": 49,
+      "x": 3.203599948263182,
+      "y": 0.0,
+      "action": 0,
+      "credit_action": 0,
+      "requested": [
+        0.699999988079071,
+        0.0
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.276900069788098
+    },
+    {
+      "step": 50,
+      "x": 3.27359994707109,
+      "y": 0.0,
+      "action": 2,
+      "credit_action": 0,
+      "requested": [
+        0.550000011920929,
+        -0.6000000238418579
+      ],
+      "executed": [
+        0.699999988079071,
+        0.0
+      ],
+      "measured": [
+        0.699999988079071,
+        0.0
+      ],
+      "contact": false,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.544599896296859
+    },
+    {
+      "step": 51,
+      "x": 3.334596920399414,
+      "y": -0.00048718510363903687,
+      "action": 2,
+      "credit_action": 2,
+      "requested": [
+        0.550000011920929,
+        -0.6000000238418579
+      ],
+      "executed": [
+        0.550000011920929,
+        -0.6000000238418579
+      ],
+      "measured": [
+        0.550000011920929,
+        -0.3
+      ],
+      "contact": true,
+      "success": false,
+      "intervention": false,
+      "dan": [
+        0.0,
+        0.0
+      ],
+      "weight_change": 0.0,
+      "latency_ms": 11.075899936258793
+    }
+  ]
+}

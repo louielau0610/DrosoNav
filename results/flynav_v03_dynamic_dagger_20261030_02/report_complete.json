@@ -1,0 +1,8 @@
+{
+  "training_models": 36,
+  "updates": 73728,
+  "evaluation_episodes": 9060,
+  "metric_rows": 11268,
+  "engineering_target_met": false,
+  "primary_difference": -0.03518518518518518
+}

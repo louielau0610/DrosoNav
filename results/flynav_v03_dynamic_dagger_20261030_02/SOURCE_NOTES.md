@@ -1,0 +1,1 @@
+实际执行源码及依赖在code/与inherited_code/；pre_freeze_source/只保留初始化时的开发快照，不是正式完整源码。原冻结协议dynamic_protocol.md与揭盲前OOD索引修正protocol_amendment_ood.md同时保留。仅报告/评价计费接口在训练过程中补齐，不改变已冻结训练算法；运动暖启动的10个真实步计入评价总成本。

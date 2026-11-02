@@ -1,0 +1,6 @@
+{
+  "closed_loop_episodes": 96,
+  "matched_state_queries": 96,
+  "independent_base_worlds": 8,
+  "optimizer_updates": 0
+}

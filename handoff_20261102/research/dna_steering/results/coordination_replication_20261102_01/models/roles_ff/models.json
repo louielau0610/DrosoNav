@@ -1,0 +1,47 @@
+[
+  {
+    "kind": "roles_ff",
+    "seed": 501,
+    "updates": 720,
+    "selected_update": 720,
+    "dev_objective": 3.8730667231429834,
+    "parameters": 145,
+    "effective_parameters": 145
+  },
+  {
+    "kind": "roles_ff",
+    "seed": 502,
+    "updates": 720,
+    "selected_update": 720,
+    "dev_objective": 3.8283221271121874,
+    "parameters": 145,
+    "effective_parameters": 145
+  },
+  {
+    "kind": "roles_ff",
+    "seed": 503,
+    "updates": 720,
+    "selected_update": 720,
+    "dev_objective": 3.8617686561774462,
+    "parameters": 145,
+    "effective_parameters": 145
+  },
+  {
+    "kind": "roles_ff",
+    "seed": 504,
+    "updates": 720,
+    "selected_update": 720,
+    "dev_objective": 3.840521307021845,
+    "parameters": 145,
+    "effective_parameters": 145
+  },
+  {
+    "kind": "roles_ff",
+    "seed": 505,
+    "updates": 720,
+    "selected_update": 720,
+    "dev_objective": 3.638616064330563,
+    "parameters": 145,
+    "effective_parameters": 145
+  }
+]

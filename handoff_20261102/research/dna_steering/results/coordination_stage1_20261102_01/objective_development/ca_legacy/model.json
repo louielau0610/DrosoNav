@@ -1,0 +1,11 @@
+{
+  "name": "ca_legacy",
+  "kind": "ca",
+  "seed": 400,
+  "objective": "legacy",
+  "updates": 60,
+  "selected_update": 60,
+  "normalized_dev": 18.67901094406261,
+  "seconds": 71.6318434998393,
+  "parameters": 182
+}

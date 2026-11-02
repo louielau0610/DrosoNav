@@ -1,0 +1,8 @@
+{
+  "dataset": "male-cns:v1.0",
+  "url": "https://neuprint-cns.janelia.org/api/custom/custom",
+  "queried_at": "2026-10-30T22:38:02.870406+08:00",
+  "controller_uses_connectome": false,
+  "query_failure": "HTTP Error 401: Unauthorized",
+  "alternative": "Proceed with Level A mechanism-only simulation; no fabricated cells or weights."
+}

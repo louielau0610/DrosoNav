@@ -1,0 +1,86 @@
+{
+  "version": "primitive-recruitment-v2.2",
+  "models": [
+    {
+      "name": "roles_only_301",
+      "kind": "roles_only",
+      "seed": 301,
+      "selected_update": 60,
+      "dev_objective": 0.15570716128058848,
+      "parameters": 170,
+      "updates": 60,
+      "seconds": 46.00294249993749,
+      "training_origin": "primitive_v22_roles_20261101_01"
+    },
+    {
+      "name": "roles_only_302",
+      "kind": "roles_only",
+      "seed": 302,
+      "selected_update": 60,
+      "dev_objective": 0.16301267004746478,
+      "parameters": 170,
+      "updates": 60,
+      "seconds": 45.259527599904686,
+      "training_origin": "primitive_v22_roles_20261101_01"
+    },
+    {
+      "name": "no_filter_301",
+      "kind": "no_filter",
+      "seed": 301,
+      "selected_update": 60,
+      "dev_objective": 0.14108186730663874,
+      "parameters": 218,
+      "updates": 60,
+      "seconds": 47.41884830011986,
+      "training_origin": "primitive_v22_roles_20261101_01"
+    },
+    {
+      "name": "no_filter_302",
+      "kind": "no_filter",
+      "seed": 302,
+      "selected_update": 60,
+      "dev_objective": 0.15032321722173947,
+      "parameters": 218,
+      "updates": 60,
+      "seconds": 49.58642469998449,
+      "training_origin": "primitive_v22_roles_20261101_01"
+    },
+    {
+      "name": "generic_roles_301",
+      "kind": "generic_roles",
+      "seed": 301,
+      "selected_update": 60,
+      "dev_objective": 0.33257769736883347,
+      "parameters": 170,
+      "updates": 60,
+      "seconds": 52.90566570009105,
+      "training_origin": "primitive_v22_generic_20261101_01"
+    },
+    {
+      "name": "generic_roles_302",
+      "kind": "generic_roles",
+      "seed": 302,
+      "selected_update": 60,
+      "dev_objective": 0.30038572237390326,
+      "parameters": 170,
+      "updates": 60,
+      "seconds": 80.0694758000318,
+      "training_origin": "primitive_v22_generic_20261101_01"
+    }
+  ],
+  "config": {
+    "dt": 0.02,
+    "duration": 6.0,
+    "amplitude": 0.06,
+    "extension": 0.04,
+    "motor_speed": 1.5,
+    "drag": 0.3,
+    "yaw_drag": 0.01
+  },
+  "test_id_seed": 223301,
+  "test_ood_seed": 223401,
+  "test_per_family": 8,
+  "status": "frozen_before_test",
+  "primary": "joint heading/speed tracking plus work; all methods retained",
+  "preferred_neural_from_dev": "no_filter"
+}

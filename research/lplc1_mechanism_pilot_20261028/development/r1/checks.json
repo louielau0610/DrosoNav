@@ -1,0 +1,10 @@
+{
+  "stationary_object_forward_flow_not_regressive": true,
+  "crossing_tunnelling_detected": true,
+  "actuator_limits": true,
+  "head_on_uses_shared_expansion": true,
+  "mirrored_sensor_stream": true,
+  "direction_response_mirrors": true,
+  "a1_same_coefficient_set": true,
+  "dynamic_track_constrains_candidates": true
+}

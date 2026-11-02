@@ -1,0 +1,1352 @@
+[
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "slow",
+    "metric": "speed_late",
+    "benefit": 0.005650491508034366,
+    "low": 0.000828957774792798,
+    "high": 0.011753475156001513,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.0075876390716681855,
+      0.01690562894024576,
+      0.001506236672867087,
+      -0.0002349285253634166,
+      0.002487881380754216
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "slow",
+    "metric": "heading_late",
+    "benefit": 0.12959404926781037,
+    "low": 0.04987744280863508,
+    "high": 0.2357995017853621,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.04990372176689562,
+      0.31508090925247717,
+      0.1056214382891388,
+      0.020872187315641597,
+      0.15649198971489872
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "slow",
+    "metric": "joint_pass",
+    "benefit": 0.3375,
+    "low": 0.09166666666666666,
+    "high": 0.6125,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.08333333333333333,
+      0.75,
+      0.2708333333333333,
+      0.0,
+      0.5833333333333334
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "slow",
+    "metric": "fault_speed",
+    "benefit": 0.009808221129545321,
+    "low": 0.004551496736433673,
+    "high": 0.014583544662455096,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.017207045825974394,
+      0.014102909791593754,
+      0.007880757718036568,
+      0.0005301556084305037,
+      0.009320236703691392
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "slow",
+    "metric": "fault_pass",
+    "benefit": 0.26666666666666666,
+    "low": 0.0875,
+    "high": 0.46260416666666515,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.0625,
+      0.4791666666666667,
+      0.2916666666666667,
+      0.020833333333333332,
+      0.4791666666666667
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "slow",
+    "metric": "speed_late",
+    "benefit": -0.013810316110417867,
+    "low": -0.019022035261465738,
+    "high": -0.008610882646074357,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.0073981748282676675,
+      -0.020026973938608236,
+      -0.007031086036780209,
+      -0.013902244914788758,
+      -0.02069310083364447
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "slow",
+    "metric": "heading_late",
+    "benefit": 0.022734768195126286,
+    "low": 0.016621584030726815,
+    "high": 0.028674674460883884,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.028832641148862127,
+      0.02905530610587448,
+      0.02012247013529608,
+      0.01662342354635864,
+      0.019040000039240113
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "slow",
+    "metric": "joint_pass",
+    "benefit": -0.058333333333333334,
+    "low": -0.1625,
+    "high": 0.0,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.0,
+      -0.08333333333333333,
+      0.0,
+      0.0,
+      -0.20833333333333334
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "slow",
+    "metric": "fault_speed",
+    "benefit": -0.010935447281614571,
+    "low": -0.015264237416995464,
+    "high": -0.0062410625990499645,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.007933312047195313,
+      -0.015913867066653136,
+      -0.0028791907825507237,
+      -0.01129812518289934,
+      -0.01665274132877434
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "slow",
+    "metric": "fault_pass",
+    "benefit": 0.004166666666666667,
+    "low": -0.058333333333333334,
+    "high": 0.06666666666666667,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.041666666666666664,
+      0.020833333333333332,
+      0.041666666666666664,
+      0.020833333333333332,
+      -0.10416666666666667
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "slow",
+    "metric": "speed_late",
+    "benefit": -0.005343075544806193,
+    "low": -0.010314973987939681,
+    "high": 0.00035256175460138744,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.0034322070035462623,
+      -0.01298391737509518,
+      0.005089164323483916,
+      -0.009860606078291314,
+      -0.0055278115905821315
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "slow",
+    "metric": "heading_late",
+    "benefit": 0.002118166022895218,
+    "low": -0.0014354482933231325,
+    "high": 0.005907024706478602,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.0005204382226414336,
+      0.005444281986759358,
+      0.007782421101486162,
+      -0.002141790915629821,
+      -0.0010145202807810437
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "slow",
+    "metric": "joint_pass",
+    "benefit": -0.0125,
+    "low": -0.14166666666666666,
+    "high": 0.125,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.0,
+      -0.08333333333333333,
+      0.22916666666666666,
+      0.0,
+      -0.20833333333333334
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "slow",
+    "metric": "fault_speed",
+    "benefit": -0.0049004552303813405,
+    "low": -0.008226242963185842,
+    "high": -0.00044967654044739895,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.005613019767527774,
+      -0.009611371128509441,
+      0.003399177337996658,
+      -0.0076374328734042695,
+      -0.0050396297204618745
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "slow",
+    "metric": "fault_pass",
+    "benefit": -0.004166666666666667,
+    "low": -0.0625,
+    "high": 0.0625,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.0,
+      -0.041666666666666664,
+      0.10416666666666667,
+      0.0,
+      -0.08333333333333333
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "slower",
+    "metric": "speed_late",
+    "benefit": 0.01413618268755575,
+    "low": 0.00852523184362023,
+    "high": 0.019631150769225017,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.019632544872971877,
+      0.0224100397899747,
+      0.01257574853176871,
+      0.004935126712856195,
+      0.011127453530207282
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "slower",
+    "metric": "heading_late",
+    "benefit": 0.16133258158612687,
+    "low": 0.07308589131600456,
+    "high": 0.27241585426299325,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.08518999860583186,
+      0.34814789789379574,
+      0.13496767215353125,
+      0.029814190483496844,
+      0.20854314879397862
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "slower",
+    "metric": "joint_pass",
+    "benefit": 0.3333333333333333,
+    "low": 0.06666666666666667,
+    "high": 0.6375,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.8958333333333334,
+      0.4166666666666667,
+      0.0,
+      0.3541666666666667,
+      0.0
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "slower",
+    "metric": "fault_speed",
+    "benefit": 0.013847098569385707,
+    "low": 0.007372695994951452,
+    "high": 0.019611114842700773,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.023697519364456337,
+      0.01522481328962992,
+      0.01368232622432212,
+      0.002483244442070519,
+      0.014147589526449648
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "slower",
+    "metric": "fault_pass",
+    "benefit": 0.125,
+    "low": 0.020833333333333332,
+    "high": 0.26666666666666666,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.3333333333333333,
+      0.10416666666666667,
+      0.0,
+      0.1875,
+      0.0
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "slower",
+    "metric": "speed_late",
+    "benefit": -0.01330640957069894,
+    "low": -0.020756942536778893,
+    "high": -0.0057061921839097855,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.0030196151928976165,
+      -0.019447304521842564,
+      -0.0031796580102915577,
+      -0.016468923112067085,
+      -0.024416547016395878
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "slower",
+    "metric": "heading_late",
+    "benefit": 0.05022417430300266,
+    "low": 0.03611812352100971,
+    "high": 0.06308988433656244,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.055917889141710475,
+      0.050537265536452956,
+      0.05332405378188317,
+      0.06344458661624232,
+      0.02789707643872438
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "slower",
+    "metric": "joint_pass",
+    "benefit": -0.4625,
+    "low": -0.75,
+    "high": -0.0875,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.25,
+      -0.6666666666666666,
+      -0.5,
+      -0.5625,
+      -0.8333333333333334
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "slower",
+    "metric": "fault_speed",
+    "benefit": -0.010040230040128032,
+    "low": -0.014338116335954202,
+    "high": -0.0050966353198358275,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.007534807897172873,
+      -0.01326174261824538,
+      -0.0012032839780052526,
+      -0.012473677071587483,
+      -0.015727638635629173
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "slower",
+    "metric": "fault_pass",
+    "benefit": -0.05,
+    "low": -0.19166666666666668,
+    "high": 0.1,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.22916666666666666,
+      -0.10416666666666667,
+      -0.125,
+      -0.020833333333333332,
+      -0.22916666666666666
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "slower",
+    "metric": "speed_late",
+    "benefit": -0.0027816029964014928,
+    "low": -0.007782107832608754,
+    "high": 0.0029844208806753133,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.00033446478967865393,
+      -0.010516096604987991,
+      0.007285436576542756,
+      -0.0071054403670132256,
+      -0.003906379376227658
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "slower",
+    "metric": "heading_late",
+    "benefit": -0.0032465719520890462,
+    "low": -0.007788581399897034,
+    "high": 0.0024611056318099185,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.00035177037352696446,
+      -0.00815900820695484,
+      0.006379314543058478,
+      -0.007734118582448,
+      -0.006367277140573905
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "slower",
+    "metric": "joint_pass",
+    "benefit": -0.23333333333333334,
+    "low": -0.5417708333333328,
+    "high": 0.020833333333333332,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.020833333333333332,
+      -0.4166666666666667,
+      0.020833333333333332,
+      -0.7916666666666666,
+      0.0
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "slower",
+    "metric": "fault_speed",
+    "benefit": -0.001862600810515385,
+    "low": -0.004413336509993916,
+    "high": 0.0018579661056476854,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.0034098067165662855,
+      -0.005263234449860943,
+      0.005196084268391126,
+      -0.0027305164063970264,
+      -0.003105530748143794
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "slower",
+    "metric": "fault_pass",
+    "benefit": -0.08333333333333333,
+    "low": -0.20833333333333334,
+    "high": 0.0,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.020833333333333332,
+      -0.10416666666666667,
+      0.0,
+      -0.2916666666666667,
+      0.0
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "heterogeneous",
+    "metric": "speed_late",
+    "benefit": 0.011601034885582829,
+    "low": 0.0060803288578366275,
+    "high": 0.017303988503020576,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.015909792409123238,
+      0.021045276313088845,
+      0.009400304911347733,
+      0.0030033120613855665,
+      0.008646488732968763
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "heterogeneous",
+    "metric": "heading_late",
+    "benefit": 0.15287654972732223,
+    "low": 0.06595403081725335,
+    "high": 0.2638528829309992,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.0748140385063986,
+      0.3429012815079962,
+      0.1288835036054176,
+      0.02488661912502721,
+      0.19289730589177148
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "heterogeneous",
+    "metric": "joint_pass",
+    "benefit": 0.4166666666666667,
+    "low": 0.14166666666666666,
+    "high": 0.7,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.8333333333333334,
+      0.75,
+      0.0625,
+      0.2708333333333333,
+      0.16666666666666666
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "heterogeneous",
+    "metric": "fault_speed",
+    "benefit": 0.01283065208311503,
+    "low": 0.006518065293494145,
+    "high": 0.01841294907052847,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.022248417080845687,
+      0.015166507024938861,
+      0.012187184377883862,
+      0.00166437953400115,
+      0.012886772397905583
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "heterogeneous",
+    "metric": "fault_pass",
+    "benefit": 0.19583333333333333,
+    "low": 0.07083333333333333,
+    "high": 0.3417708333333318,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.375,
+      0.2916666666666667,
+      0.020833333333333332,
+      0.20833333333333334,
+      0.08333333333333333
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "heterogeneous",
+    "metric": "speed_late",
+    "benefit": -0.014002811014264201,
+    "low": -0.02123282455087368,
+    "high": -0.006677797927647285,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.004079266480403023,
+      -0.020185866684187207,
+      -0.00444276345660909,
+      -0.01631009093640993,
+      -0.02499606751371175
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "heterogeneous",
+    "metric": "heading_late",
+    "benefit": 0.04132491803223578,
+    "low": 0.029259812657837756,
+    "high": 0.05221731194726694,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.04689258886113143,
+      0.04567731798548872,
+      0.042786375959015764,
+      0.04896807132172399,
+      0.022300236033818994
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "heterogeneous",
+    "metric": "joint_pass",
+    "benefit": -0.4166666666666667,
+    "low": -0.75,
+    "high": -0.075,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.14583333333333334,
+      -0.7916666666666666,
+      -0.3125,
+      -0.25,
+      -0.875
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "heterogeneous",
+    "metric": "fault_speed",
+    "benefit": -0.01033306874645253,
+    "low": -0.01475457562773954,
+    "high": -0.005332233992812697,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.00758890019884954,
+      -0.014153473292632635,
+      -0.001445103514318673,
+      -0.012142368689334646,
+      -0.016335498037127156
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "heterogeneous",
+    "metric": "fault_pass",
+    "benefit": -0.05,
+    "low": -0.21666666666666667,
+    "high": 0.12083333333333333,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.22916666666666666,
+      -0.16666666666666666,
+      -0.08333333333333333,
+      0.041666666666666664,
+      -0.2708333333333333
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "heterogeneous",
+    "metric": "speed_late",
+    "benefit": -0.0034587549317317704,
+    "low": -0.008663743999398623,
+    "high": 0.00243566875860173,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.0002670995891094248,
+      -0.01142211087668936,
+      0.006885131859841452,
+      -0.008116409784027686,
+      -0.004373286268673833
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "heterogeneous",
+    "metric": "heading_late",
+    "benefit": -0.0005678847597058225,
+    "low": -0.004409539393867206,
+    "high": 0.0038076872114228034,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.0024157035513781007,
+      -0.0029635685302006674,
+      0.006155064324654333,
+      -0.004796422018747154,
+      -0.003650201125613728
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "heterogeneous",
+    "metric": "joint_pass",
+    "benefit": -0.18333333333333332,
+    "low": -0.49583333333333335,
+    "high": 0.14166666666666666,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.0,
+      -0.6875,
+      0.3541666666666667,
+      -0.4166666666666667,
+      -0.16666666666666666
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "heterogeneous",
+    "metric": "fault_speed",
+    "benefit": -0.0027836029728253663,
+    "low": -0.005574208352869999,
+    "high": 0.0012321345949506673,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.004132150342532749,
+      -0.006596637773327532,
+      0.004811158132118488,
+      -0.0042819092632271245,
+      -0.003718475617157915
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "heterogeneous",
+    "metric": "fault_pass",
+    "benefit": -0.07916666666666666,
+    "low": -0.225,
+    "high": 0.058333333333333334,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.041666666666666664,
+      -0.2708333333333333,
+      0.125,
+      -0.20833333333333334,
+      -0.08333333333333333
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "fault",
+    "metric": "speed_late",
+    "benefit": 0.008425044619555896,
+    "low": 0.0030674489912053122,
+    "high": 0.014650030739382296,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.009337108980010582,
+      0.020008738278799374,
+      0.00400156760588287,
+      0.001327333554703129,
+      0.007450474678383519
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "fault",
+    "metric": "heading_late",
+    "benefit": 0.1348519209413401,
+    "low": 0.05321677439506558,
+    "high": 0.24436377220942318,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.056834276736481115,
+      0.32743271299113985,
+      0.10826488534803502,
+      0.021512382867513228,
+      0.16021534676353136
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "fault",
+    "metric": "joint_pass",
+    "benefit": 0.39166666666666666,
+    "low": 0.17083333333333334,
+    "high": 0.6292708333333318,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.25,
+      0.7708333333333334,
+      0.3541666666666667,
+      0.041666666666666664,
+      0.5416666666666666
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "fault",
+    "metric": "fault_speed",
+    "benefit": 0.008198676950996743,
+    "low": 0.004001380570747043,
+    "high": 0.011979924235783989,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.010760921490145856,
+      0.013265791116282344,
+      0.006983349138560393,
+      0.001211451230725894,
+      0.008771871779269226
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "fault",
+    "metric": "fault_pass",
+    "benefit": 0.2833333333333333,
+    "low": 0.11666666666666667,
+    "high": 0.4666666666666667,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.16666666666666666,
+      0.4375,
+      0.3125,
+      0.020833333333333332,
+      0.4791666666666667
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "fault",
+    "metric": "speed_late",
+    "benefit": -0.012473468110935453,
+    "low": -0.016744312908025066,
+    "high": -0.008139508142485282,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.006630779670861865,
+      -0.018876010537496764,
+      -0.006948769131364923,
+      -0.0139027203937682,
+      -0.016009060821185517
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "fault",
+    "metric": "heading_late",
+    "benefit": 0.014130157539087427,
+    "low": 0.004533352918854986,
+    "high": 0.022891439628668502,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.0215235877064212,
+      0.025388414074162344,
+      0.018687052192641808,
+      0.004480106169163871,
+      0.0005716275530479086
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "fault",
+    "metric": "joint_pass",
+    "benefit": -0.09166666666666666,
+    "low": -0.225,
+    "high": 0.016666666666666666,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.020833333333333332,
+      -0.22916666666666666,
+      0.0625,
+      -0.08333333333333333,
+      -0.22916666666666666
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "fault",
+    "metric": "fault_speed",
+    "benefit": -0.00898883663855183,
+    "low": -0.011661427035384498,
+    "high": -0.006060919071945435,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.007022936993356178,
+      -0.012246099038748076,
+      -0.0041786594665609335,
+      -0.010621001487985874,
+      -0.01087548620610809
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "fault",
+    "metric": "fault_pass",
+    "benefit": -0.020833333333333332,
+    "low": -0.0875,
+    "high": 0.03333333333333333,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.020833333333333332,
+      -0.041666666666666664,
+      0.0,
+      0.0,
+      -0.08333333333333333
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "fault",
+    "metric": "speed_late",
+    "benefit": -0.006183444083823515,
+    "low": -0.011307308900868519,
+    "high": -0.0005413101608185881,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.004441207109872877,
+      -0.013564560455658155,
+      0.004411311238072817,
+      -0.01164380016659077,
+      -0.005678963925068586
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "fault",
+    "metric": "heading_late",
+    "benefit": 0.004642150171033185,
+    "low": -0.0028457257731376194,
+    "high": 0.011134577295245732,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.007791695796186109,
+      0.008807489124592394,
+      0.013604988034785492,
+      0.0019859776366502047,
+      -0.008979399737048276
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "fault",
+    "metric": "joint_pass",
+    "benefit": -0.0625,
+    "low": -0.22083333333333333,
+    "high": 0.10416666666666667,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.0,
+      -0.22916666666666666,
+      0.22916666666666666,
+      -0.08333333333333333,
+      -0.22916666666666666
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "fault",
+    "metric": "fault_speed",
+    "benefit": -0.004976300105530149,
+    "low": -0.0078015438093765035,
+    "high": -0.001602402957748085,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.00529807013420699,
+      -0.009179149618527546,
+      0.0011200571510319895,
+      -0.007088640665945909,
+      -0.004435697260002298
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "fault",
+    "metric": "fault_pass",
+    "benefit": -0.016666666666666666,
+    "low": -0.07927083333333276,
+    "high": 0.0375,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.020833333333333332,
+      -0.0625,
+      0.0625,
+      -0.041666666666666664,
+      -0.0625
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "unseen_tasks",
+    "metric": "speed_late",
+    "benefit": 0.00857914871545897,
+    "low": 0.003308126586343846,
+    "high": 0.014265269895743895,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.012074606051707326,
+      0.017890016344608756,
+      0.005346201854990795,
+      0.0006005398342191834,
+      0.006984379491768789
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "unseen_tasks",
+    "metric": "heading_late",
+    "benefit": 0.18273074535730605,
+    "low": 0.08645537923862626,
+    "high": 0.3046773795513581,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.09185624022453946,
+      0.38813303552645567,
+      0.17115405337729803,
+      0.04026374702031415,
+      0.22224665063792295
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "unseen_tasks",
+    "metric": "joint_pass",
+    "benefit": 0.44166666666666665,
+    "low": 0.24166666666666667,
+    "high": 0.675,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.4583333333333333,
+      0.8541666666666666,
+      0.2708333333333333,
+      0.1875,
+      0.4375
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "unseen_tasks",
+    "metric": "fault_speed",
+    "benefit": 0.011102381579500315,
+    "low": 0.005351053740450878,
+    "high": 0.016054200844713113,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.019149403873598203,
+      0.012115735298721127,
+      0.010909806141474604,
+      0.0007456460152752647,
+      0.012591316568432384
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_functional_state",
+    "reference": "covered_generic_state",
+    "condition": "unseen_tasks",
+    "metric": "fault_pass",
+    "benefit": 0.325,
+    "low": 0.2,
+    "high": 0.4708333333333333,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.3541666666666667,
+      0.3958333333333333,
+      0.2708333333333333,
+      0.22916666666666666,
+      0.375
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "unseen_tasks",
+    "metric": "speed_late",
+    "benefit": -0.01086274137778673,
+    "low": -0.015941876179373746,
+    "high": -0.006002503682514863,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.005418729590019202,
+      -0.016211318798013966,
+      -0.0039636181803265,
+      -0.011141246994763298,
+      -0.01757879332581069
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "unseen_tasks",
+    "metric": "heading_late",
+    "benefit": 0.040907768389539946,
+    "low": 0.029536332924168778,
+    "high": 0.053012119526417045,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.04924610096107548,
+      0.04269779607420787,
+      0.04391442129417556,
+      0.0390565529378364,
+      0.029623970680404454
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "unseen_tasks",
+    "metric": "joint_pass",
+    "benefit": -0.09583333333333334,
+    "low": -0.3416666666666667,
+    "high": 0.12916666666666668,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.20833333333333334,
+      -0.4166666666666667,
+      0.041666666666666664,
+      0.0625,
+      -0.375
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "unseen_tasks",
+    "metric": "fault_speed",
+    "benefit": -0.0076862958696438,
+    "low": -0.011050349302677205,
+    "high": -0.0040052783765471105,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.007136679773490569,
+      -0.010625622361355164,
+      -0.0011266088210201335,
+      -0.007945652905618779,
+      -0.011596915486734352
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_ca",
+    "condition": "unseen_tasks",
+    "metric": "fault_pass",
+    "benefit": 0.125,
+    "low": 0.03333333333333333,
+    "high": 0.22916666666666666,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.22916666666666666,
+      0.0625,
+      0.16666666666666666,
+      0.14583333333333334,
+      0.020833333333333332
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "unseen_tasks",
+    "metric": "speed_late",
+    "benefit": -0.0041337888120324354,
+    "low": -0.008571479397639154,
+    "high": 0.0011873655612968592,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.002662683196831494,
+      -0.01092880838162577,
+      0.005411041725892577,
+      -0.007834241034288418,
+      -0.004654253173309072
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "unseen_tasks",
+    "metric": "heading_late",
+    "benefit": 0.002435690941153247,
+    "low": -0.0022049266862450116,
+    "high": 0.007353017785086799,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.005770191853419729,
+      0.004354555159807196,
+      0.007106741509536121,
+      -0.0019645006686914712,
+      -0.00308853314830534
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "unseen_tasks",
+    "metric": "joint_pass",
+    "benefit": -0.09166666666666666,
+    "low": -0.3333333333333333,
+    "high": 0.15416666666666667,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.041666666666666664,
+      -0.4791666666666667,
+      0.3125,
+      -0.14583333333333334,
+      -0.1875
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "unseen_tasks",
+    "metric": "fault_speed",
+    "benefit": -0.004043898995344837,
+    "low": -0.006354971965968924,
+    "high": -0.0008319560525220885,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      -0.00593546658637933,
+      -0.006676342173401898,
+      0.0020796294556930726,
+      -0.00536489900938856,
+      -0.004322416663247471
+    ],
+    "primary": false
+  },
+  {
+    "intervention": "covered_roles",
+    "reference": "covered_functional_state",
+    "condition": "unseen_tasks",
+    "metric": "fault_pass",
+    "benefit": -0.0125,
+    "low": -0.125,
+    "high": 0.1,
+    "confidence": 0.95,
+    "paired_seed_benefits": [
+      0.10416666666666667,
+      -0.14583333333333334,
+      0.125,
+      -0.020833333333333332,
+      -0.125
+    ],
+    "primary": false
+  }
+]

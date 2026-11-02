@@ -1,0 +1,11 @@
+{
+  "name": "roles_401",
+  "kind": "roles",
+  "seed": 401,
+  "objective": "normalized",
+  "updates": 240,
+  "selected_update": 240,
+  "normalized_dev": 3.9604769788857084,
+  "seconds": 371.3668180999812,
+  "parameters": 169
+}

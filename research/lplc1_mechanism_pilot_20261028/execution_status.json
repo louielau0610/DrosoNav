@@ -1,0 +1,9 @@
+{
+  "stage": "test_complete",
+  "test_started": true,
+  "completed_test_episodes": 10080,
+  "analysis_complete": true,
+  "bootstrap_repetitions": 2000,
+  "mechanism_gate_passed": false,
+  "interpretation": "No independent gain observed; 5% calibration budget not achievable and crossing baseline saturated."
+}

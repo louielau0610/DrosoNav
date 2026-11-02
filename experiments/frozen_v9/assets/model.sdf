@@ -1,0 +1,599 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.8">
+  <model name="fly_car4wd">
+    <pose>0 0 0 0 0 0</pose>
+    <link name="base_footprint" />
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0.09 0 0 0</pose>
+        <mass>2.6</mass>
+        <inertia>
+          <ixx>6.608333e-03</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1.154833e-02</iyy>
+          <iyz>0</iyz>
+          <izz>1.603333e-02</izz>
+        </inertia>
+      </inertial>
+      <collision name="base_collision">
+        <pose>0 0 0.09 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.22 0.16 0.07</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="base_visual">
+        <pose>0 0 0.09 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.22 0.16 0.07</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.15 0.3 0.32 1</ambient>
+          <diffuse>0.2 0.42 0.44 1</diffuse>
+        </material>
+      </visual>
+      <visual name="nose_visual">
+        <pose>0.11 0 0.09 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.02 0.06 0.03</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.7 0.35 0.1 1</ambient>
+          <diffuse>0.95 0.5 0.15 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="contact_base_link" type="contact">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/contacts/base_link</topic>
+        <contact>
+          <collision>base_collision</collision>
+        </contact>
+      </sensor>
+    </link>
+    <joint name="base_joint" type="fixed">
+      <parent>base_footprint</parent>
+      <child>base_link</child>
+    </joint>
+    <link name="wheel_fl_link">
+      <inertial>
+        <pose>0.075 0.095 0.05 -1.5707963267948966 0 0</pose>
+        <mass>0.18</mass>
+        <inertia>
+          <ixx>1.308750e-04</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>2.250000e-04</iyy>
+          <iyz>0</iyz>
+          <izz>1.308750e-04</izz>
+        </inertia>
+      </inertial>
+      <collision name="wheel_fl_collision">
+        <pose>0.075 0.095 0.05 -1.5707963267948966 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.05</radius>
+            <length>0.035</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+              <fdir1>0 0 0</fdir1>
+              <slip1>0.0</slip1>
+              <slip2>0.0</slip2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <soft_cfm>0</soft_cfm>
+              <soft_erp>0.2</soft_erp>
+              <kp>1e6</kp>
+              <kd>10</kd>
+              <max_vel>0.05</max_vel>
+              <min_depth>0.001</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <visual name="wheel_fl_visual">
+        <pose>0.075 0.095 0.05 -1.5707963267948966 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.05</radius>
+            <length>0.035</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.12 0.12 0.14 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="contact_wheel_fl_link" type="contact">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/contacts/wheel_fl_link</topic>
+        <contact>
+          <collision>wheel_fl_collision</collision>
+        </contact>
+      </sensor>
+    </link>
+    <link name="wheel_fr_link">
+      <inertial>
+        <pose>0.075 -0.095 0.05 -1.5707963267948966 0 0</pose>
+        <mass>0.18</mass>
+        <inertia>
+          <ixx>1.308750e-04</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>2.250000e-04</iyy>
+          <iyz>0</iyz>
+          <izz>1.308750e-04</izz>
+        </inertia>
+      </inertial>
+      <collision name="wheel_fr_collision">
+        <pose>0.075 -0.095 0.05 -1.5707963267948966 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.05</radius>
+            <length>0.035</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+              <fdir1>0 0 0</fdir1>
+              <slip1>0.0</slip1>
+              <slip2>0.0</slip2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <soft_cfm>0</soft_cfm>
+              <soft_erp>0.2</soft_erp>
+              <kp>1e6</kp>
+              <kd>10</kd>
+              <max_vel>0.05</max_vel>
+              <min_depth>0.001</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <visual name="wheel_fr_visual">
+        <pose>0.075 -0.095 0.05 -1.5707963267948966 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.05</radius>
+            <length>0.035</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.12 0.12 0.14 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="contact_wheel_fr_link" type="contact">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/contacts/wheel_fr_link</topic>
+        <contact>
+          <collision>wheel_fr_collision</collision>
+        </contact>
+      </sensor>
+    </link>
+    <link name="wheel_rl_link">
+      <inertial>
+        <pose>-0.075 0.095 0.05 -1.5707963267948966 0 0</pose>
+        <mass>0.18</mass>
+        <inertia>
+          <ixx>1.308750e-04</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>2.250000e-04</iyy>
+          <iyz>0</iyz>
+          <izz>1.308750e-04</izz>
+        </inertia>
+      </inertial>
+      <collision name="wheel_rl_collision">
+        <pose>-0.075 0.095 0.05 -1.5707963267948966 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.05</radius>
+            <length>0.035</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+              <fdir1>0 0 0</fdir1>
+              <slip1>0.0</slip1>
+              <slip2>0.0</slip2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <soft_cfm>0</soft_cfm>
+              <soft_erp>0.2</soft_erp>
+              <kp>1e6</kp>
+              <kd>10</kd>
+              <max_vel>0.05</max_vel>
+              <min_depth>0.001</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <visual name="wheel_rl_visual">
+        <pose>-0.075 0.095 0.05 -1.5707963267948966 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.05</radius>
+            <length>0.035</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.12 0.12 0.14 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="contact_wheel_rl_link" type="contact">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/contacts/wheel_rl_link</topic>
+        <contact>
+          <collision>wheel_rl_collision</collision>
+        </contact>
+      </sensor>
+    </link>
+    <link name="wheel_rr_link">
+      <inertial>
+        <pose>-0.075 -0.095 0.05 -1.5707963267948966 0 0</pose>
+        <mass>0.18</mass>
+        <inertia>
+          <ixx>1.308750e-04</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>2.250000e-04</iyy>
+          <iyz>0</iyz>
+          <izz>1.308750e-04</izz>
+        </inertia>
+      </inertial>
+      <collision name="wheel_rr_collision">
+        <pose>-0.075 -0.095 0.05 -1.5707963267948966 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.05</radius>
+            <length>0.035</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+              <fdir1>0 0 0</fdir1>
+              <slip1>0.0</slip1>
+              <slip2>0.0</slip2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <soft_cfm>0</soft_cfm>
+              <soft_erp>0.2</soft_erp>
+              <kp>1e6</kp>
+              <kd>10</kd>
+              <max_vel>0.05</max_vel>
+              <min_depth>0.001</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <visual name="wheel_rr_visual">
+        <pose>-0.075 -0.095 0.05 -1.5707963267948966 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.05</radius>
+            <length>0.035</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.12 0.12 0.14 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="contact_wheel_rr_link" type="contact">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/contacts/wheel_rr_link</topic>
+        <contact>
+          <collision>wheel_rr_collision</collision>
+        </contact>
+      </sensor>
+    </link>
+    <joint name="wheel_fl_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>wheel_fl_link</child>
+      <pose>0.075 0.095 0.05 -1.5707963267948966 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.02</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="wheel_fr_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>wheel_fr_link</child>
+      <pose>0.075 -0.095 0.05 -1.5707963267948966 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.02</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="wheel_rl_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>wheel_rl_link</child>
+      <pose>-0.075 0.095 0.05 -1.5707963267948966 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.02</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="wheel_rr_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>wheel_rr_link</child>
+      <pose>-0.075 -0.095 0.05 -1.5707963267948966 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.02</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="base_scan">
+      <pose>0 0 0.165 0 0 0</pose>
+      <inertial>
+        <mass>0.12</mass>
+        <inertia>
+          <ixx>6.500000e-05</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>6.500000e-05</iyy>
+          <iyz>0</iyz>
+          <izz>9.800000e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="scan_visual">
+        <geometry>
+          <cylinder>
+            <radius>0.035</radius>
+            <length>0.04</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.11 1</ambient>
+          <diffuse>0.18 0.18 0.2 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="lds" type="gpu_lidar">
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <update_rate>5</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>6.28</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.12</min>
+            <max>3.5</max>
+            <resolution>0.015</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </lidar>
+        <topic>/scan</topic>
+        <gz_frame_id>base_scan</gz_frame_id>
+      </sensor>
+    </link>
+    <joint name="lidar_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>base_scan</child>
+    </joint>
+    <link name="imu_link">
+      <pose>0 0 0.09 0 0 0</pose>
+      <inertial>
+        <mass>0.01</mass>
+        <inertia>
+          <ixx>1e-6</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1e-6</iyy>
+          <iyz>0</iyz>
+          <izz>1e-6</izz>
+        </inertia>
+      </inertial>
+      <sensor name="car_imu" type="imu">
+        <always_on>true</always_on>
+        <update_rate>200</update_rate>
+        <topic>/imu</topic>
+        <gz_frame_id>imu_link</gz_frame_id>
+      </sensor>
+    </link>
+    <joint name="imu_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>imu_link</child>
+    </joint>
+    <link name="eye_left_link">
+      <pose>0.09 0.035 0.15 0 0 0.95993</pose>
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-7</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1e-7</iyy>
+          <iyz>0</iyz>
+          <izz>1e-7</izz>
+        </inertia>
+      </inertial>
+      <visual name="eye_left_visual">
+        <geometry>
+          <box>
+            <size>0.02 0.02 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.6 0.35 0.1 1</ambient>
+          <diffuse>0.8 0.45 0.12 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="eye_left" type="camera">
+        <always_on>1</always_on>
+        <update_rate>20</update_rate>
+        <visualize>0</visualize>
+        <camera>
+          <horizontal_fov>1.75</horizontal_fov>
+          <image>
+            <width>160</width>
+            <height>120</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>12</far>
+          </clip>
+        </camera>
+        <topic>/eye_left/cam/image_raw</topic>
+        <gz_frame_id>eye_left_link</gz_frame_id>
+      </sensor>
+    </link>
+    <joint name="eye_left_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>eye_left_link</child>
+    </joint>
+    <link name="eye_right_link">
+      <pose>0.09 -0.035 0.15 0 0 -0.95993</pose>
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-7</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1e-7</iyy>
+          <iyz>0</iyz>
+          <izz>1e-7</izz>
+        </inertia>
+      </inertial>
+      <visual name="eye_right_visual">
+        <geometry>
+          <box>
+            <size>0.02 0.02 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.6 0.35 0.1 1</ambient>
+          <diffuse>0.8 0.45 0.12 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="eye_right" type="camera">
+        <always_on>1</always_on>
+        <update_rate>20</update_rate>
+        <visualize>0</visualize>
+        <camera>
+          <horizontal_fov>1.75</horizontal_fov>
+          <image>
+            <width>160</width>
+            <height>120</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>12</far>
+          </clip>
+        </camera>
+        <topic>/eye_right/cam/image_raw</topic>
+        <gz_frame_id>eye_right_link</gz_frame_id>
+      </sensor>
+    </link>
+    <joint name="eye_right_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>eye_right_link</child>
+    </joint>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>wheel_fl_joint</left_joint>
+      <left_joint>wheel_rl_joint</left_joint>
+      <right_joint>wheel_fr_joint</right_joint>
+      <right_joint>wheel_rr_joint</right_joint>
+      <wheel_separation>0.3135</wheel_separation>
+      <wheel_radius>0.05</wheel_radius>
+      <max_linear_acceleration>2.0</max_linear_acceleration>
+      <min_linear_acceleration>-2.0</min_linear_acceleration>
+      <max_angular_acceleration>12.76</max_angular_acceleration>
+      <min_angular_acceleration>-12.76</min_angular_acceleration>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom_wheel</odom_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <tf_topic>/tf_wheel</tf_topic>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_topic>/odom_world</odom_topic>
+      <tf_topic>/tf_world</tf_topic>
+      <dimensions>2</dimensions>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+      <joint_name>wheel_fl_joint</joint_name>
+      <joint_name>wheel_fr_joint</joint_name>
+      <joint_name>wheel_rl_joint</joint_name>
+      <joint_name>wheel_rr_joint</joint_name>
+    </plugin>
+  </model>
+</sdf>

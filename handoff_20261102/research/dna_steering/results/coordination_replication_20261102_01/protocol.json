@@ -1,0 +1,45 @@
+{
+  "version": "coordination-replication-v1",
+  "seeds": [
+    501,
+    502,
+    503,
+    504,
+    505
+  ],
+  "methods": [
+    "roles",
+    "generic",
+    "roles_ff",
+    "functional_ff",
+    "generic_ff",
+    "no_local",
+    "ca",
+    "central"
+  ],
+  "train_seed": 245101,
+  "dev_seed": 245201,
+  "primary_seed": 245301,
+  "general_seed": 245401,
+  "diagnostic_seed": 245501,
+  "train_worlds": 90,
+  "dev_worlds": 90,
+  "per_seed_batch": 15,
+  "updates": 720,
+  "maximum_updates": 960,
+  "lr_schedule": {
+    "0": 0.008,
+    "240": 0.004,
+    "480": 0.002
+  },
+  "dev_interval": 60,
+  "selection": "per-fit lowest normalized dev objective",
+  "extension": "last120: any method mean best improvement >3% OR any fit >5% => all extend960",
+  "primary_comparisons": [
+    "roles-generic",
+    "roles-functional_ff"
+  ],
+  "interval": "97.5% for two main contrasts, seed/base-world paired bootstrap",
+  "train_test_separate": true,
+  "synthetic_only": true
+}

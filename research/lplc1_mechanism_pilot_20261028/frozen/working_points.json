@@ -1,0 +1,167 @@
+{
+  "revision": "r1",
+  "weights": [
+    2.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.2
+  ],
+  "selected": {
+    "B0": {
+      "model": "B0",
+      "threshold": 0.0,
+      "summary": {
+        "episodes": 480,
+        "nominal_safe_episodes": 168,
+        "collision": 0.5487804878048781,
+        "false_slow": 0.40476190476190477,
+        "restricted_time": 14.927500000000002,
+        "timeout": 0.020833333333333332,
+        "success": 0.7916666666666666
+      },
+      "all_scenarios": {
+        "episodes": 480,
+        "nominal_safe_episodes": 168,
+        "collision": 0.1875,
+        "false_slow": 0.40476190476190477,
+        "restricted_time": 14.927500000000002,
+        "timeout": 0.020833333333333332,
+        "success": 0.7916666666666666
+      }
+    },
+    "B1": {
+      "model": "B1",
+      "threshold": 0.15,
+      "width": 1.0471975511965976,
+      "variant": "width60",
+      "summary": {
+        "episodes": 480,
+        "nominal_safe_episodes": 168,
+        "collision": 0.5487804878048781,
+        "false_slow": 0.40476190476190477,
+        "restricted_time": 14.927500000000002,
+        "timeout": 0.020833333333333332,
+        "success": 0.7916666666666666
+      },
+      "all_scenarios": {
+        "episodes": 480,
+        "nominal_safe_episodes": 168,
+        "collision": 0.1875,
+        "false_slow": 0.40476190476190477,
+        "restricted_time": 14.927500000000002,
+        "timeout": 0.020833333333333332,
+        "success": 0.7916666666666666
+      }
+    },
+    "B2": {
+      "model": "B2",
+      "threshold": 0.1,
+      "width": 0.0,
+      "variant": "",
+      "coefficients": [
+        -1.7415147589518014,
+        -0.0454108718394601,
+        0.7916945394739135,
+        -0.028494428728815427,
+        0.011705567514814956,
+        0.9137892533250059,
+        -2.5028133705687576,
+        0.05028931405439013
+      ],
+      "summary": {
+        "episodes": 480,
+        "nominal_safe_episodes": 168,
+        "collision": 0.5487804878048781,
+        "false_slow": 0.40476190476190477,
+        "restricted_time": 14.910833333333333,
+        "timeout": 0.020833333333333332,
+        "success": 0.7916666666666666
+      },
+      "all_scenarios": {
+        "episodes": 480,
+        "nominal_safe_episodes": 168,
+        "collision": 0.1875,
+        "false_slow": 0.40476190476190477,
+        "restricted_time": 14.910833333333333,
+        "timeout": 0.020833333333333332,
+        "success": 0.7916666666666666
+      }
+    },
+    "M": {
+      "model": "M",
+      "threshold": 0.45,
+      "width": 0.0,
+      "variant": "",
+      "summary": {
+        "episodes": 480,
+        "nominal_safe_episodes": 168,
+        "collision": 0.5487804878048781,
+        "false_slow": 0.40476190476190477,
+        "restricted_time": 14.927500000000002,
+        "timeout": 0.020833333333333332,
+        "success": 0.7916666666666666
+      },
+      "all_scenarios": {
+        "episodes": 480,
+        "nominal_safe_episodes": 168,
+        "collision": 0.1875,
+        "false_slow": 0.40476190476190477,
+        "restricted_time": 14.927500000000002,
+        "timeout": 0.020833333333333332,
+        "success": 0.7916666666666666
+      }
+    },
+    "A0": {
+      "model": "A0",
+      "threshold": 0.6,
+      "width": 0.0,
+      "variant": "",
+      "summary": {
+        "episodes": 480,
+        "nominal_safe_episodes": 168,
+        "collision": 0.5487804878048781,
+        "false_slow": 0.40476190476190477,
+        "restricted_time": 14.927500000000002,
+        "timeout": 0.020833333333333332,
+        "success": 0.7916666666666666
+      },
+      "all_scenarios": {
+        "episodes": 480,
+        "nominal_safe_episodes": 168,
+        "collision": 0.1875,
+        "false_slow": 0.40476190476190477,
+        "restricted_time": 14.927500000000002,
+        "timeout": 0.020833333333333332,
+        "success": 0.7916666666666666
+      }
+    },
+    "A1": {
+      "model": "A1",
+      "threshold": 0.95,
+      "width": 0.0,
+      "variant": "",
+      "summary": {
+        "episodes": 480,
+        "nominal_safe_episodes": 168,
+        "collision": 0.5487804878048781,
+        "false_slow": 0.40476190476190477,
+        "restricted_time": 14.927916666666668,
+        "timeout": 0.020833333333333332,
+        "success": 0.7916666666666666
+      },
+      "all_scenarios": {
+        "episodes": 480,
+        "nominal_safe_episodes": 168,
+        "collision": 0.1875,
+        "false_slow": 0.40476190476190477,
+        "restricted_time": 14.927916666666668,
+        "timeout": 0.020833333333333332,
+        "success": 0.7916666666666666
+      }
+    }
+  },
+  "strongest_simple": "B2",
+  "budget_note": "Pooled C/D nominal-safe false-slow upper bound, not exact matching."
+}

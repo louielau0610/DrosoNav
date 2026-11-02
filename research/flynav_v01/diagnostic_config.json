@@ -1,0 +1,18 @@
+{
+  "version": "dual-path-core-0.1",
+  "purpose": "implementation diagnostics with explicitly synthetic inputs; not a collision benchmark",
+  "source_root": "results/spatial_visuomotor_20261028_02/b_01",
+  "image_shape": [33, 33],
+  "centers_xy": [[16.0, 16.0]],
+  "inner_radius_px": 3.0,
+  "outer_radius_px": 12.0,
+  "inhibition_gain": 1.0,
+  "flow_units": "pixels_per_second",
+  "synthetic_flow_speed": 1.0,
+  "synthetic_column_signal": "1 + 0.5 * column_q; not a camera projection",
+  "variants": ["BIO", "SMOOTH", "MOMENT", "CONSTANT"],
+  "ablations": ["both", "lc4_only", "lplc2_only"],
+  "data_role": "real LC4 K/q/weights; engineered LPLC2 radial templates",
+  "scientific_parameters_frozen": false,
+  "trainable_parameters": 0
+}

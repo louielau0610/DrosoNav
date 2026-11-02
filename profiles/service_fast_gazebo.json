@@ -1,0 +1,1 @@
+{"profile":"ours_analytic_fast","mode":"gazebo","scan_frame":"base_scan","odom_topic":"/odom_world","period_s":0.05,"compute_deadline_s":0.045,"command_timeout_s":0.15}

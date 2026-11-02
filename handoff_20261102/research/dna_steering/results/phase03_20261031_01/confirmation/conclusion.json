@@ -1,0 +1,48 @@
+{
+  "mechanisms": {
+    "no_fast": {
+      "limited_search_contribution_supported": true,
+      "relative_error_increase": 0.08762026849530877,
+      "delta": 0.00602863072778913,
+      "simultaneous_interval": [
+        0.003094956666891498,
+        0.008841045533497141
+      ]
+    },
+    "no_slow": {
+      "limited_search_contribution_supported": true,
+      "relative_error_increase": 2.8366136552985126,
+      "delta": 0.1951705528740128,
+      "simultaneous_interval": [
+        0.1471754802847892,
+        0.24449649202763504
+      ]
+    },
+    "no_competition": {
+      "limited_search_contribution_supported": false,
+      "relative_error_increase": 0.005469694489630414,
+      "delta": 0.00037633722012128147,
+      "simultaneous_interval": [
+        -0.0007943384869129839,
+        0.0012603704215826527
+      ]
+    },
+    "swap": {
+      "limited_search_contribution_supported": false,
+      "relative_error_increase": 0.024987200357878096,
+      "delta": 0.0017192209800976895,
+      "simultaneous_interval": [
+        -0.003326047071377315,
+        0.005647361801367146
+      ]
+    }
+  },
+  "bio_superiority": false,
+  "reference_selected_on_development": "pid_opt_s20261033",
+  "bio_relative_error_delta": 0.011275450045642926,
+  "bio_error_delta_interval": [
+    -0.003341623001291334,
+    0.005458205060735887
+  ],
+  "scope": "These interventions support or fail to support architectural necessity within finite search and this engineering domain; not biological necessity or true connectome value."
+}

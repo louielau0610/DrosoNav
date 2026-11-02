@@ -1,0 +1,9 @@
+{
+  "complete_unique_test_episodes": 10080,
+  "independent_base_geometries": 420,
+  "paired_copies_per_model_base": 4,
+  "frozen_sources_unchanged": true,
+  "outcome_consistency": true,
+  "no_digest_values_in_root_text": true,
+  "validation_scope": "One final data integrity and frozen-source check; no episode rerun."
+}

@@ -1,0 +1,7 @@
+{
+    "python":  "3.12.3",
+    "torch":  "2.15.0",
+    "numpy":  "2.4.6",
+    "device":  "CPU",
+    "threads_per_training_job":  1
+}

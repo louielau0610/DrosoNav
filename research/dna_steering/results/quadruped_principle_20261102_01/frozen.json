@@ -1,0 +1,129 @@
+{
+  "protocol": {
+    "version": "primitive-stability-v1",
+    "seeds": [
+      601,
+      602,
+      603,
+      604,
+      605
+    ],
+    "legs": 4,
+    "experiments": {
+      "covered_roles": [
+        "roles",
+        true,
+        50,
+        2
+      ],
+      "covered_ca": [
+        "ca",
+        true,
+        50,
+        2
+      ],
+      "covered_functional_state": [
+        "functional_state",
+        true,
+        50,
+        2
+      ],
+      "covered_generic_state": [
+        "generic_state",
+        true,
+        50,
+        2
+      ]
+    },
+    "updates": 360,
+    "batch": 15,
+    "train_seed": 347101,
+    "dev_seed": 347201,
+    "test_seed": 347301,
+    "unseen_seed": 347401,
+    "diagnostic_seed": 347501,
+    "independent_bases": 48,
+    "budgets": [
+      120,
+      360
+    ],
+    "selection": "per-seed minimum mixed-development objective within each budget",
+    "synthetic": true,
+    "test_not_generated": true
+  },
+  "statuses": {
+    "covered_roles": {
+      "updates": 360,
+      "selected": [
+        360,
+        360,
+        360,
+        360,
+        360
+      ],
+      "best": [
+        4.412080495065311,
+        4.636408522754209,
+        4.521371451308369,
+        4.558390702470206,
+        4.632264681393281
+      ],
+      "parameters": 169
+    },
+    "covered_ca": {
+      "updates": 360,
+      "selected": [
+        360,
+        360,
+        360,
+        360,
+        360
+      ],
+      "best": [
+        4.769169586099451,
+        4.824944305000827,
+        4.849654953388381,
+        4.7221510232193395,
+        4.827495502278907
+      ],
+      "parameters": 182
+    },
+    "covered_functional_state": {
+      "updates": 360,
+      "selected": [
+        360,
+        360,
+        360,
+        300,
+        360
+      ],
+      "best": [
+        4.232869296931312,
+        4.270147214308963,
+        4.464896824792959,
+        4.273881234519649,
+        4.322300281084608
+      ],
+      "parameters": 161
+    },
+    "covered_generic_state": {
+      "updates": 360,
+      "selected": [
+        360,
+        360,
+        360,
+        360,
+        360
+      ],
+      "best": [
+        5.400523919786792,
+        8.030114942695946,
+        6.363894241570961,
+        5.101734207797563,
+        6.048334918130422
+      ],
+      "parameters": 161
+    }
+  },
+  "test_not_generated": true
+}

@@ -1,0 +1,14 @@
+{
+ "stage":"before_independent_test",
+ "reason":"Directly replicate the prior per-leg actuator distribution in addition to the constant-tau factorial experiment",
+ "added_conditions":["matched_nominal","matched_slow"],
+ "actuator_random_seed":245311,
+ "matched_ranges":[[0.035,0.055],[0.065,0.09]],
+ "new_base_worlds":0,
+ "scenarios_total":552,
+ "base_worlds_total":108,
+ "primary_comparisons_total":5,
+ "main_interval_confidence":0.99,
+ "test_used_for_amendment":false,
+ "scenario_list_now_closed":true
+}

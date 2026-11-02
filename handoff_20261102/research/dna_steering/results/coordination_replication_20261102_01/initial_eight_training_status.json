@@ -1,0 +1,419 @@
+{
+  "updates": 720,
+  "entries": [
+    {
+      "kind": "roles",
+      "seed": 501,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.657874656637432,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "roles",
+      "seed": 502,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.678968489053659,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "roles",
+      "seed": 503,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.6237334365432616,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "roles",
+      "seed": 504,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.60486489025061,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "roles",
+      "seed": 505,
+      "updates": 720,
+      "selected_update": 660,
+      "dev_objective": 3.4749082963971887,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "generic",
+      "seed": 501,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.663530185993295,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "generic",
+      "seed": 502,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.4456926640705206,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "generic",
+      "seed": 503,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.4995372285775375,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "generic",
+      "seed": 504,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 5.135966940637445,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "generic",
+      "seed": 505,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.4117380064271856,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "roles_ff",
+      "seed": 501,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.8730667231429834,
+      "parameters": 145,
+      "effective_parameters": 145
+    },
+    {
+      "kind": "roles_ff",
+      "seed": 502,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.8283221271121874,
+      "parameters": 145,
+      "effective_parameters": 145
+    },
+    {
+      "kind": "roles_ff",
+      "seed": 503,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.8617686561774462,
+      "parameters": 145,
+      "effective_parameters": 145
+    },
+    {
+      "kind": "roles_ff",
+      "seed": 504,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.840521307021845,
+      "parameters": 145,
+      "effective_parameters": 145
+    },
+    {
+      "kind": "roles_ff",
+      "seed": 505,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.638616064330563,
+      "parameters": 145,
+      "effective_parameters": 145
+    },
+    {
+      "kind": "functional_ff",
+      "seed": 501,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.8187466811505146,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "functional_ff",
+      "seed": 502,
+      "updates": 720,
+      "selected_update": 660,
+      "dev_objective": 3.9268855184782296,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "functional_ff",
+      "seed": 503,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.6190773606067523,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "functional_ff",
+      "seed": 504,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.8036591667332686,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "functional_ff",
+      "seed": 505,
+      "updates": 720,
+      "selected_update": 660,
+      "dev_objective": 3.7737354678683914,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "generic_ff",
+      "seed": 501,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.6180833891849034,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "generic_ff",
+      "seed": 502,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.7499820897355676,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "generic_ff",
+      "seed": 503,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.6064342653553467,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "generic_ff",
+      "seed": 504,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 4.786587118695024,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "generic_ff",
+      "seed": 505,
+      "updates": 720,
+      "selected_update": 540,
+      "dev_objective": 3.811983771098312,
+      "parameters": 169,
+      "effective_parameters": 169
+    },
+    {
+      "kind": "no_local",
+      "seed": 501,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.839335458469577,
+      "parameters": 169,
+      "effective_parameters": 145
+    },
+    {
+      "kind": "no_local",
+      "seed": 502,
+      "updates": 720,
+      "selected_update": 660,
+      "dev_objective": 3.8886537955258973,
+      "parameters": 169,
+      "effective_parameters": 145
+    },
+    {
+      "kind": "no_local",
+      "seed": 503,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.5238838767108973,
+      "parameters": 169,
+      "effective_parameters": 145
+    },
+    {
+      "kind": "no_local",
+      "seed": 504,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.8488347579259425,
+      "parameters": 169,
+      "effective_parameters": 145
+    },
+    {
+      "kind": "no_local",
+      "seed": 505,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.6191164822375868,
+      "parameters": 169,
+      "effective_parameters": 145
+    },
+    {
+      "kind": "ca",
+      "seed": 501,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.563886828153045,
+      "parameters": 182,
+      "effective_parameters": 182
+    },
+    {
+      "kind": "ca",
+      "seed": 502,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.581027581822127,
+      "parameters": 182,
+      "effective_parameters": 182
+    },
+    {
+      "kind": "ca",
+      "seed": 503,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.707538321847096,
+      "parameters": 182,
+      "effective_parameters": 182
+    },
+    {
+      "kind": "ca",
+      "seed": 504,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.661341743558296,
+      "parameters": 182,
+      "effective_parameters": 182
+    },
+    {
+      "kind": "ca",
+      "seed": 505,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.67962027748581,
+      "parameters": 182,
+      "effective_parameters": 182
+    },
+    {
+      "kind": "central",
+      "seed": 501,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.2152450299763586,
+      "parameters": 756,
+      "effective_parameters": 756
+    },
+    {
+      "kind": "central",
+      "seed": 502,
+      "updates": 720,
+      "selected_update": 660,
+      "dev_objective": 3.2422229233779944,
+      "parameters": 756,
+      "effective_parameters": 756
+    },
+    {
+      "kind": "central",
+      "seed": 503,
+      "updates": 720,
+      "selected_update": 720,
+      "dev_objective": 3.31319558803807,
+      "parameters": 756,
+      "effective_parameters": 756
+    },
+    {
+      "kind": "central",
+      "seed": 504,
+      "updates": 720,
+      "selected_update": 660,
+      "dev_objective": 3.3166403389477637,
+      "parameters": 756,
+      "effective_parameters": 756
+    },
+    {
+      "kind": "central",
+      "seed": 505,
+      "updates": 720,
+      "selected_update": 660,
+      "dev_objective": 3.2377801828261,
+      "parameters": 756,
+      "effective_parameters": 756
+    }
+  ],
+  "improvements_last120": {
+    "roles_501": 0.010133757670539926,
+    "roles_502": 0.0011325519929347096,
+    "roles_503": 0.0016280952654480145,
+    "roles_504": 0.01559605092698248,
+    "roles_505": 0.012443477164418827,
+    "generic_501": 0.02819439218271159,
+    "generic_502": 0.016853330102787997,
+    "generic_503": 0.020184743318339485,
+    "generic_504": 0.02029163809882005,
+    "generic_505": 0.014904725771991001,
+    "roles_ff_501": 0.011535850727299233,
+    "roles_ff_502": 0.011583680873621709,
+    "roles_ff_503": 0.005756654790148519,
+    "roles_ff_504": 0.0064529036473590885,
+    "roles_ff_505": 0.01434407823008205,
+    "functional_ff_501": 0.010085820984709096,
+    "functional_ff_502": 0.00651704120899198,
+    "functional_ff_503": 0.006677472316882297,
+    "functional_ff_504": 0.014929517396250744,
+    "functional_ff_505": 0.0020741305752785674,
+    "generic_ff_501": 0.0189944965230659,
+    "generic_ff_502": 0.024544887461646802,
+    "generic_ff_503": 0.013320272097113063,
+    "generic_ff_504": 0.007055306983322661,
+    "generic_ff_505": 0.0,
+    "no_local_501": 0.01025778740827363,
+    "no_local_502": 0.006128241453408658,
+    "no_local_503": 0.013380270295719433,
+    "no_local_504": 0.011584544936372666,
+    "no_local_505": 0.010692109950715517,
+    "ca_501": 0.021085935871902804,
+    "ca_502": 0.0114586832583375,
+    "ca_503": 0.013196980796205156,
+    "ca_504": 0.019054910113836192,
+    "ca_505": 0.0073993450971244915,
+    "central_501": 0.007933680328028906,
+    "central_502": 0.01966701951669172,
+    "central_503": 0.013730494997856044,
+    "central_504": 5.9838444127841544e-05,
+    "central_505": 0.014026983926946094
+  },
+  "method_mean_improvement": {
+    "roles": 0.008186786604064791,
+    "generic": 0.020085765894930028,
+    "roles_ff": 0.009934633653702122,
+    "functional_ff": 0.008056796496422537,
+    "generic_ff": 0.012782992613029684,
+    "no_local": 0.010408590808897982,
+    "ca": 0.014439171027481226,
+    "central": 0.01108360344273012
+  },
+  "extend": false,
+  "development_plateau": true
+}

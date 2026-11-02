@@ -1,0 +1,176 @@
+"""Frozen-policy demand interventions and read-only stage-one figures/report."""
+import argparse
+import copy
+import json
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import torch
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from .primitive_core import Config, Plant, decode
+from .coordination_core import BASE, worlds, subset, build, rollout, metrics
+from .coordination_run import save
+
+
+class AsCA(torch.nn.Module):
+    """Exact ordinary functional-coordinate reexpression, with the same fitted weights."""
+    def __init__(self, model):
+        super().__init__()
+        self.model = model
+
+    def reset(self, n):
+        self.model.reset(n)
+
+    def forward(self, obs):
+        self.model(obs)
+        self.activity = self.model.activity
+        center = -BASE*self.activity[..., 0]
+        amplitude = BASE+center+.04*self.activity[..., 1]
+        return center+amplitude*obs[1][..., 4]
+
+
+def diagnostic(out):
+    torch.set_num_threads(1)
+    dest = out/"demand_diagnostic"
+    dest.mkdir(exist_ok=False)
+    frozen = json.loads((out/"comparison_frozen.json").read_text(encoding="utf-8"))
+    w = subset(worlds(224801), [9, 12, 18, 21, 27, 30, 36, 39])
+    w["speed"][:] = .12
+    events = [int(np.flatnonzero(w["target"][:, j].numpy())[0])+10 for j in range(8)]
+    torch.save(w, dest/"worlds.pt")
+    rows, queries = [], []
+    for entry in frozen["entries"]:
+        model = build(entry["kind"], entry["seed"])
+        model.load_state_dict(torch.load(out/"comparison"/entry["name"]/"selected.pt", weights_only=True))
+        plant = Plant(w, Config()); model.reset(8)
+        with torch.no_grad():
+            for i in range(max(events)+1):
+                g, local = plant.observe(i)
+                selected = [j for j, event in enumerate(events) if event == i]
+                if selected:
+                    answers = []
+                    for demand in (.06, .18):
+                        candidate = copy.deepcopy(model)
+                        altered = g.clone()
+                        altered[:, 5] = demand/.2
+                        altered[:, 6] = demand/.2-g[:, 2]
+                        action = candidate((altered, local))
+                        short, extend = candidate.activity.unbind(-1)
+                        actions = [decode(BASE, torch.zeros_like(short), torch.zeros_like(extend), local[..., 4], Config()),
+                                   decode(BASE, short, torch.zeros_like(extend), local[..., 4], Config()),
+                                   decode(BASE, torch.zeros_like(short), extend, local[..., 4], Config()), action]
+                        forces = []
+                        for command in actions:
+                            counterfactual = copy.deepcopy(plant)
+                            counterfactual.step(command, i)
+                            fx = counterfactual.force[..., 0].sum(1)
+                            torque = ((counterfactual.x+plant.q)*counterfactual.force[..., 1]
+                                      -counterfactual.y*counterfactual.force[..., 0]).sum(1)
+                            forces.append(torch.stack([fx, torque], -1))
+                        effect_s = .5*(forces[1]-forces[0]+forces[3]-forces[2])
+                        effect_p = .5*(forces[2]-forces[0]+forces[3]-forces[1])
+                        answers.append(action)
+                        for j in selected:
+                            sign = np.sign(float(g[j, 0]))
+                            queries.append(dict(kind=entry["kind"], seed=entry["seed"], scenario_id=w["ids"][j],
+                                demand=demand, mean_short=float(short[j].mean()), mean_extend=float(extend[j].mean()),
+                                short_bias=float((short[j, :3].mean()-short[j, 3:].mean())*sign),
+                                extend_bias=float((extend[j, 3:].mean()-extend[j, :3].mean())*sign),
+                                short_force=float(effect_s[j, 0]), extend_force=float(effect_p[j, 0]),
+                                short_torque=float(effect_s[j, 1]), extend_torque=float(effect_p[j, 1]),
+                                action_norm=float(action[j].norm())))
+                    for j in selected:
+                        for row in queries[-2*len(selected):]:
+                            if row["scenario_id"] == w["ids"][j]:
+                                row["paired_action_change"] = float((answers[1][j]-answers[0][j]).norm())
+                plant.step(model((g, local)), i)
+            for demand in (.06, .18):
+                paired = dict(w); paired["speed"] = w["speed"].clone()
+                for j, event in enumerate(events):
+                    paired["speed"][event:, j] = demand
+                paired["tasks"] = [(task[0], demand, task[2]) for task in w["tasks"]]
+                _, trace = rollout(model, paired, frozen["objective"], collect=True)
+                for row in metrics(trace, paired):
+                    row.update(kind=entry["kind"], seed=entry["seed"], demand=demand)
+                    rows.append(row)
+                np.savez_compressed(dest/f"{demand}_{entry['name']}.npz", **trace)
+    pd.DataFrame(rows).to_csv(dest/"metrics.csv", index=False)
+    pd.DataFrame(queries).to_csv(dest/"matched_queries.csv", index=False)
+    pd.DataFrame(rows).groupby(["kind", "demand"]).mean(numeric_only=True).to_csv(dest/"summary.csv")
+    save(dest/"protocol.json", dict(seed=224801, independent_worlds=8, episodes=len(rows),
+        queries=len(queries), weights_frozen=True, classification="exploratory after main protocol, before observing test results",
+        effects="symmetric one-step contact wrench decomposition relative to S=P=0; not global causal mediation"))
+    print(pd.DataFrame(rows).groupby(["kind", "demand"])[["achieved_late", "heading_late", "speed_late"]].mean().to_string())
+
+
+def equivalence(out):
+    torch.set_num_threads(1)
+    frozen = json.loads((out/"comparison_frozen.json").read_text(encoding="utf-8"))
+    w = torch.load(out/"confirmation"/"id_worlds.pt", weights_only=False)
+    rows = []
+    for entry in frozen["entries"]:
+        if entry["kind"] != "roles":
+            continue
+        model = build("roles", entry["seed"])
+        model.load_state_dict(torch.load(out/"comparison"/entry["name"]/"selected.pt", weights_only=True))
+        with torch.no_grad():
+            _, trace = rollout(AsCA(model), w, frozen["objective"], collect=True)
+        original = np.load(out/"confirmation"/f"id_{entry['name']}.npz")
+        rows.append(dict(seed=entry["seed"], worlds=len(w["ids"]),
+            max_action_difference=float(np.abs(trace["action"]-original["action"]).max()),
+            max_body_difference=float(np.abs(trace["body"]-original["body"]).max())))
+    save(out/"functional_coordinate_replay.json", dict(rows=rows, independently_fitted=False,
+        explanation="identical weights and functional inputs, ordinary C/A decoder; exact algebraic equivalence up to float rounding"))
+    print(rows)
+
+
+def report(out):
+    dest = out/"confirmation"
+    df = pd.read_csv(dest/"metrics.csv")
+    entries = json.loads((out/"comparison_frozen.json").read_text(encoding="utf-8"))["entries"]
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+    for kind in dict.fromkeys(e["kind"] for e in entries):
+        curves = [pd.read_csv(out/"comparison"/e["name"]/"history.csv").set_index("update").normalized_dev
+                  for e in entries if e["kind"] == kind]
+        curve = pd.concat(curves, axis=1).mean(axis=1)
+        axes[0].plot(curve.index, curve.values, label=kind)
+        points = df[(df.kind == kind) & (df["shift"] == "id")].groupby("demand_speed").achieved_late.mean()
+        axes[1].plot(points.index, points.values, "o-", label=kind)
+        rates = df[df.kind == kind].groupby("shift").joint_pass.mean()
+        axes[2].plot(rates.index, rates.values, "o-", label=kind)
+    axes[0].set(xlabel="Optimizer updates", ylabel="Normalized dev objective", yscale="log")
+    axes[1].plot([.06, .18], [.06, .18], "k--")
+    axes[1].set(xlabel="Requested speed (m/s)", ylabel="Late achieved speed (m/s)")
+    axes[2].set(ylabel="Joint late-tolerance fraction", ylim=(0, 1))
+    for ax in axes:
+        ax.grid(alpha=.2); ax.legend(fontsize=7)
+    fig.tight_layout(); fig.savefig(dest/"coordination_results.png", dpi=170); plt.close(fig)
+    df.groupby(["shift", "kind", "demand_speed"])[["joint_pass", "heading_late", "speed_late", "achieved_late", "work_J"]].mean().to_csv(dest/"by_speed.csv")
+    df.groupby(["shift", "kind", "seed"])[["joint_pass", "heading_late", "speed_late", "work_J"]].mean().to_csv(dest/"by_seed.csv")
+    comparisons = []
+    for shift, part in df.groupby("shift"):
+        for reference in ("generic", "ca", "central", "allocation"):
+            for metric in ("joint_pass", "heading_late", "speed_late"):
+                left = part[part.kind == "roles"].pivot(index="scenario_id", columns="seed", values=metric).to_numpy(dtype=float)
+                right = part[part.kind == reference].pivot(index="scenario_id", columns="seed", values=metric).to_numpy(dtype=float)
+                delta = left-right
+                rng = np.random.default_rng(224901)
+                draws = []
+                for _ in range(2000):
+                    draws.append(delta[np.ix_(rng.integers(len(delta), size=len(delta)), rng.integers(2, size=2))].mean())
+                low, high = np.quantile(draws, [.025, .975])
+                comparisons.append(dict(shift=shift, reference=reference, metric=metric,
+                    delta_roles_minus_reference=float(delta.mean()), low=float(low), high=float(high),
+                    meaning="descriptive two-fitted-seed/world resampling; no multiplicity correction"))
+    pd.DataFrame(comparisons).to_csv(dest/"paired.csv", index=False)
+    print(df.groupby(["shift", "kind"])[["joint_pass", "heading_late", "speed_late", "work_J"]].mean().to_string())
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("stage", choices=["diagnostic", "equivalence", "report"])
+    p.add_argument("output", type=Path)
+    args = p.parse_args()
+    globals()[args.stage](args.output)

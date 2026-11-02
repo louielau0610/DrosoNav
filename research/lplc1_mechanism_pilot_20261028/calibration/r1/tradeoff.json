@@ -1,0 +1,3104 @@
+[
+  {
+    "model": "B0",
+    "threshold": 0.0,
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.0,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.936041666666666,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.936041666666666,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.05,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.934166666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.934166666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.1,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.933125,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.933125,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.15,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.932708333333334,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.932708333333334,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.2,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.932083333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.932083333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.25,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.931458333333333,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.931458333333333,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.3,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.931041666666665,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.931041666666665,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.35,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.930416666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.930416666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.4,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.930208333333333,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.930208333333333,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.45,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.929791666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.929791666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.5,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.929375,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.929375,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.55,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928958333333334,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928958333333334,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.6,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.65,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.7,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.75,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.8,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928125000000001,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928125000000001,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.85,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928125000000001,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928125000000001,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.9,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927708333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927708333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.95,
+    "width": 0.5235987755982988,
+    "variant": "width30",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.0,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.930000000000001,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.930000000000001,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.05,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.1,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.92791666666667,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.92791666666667,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.15,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.2,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.25,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.3,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.35,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.4,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.45,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.5,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.55,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.6,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.65,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.7,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.75,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.8,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.85,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.9,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B1",
+    "threshold": 0.95,
+    "width": 1.0471975511965976,
+    "variant": "width60",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.0,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.917083333333334,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.917083333333334,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.05,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.91375,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.91375,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.1,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.910833333333333,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.910833333333333,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.15,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927916666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927916666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.2,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.25,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927708333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927708333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.3,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.35,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.4,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.45,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.5,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.55,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.6,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.65,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.7,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.75,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.8,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.85,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.9,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "B2",
+    "threshold": 0.95,
+    "width": 0.0,
+    "variant": "",
+    "coefficients": [
+      -1.7415147589518014,
+      -0.0454108718394601,
+      0.7916945394739135,
+      -0.028494428728815427,
+      0.011705567514814956,
+      0.9137892533250059,
+      -2.5028133705687576,
+      0.05028931405439013
+    ],
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.0,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.934999999999999,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.934999999999999,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.05,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.932500000000001,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.932500000000001,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.1,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.930416666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.930416666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.15,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.929375,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.929375,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.2,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928750000000003,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928750000000003,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.25,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928125000000001,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928125000000001,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.3,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.92791666666667,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.92791666666667,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.35,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927708333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927708333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.4,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927708333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927708333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.45,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.5,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.55,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.6,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.65,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.7,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.75,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.8,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.85,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.9,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "M",
+    "threshold": 0.95,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.0,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.942499999999999,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.942499999999999,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.05,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.941666666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.941666666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.1,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.938333333333334,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.938333333333334,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.15,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.938958333333336,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.938958333333336,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.2,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.9375,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.9375,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.25,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.935208333333334,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.935208333333334,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.3,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.933750000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.933750000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.35,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.932083333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.932083333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.4,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.930833333333336,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.930833333333336,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.45,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.929791666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.929791666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.5,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.928333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.55,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927916666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927916666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.6,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.65,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.7,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.75,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.8,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.85,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.9,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A0",
+    "threshold": 0.95,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927500000000002,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.0,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.47619047619047616,
+      "restricted_time": 14.9625,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.47619047619047616,
+      "restricted_time": 14.9625,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.05,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.47619047619047616,
+      "restricted_time": 14.954375,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.47619047619047616,
+      "restricted_time": 14.954375,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.1,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.47619047619047616,
+      "restricted_time": 14.95625,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.47619047619047616,
+      "restricted_time": 14.95625,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.15,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.47619047619047616,
+      "restricted_time": 14.953958333333334,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.47619047619047616,
+      "restricted_time": 14.953958333333334,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.2,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4642857142857143,
+      "restricted_time": 14.952083333333333,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4642857142857143,
+      "restricted_time": 14.952083333333333,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.25,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.950416666666667,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.950416666666667,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.3,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.949583333333333,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.949583333333333,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.35,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.948125000000001,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.948125000000001,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.4,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.947291666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.947291666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.45,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.946458333333336,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.946458333333336,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.5,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.944791666666669,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.944791666666669,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.55,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.943333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.943333333333335,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.6,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.9425,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4523809523809524,
+      "restricted_time": 14.9425,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.65,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.44047619047619047,
+      "restricted_time": 14.9425,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.44047619047619047,
+      "restricted_time": 14.9425,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.7,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.44047619047619047,
+      "restricted_time": 14.940000000000001,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.44047619047619047,
+      "restricted_time": 14.940000000000001,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.75,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.44047619047619047,
+      "restricted_time": 14.9375,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.44047619047619047,
+      "restricted_time": 14.9375,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.8,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.936458333333333,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.4166666666666667,
+      "restricted_time": 14.936458333333333,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.85,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.93416666666667,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.93416666666667,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.9,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.931666666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.931666666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  },
+  {
+    "model": "A1",
+    "threshold": 0.95,
+    "width": 0.0,
+    "variant": "",
+    "summary": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.5487804878048781,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927916666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    },
+    "all_scenarios": {
+      "episodes": 480,
+      "nominal_safe_episodes": 168,
+      "collision": 0.1875,
+      "false_slow": 0.40476190476190477,
+      "restricted_time": 14.927916666666668,
+      "timeout": 0.020833333333333332,
+      "success": 0.7916666666666666
+    }
+  }
+]

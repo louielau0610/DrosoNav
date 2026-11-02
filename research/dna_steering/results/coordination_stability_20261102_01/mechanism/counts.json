@@ -1,0 +1,9 @@
+{
+  "independent_bases": 8,
+  "queries": 1280,
+  "demand_episodes": 640,
+  "acute_episodes": 1440,
+  "acute_additional_bases": 0,
+  "fixed_activity": "per-seed S/P averages from selected development trajectories; no test fitting",
+  "meaning": "acute sensitivity plus matched retraining comparisons, not proof of unique mechanism"
+}

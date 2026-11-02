@@ -1,0 +1,11 @@
+{
+  "name": "ca_normalized",
+  "kind": "ca",
+  "seed": 400,
+  "objective": "normalized",
+  "updates": 60,
+  "selected_update": 60,
+  "normalized_dev": 17.939269655616954,
+  "seconds": 72.39807410002686,
+  "parameters": 182
+}

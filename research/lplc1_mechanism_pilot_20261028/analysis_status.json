@@ -1,0 +1,6 @@
+{
+  "calibration_diagnostics_complete": true,
+  "test_analyzed": true,
+  "bootstrap_repetitions": 2000,
+  "geometry_clusters": 420
+}

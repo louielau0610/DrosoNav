@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "batch_id": "nav_structure_v1_p0_connect",
+  "stage": "p0_connect",
+  "task_generation_seed": 51000,
+  "tasks": [
+    {
+      "task_id": "connect_empty_Q1_normal",
+      "scene": "empty",
+      "instance": "Q1",
+      "spawn_xy_yaw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_xy": [
+        2.5,
+        0.0
+      ],
+      "horizon_s": 60.0,
+      "arrival_hold_s": 2.0,
+      "perturbation": {
+        "kind": "none"
+      },
+      "obstacles": [],
+      "sim_seed": 51014,
+      "profiles": [
+        "ours_neural_v9"
+      ],
+      "geometry_check": {
+        "method": "four_connected_inflated_grid",
+        "resolution_m": 0.025,
+        "body_radius_m": 0.235,
+        "margin_m": 0.03,
+        "feasible": true
+      }
+    },
+    {
+      "task_id": "connect_M0_Q1_normal",
+      "scene": "M0",
+      "instance": "Q1",
+      "spawn_xy_yaw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_xy": [
+        2.5,
+        0.0
+      ],
+      "horizon_s": 60.0,
+      "arrival_hold_s": 2.0,
+      "perturbation": {
+        "kind": "none"
+      },
+      "obstacles": [
+        {
+          "kind": "cylinder",
+          "xy": [
+            1.2,
+            0.4
+          ],
+          "radius": 0.25
+        }
+      ],
+      "sim_seed": 51002,
+      "profiles": [
+        "dwa_local"
+      ],
+      "geometry_check": {
+        "method": "four_connected_inflated_grid",
+        "resolution_m": 0.025,
+        "body_radius_m": 0.235,
+        "margin_m": 0.03,
+        "feasible": true
+      }
+    }
+  ],
+  "trials": [
+    {
+      "task_id": "connect_empty_Q1_normal",
+      "profile": "ours_neural_v9",
+      "graph_seed": 0,
+      "dwa_preset": null
+    },
+    {
+      "task_id": "connect_M0_Q1_normal",
+      "profile": "dwa_local",
+      "graph_seed": null,
+      "dwa_preset": null
+    }
+  ],
+  "notes": [
+    "Generated tasks, not observed runs.",
+    "Generation seed is a fixed implementation choice."
+  ]
+}

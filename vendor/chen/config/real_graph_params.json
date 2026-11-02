@@ -1,0 +1,21 @@
+{
+  "_comment": "BrainConfig overrides for the real MaleCNS graph with inhibitory partners (connectome_cache/malecns_v1.0_ei). Everything not listed is set by Brain.calibrate() or left at the defaults.",
+  "lif.inh_scale": 1.0,
+  "lif.in_norm_synapses": 160,
+  "lif.rate_tau_ms": 150,
+  "ring_kappa": 4,
+  "heading_drive": 4.0,
+  "goal_drive": 4.0,
+  "d_far_m": 1.0,
+  "d_near_m": 0.25,
+  "near_exponent": 1.5,
+  "vis_gain_near": 0.5,
+  "vis_gain_exp": 1.5,
+  "expansion_gain_s": 1.5,
+  "gf_target_hz": 50,
+  "decoder.v_nominal": 0.15,
+  "decoder.k_stop": 1.2,
+  "decoder.k_escape": 1.0,
+  "decoder.k_escape_boost": 0.8,
+  "decoder.steer_tau_s": 0.5
+}

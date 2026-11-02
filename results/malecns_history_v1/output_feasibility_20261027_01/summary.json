@@ -1,0 +1,49 @@
+{
+  "decision": "not_passed_no_native_DNa02_delay_spikes",
+  "conclusion": "本轮未通过原生输出门槛：全部 48 条历史的完整 3 s 延迟内，左右 DNa02 均无脉冲。",
+  "next_step": "结束当前冻结版本、当前方向输入下的候选输出诊断；不进入功能优势比较或机器人验证。",
+  "pairs": 24,
+  "histories": 48,
+  "delay_spikes_total": {
+    "E": 0,
+    "H": 0,
+    "PFL2": 0,
+    "PFL3": 9600,
+    "D": 0
+  },
+  "cue_spikes_total": {
+    "E": 10044,
+    "H": 235,
+    "PFL2": 0,
+    "PFL3": 2496,
+    "D": 0
+  },
+  "primary_cell_count_distinct_pairs": {
+    "E": 0,
+    "H": 0,
+    "PFL2": 0,
+    "PFL3": 0,
+    "D": 0
+  },
+  "primary_cell_timing_distinct_pairs": {
+    "E": 0,
+    "H": 0,
+    "PFL2": 0,
+    "PFL3": 24,
+    "D": 0
+  },
+  "delay_cell_timing_distinct_pairs": {
+    "E": 0,
+    "H": 0,
+    "PFL2": 0,
+    "PFL3": 24,
+    "D": 0
+  },
+  "primary_D_timing_distinct_pairs": 0,
+  "primary_delta_dN_positive_pairs": 0,
+  "primary_delta_dN_negative_pairs": 0,
+  "primary_delta_dN_zero_pairs": 24,
+  "new_probe_fits": 0,
+  "rewires": 0,
+  "robot_runs": 0
+}

@@ -1,0 +1,369 @@
+{
+  "schema": 1,
+  "batch_id": "nav_mechanism_v1_C",
+  "stage": "mechanism_C",
+  "task_source": "profiles/experiments/nav_structure_v1/p1.json",
+  "launch_limit_total": 26,
+  "reference": "results/nav_structure_v1/p1_complete_20261026",
+  "tasks": [
+    {
+      "task_id": "M0_Q0_normal",
+      "scene": "M0",
+      "instance": "Q0",
+      "spawn_xy_yaw": [
+        0.0,
+        -0.08,
+        -0.1
+      ],
+      "goal_xy": [
+        2.5,
+        0.08
+      ],
+      "horizon_s": 60.0,
+      "arrival_hold_s": 2.0,
+      "perturbation": {
+        "kind": "none"
+      },
+      "obstacles": [
+        {
+          "kind": "cylinder",
+          "xy": [
+            1.2,
+            0.4
+          ],
+          "radius": 0.25
+        }
+      ],
+      "sim_seed": 51001,
+      "geometry_check": {
+        "method": "four_connected_inflated_grid",
+        "resolution_m": 0.025,
+        "body_radius_m": 0.235,
+        "margin_m": 0.03,
+        "feasible": true
+      },
+      "profiles": [
+        "ours_mech_plain_turn"
+      ]
+    },
+    {
+      "task_id": "M0_Q1_normal",
+      "scene": "M0",
+      "instance": "Q1",
+      "spawn_xy_yaw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_xy": [
+        2.5,
+        0.0
+      ],
+      "horizon_s": 60.0,
+      "arrival_hold_s": 2.0,
+      "perturbation": {
+        "kind": "none"
+      },
+      "obstacles": [
+        {
+          "kind": "cylinder",
+          "xy": [
+            1.2,
+            0.4
+          ],
+          "radius": 0.25
+        }
+      ],
+      "sim_seed": 51002,
+      "geometry_check": {
+        "method": "four_connected_inflated_grid",
+        "resolution_m": 0.025,
+        "body_radius_m": 0.235,
+        "margin_m": 0.03,
+        "feasible": true
+      },
+      "profiles": [
+        "ours_mech_plain_turn"
+      ]
+    },
+    {
+      "task_id": "M0_Q2_normal",
+      "scene": "M0",
+      "instance": "Q2",
+      "spawn_xy_yaw": [
+        0.0,
+        0.08,
+        0.1
+      ],
+      "goal_xy": [
+        2.5,
+        -0.08
+      ],
+      "horizon_s": 60.0,
+      "arrival_hold_s": 2.0,
+      "perturbation": {
+        "kind": "none"
+      },
+      "obstacles": [
+        {
+          "kind": "cylinder",
+          "xy": [
+            1.2,
+            0.4
+          ],
+          "radius": 0.25
+        }
+      ],
+      "sim_seed": 51003,
+      "geometry_check": {
+        "method": "four_connected_inflated_grid",
+        "resolution_m": 0.025,
+        "body_radius_m": 0.235,
+        "margin_m": 0.03,
+        "feasible": true
+      },
+      "profiles": [
+        "ours_mech_plain_turn"
+      ]
+    },
+    {
+      "task_id": "M3_Q0_normal",
+      "scene": "M3",
+      "instance": "Q0",
+      "spawn_xy_yaw": [
+        0.0,
+        -0.08,
+        -0.1
+      ],
+      "goal_xy": [
+        2.5,
+        0.08
+      ],
+      "horizon_s": 60.0,
+      "arrival_hold_s": 2.0,
+      "perturbation": {
+        "kind": "none"
+      },
+      "obstacles": [
+        {
+          "kind": "box",
+          "xy": [
+            1.5,
+            0.0
+          ],
+          "size": [
+            0.1,
+            1.2
+          ]
+        },
+        {
+          "kind": "box",
+          "xy": [
+            1.075,
+            -0.6
+          ],
+          "size": [
+            0.85,
+            0.1
+          ]
+        },
+        {
+          "kind": "box",
+          "xy": [
+            1.075,
+            0.6
+          ],
+          "size": [
+            0.85,
+            0.1
+          ]
+        }
+      ],
+      "sim_seed": 51010,
+      "geometry_check": {
+        "method": "four_connected_inflated_grid",
+        "resolution_m": 0.025,
+        "body_radius_m": 0.235,
+        "margin_m": 0.03,
+        "feasible": true
+      },
+      "profiles": [
+        "ours_mech_plain_turn"
+      ]
+    },
+    {
+      "task_id": "M3_Q1_normal",
+      "scene": "M3",
+      "instance": "Q1",
+      "spawn_xy_yaw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_xy": [
+        2.5,
+        0.0
+      ],
+      "horizon_s": 60.0,
+      "arrival_hold_s": 2.0,
+      "perturbation": {
+        "kind": "none"
+      },
+      "obstacles": [
+        {
+          "kind": "box",
+          "xy": [
+            1.5,
+            0.0
+          ],
+          "size": [
+            0.1,
+            1.2
+          ]
+        },
+        {
+          "kind": "box",
+          "xy": [
+            1.075,
+            -0.6
+          ],
+          "size": [
+            0.85,
+            0.1
+          ]
+        },
+        {
+          "kind": "box",
+          "xy": [
+            1.075,
+            0.6
+          ],
+          "size": [
+            0.85,
+            0.1
+          ]
+        }
+      ],
+      "sim_seed": 51011,
+      "geometry_check": {
+        "method": "four_connected_inflated_grid",
+        "resolution_m": 0.025,
+        "body_radius_m": 0.235,
+        "margin_m": 0.03,
+        "feasible": true
+      },
+      "profiles": [
+        "ours_mech_plain_turn"
+      ]
+    },
+    {
+      "task_id": "M3_Q2_normal",
+      "scene": "M3",
+      "instance": "Q2",
+      "spawn_xy_yaw": [
+        0.0,
+        0.08,
+        0.1
+      ],
+      "goal_xy": [
+        2.5,
+        -0.08
+      ],
+      "horizon_s": 60.0,
+      "arrival_hold_s": 2.0,
+      "perturbation": {
+        "kind": "none"
+      },
+      "obstacles": [
+        {
+          "kind": "box",
+          "xy": [
+            1.5,
+            0.0
+          ],
+          "size": [
+            0.1,
+            1.2
+          ]
+        },
+        {
+          "kind": "box",
+          "xy": [
+            1.075,
+            -0.6
+          ],
+          "size": [
+            0.85,
+            0.1
+          ]
+        },
+        {
+          "kind": "box",
+          "xy": [
+            1.075,
+            0.6
+          ],
+          "size": [
+            0.85,
+            0.1
+          ]
+        }
+      ],
+      "sim_seed": 51012,
+      "geometry_check": {
+        "method": "four_connected_inflated_grid",
+        "resolution_m": 0.025,
+        "body_radius_m": 0.235,
+        "margin_m": 0.03,
+        "feasible": true
+      },
+      "profiles": [
+        "ours_mech_plain_turn"
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "task_id": "M0_Q0_normal",
+      "profile": "ours_mech_plain_turn",
+      "fault": "none",
+      "dwa_preset": "balanced",
+      "graph_seed": 0
+    },
+    {
+      "task_id": "M0_Q1_normal",
+      "profile": "ours_mech_plain_turn",
+      "fault": "none",
+      "dwa_preset": "balanced",
+      "graph_seed": 0
+    },
+    {
+      "task_id": "M0_Q2_normal",
+      "profile": "ours_mech_plain_turn",
+      "fault": "none",
+      "dwa_preset": "balanced",
+      "graph_seed": 0
+    },
+    {
+      "task_id": "M3_Q0_normal",
+      "profile": "ours_mech_plain_turn",
+      "fault": "none",
+      "dwa_preset": "balanced",
+      "graph_seed": 0
+    },
+    {
+      "task_id": "M3_Q1_normal",
+      "profile": "ours_mech_plain_turn",
+      "fault": "none",
+      "dwa_preset": "balanced",
+      "graph_seed": 0
+    },
+    {
+      "task_id": "M3_Q2_normal",
+      "profile": "ours_mech_plain_turn",
+      "fault": "none",
+      "dwa_preset": "balanced",
+      "graph_seed": 0
+    }
+  ]
+}

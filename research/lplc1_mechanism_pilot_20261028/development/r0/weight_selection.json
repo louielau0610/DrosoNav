@@ -1,0 +1,104 @@
+{
+  "candidates": [
+    {
+      "weights": [
+        2.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.2
+      ],
+      "summary": {
+        "episodes": 240,
+        "nominal_safe_episodes": 72,
+        "collision": 0.2,
+        "false_slow": 1.0,
+        "restricted_time": 16.765,
+        "timeout": 0.025,
+        "success": 0.775
+      },
+      "variant": "wc1_ws1"
+    },
+    {
+      "weights": [
+        2.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        0.2
+      ],
+      "summary": {
+        "episodes": 240,
+        "nominal_safe_episodes": 72,
+        "collision": 0.2,
+        "false_slow": 1.0,
+        "restricted_time": 16.794583333333332,
+        "timeout": 0.025,
+        "success": 0.775
+      },
+      "variant": "wc1_ws2"
+    },
+    {
+      "weights": [
+        2.0,
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        0.2
+      ],
+      "summary": {
+        "episodes": 240,
+        "nominal_safe_episodes": 72,
+        "collision": 0.2,
+        "false_slow": 1.0,
+        "restricted_time": 16.90041666666667,
+        "timeout": 0.025,
+        "success": 0.775
+      },
+      "variant": "wc2_ws1"
+    },
+    {
+      "weights": [
+        2.0,
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        0.2
+      ],
+      "summary": {
+        "episodes": 240,
+        "nominal_safe_episodes": 72,
+        "collision": 0.2,
+        "false_slow": 1.0,
+        "restricted_time": 16.928333333333335,
+        "timeout": 0.025,
+        "success": 0.775
+      },
+      "variant": "wc2_ws2"
+    }
+  ],
+  "selected": {
+    "weights": [
+      2.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.2
+    ],
+    "summary": {
+      "episodes": 240,
+      "nominal_safe_episodes": 72,
+      "collision": 0.2,
+      "false_slow": 1.0,
+      "restricted_time": 16.765,
+      "timeout": 0.025,
+      "success": 0.775
+    },
+    "variant": "wc1_ws1"
+  }
+}

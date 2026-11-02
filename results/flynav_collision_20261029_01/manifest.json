@@ -1,0 +1,38 @@
+{
+  "started": "2026-10-29T13:54:45.265667",
+  "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "sources": [
+    {
+      "path": "results\\spatial_visuomotor_20261028_02\\b_01\\frozen_A\\prepared_L.npz",
+      "bytes": 24731,
+      "modified": "2026-10-28T20:53:15.873700"
+    },
+    {
+      "path": "results\\spatial_visuomotor_20261028_02\\b_01\\frozen_A\\prepared_R.npz",
+      "bytes": 21647,
+      "modified": "2026-10-28T20:53:16.300502"
+    },
+    {
+      "path": "results\\spatial_visuomotor_20261028_02\\b_01\\model_weights_L.npz",
+      "bytes": 12241,
+      "modified": "2026-10-28T20:54:11.279504"
+    },
+    {
+      "path": "results\\spatial_visuomotor_20261028_02\\b_01\\model_weights_R.npz",
+      "bytes": 10665,
+      "modified": "2026-10-28T20:54:11.283780"
+    },
+    {
+      "path": "results\\spatial_visuomotor_20261028_02\\independent_grid_L.csv",
+      "bytes": 30238,
+      "modified": "2026-10-28T20:52:59.473780"
+    },
+    {
+      "path": "results\\spatial_visuomotor_20261028_02\\independent_grid_R.csv",
+      "bytes": 30512,
+      "modified": "2026-10-28T20:52:59.564682"
+    }
+  ]
+}

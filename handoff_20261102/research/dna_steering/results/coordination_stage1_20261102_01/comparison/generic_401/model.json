@@ -1,0 +1,12 @@
+{
+  "name": "generic_401",
+  "kind": "generic",
+  "seed": 401,
+  "objective": "normalized",
+  "updates": 480,
+  "selected_update": 480,
+  "normalized_dev": 3.540023923298577,
+  "seconds": 737.6989055001177,
+  "parameters": 169,
+  "executed_optimizer_updates": 480
+}

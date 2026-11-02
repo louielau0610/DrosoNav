@@ -1,0 +1,59 @@
+{
+  "status": "complete",
+  "scope": "stability, functional-coordinate controls, mechanism and planar quadruped POC",
+  "seeds": [
+    601,
+    602,
+    603,
+    604,
+    605
+  ],
+  "hexapod_fits": 65,
+  "hexapod_updates": 960,
+  "hexapod_completed_fit_updates": 62400,
+  "quadruped_fits": 20,
+  "quadruped_updates": 360,
+  "total_fits": 85,
+  "total_completed_fit_updates": 69600,
+  "hexapod_confirmation": {
+    "episodes": 112320,
+    "scenarios": 432,
+    "independent_bases": 96,
+    "trained_fits": 65,
+    "budgets": [
+      120,
+      360,
+      720,
+      960
+    ],
+    "opened_once": true
+  },
+  "quadruped_confirmation": {
+    "episodes": 17280,
+    "scenarios": 432,
+    "independent_bases": 96,
+    "trained_fits": 20,
+    "budgets": [
+      120,
+      360
+    ],
+    "opened_once": true
+  },
+  "total_confirmation_episodes": 129600,
+  "mechanism": {
+    "independent_bases": 8,
+    "queries": 1280,
+    "demand_episodes": 640,
+    "acute_episodes": 1440,
+    "acute_additional_bases": 0,
+    "fixed_activity": "per-seed S/P averages from selected development trajectories; no test fitting",
+    "meaning": "acute sensitivity plus matched retraining comparisons, not proof of unique mechanism"
+  },
+  "implementation_checks": "validation.json; two passed; no historical tests repeated",
+  "report": "confirmation/interpretation.md",
+  "test_based_refitting": false,
+  "three_dimensional": false,
+  "go2": false,
+  "hardware": false,
+  "weights_transferred": false
+}

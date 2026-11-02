@@ -1,0 +1,211 @@
+{
+  "dataset": "male-cns:v1.0",
+  "source_graph": "q2_cx_20261026_02/graph_O.npz",
+  "PFL3_cells": 24,
+  "PFL3_soma_PB_disagreements": 4,
+  "PFL3_FB_column_labels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "PFL3_output_groups": {
+    "L": 12,
+    "R": 12,
+    "tie": 0,
+    "none": 0
+  },
+  "EPG_PFL3_raw_sum": 1182.0,
+  "Delta7_PFL3_raw_sum": 5617.0,
+  "Delta7_fraction_within_two_source_classes": 0.826150904544786,
+  "absent_types": [
+    "FC2",
+    "DNa03",
+    "PFNa"
+  ],
+  "scoped_blocks": [
+    {
+      "source": "EPG",
+      "target": "PFL3",
+      "raw_weight_sum": 1182.0,
+      "target_cells": 24,
+      "targets_with_input": 24,
+      "target_input_fraction_min": 0.03927492447129909,
+      "target_input_fraction_max": 0.08976157082748948,
+      "model_source_signs": "1.0"
+    },
+    {
+      "source": "Delta7",
+      "target": "PFL3",
+      "raw_weight_sum": 5617.0,
+      "target_cells": 24,
+      "targets_with_input": 24,
+      "target_input_fraction_min": 0.19848293299620734,
+      "target_input_fraction_max": 0.4117647058823529,
+      "model_source_signs": "-1.0"
+    },
+    {
+      "source": "PFNd",
+      "target": "hDeltaB",
+      "raw_weight_sum": 20165.0,
+      "target_cells": 19,
+      "targets_with_input": 19,
+      "target_input_fraction_min": 0.7403174603174603,
+      "target_input_fraction_max": 0.8493524199045671,
+      "model_source_signs": "1.0"
+    },
+    {
+      "source": "PFNv",
+      "target": "hDeltaB",
+      "raw_weight_sum": 4344.0,
+      "target_cells": 19,
+      "targets_with_input": 19,
+      "target_input_fraction_min": 0.12951601908657123,
+      "target_input_fraction_max": 0.22006745362563238,
+      "model_source_signs": "1.0"
+    },
+    {
+      "source": "PFNd",
+      "target": "hDeltaC",
+      "raw_weight_sum": 23.0,
+      "target_cells": 20,
+      "targets_with_input": 12,
+      "target_input_fraction_min": 0.0,
+      "target_input_fraction_max": 0.03488372093023256,
+      "model_source_signs": "1.0"
+    },
+    {
+      "source": "PFNv",
+      "target": "hDeltaC",
+      "raw_weight_sum": 780.0,
+      "target_cells": 20,
+      "targets_with_input": 20,
+      "target_input_fraction_min": 0.14772727272727273,
+      "target_input_fraction_max": 0.6611570247933884,
+      "model_source_signs": "1.0"
+    },
+    {
+      "source": "hDeltaB",
+      "target": "PFL3",
+      "raw_weight_sum": 32.0,
+      "target_cells": 24,
+      "targets_with_input": 9,
+      "target_input_fraction_min": 0.0,
+      "target_input_fraction_max": 0.012345679012345678,
+      "model_source_signs": "1.0"
+    },
+    {
+      "source": "hDeltaC",
+      "target": "PFL3",
+      "raw_weight_sum": 23.0,
+      "target_cells": 24,
+      "targets_with_input": 15,
+      "target_input_fraction_min": 0.0,
+      "target_input_fraction_max": 0.0075528700906344415,
+      "model_source_signs": "1.0"
+    },
+    {
+      "source": "LC4",
+      "target": "DNp01",
+      "raw_weight_sum": 6362.0,
+      "target_cells": 2,
+      "targets_with_input": 2,
+      "target_input_fraction_min": 0.5366056572379367,
+      "target_input_fraction_max": 0.5765243902439025,
+      "model_source_signs": "1.0"
+    },
+    {
+      "source": "LPLC2",
+      "target": "DNp01",
+      "raw_weight_sum": 4862.0,
+      "target_cells": 2,
+      "targets_with_input": 2,
+      "target_input_fraction_min": 0.4027439024390244,
+      "target_input_fraction_max": 0.4617304492512479,
+      "model_source_signs": "1.0"
+    }
+  ],
+  "reciprocal": [
+    {
+      "type": "PEN_a(PEN1)",
+      "reciprocal_cell_pairs": 355,
+      "EPG_cells_in_reciprocal_pairs": 46
+    },
+    {
+      "type": "PEN_b(PEN2)",
+      "reciprocal_cell_pairs": 260,
+      "EPG_cells_in_reciprocal_pairs": 46
+    }
+  ],
+  "null_feasibility": [
+    {
+      "source": "EPG",
+      "target": "PFL3",
+      "mode": "raw",
+      "legal_single_swaps": 359,
+      "movable_block_edges": 102,
+      "block_edges": 113,
+      "buckets": 31
+    },
+    {
+      "source": "EPG",
+      "target": "PFL3",
+      "mode": "effective",
+      "legal_single_swaps": 0,
+      "movable_block_edges": 0,
+      "block_edges": 113,
+      "buckets": 98
+    },
+    {
+      "source": "EPG",
+      "target": "PFL3",
+      "mode": "joint",
+      "legal_single_swaps": 0,
+      "movable_block_edges": 0,
+      "block_edges": 113,
+      "buckets": 99
+    },
+    {
+      "source": "Delta7",
+      "target": "PFL3",
+      "mode": "raw",
+      "legal_single_swaps": 675,
+      "movable_block_edges": 238,
+      "block_edges": 278,
+      "buckets": 64
+    },
+    {
+      "source": "Delta7",
+      "target": "PFL3",
+      "mode": "effective",
+      "legal_single_swaps": 0,
+      "movable_block_edges": 0,
+      "block_edges": 278,
+      "buckets": 227
+    },
+    {
+      "source": "Delta7",
+      "target": "PFL3",
+      "mode": "joint",
+      "legal_single_swaps": 0,
+      "movable_block_edges": 0,
+      "block_edges": 278,
+      "buckets": 227
+    }
+  ],
+  "model_advances": 0,
+  "generated_graphs": 0,
+  "limitations": [
+    "selected subgraph only",
+    "soma/PB/output sides are different labels",
+    "no validated FB-column-to-angle mapping",
+    "twohop distribution is anatomical, not latency or dynamic gain",
+    "transmitter signs are existing model assumptions",
+    "no motif enrichment test or topology superiority claim"
+  ]
+}

@@ -1,0 +1,998 @@
+{
+  "version": "dna-steering-phase03-v1",
+  "date": "2026-10-31T11:01:48.128531+08:00",
+  "selected": {
+    "full": "full_opt_s20261033",
+    "no_fast": "no_fast_opt_s20261032",
+    "no_slow": "no_slow_opt_s20261033",
+    "no_competition": "no_competition_opt_s20261032",
+    "swap": "swap_opt_s20261031",
+    "pid": "pid_opt_s20261033",
+    "dual": "dual_opt_s20261032",
+    "leadlag": "leadlag_opt_s20261033",
+    "lqr": "lqr_opt_s20261033",
+    "bio": "full_opt_s20261033",
+    "mlp": "mlp_phase2_s20261031",
+    "gru": "gru_phase2_s20261031",
+    "best_classical": "pid_opt_s20261033"
+  },
+  "controllers": [
+    {
+      "name": "bio_phase2",
+      "kind": "full",
+      "source": "phase2_frozen",
+      "parameters": [
+        6.062790870666504,
+        6.271758079528809,
+        0.11951699107885361,
+        0.028465595096349716,
+        0.11399921774864197,
+        0.25332584977149963
+      ],
+      "failure_count": 0,
+      "objective": 0.08064385167771142,
+      "nIAE_rad": 0.07115918322241256
+    },
+    {
+      "name": "no_fast_direct",
+      "kind": "no_fast",
+      "source": "direct_phase2",
+      "parameters": [
+        6.062790870666504,
+        6.271758079528809,
+        0.11951699107885361,
+        0.028465595096349716,
+        0.11399921774864197,
+        0.25332584977149963
+      ],
+      "failure_count": 0,
+      "objective": 0.09566731861427351,
+      "nIAE_rad": 0.08579935325644165
+    },
+    {
+      "name": "no_slow_direct",
+      "kind": "no_slow",
+      "source": "direct_phase2",
+      "parameters": [
+        6.062790870666504,
+        6.271758079528809,
+        0.11951699107885361,
+        0.028465595096349716,
+        0.11399921774864197,
+        0.25332584977149963
+      ],
+      "failure_count": 31,
+      "objective": 0.4546136469754405,
+      "nIAE_rad": 0.4479941858569025
+    },
+    {
+      "name": "no_competition_direct",
+      "kind": "no_competition",
+      "source": "direct_phase2",
+      "parameters": [
+        6.062790870666504,
+        6.271758079528809,
+        0.11951699107885361,
+        0.028465595096349716,
+        0.11399921774864197,
+        0.25332584977149963
+      ],
+      "failure_count": 0,
+      "objective": 0.0806829426803364,
+      "nIAE_rad": 0.07207280873896806
+    },
+    {
+      "name": "swap_direct",
+      "kind": "swap",
+      "source": "direct_phase2",
+      "parameters": [
+        6.062790870666504,
+        6.271758079528809,
+        0.11951699107885361,
+        0.028465595096349716,
+        0.11399921774864197,
+        0.25332584977149963
+      ],
+      "failure_count": 0,
+      "objective": 0.0952834035790371,
+      "nIAE_rad": 0.07276601979716187
+    },
+    {
+      "name": "full_opt_s20261031",
+      "kind": "full",
+      "source": "phase3_refit",
+      "seed": 20261031,
+      "parameters": [
+        12.795832596900667,
+        7.287835000958762,
+        0.03865093728755131,
+        0.034750462460592456,
+        0.08243185073778611,
+        0.027935011984526248
+      ],
+      "train_objective": 0.07113719171868087,
+      "failure_count": 0,
+      "objective": 0.07184755862822469,
+      "nIAE_rad": 0.0601983140821634
+    },
+    {
+      "name": "full_opt_s20261032",
+      "kind": "full",
+      "source": "phase3_refit",
+      "seed": 20261032,
+      "parameters": [
+        12.007541318587167,
+        8.328468590704114,
+        0.03574085664026572,
+        0.029071760777425973,
+        0.07601172714511462,
+        0.04353176331829339
+      ],
+      "train_objective": 0.07105883786097003,
+      "failure_count": 0,
+      "objective": 0.07180171892789908,
+      "nIAE_rad": 0.058095768856793684
+    },
+    {
+      "name": "full_opt_s20261033",
+      "kind": "full",
+      "source": "phase3_refit",
+      "seed": 20261033,
+      "parameters": [
+        14.851664951698691,
+        8.01147054883498,
+        0.04458633498718978,
+        0.03183860550737999,
+        0.06902876618331039,
+        0.02882113838314526
+      ],
+      "train_objective": 0.07066583590979746,
+      "failure_count": 0,
+      "objective": 0.07147039780656982,
+      "nIAE_rad": 0.05884075025729555
+    },
+    {
+      "name": "no_fast_opt_s20261031",
+      "kind": "no_fast",
+      "source": "phase3_refit",
+      "seed": 20261031,
+      "parameters": [
+        0.0,
+        9.518272413367471,
+        0.11058177617962672,
+        0.02,
+        0.021402694380813953,
+        0.0
+      ],
+      "train_objective": 0.07737933804314057,
+      "failure_count": 0,
+      "objective": 0.0786294944903887,
+      "nIAE_rad": 0.06666365333502815
+    },
+    {
+      "name": "no_fast_opt_s20261032",
+      "kind": "no_fast",
+      "source": "phase3_refit",
+      "seed": 20261032,
+      "parameters": [
+        0.0,
+        9.465045093977691,
+        0.10971579224214334,
+        0.02,
+        0.020611309560968256,
+        0.0
+      ],
+      "train_objective": 0.07727640361548258,
+      "failure_count": 0,
+      "objective": 0.07853620934339184,
+      "nIAE_rad": 0.06664469993153832
+    },
+    {
+      "name": "no_fast_opt_s20261033",
+      "kind": "no_fast",
+      "source": "phase3_refit",
+      "seed": 20261033,
+      "parameters": [
+        0.0,
+        9.611437904022287,
+        0.11301596729444074,
+        0.02,
+        0.020458598654947497,
+        0.0
+      ],
+      "train_objective": 0.0772514386457751,
+      "failure_count": 0,
+      "objective": 0.07854202574270996,
+      "nIAE_rad": 0.06655916301603902
+    },
+    {
+      "name": "no_slow_opt_s20261031",
+      "kind": "no_slow",
+      "source": "phase3_refit",
+      "seed": 20261031,
+      "parameters": [
+        8.066311339787692,
+        8.066311339787692,
+        0.15697644967186075,
+        0.11983683376072962,
+        0.47771158895179544,
+        0.0
+      ],
+      "train_objective": 0.24888720614491236,
+      "failure_count": 18,
+      "objective": 0.2510995480379554,
+      "nIAE_rad": 0.237425500287916
+    },
+    {
+      "name": "no_slow_opt_s20261032",
+      "kind": "no_slow",
+      "source": "phase3_refit",
+      "seed": 20261032,
+      "parameters": [
+        8.029754265221733,
+        8.029754265221733,
+        0.1886112440659602,
+        0.11968705131971547,
+        0.47620555736121173,
+        0.0
+      ],
+      "train_objective": 0.2494050931343623,
+      "failure_count": 20,
+      "objective": 0.25132954650454437,
+      "nIAE_rad": 0.2379828684663221
+    },
+    {
+      "name": "no_slow_opt_s20261033",
+      "kind": "no_slow",
+      "source": "phase3_refit",
+      "seed": 20261033,
+      "parameters": [
+        8.32249685712727,
+        8.32249685712727,
+        0.1432960396672981,
+        0.11893639454415075,
+        0.4772708228094727,
+        0.0
+      ],
+      "train_objective": 0.24976127562396547,
+      "failure_count": 17,
+      "objective": 0.25111219280666897,
+      "nIAE_rad": 0.23639201854376612
+    },
+    {
+      "name": "no_competition_opt_s20261031",
+      "kind": "no_competition",
+      "source": "phase3_refit",
+      "seed": 20261031,
+      "parameters": [
+        15.722439666350766,
+        6.954097519850352,
+        0.023593856883018405,
+        0.03294903855909357,
+        0.056099109202103065,
+        0.0
+      ],
+      "train_objective": 0.07040319173379106,
+      "failure_count": 0,
+      "objective": 0.07088068831403706,
+      "nIAE_rad": 0.0599181929009348
+    },
+    {
+      "name": "no_competition_opt_s20261032",
+      "kind": "no_competition",
+      "source": "phase3_refit",
+      "seed": 20261032,
+      "parameters": [
+        15.910688099967999,
+        7.346876940964018,
+        0.020805296177965116,
+        0.03046784086280021,
+        0.05400344083873074,
+        0.0
+      ],
+      "train_objective": 0.07022519188343196,
+      "failure_count": 0,
+      "objective": 0.07072077067592902,
+      "nIAE_rad": 0.058845011109103486
+    },
+    {
+      "name": "no_competition_opt_s20261033",
+      "kind": "no_competition",
+      "source": "phase3_refit",
+      "seed": 20261033,
+      "parameters": [
+        12.404859882585303,
+        7.266119735088767,
+        0.02988616724960458,
+        0.02970414021975789,
+        0.06587911687786996,
+        0.0
+      ],
+      "train_objective": 0.07060923998916376,
+      "failure_count": 0,
+      "objective": 0.07117492350404893,
+      "nIAE_rad": 0.05990831418960401
+    },
+    {
+      "name": "swap_opt_s20261031",
+      "kind": "swap",
+      "source": "phase3_refit",
+      "seed": 20261031,
+      "parameters": [
+        0.22142308244600528,
+        9.359963998196076,
+        0.09874009417615115,
+        0.021412126367297855,
+        0.03719202429902002,
+        0.02333504965824179
+      ],
+      "train_objective": 0.0758708640710853,
+      "failure_count": 0,
+      "objective": 0.07711287541072007,
+      "nIAE_rad": 0.06465422442316789
+    },
+    {
+      "name": "swap_opt_s20261032",
+      "kind": "swap",
+      "source": "phase3_refit",
+      "seed": 20261032,
+      "parameters": [
+        0.04697818761309147,
+        9.560271117174805,
+        0.10432052547341808,
+        0.020775021486317553,
+        0.27057070950003587,
+        0.009908593367698504
+      ],
+      "train_objective": 0.07607524919471427,
+      "failure_count": 0,
+      "objective": 0.07713809045894895,
+      "nIAE_rad": 0.06484939691550451
+    },
+    {
+      "name": "swap_opt_s20261033",
+      "kind": "swap",
+      "source": "phase3_refit",
+      "seed": 20261033,
+      "parameters": [
+        0.009750014941809937,
+        10.526180833755719,
+        0.10980823178915045,
+        0.024461116356490745,
+        0.2179448027161828,
+        0.006451956380297774
+      ],
+      "train_objective": 0.07616235896678898,
+      "failure_count": 0,
+      "objective": 0.07750310402130037,
+      "nIAE_rad": 0.06413136639655105
+    },
+    {
+      "name": "pid_opt_s20261031",
+      "kind": "pid",
+      "source": "phase3_refit",
+      "seed": 20261031,
+      "parameters": [
+        8.311289474520056,
+        5.934358723032591,
+        0.578597608330209,
+        0.031116788256703484,
+        1.2706759004689965
+      ],
+      "train_objective": 0.07495271224315397,
+      "failure_count": 0,
+      "objective": 0.07639226177274207,
+      "nIAE_rad": 0.06280562339349981
+    },
+    {
+      "name": "pid_opt_s20261032",
+      "kind": "pid",
+      "source": "phase3_refit",
+      "seed": 20261032,
+      "parameters": [
+        8.166396075472562,
+        5.855442307442422,
+        0.578597608330209,
+        0.03346804966961149,
+        1.2706759004689965
+      ],
+      "train_objective": 0.07498538542639038,
+      "failure_count": 0,
+      "objective": 0.07636806035558573,
+      "nIAE_rad": 0.06306897658483723
+    },
+    {
+      "name": "pid_opt_s20261033",
+      "kind": "pid",
+      "source": "phase3_refit",
+      "seed": 20261033,
+      "parameters": [
+        8.18294981499305,
+        5.855442307442422,
+        0.5850560688960759,
+        0.03346804966961149,
+        1.19520484646086
+      ],
+      "train_objective": 0.07497483355421461,
+      "failure_count": 0,
+      "objective": 0.07624790483333173,
+      "nIAE_rad": 0.06281372560709404
+    },
+    {
+      "name": "dual_opt_s20261031",
+      "kind": "dual",
+      "source": "phase3_refit",
+      "seed": 20261031,
+      "parameters": [
+        9.372034373162757,
+        0.23331776153288786,
+        0.769637955684645,
+        0.020566386285854187,
+        0.4565199425023627
+      ],
+      "train_objective": 0.07656676567170999,
+      "failure_count": 0,
+      "objective": 0.07769726339176444,
+      "nIAE_rad": 0.06429982478145091
+    },
+    {
+      "name": "dual_opt_s20261032",
+      "kind": "dual",
+      "source": "phase3_refit",
+      "seed": 20261032,
+      "parameters": [
+        9.166097292289482,
+        0.20533147927958684,
+        0.7503044015291322,
+        0.020227503429302178,
+        0.3096064687202227
+      ],
+      "train_objective": 0.07655643071576856,
+      "failure_count": 0,
+      "objective": 0.0776444593321638,
+      "nIAE_rad": 0.06454560996999704
+    },
+    {
+      "name": "dual_opt_s20261033",
+      "kind": "dual",
+      "source": "phase3_refit",
+      "seed": 20261033,
+      "parameters": [
+        8.978372251592292,
+        0.24506829911235073,
+        0.7445406834512036,
+        0.02030946067854804,
+        0.3249492787186772
+      ],
+      "train_objective": 0.07660518708515797,
+      "failure_count": 0,
+      "objective": 0.0776634059709248,
+      "nIAE_rad": 0.06487279315509009
+    },
+    {
+      "name": "leadlag_opt_s20261031",
+      "kind": "leadlag",
+      "source": "phase3_refit",
+      "seed": 20261031,
+      "parameters": [
+        10.374718109794582,
+        0.09867573707190941,
+        0.1511615679090066,
+        1.0145446001099252
+      ],
+      "train_objective": 0.08030311542184877,
+      "failure_count": 0,
+      "objective": 0.08161417156538778,
+      "nIAE_rad": 0.06655980438766997
+    },
+    {
+      "name": "leadlag_opt_s20261032",
+      "kind": "leadlag",
+      "source": "phase3_refit",
+      "seed": 20261032,
+      "parameters": [
+        9.722135270322779,
+        0.09607496817493316,
+        0.15122622786398426,
+        0.8969594038015456
+      ],
+      "train_objective": 0.08039369209228926,
+      "failure_count": 0,
+      "objective": 0.08161554195833341,
+      "nIAE_rad": 0.06764607520290973
+    },
+    {
+      "name": "leadlag_opt_s20261033",
+      "kind": "leadlag",
+      "source": "phase3_refit",
+      "seed": 20261033,
+      "parameters": [
+        9.933976326841606,
+        0.09984038823842534,
+        0.15225744486320286,
+        0.9170351212807509
+      ],
+      "train_objective": 0.08016434381229055,
+      "failure_count": 0,
+      "objective": 0.0814309127742722,
+      "nIAE_rad": 0.06703532511492317
+    },
+    {
+      "name": "lqr_opt_s20261031",
+      "kind": "lqr",
+      "source": "phase3_refit",
+      "seed": 20261031,
+      "parameters": [
+        1.8859251667648453,
+        -2.9645651289393298,
+        -1.9648511383842808,
+        -0.07081360939556658
+      ],
+      "train_objective": 0.08356431317541402,
+      "failure_count": 0,
+      "objective": 0.08468334528520927,
+      "nIAE_rad": 0.06908273170241937
+    },
+    {
+      "name": "lqr_opt_s20261032",
+      "kind": "lqr",
+      "source": "phase3_refit",
+      "seed": 20261032,
+      "parameters": [
+        1.9925018844821842,
+        -2.990138021209306,
+        -1.7472656270339129,
+        0.03989609137948513
+      ],
+      "train_objective": 0.08356596984737076,
+      "failure_count": 0,
+      "objective": 0.08468302440676272,
+      "nIAE_rad": 0.06918169968006495
+    },
+    {
+      "name": "lqr_opt_s20261033",
+      "kind": "lqr",
+      "source": "phase3_refit",
+      "seed": 20261033,
+      "parameters": [
+        1.9845227838053,
+        -2.984019246308534,
+        -1.840454833118396,
+        0.0399547801311676
+      ],
+      "train_objective": 0.08356676194542123,
+      "failure_count": 0,
+      "objective": 0.08467649490763418,
+      "nIAE_rad": 0.06936070951356885
+    },
+    {
+      "name": "mlp_phase2_s20261031",
+      "kind": "mlp",
+      "seed": 20261031,
+      "source": "phase2_frozen",
+      "weight": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\research\\dna_steering\\results\\phase03_20261031_01\\frozen_weights\\mlp_phase2_s20261031.pt",
+      "failure_count": 0,
+      "objective": 0.08260072064903527,
+      "nIAE_rad": 0.07133184512296238
+    },
+    {
+      "name": "mlp_phase2_s20261032",
+      "kind": "mlp",
+      "seed": 20261032,
+      "source": "phase2_frozen",
+      "weight": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\research\\dna_steering\\results\\phase03_20261031_01\\frozen_weights\\mlp_phase2_s20261032.pt",
+      "failure_count": 2,
+      "objective": 0.09864394279333312,
+      "nIAE_rad": 0.08994013678438928
+    },
+    {
+      "name": "mlp_phase2_s20261033",
+      "kind": "mlp",
+      "seed": 20261033,
+      "source": "phase2_frozen",
+      "weight": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\research\\dna_steering\\results\\phase03_20261031_01\\frozen_weights\\mlp_phase2_s20261033.pt",
+      "failure_count": 0,
+      "objective": 0.0848070075659077,
+      "nIAE_rad": 0.07322184966687714
+    },
+    {
+      "name": "gru_phase2_s20261031",
+      "kind": "gru",
+      "seed": 20261031,
+      "source": "phase2_frozen",
+      "weight": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\research\\dna_steering\\results\\phase03_20261031_01\\frozen_weights\\gru_phase2_s20261031.pt",
+      "failure_count": 0,
+      "objective": 0.08968293252713372,
+      "nIAE_rad": 0.07998716652544303
+    },
+    {
+      "name": "gru_s20261032_e25",
+      "kind": "gru",
+      "source": "gru_repair",
+      "seed": 20261032,
+      "epoch": 25,
+      "weight": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\research\\dna_steering\\results\\phase03_20261031_01\\frozen_weights\\gru_s20261032_e25.pt",
+      "failure_count": 7,
+      "objective": 0.14519288169139705,
+      "nIAE_rad": 0.14002815438324032
+    },
+    {
+      "name": "gru_s20261033_e25",
+      "kind": "gru",
+      "source": "gru_repair",
+      "seed": 20261033,
+      "epoch": 25,
+      "weight": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\research\\dna_steering\\results\\phase03_20261031_01\\frozen_weights\\gru_s20261033_e25.pt",
+      "failure_count": 9,
+      "objective": 0.20915065651069936,
+      "nIAE_rad": 0.20428862666765257
+    },
+    {
+      "name": "no_fast_direct_refit",
+      "kind": "no_fast",
+      "source": "direct_selected_refit",
+      "parameters": [
+        14.851664951698691,
+        8.01147054883498,
+        0.04458633498718978,
+        0.03183860550737999,
+        0.06902876618331039,
+        0.02882113838314526
+      ],
+      "failure_count": 5,
+      "objective": 0.11834295806574281,
+      "nIAE_rad": 0.09432502276387567
+    },
+    {
+      "name": "no_slow_direct_refit",
+      "kind": "no_slow",
+      "source": "direct_selected_refit",
+      "parameters": [
+        14.851664951698691,
+        8.01147054883498,
+        0.04458633498718978,
+        0.03183860550737999,
+        0.06902876618331039,
+        0.02882113838314526
+      ],
+      "failure_count": 30,
+      "objective": 0.47142192417547635,
+      "nIAE_rad": 0.46333898177152405
+    },
+    {
+      "name": "no_competition_direct_refit",
+      "kind": "no_competition",
+      "source": "direct_selected_refit",
+      "parameters": [
+        14.851664951698691,
+        8.01147054883498,
+        0.04458633498718978,
+        0.03183860550737999,
+        0.06902876618331039,
+        0.02882113838314526
+      ],
+      "failure_count": 0,
+      "objective": 0.07140086102036922,
+      "nIAE_rad": 0.05897833343464167
+    },
+    {
+      "name": "swap_direct_refit",
+      "kind": "swap",
+      "source": "direct_selected_refit",
+      "parameters": [
+        14.851664951698691,
+        8.01147054883498,
+        0.04458633498718978,
+        0.03183860550737999,
+        0.06902876618331039,
+        0.02882113838314526
+      ],
+      "failure_count": 28,
+      "objective": 0.40290075215410903,
+      "nIAE_rad": 0.24721587764575828
+    }
+  ],
+  "protocol": {
+    "version": "dna-steering-phase03-v1",
+    "date": "2026-10-31T09:35:30.512105+08:00",
+    "phase": "development",
+    "train_seed": 5100,
+    "dev_seed": 4100,
+    "config": {
+      "dt": 0.02,
+      "duration": 12.0,
+      "u_max": 3.0,
+      "slew": 20.0,
+      "speed": 0.2,
+      "tolerance": 0.05235987755982989
+    },
+    "optimizer_seeds": [
+      20261031,
+      20261032,
+      20261033
+    ],
+    "budget": {
+      "population": 48,
+      "generations": 18,
+      "evaluations_per_seed": 913,
+      "restarts": 3,
+      "total_evaluations_per_structure": 2739
+    },
+    "objective": "objective_v2 from Phase 2; train only",
+    "selection": "development failures, then objective, then nIAE, then name",
+    "bounds": {
+      "full": [
+        [
+          0.0,
+          16.0
+        ],
+        [
+          0.1,
+          16.0
+        ],
+        [
+          0.02,
+          1.5
+        ],
+        [
+          0.02,
+          0.12
+        ],
+        [
+          0.02,
+          0.48
+        ],
+        [
+          0.0,
+          0.8
+        ]
+      ],
+      "no_fast": [
+        [
+          0.1,
+          16.0
+        ],
+        [
+          0.02,
+          1.5
+        ],
+        [
+          0.04,
+          0.6
+        ]
+      ],
+      "no_slow": [
+        [
+          0.1,
+          32.0
+        ],
+        [
+          0.02,
+          1.5
+        ],
+        [
+          0.02,
+          0.12
+        ],
+        [
+          0.02,
+          0.48
+        ]
+      ],
+      "no_competition": [
+        [
+          0.0,
+          16.0
+        ],
+        [
+          0.1,
+          16.0
+        ],
+        [
+          0.02,
+          1.5
+        ],
+        [
+          0.02,
+          0.12
+        ],
+        [
+          0.02,
+          0.48
+        ]
+      ],
+      "swap": [
+        [
+          0.0,
+          16.0
+        ],
+        [
+          0.1,
+          16.0
+        ],
+        [
+          0.02,
+          1.5
+        ],
+        [
+          0.02,
+          0.12
+        ],
+        [
+          0.02,
+          0.48
+        ],
+        [
+          0.0,
+          0.8
+        ]
+      ],
+      "pid": [
+        [
+          0.5,
+          12
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0.02,
+          0.2
+        ],
+        [
+          0.1,
+          8
+        ]
+      ],
+      "dual": [
+        [
+          0.2,
+          10
+        ],
+        [
+          0.2,
+          10
+        ],
+        [
+          0.05,
+          3
+        ],
+        [
+          0.02,
+          0.12
+        ],
+        [
+          0.16,
+          0.6
+        ]
+      ],
+      "leadlag": [
+        [
+          0.5,
+          12
+        ],
+        [
+          0.01,
+          0.1
+        ],
+        [
+          0.15,
+          0.8
+        ],
+        [
+          0.0,
+          3.0
+        ]
+      ],
+      "lqr": [
+        [
+          -1.0,
+          2.0
+        ],
+        [
+          -3.0,
+          1.0
+        ],
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -1.0,
+          2.0
+        ]
+      ]
+    },
+    "swap": "exchange transient and sustained response operators between fixed gain labels; no sign inversion",
+    "no_fast": "zero fast readout; optimize slow gain, damping, slow tau",
+    "no_slow": "zero slow readout; optimize transient gain, damping, short tau and gap; competition mathematically inactive",
+    "no_competition": "set cross inhibition to zero; preserve bilateral nonnegative activities",
+    "test_recipe": {
+      "seed": 731031,
+      "per_family": 48,
+      "J": [
+        [
+          0.14,
+          0.18
+        ],
+        [
+          0.3,
+          0.34
+        ]
+      ],
+      "b": [
+        [
+          0.7,
+          0.8
+        ],
+        [
+          1.2,
+          1.3
+        ]
+      ],
+      "k": [
+        [
+          0.75,
+          0.85
+        ],
+        [
+          1.15,
+          1.25
+        ]
+      ],
+      "delay_steps": [
+        0,
+        4
+      ],
+      "step_degrees": [
+        30,
+        75,
+        120,
+        175
+      ],
+      "tracking_hz": [
+        0.08,
+        0.1,
+        0.16,
+        0.24
+      ],
+      "noise": "unchanged",
+      "duration_s": 12,
+      "dt": 0.02
+    },
+    "gru_recipe": {
+      "epochs": 25,
+      "learning_rate": 0.001,
+      "clip_norm": 1.0,
+      "truncate_steps": 100,
+      "checkpoint_epochs": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "gradient": "exact hard clipping; detach plant, queue and GRU state each 100 steps"
+    },
+    "final_test_opened": false,
+    "statistics": "paired world bootstrap, stratified by family; seeds are not independent worlds; 5000 replicates",
+    "primary_rules": {
+      "mechanism_min_relative_error": 0.05,
+      "mechanism_ci": "98.75% Bonferroni for four ablations",
+      "bio_min_relative_error": 0.1,
+      "bio_ci": "95% paired interval upper < 0",
+      "failure_margin": 0.02,
+      "overshoot_margin_rad": 0.05235987755982989,
+      "action_TV_ratio": 1.1,
+      "time_margin_s": 0.2,
+      "interpretation": "finite-search architectural evidence only; no general biological necessity claim"
+    }
+  },
+  "final_test_generated": false
+}

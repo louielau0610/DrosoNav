@@ -1,0 +1,6 @@
+{
+  "classification": "post-test descriptive readout, not a preregistered endpoint",
+  "simulations": 0,
+  "optimizer_updates": 0,
+  "interpretation": "command/realized foot peak-to-peak range over final1.5s; correlation is not causal mediation"
+}

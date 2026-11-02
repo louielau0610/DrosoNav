@@ -1,0 +1,125 @@
+{
+  "entries": [
+    {
+      "name": "roles_401",
+      "kind": "roles",
+      "seed": 401,
+      "objective": "normalized",
+      "updates": 480,
+      "selected_update": 480,
+      "normalized_dev": 3.5975434396241326,
+      "seconds": 734.7981891999952,
+      "parameters": 169,
+      "executed_optimizer_updates": 480
+    },
+    {
+      "name": "roles_402",
+      "kind": "roles",
+      "seed": 402,
+      "objective": "normalized",
+      "updates": 480,
+      "selected_update": 480,
+      "normalized_dev": 3.5908142215921544,
+      "seconds": 734.2153410001192,
+      "parameters": 169,
+      "executed_optimizer_updates": 480
+    },
+    {
+      "name": "generic_401",
+      "kind": "generic",
+      "seed": 401,
+      "objective": "normalized",
+      "updates": 480,
+      "selected_update": 480,
+      "normalized_dev": 3.540023923298577,
+      "seconds": 737.6989055001177,
+      "parameters": 169,
+      "executed_optimizer_updates": 480
+    },
+    {
+      "name": "generic_402",
+      "kind": "generic",
+      "seed": 402,
+      "objective": "normalized",
+      "updates": 480,
+      "selected_update": 480,
+      "normalized_dev": 3.428446500140126,
+      "seconds": 620.3532483999152,
+      "parameters": 169,
+      "executed_optimizer_updates": 480
+    },
+    {
+      "name": "ca_401",
+      "kind": "ca",
+      "seed": 401,
+      "objective": "normalized",
+      "updates": 480,
+      "selected_update": 480,
+      "normalized_dev": 3.4034830385935493,
+      "seconds": 519.7522130999714,
+      "parameters": 182,
+      "executed_optimizer_updates": 480
+    },
+    {
+      "name": "ca_402",
+      "kind": "ca",
+      "seed": 402,
+      "objective": "normalized",
+      "updates": 480,
+      "selected_update": 480,
+      "normalized_dev": 3.510962876054691,
+      "seconds": 557.4762917000335,
+      "parameters": 182,
+      "executed_optimizer_updates": 480
+    },
+    {
+      "name": "central_401",
+      "kind": "central",
+      "seed": 401,
+      "objective": "normalized",
+      "updates": 480,
+      "selected_update": 460,
+      "normalized_dev": 3.1638726425007917,
+      "seconds": 521.5522335001733,
+      "parameters": 756,
+      "executed_optimizer_updates": 480
+    },
+    {
+      "name": "central_402",
+      "kind": "central",
+      "seed": 402,
+      "objective": "normalized",
+      "updates": 480,
+      "selected_update": 460,
+      "normalized_dev": 3.2668024609738495,
+      "seconds": 541.742195900064,
+      "parameters": 756,
+      "executed_optimizer_updates": 480
+    },
+    {
+      "name": "allocation_401",
+      "kind": "allocation",
+      "seed": 401,
+      "objective": "normalized",
+      "updates": 240,
+      "selected_update": 240,
+      "normalized_dev": 22.380635261069983,
+      "seconds": 1054.9957558999304,
+      "parameters": 4
+    },
+    {
+      "name": "allocation_402",
+      "kind": "allocation",
+      "seed": 402,
+      "objective": "normalized",
+      "updates": 240,
+      "selected_update": 240,
+      "normalized_dev": 22.380635261069983,
+      "seconds": 1075.4500370998867,
+      "parameters": 4
+    }
+  ],
+  "objective": "normalized",
+  "status": "frozen_before_independent_test",
+  "plateau": true
+}

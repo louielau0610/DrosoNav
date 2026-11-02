@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "batch_id": "nav_mechanism_v1_N_M0_Q2_remaining",
+  "stage": "mechanism_N",
+  "task_source": "profiles/experiments/nav_structure_v1/p1.json",
+  "launch_limit_total": 26,
+  "reference": "results/nav_structure_v1/p1_complete_20261026",
+  "tasks": [
+    {
+      "task_id": "M0_Q2_normal",
+      "scene": "M0",
+      "instance": "Q2",
+      "spawn_xy_yaw": [
+        0.0,
+        0.08,
+        0.1
+      ],
+      "goal_xy": [
+        2.5,
+        -0.08
+      ],
+      "horizon_s": 60.0,
+      "arrival_hold_s": 2.0,
+      "perturbation": {
+        "kind": "none"
+      },
+      "obstacles": [
+        {
+          "kind": "cylinder",
+          "xy": [
+            1.2,
+            0.4
+          ],
+          "radius": 0.25
+        }
+      ],
+      "sim_seed": 51003,
+      "geometry_check": {
+        "method": "four_connected_inflated_grid",
+        "resolution_m": 0.025,
+        "body_radius_m": 0.235,
+        "margin_m": 0.03,
+        "feasible": true
+      },
+      "profiles": [
+        "ours_mech_neural_history_reset"
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "task_id": "M0_Q2_normal",
+      "profile": "ours_mech_neural_history_reset",
+      "fault": "none",
+      "dwa_preset": "balanced",
+      "graph_seed": 0
+    }
+  ],
+  "continuation_of": "results/nav_mechanism_v1/N_20261026"
+}

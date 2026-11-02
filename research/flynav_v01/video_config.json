@@ -1,0 +1,13 @@
+{
+  "version": "shared-video-0.1",
+  "purpose": "synthetic image integration diagnostics, not physical collision evaluation",
+  "image_shape": [128, 128],
+  "dt_seconds": 0.03333333333333333,
+  "source_root": "results/spatial_visuomotor_20261028_02/b_01",
+  "encoder": {"window": 9, "min_eigenvalue": 0.00001, "max_residual": 0.03, "max_displacement": 0.75},
+  "projection": {"kind": "engineering_surrogate_bilateral_q_stripes", "margin": 12},
+  "radial": {"centers_xy": [[32, 32], [64, 32], [96, 32], [32, 64], [64, 64], [96, 64], [32, 96], [64, 96], [96, 96]], "inner_radius": 3, "outer_radius": 12, "inhibition_gain": 1},
+  "synthetic": {"seed": 20261030, "texture_sigma": 1.5, "intensity_range": [0.35, 0.85], "translation_pixels": [0.25, 0.0], "scale": 1.006, "rotation_radians": 0.006, "darkening": 0.10, "frames_per_case": 4},
+  "camera_calibrated": false,
+  "scientific_parameters_frozen": false
+}

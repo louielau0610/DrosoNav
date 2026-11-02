@@ -1,0 +1,142 @@
+{
+  "ours_neural_v9": {
+    "M0": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 20.387
+    },
+    "M1": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 30.267666666666667
+    },
+    "M3": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 33.48
+    }
+  },
+  "ours_neural_shuffled_101": {
+    "M0": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 20.597333333333335
+    },
+    "M1": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 31.461666666666666
+    },
+    "M3": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 34.35733333333333
+    }
+  },
+  "ours_neural_shuffled_202": {
+    "M0": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 20.62066666666667
+    },
+    "M1": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 30.625333333333334
+    },
+    "M3": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 34.02033333333333
+    }
+  },
+  "ours_neural_shuffled_303": {
+    "M0": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 20.813666666666666
+    },
+    "M1": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 31.561333333333334
+    },
+    "M3": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 34.708
+    }
+  },
+  "ours_neural_none": {
+    "M0": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 21.127333333333333
+    },
+    "M1": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 30.62566666666667
+    },
+    "M3": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 33.94
+    }
+  },
+  "dwa_local": {
+    "M0": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 16.914
+    },
+    "M1": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 15.218666666666667
+    },
+    "M3": {
+      "n": 3,
+      "successes": 0,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 60.0
+    }
+  },
+  "simple": {
+    "M0": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 17.108
+    },
+    "M1": {
+      "n": 3,
+      "successes": 3,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 15.94
+    },
+    "M3": {
+      "n": 3,
+      "successes": 0,
+      "collision_tasks": 0,
+      "mean_time_cost_s": 60.0
+    }
+  }
+}

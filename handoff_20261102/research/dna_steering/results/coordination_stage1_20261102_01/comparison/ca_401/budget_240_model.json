@@ -1,0 +1,11 @@
+{
+  "name": "ca_401",
+  "kind": "ca",
+  "seed": 401,
+  "objective": "normalized",
+  "updates": 240,
+  "selected_update": 240,
+  "normalized_dev": 3.9346337260503788,
+  "seconds": 314.1329701000359,
+  "parameters": 182
+}

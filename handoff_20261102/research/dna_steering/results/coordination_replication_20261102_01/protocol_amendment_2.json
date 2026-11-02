@@ -1,0 +1,13 @@
+{
+ "stage":"before_independent_test",
+ "added_method":"generic_state",
+ "paired_with":"functional_state",
+ "reason":"Isolate functional coordinate signs with complete current observations and identical parameter count",
+ "parameters_each":161,
+ "methods_total":10,
+ "planned_fits":50,
+ "main_comparisons":["roles-generic","roles-functional_ff","roles-functional_state","functional_state-generic_state"],
+ "main_interval_confidence":0.9875,
+ "test_used_for_amendment":false,
+ "method_list_now_closed":true
+}

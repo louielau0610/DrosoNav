@@ -1,0 +1,15 @@
+{
+  "analysis_date": "2026-10-28",
+  "dataset": "male-cns:v1.0",
+  "source": "connectome/malecns_subgraph.json",
+  "source_neurons": 1177,
+  "source_edges": 65374,
+  "lc4_cells": 126,
+  "dn_cells": 8,
+  "dense_weight_rows": 1008,
+  "lc4_to_selected_dn_synapses": 25834,
+  "opposite_soma_side_synapses": 0,
+  "coordinate_status": "No independently validated retinal coordinates in these extracted tables.",
+  "interpretation": "Weight correlation is descriptive within one specimen, not a spatial-gradient or behavioral test.",
+  "zero_definition": "No edge in the supplied selected-type snapshot is represented as zero; no live completeness confirmation."
+}

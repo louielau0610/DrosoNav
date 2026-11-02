@@ -1,0 +1,55 @@
+{
+  "objective": "normalized",
+  "development_means": {
+    "legacy": 12.235664903870202,
+    "normalized": 11.81743721262319
+  },
+  "entries": [
+    {
+      "name": "roles_legacy",
+      "kind": "roles",
+      "seed": 400,
+      "objective": "legacy",
+      "updates": 60,
+      "selected_update": 60,
+      "normalized_dev": 5.792318863677792,
+      "seconds": 89.6511756000109,
+      "parameters": 169
+    },
+    {
+      "name": "ca_legacy",
+      "kind": "ca",
+      "seed": 400,
+      "objective": "legacy",
+      "updates": 60,
+      "selected_update": 60,
+      "normalized_dev": 18.67901094406261,
+      "seconds": 71.6318434998393,
+      "parameters": 182
+    },
+    {
+      "name": "roles_normalized",
+      "kind": "roles",
+      "seed": 400,
+      "objective": "normalized",
+      "updates": 60,
+      "selected_update": 60,
+      "normalized_dev": 5.695604769629426,
+      "seconds": 90.39304430014454,
+      "parameters": 169
+    },
+    {
+      "name": "ca_normalized",
+      "kind": "ca",
+      "seed": 400,
+      "objective": "normalized",
+      "updates": 60,
+      "selected_update": 60,
+      "normalized_dev": 17.939269655616954,
+      "seconds": 72.39807410002686,
+      "parameters": 182
+    }
+  ],
+  "selected_before_comparison": true,
+  "test_opened": false
+}

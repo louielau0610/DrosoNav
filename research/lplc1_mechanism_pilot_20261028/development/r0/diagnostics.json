@@ -1,0 +1,34 @@
+{
+  "C": {
+    "nominal_safe_replay_visible_steps": 4354.0,
+    "harmless_expansion_active_fraction": 0.19476343592099218,
+    "harmless_expansion_saturated_fraction": 0.005512172714745062,
+    "closed_loop_no_feasible_fraction": 0.07093225246091488,
+    "no_feasible_resolved_by_removing_uncertainty_fraction": 0.03235379270411118,
+    "selected_summary": {
+      "episodes": 120,
+      "nominal_safe_episodes": 36,
+      "collision": 0.2,
+      "false_slow": 1.0,
+      "restricted_time": 15.209166666666667,
+      "timeout": 0.0,
+      "success": 0.8
+    }
+  },
+  "D": {
+    "nominal_safe_replay_visible_steps": 4354.0,
+    "harmless_expansion_active_fraction": 0.19476343592099218,
+    "harmless_expansion_saturated_fraction": 0.005512172714745062,
+    "closed_loop_no_feasible_fraction": 0.25230872558347794,
+    "no_feasible_resolved_by_removing_uncertainty_fraction": 0.20730956512005372,
+    "selected_summary": {
+      "episodes": 120,
+      "nominal_safe_episodes": 36,
+      "collision": 0.2,
+      "false_slow": 1.0,
+      "restricted_time": 18.320833333333333,
+      "timeout": 0.05,
+      "success": 0.75
+    }
+  }
+}

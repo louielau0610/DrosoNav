@@ -1,0 +1,3 @@
+{
+  "neurons": "MATCH (n:Neuron) WHERE n.type IN [\"DNa01\", \"DNa02\", \"PFL2\", \"PFL3\", \"DNa03\"] RETURN n.bodyId,n.type,n.instance,n.somaSide,n.predictedNt,n.pre,n.post ORDER BY n.bodyId"
+}

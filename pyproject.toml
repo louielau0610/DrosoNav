@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "malecns-fusion-nav"
+version = "0.2.0"
+description = "Audited MaleCNS controller service and simulation evaluation"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==1.26.4", "scipy==1.11.4", "pandas==3.0.3"]
+
+[project.optional-dependencies]
+test = ["pytest==7.4.4"]
+
+[project.scripts]
+malecns-doctor = "fusion.doctor:main"
+malecns-service = "fusion.launch:main"
+
+[tool.setuptools.packages.find]
+include = ["fusion*"]

@@ -1,0 +1,28 @@
+# FlyNav v0.3
+
+2026-10-29 latest scope: core implementation/design is delivered here; the user assigns formal execution to Sol High. Start with [execution handoff](sol_high_handoff.md), [dopamine research decision](dopamine_research_decision.md), and [training design](dopamine_training_design.md).
+
+The non-gradient prototype is `dopamine.py` / `dopamine_run.py`. The latest [actual smoke report](../../results/flynav_v03_dopamine_20261029_smoke02/report.md) contains only three training episodes and two independent held-out scenes. Formal effectiveness, three-seed comparisons and OOD remain unexecuted. Gradient code below is retained as a baseline; [initial gradient smoke](../../results/flynav_v03_20261029_smoke/report.md) is a development record, not a scientific comparison.
+
+```powershell
+py -3 -B -m research.flynav_v03.dopamine_run --smoke --out results/flynav_v03_dopamine_new_smoke
+```
+
+The only active research mainline, authorized 2026-10-29. Historical v0.1/v0.2 sources and results remain read-only. This module trains a causal image-driven network and a policy in a synthetic two-dimensional differential-drive world; it does not establish real-robot safety or new biological synapses.
+
+From the engineering repository root, use Python 3.12 with NumPy, SciPy, matplotlib and CPU PyTorch. The separate research environment is recorded in each result directory; production package requirements are unchanged.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+py -3 -B -m unittest research.flynav_v03.test_v03 -v
+py -3 -B -m research.flynav_v03.experiment --stage init --out results/flynav_v03_20261029_01
+py -3 -B -m research.flynav_v03.experiment --stage extract --out results/flynav_v03_20261029_01
+py -3 -B -m research.flynav_v03.experiment --stage risk --out results/flynav_v03_20261029_01
+py -3 -B -m research.flynav_v03.experiment --stage collect --out results/flynav_v03_20261029_01
+py -3 -B -m research.flynav_v03.experiment --stage policy --out results/flynav_v03_20261029_01
+```
+
+Use a new output directory for reproduction; `init` refuses an existing directory. `--smoke` at initialization gives a distinct small engineering test. Stages are explicit so completed extraction need not repeat when a downstream stage changes.
+
+See [architecture](architecture.md), [protocol](protocol.md), [implementation](implementation.md), [principles](principles.md), and [next steps](next_steps.md).

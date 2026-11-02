@@ -1,0 +1,23 @@
+{
+  "matched_budget": {
+    "training_episodes": 400,
+    "training_feature_samples": 800,
+    "test_episodes": 200,
+    "test_feature_samples": 400,
+    "training_seed": 27001,
+    "test_seed": 28002,
+    "checkpoints": [
+      15,
+      30
+    ],
+    "feature_mode": "state_ema",
+    "passive_voltage_tau": 0.2,
+    "pool_dimension": 27
+  },
+  "original_sources": [
+    "/home/weakup/projects/self_embodied/hp_workstation/brain/malecns_fusion_slim_stdp/experiments/neural_primary_20261021/pilot_v9/protocol.json",
+    "/home/weakup/projects/self_embodied/hp_workstation/brain/malecns_fusion_slim_stdp/experiments/realtime_necessity_20261021/workspace/experiments/realtime/none_calibration/calibration/protocol.json"
+  ],
+  "none_artifact_sha256": "c4957fc6f2723512f130a05e912acd60ba0d6ee34caa51d9dfd5473331f8d77b",
+  "scope": "Reused historical independently fitted v9/none readouts; no new fitting claimed. Legacy none protocol labels retain full/original; actual recurrence is checked from artifact and live W matrices."
+}
