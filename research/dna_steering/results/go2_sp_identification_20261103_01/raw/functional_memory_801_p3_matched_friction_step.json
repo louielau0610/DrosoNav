@@ -1,0 +1,58 @@
+{
+  "profile": {
+    "id": 3,
+    "speed": 0.3,
+    "angle": 0.6,
+    "phase0": 0.22321685673113978
+  },
+  "condition": "friction",
+  "anchors": [
+    {
+      "time": 3.02,
+      "phase0": 0.22321685673113978,
+      "index": 302
+    },
+    {
+      "time": 3.2,
+      "phase0": 0.22321685673113978,
+      "index": 320
+    },
+    {
+      "time": 5.0200000000000005,
+      "phase0": 0.22321685673113978,
+      "index": 502
+    },
+    {
+      "time": 5.2,
+      "phase0": 0.22321685673113978,
+      "index": 520
+    }
+  ],
+  "modes": [
+    "tape",
+    "feedback"
+  ],
+  "branch_order": [
+    "baseline",
+    "FL_S_plus",
+    "FL_S_minus",
+    "FL_P_plus",
+    "FL_P_minus",
+    "RL_S_plus",
+    "RL_S_minus",
+    "RL_P_plus",
+    "RL_P_minus",
+    "FR_S_plus",
+    "FR_S_minus",
+    "FR_P_plus",
+    "FR_P_minus",
+    "RR_S_plus",
+    "RR_S_minus",
+    "RR_P_plus",
+    "RR_P_minus"
+  ],
+  "epsilon": 0.02,
+  "pulse": 0.4,
+  "horizon": 0.6,
+  "grouped": false
+}

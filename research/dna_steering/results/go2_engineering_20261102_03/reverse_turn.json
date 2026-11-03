@@ -1,0 +1,30 @@
+{
+  "task": "reverse_turn",
+  "duration_simulated": 10.0,
+  "requested_duration": 10.0,
+  "fall": false,
+  "speed_mae": 0.01571937498643212,
+  "heading_mae": 0.0797399055995461,
+  "actual_speed": 0.1998288363710542,
+  "height_min": 0.2850579776051136,
+  "warmup_height": 0.28885638880647485,
+  "roll_pitch_max": 0.09710300922029723,
+  "contact_samples": 1601,
+  "joint_pass": true,
+  "objective": 0.595191715328132,
+  "wall_seconds": 23.791529700160027,
+  "settings": {
+    "dt": 0.002,
+    "control_dt": 0.01,
+    "policy_dt": 0.02,
+    "height": 0.3,
+    "frequency": 3.0,
+    "duty": 0.7,
+    "lift": 0.055,
+    "scale": 1.5,
+    "kp": 65.0,
+    "kd": 2.0,
+    "motor_tau": 0.008,
+    "friction": 0.8
+  }
+}

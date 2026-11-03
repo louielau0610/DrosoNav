@@ -1,8 +1,0 @@
-{
-  "independent_worlds": 8,
-  "queries": 1600,
-  "episodes": 800,
-  "prefix": "shared physical observations from fixed S=P=.5 gait; policy-specific internal histories",
-  "paired_closed_loop": "each policy controls itself, persistent contact loss from2.6s",
-  "frozen_weights": true
-}

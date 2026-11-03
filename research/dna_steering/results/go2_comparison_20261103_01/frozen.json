@@ -1,0 +1,27 @@
+{
+  "seeds": [
+    801,
+    802,
+    803
+  ],
+  "methods": [
+    "functional_memory",
+    "generic_memory",
+    "ca"
+  ],
+  "settings": {
+    "dt": 0.002,
+    "control_dt": 0.01,
+    "policy_dt": 0.02,
+    "height": 0.3,
+    "frequency": 3.0,
+    "duty": 0.7,
+    "lift": 0.055,
+    "scale": 1.5,
+    "kp": 65.0,
+    "kd": 2.0,
+    "motor_tau": 0.008,
+    "friction": 0.8
+  },
+  "test_not_generated": true
+}

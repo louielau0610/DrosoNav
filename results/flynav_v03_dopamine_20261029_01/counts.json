@@ -1,6 +1,0 @@
-{
-  "neural_episodes": 1680,
-  "dopamine_episode_rows": 1530,
-  "dopamine_actual_trajectories": 1170,
-  "neural_checkpoints": 66
-}

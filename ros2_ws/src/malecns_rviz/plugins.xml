@@ -1,5 +1,0 @@
-<library path="left_text">
-  <class name="malecns_rviz/LeftAlignedText" type="malecns_rviz::LeftAlignedText" base_class_type="rviz_common::Display">
-    <description>Robot status text with actual left alignment.</description>
-  </class>
-</library>

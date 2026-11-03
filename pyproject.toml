@@ -4,17 +4,23 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "malecns-fusion-nav"
-version = "0.2.0"
-description = "Audited MaleCNS controller service and simulation evaluation"
+version = "0.3.0"
+description = "S/P neural motor primitives and temporal recruitment research on MuJoCo Go2"
 requires-python = ">=3.12,<3.13"
-dependencies = ["numpy==1.26.4", "scipy==1.11.4", "pandas==3.0.3"]
-
-[project.optional-dependencies]
-test = ["pytest==7.4.4"]
-
-[project.scripts]
-malecns-doctor = "fusion.doctor:main"
-malecns-service = "fusion.launch:main"
+dependencies = [
+    "mujoco==3.17.0",
+    "numpy==2.4.6",
+    "pandas==3.0.3",
+    "matplotlib==3.10.9",
+    "imageio==2.38.1",
+    "imageio-ffmpeg==0.6.0",
+    "scipy==1.17.1",
+    "torch==2.11.0",
+]
 
 [tool.setuptools.packages.find]
-include = ["fusion*"]
+include = ["research", "research.dna_steering*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"research.dna_steering.go2" = ["assets/*.xml", "assets/*.json", "assets/LICENSE", "assets/assets/*.obj"]

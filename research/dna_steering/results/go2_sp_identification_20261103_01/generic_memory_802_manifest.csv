@@ -1,0 +1,5 @@
+file,anchors,branches,condition,probe,epsilon
+generic_memory_802_p0_matched_nominal.npz,12,408,nominal,pulse,0.02
+generic_memory_802_p1_matched_nominal.npz,12,408,nominal,pulse,0.02
+generic_memory_802_p2_matched_nominal.npz,12,408,nominal,pulse,0.02
+generic_memory_802_p3_matched_nominal.npz,12,408,nominal,pulse,0.02

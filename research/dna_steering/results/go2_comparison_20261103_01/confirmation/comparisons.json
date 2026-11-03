@@ -1,0 +1,146 @@
+[
+  {
+    "condition": "nominal",
+    "metric": "speed_mae",
+    "benefit": 0.0019004505151319212,
+    "low": -0.0003872748657727771,
+    "high": 0.004280438938802099,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "nominal",
+    "metric": "heading_mae",
+    "benefit": 0.04889687748328856,
+    "low": 0.022202069207167878,
+    "high": 0.07802224706494215,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "nominal",
+    "metric": "fall",
+    "benefit": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "nominal",
+    "metric": "joint_pass",
+    "benefit": 0.16666666666666666,
+    "low": 0.0,
+    "high": 0.4166666666666667,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "actuator",
+    "metric": "speed_mae",
+    "benefit": 0.0029483106680355162,
+    "low": -0.0016448368807823334,
+    "high": 0.01054910337861753,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "actuator",
+    "metric": "heading_mae",
+    "benefit": 0.03720752125083236,
+    "low": 0.0153376333150834,
+    "high": 0.06384449991950947,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "actuator",
+    "metric": "fall",
+    "benefit": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "actuator",
+    "metric": "joint_pass",
+    "benefit": 0.25,
+    "low": 0.0,
+    "high": 0.625,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "friction",
+    "metric": "speed_mae",
+    "benefit": 0.0021572128081662873,
+    "low": -0.0002867506878721374,
+    "high": 0.004922720414657774,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "friction",
+    "metric": "heading_mae",
+    "benefit": 0.049756509161465956,
+    "low": 0.022435182543649245,
+    "high": 0.07917516237544722,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "friction",
+    "metric": "fall",
+    "benefit": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "friction",
+    "metric": "joint_pass",
+    "benefit": 0.20833333333333334,
+    "low": 0.0,
+    "high": 0.5,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "foot_slip",
+    "metric": "speed_mae",
+    "benefit": 0.0021972848761443917,
+    "low": -0.00012869418847629547,
+    "high": 0.005068267748216831,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "foot_slip",
+    "metric": "heading_mae",
+    "benefit": 0.05250248900860855,
+    "low": 0.024315982428958837,
+    "high": 0.08172587892068764,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "foot_slip",
+    "metric": "fall",
+    "benefit": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  },
+  {
+    "condition": "foot_slip",
+    "metric": "joint_pass",
+    "benefit": 0.2916666666666667,
+    "low": 0.0,
+    "high": 0.625,
+    "confidence": 0.95,
+    "classification": "exploratory three-seed"
+  }
+]

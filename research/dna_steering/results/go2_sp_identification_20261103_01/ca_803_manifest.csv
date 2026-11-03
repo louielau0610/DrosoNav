@@ -1,0 +1,5 @@
+file,anchors,branches,condition,probe,epsilon
+ca_803_p0_matched_nominal.npz,12,408,nominal,pulse,0.02
+ca_803_p1_matched_nominal.npz,12,408,nominal,pulse,0.02
+ca_803_p2_matched_nominal.npz,12,408,nominal,pulse,0.02
+ca_803_p3_matched_nominal.npz,12,408,nominal,pulse,0.02

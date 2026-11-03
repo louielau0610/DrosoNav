@@ -1,0 +1,43 @@
+{
+  "methods": [
+    "functional_memory",
+    "generic_memory",
+    "ca"
+  ],
+  "seeds": [
+    801,
+    802,
+    803
+  ],
+  "demonstration_seed": 549101,
+  "development_seed": 549201,
+  "confirmation_seed": 549301,
+  "supervised_updates": 1200,
+  "supervised_budgets": [
+    100,
+    400,
+    1200
+  ],
+  "batch_per_seed": 2048,
+  "es_rounds": 16,
+  "directions": 3,
+  "candidates_per_round": 6,
+  "cases_per_candidate": 2,
+  "sigma": 0.015,
+  "es_lr": 0.008,
+  "settings": {
+    "dt": 0.002,
+    "control_dt": 0.01,
+    "policy_dt": 0.02,
+    "height": 0.3,
+    "frequency": 3.0,
+    "duty": 0.7,
+    "lift": 0.055,
+    "scale": 1.5,
+    "kp": 65.0,
+    "kd": 2.0,
+    "motor_tau": 0.008,
+    "friction": 0.8
+  },
+  "test_generated": false
+}

@@ -1,0 +1,30 @@
+{
+  "task": "switch",
+  "duration_simulated": 10.0,
+  "requested_duration": 10.0,
+  "fall": false,
+  "speed_mae": 0.01386548874253906,
+  "heading_mae": 0.0027757753226500146,
+  "actual_speed": 0.17991310666707008,
+  "height_min": 0.2836505245320688,
+  "warmup_height": 0.28885638880647485,
+  "roll_pitch_max": 0.13985209378740956,
+  "contact_samples": 1599,
+  "joint_pass": true,
+  "objective": 0.18719748589498833,
+  "wall_seconds": 23.346999499946833,
+  "settings": {
+    "dt": 0.002,
+    "control_dt": 0.01,
+    "policy_dt": 0.02,
+    "height": 0.3,
+    "frequency": 3.0,
+    "duty": 0.7,
+    "lift": 0.055,
+    "scale": 1.5,
+    "kp": 65.0,
+    "kd": 2.0,
+    "motor_tau": 0.008,
+    "friction": 0.8
+  }
+}

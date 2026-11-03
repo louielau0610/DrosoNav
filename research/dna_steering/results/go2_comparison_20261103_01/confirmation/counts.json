@@ -1,0 +1,13 @@
+{
+  "trained_fits": 9,
+  "independent_task_contexts": 8,
+  "paired_scenarios": 32,
+  "neural_episodes": 720,
+  "reference_episodes": 32,
+  "seeds": [
+    801,
+    802,
+    803
+  ],
+  "final_episodes": 288
+}

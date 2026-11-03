@@ -1,7 +1,0 @@
-{
-  "updates": 120,
-  "samples": 8,
-  "all_demonstrated": false,
-  "privileged_future_actions": true,
-  "meaning": "only these eight samples; not an online baseline or universal bound"
-}

@@ -1,0 +1,562 @@
+[
+  {
+    "id": "test549301_0_nominal",
+    "base_id": "test549301_0",
+    "profile": {
+      "angle": -0.75,
+      "speed": 0.18,
+      "heading_time": 1.9788424893050396,
+      "speed_time": 2.038686975312725
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.09000145355775453,
+    "condition": "nominal"
+  },
+  {
+    "id": "test549301_0_actuator",
+    "base_id": "test549301_0",
+    "profile": {
+      "angle": -0.75,
+      "speed": 0.18,
+      "heading_time": 1.9788424893050396,
+      "speed_time": 2.038686975312725
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.02
+    },
+    "phase0": 0.09000145355775453,
+    "condition": "actuator"
+  },
+  {
+    "id": "test549301_0_friction",
+    "base_id": "test549301_0",
+    "profile": {
+      "angle": -0.75,
+      "speed": 0.18,
+      "heading_time": 1.9788424893050396,
+      "speed_time": 2.038686975312725
+    },
+    "settings": {
+      "friction": 0.4,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.09000145355775453,
+    "condition": "friction"
+  },
+  {
+    "id": "test549301_0_foot_slip",
+    "base_id": "test549301_0",
+    "profile": {
+      "angle": -0.75,
+      "speed": 0.18,
+      "heading_time": 1.9788424893050396,
+      "speed_time": 2.038686975312725
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.09000145355775453,
+    "condition": "foot_slip",
+    "disturbance": {
+      "leg": 0,
+      "start": 3.0,
+      "end": 5.0,
+      "friction": 0.05
+    }
+  },
+  {
+    "id": "test549301_1_nominal",
+    "base_id": "test549301_1",
+    "profile": {
+      "angle": -0.75,
+      "speed": 0.3,
+      "heading_time": 1.9989660836499608,
+      "speed_time": 1.9310395539083864
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.03965023438177359,
+    "condition": "nominal"
+  },
+  {
+    "id": "test549301_1_actuator",
+    "base_id": "test549301_1",
+    "profile": {
+      "angle": -0.75,
+      "speed": 0.3,
+      "heading_time": 1.9989660836499608,
+      "speed_time": 1.9310395539083864
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.02
+    },
+    "phase0": 0.03965023438177359,
+    "condition": "actuator"
+  },
+  {
+    "id": "test549301_1_friction",
+    "base_id": "test549301_1",
+    "profile": {
+      "angle": -0.75,
+      "speed": 0.3,
+      "heading_time": 1.9989660836499608,
+      "speed_time": 1.9310395539083864
+    },
+    "settings": {
+      "friction": 0.4,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.03965023438177359,
+    "condition": "friction"
+  },
+  {
+    "id": "test549301_1_foot_slip",
+    "base_id": "test549301_1",
+    "profile": {
+      "angle": -0.75,
+      "speed": 0.3,
+      "heading_time": 1.9989660836499608,
+      "speed_time": 1.9310395539083864
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.03965023438177359,
+    "condition": "foot_slip",
+    "disturbance": {
+      "leg": 1,
+      "start": 3.0,
+      "end": 5.0,
+      "friction": 0.05
+    }
+  },
+  {
+    "id": "test549301_2_nominal",
+    "base_id": "test549301_2",
+    "profile": {
+      "angle": -0.45,
+      "speed": 0.18,
+      "heading_time": 2.126077691162562,
+      "speed_time": 2.1277184726660194
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.07078175619757471,
+    "condition": "nominal"
+  },
+  {
+    "id": "test549301_2_actuator",
+    "base_id": "test549301_2",
+    "profile": {
+      "angle": -0.45,
+      "speed": 0.18,
+      "heading_time": 2.126077691162562,
+      "speed_time": 2.1277184726660194
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.02
+    },
+    "phase0": 0.07078175619757471,
+    "condition": "actuator"
+  },
+  {
+    "id": "test549301_2_friction",
+    "base_id": "test549301_2",
+    "profile": {
+      "angle": -0.45,
+      "speed": 0.18,
+      "heading_time": 2.126077691162562,
+      "speed_time": 2.1277184726660194
+    },
+    "settings": {
+      "friction": 0.4,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.07078175619757471,
+    "condition": "friction"
+  },
+  {
+    "id": "test549301_2_foot_slip",
+    "base_id": "test549301_2",
+    "profile": {
+      "angle": -0.45,
+      "speed": 0.18,
+      "heading_time": 2.126077691162562,
+      "speed_time": 2.1277184726660194
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.07078175619757471,
+    "condition": "foot_slip",
+    "disturbance": {
+      "leg": 2,
+      "start": 3.0,
+      "end": 5.0,
+      "friction": 0.05
+    }
+  },
+  {
+    "id": "test549301_3_nominal",
+    "base_id": "test549301_3",
+    "profile": {
+      "angle": -0.45,
+      "speed": 0.3,
+      "heading_time": 2.2763724023012473,
+      "speed_time": 2.3548102548714778
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.06865397121313765,
+    "condition": "nominal"
+  },
+  {
+    "id": "test549301_3_actuator",
+    "base_id": "test549301_3",
+    "profile": {
+      "angle": -0.45,
+      "speed": 0.3,
+      "heading_time": 2.2763724023012473,
+      "speed_time": 2.3548102548714778
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.02
+    },
+    "phase0": 0.06865397121313765,
+    "condition": "actuator"
+  },
+  {
+    "id": "test549301_3_friction",
+    "base_id": "test549301_3",
+    "profile": {
+      "angle": -0.45,
+      "speed": 0.3,
+      "heading_time": 2.2763724023012473,
+      "speed_time": 2.3548102548714778
+    },
+    "settings": {
+      "friction": 0.4,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.06865397121313765,
+    "condition": "friction"
+  },
+  {
+    "id": "test549301_3_foot_slip",
+    "base_id": "test549301_3",
+    "profile": {
+      "angle": -0.45,
+      "speed": 0.3,
+      "heading_time": 2.2763724023012473,
+      "speed_time": 2.3548102548714778
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.06865397121313765,
+    "condition": "foot_slip",
+    "disturbance": {
+      "leg": 3,
+      "start": 3.0,
+      "end": 5.0,
+      "friction": 0.05
+    }
+  },
+  {
+    "id": "test549301_4_nominal",
+    "base_id": "test549301_4",
+    "profile": {
+      "angle": 0.45,
+      "speed": 0.18,
+      "heading_time": 2.2009453381257686,
+      "speed_time": 1.9696774022238475
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.0023562879410697945,
+    "condition": "nominal"
+  },
+  {
+    "id": "test549301_4_actuator",
+    "base_id": "test549301_4",
+    "profile": {
+      "angle": 0.45,
+      "speed": 0.18,
+      "heading_time": 2.2009453381257686,
+      "speed_time": 1.9696774022238475
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.02
+    },
+    "phase0": 0.0023562879410697945,
+    "condition": "actuator"
+  },
+  {
+    "id": "test549301_4_friction",
+    "base_id": "test549301_4",
+    "profile": {
+      "angle": 0.45,
+      "speed": 0.18,
+      "heading_time": 2.2009453381257686,
+      "speed_time": 1.9696774022238475
+    },
+    "settings": {
+      "friction": 0.4,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.0023562879410697945,
+    "condition": "friction"
+  },
+  {
+    "id": "test549301_4_foot_slip",
+    "base_id": "test549301_4",
+    "profile": {
+      "angle": 0.45,
+      "speed": 0.18,
+      "heading_time": 2.2009453381257686,
+      "speed_time": 1.9696774022238475
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.0023562879410697945,
+    "condition": "foot_slip",
+    "disturbance": {
+      "leg": 0,
+      "start": 3.0,
+      "end": 5.0,
+      "friction": 0.05
+    }
+  },
+  {
+    "id": "test549301_5_nominal",
+    "base_id": "test549301_5",
+    "profile": {
+      "angle": 0.45,
+      "speed": 0.3,
+      "heading_time": 1.7072838043911667,
+      "speed_time": 2.169568335519637
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.06753243583990833,
+    "condition": "nominal"
+  },
+  {
+    "id": "test549301_5_actuator",
+    "base_id": "test549301_5",
+    "profile": {
+      "angle": 0.45,
+      "speed": 0.3,
+      "heading_time": 1.7072838043911667,
+      "speed_time": 2.169568335519637
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.02
+    },
+    "phase0": 0.06753243583990833,
+    "condition": "actuator"
+  },
+  {
+    "id": "test549301_5_friction",
+    "base_id": "test549301_5",
+    "profile": {
+      "angle": 0.45,
+      "speed": 0.3,
+      "heading_time": 1.7072838043911667,
+      "speed_time": 2.169568335519637
+    },
+    "settings": {
+      "friction": 0.4,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.06753243583990833,
+    "condition": "friction"
+  },
+  {
+    "id": "test549301_5_foot_slip",
+    "base_id": "test549301_5",
+    "profile": {
+      "angle": 0.45,
+      "speed": 0.3,
+      "heading_time": 1.7072838043911667,
+      "speed_time": 2.169568335519637
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.06753243583990833,
+    "condition": "foot_slip",
+    "disturbance": {
+      "leg": 1,
+      "start": 3.0,
+      "end": 5.0,
+      "friction": 0.05
+    }
+  },
+  {
+    "id": "test549301_6_nominal",
+    "base_id": "test549301_6",
+    "profile": {
+      "angle": 0.75,
+      "speed": 0.18,
+      "heading_time": 2.087665821420962,
+      "speed_time": 2.0257043525837553
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.03186479682663107,
+    "condition": "nominal"
+  },
+  {
+    "id": "test549301_6_actuator",
+    "base_id": "test549301_6",
+    "profile": {
+      "angle": 0.75,
+      "speed": 0.18,
+      "heading_time": 2.087665821420962,
+      "speed_time": 2.0257043525837553
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.02
+    },
+    "phase0": 0.03186479682663107,
+    "condition": "actuator"
+  },
+  {
+    "id": "test549301_6_friction",
+    "base_id": "test549301_6",
+    "profile": {
+      "angle": 0.75,
+      "speed": 0.18,
+      "heading_time": 2.087665821420962,
+      "speed_time": 2.0257043525837553
+    },
+    "settings": {
+      "friction": 0.4,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.03186479682663107,
+    "condition": "friction"
+  },
+  {
+    "id": "test549301_6_foot_slip",
+    "base_id": "test549301_6",
+    "profile": {
+      "angle": 0.75,
+      "speed": 0.18,
+      "heading_time": 2.087665821420962,
+      "speed_time": 2.0257043525837553
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.03186479682663107,
+    "condition": "foot_slip",
+    "disturbance": {
+      "leg": 2,
+      "start": 3.0,
+      "end": 5.0,
+      "friction": 0.05
+    }
+  },
+  {
+    "id": "test549301_7_nominal",
+    "base_id": "test549301_7",
+    "profile": {
+      "angle": 0.75,
+      "speed": 0.3,
+      "heading_time": 1.7558309958848917,
+      "speed_time": 1.722826972453285
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.092902494287624,
+    "condition": "nominal"
+  },
+  {
+    "id": "test549301_7_actuator",
+    "base_id": "test549301_7",
+    "profile": {
+      "angle": 0.75,
+      "speed": 0.3,
+      "heading_time": 1.7558309958848917,
+      "speed_time": 1.722826972453285
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.02
+    },
+    "phase0": 0.092902494287624,
+    "condition": "actuator"
+  },
+  {
+    "id": "test549301_7_friction",
+    "base_id": "test549301_7",
+    "profile": {
+      "angle": 0.75,
+      "speed": 0.3,
+      "heading_time": 1.7558309958848917,
+      "speed_time": 1.722826972453285
+    },
+    "settings": {
+      "friction": 0.4,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.092902494287624,
+    "condition": "friction"
+  },
+  {
+    "id": "test549301_7_foot_slip",
+    "base_id": "test549301_7",
+    "profile": {
+      "angle": 0.75,
+      "speed": 0.3,
+      "heading_time": 1.7558309958848917,
+      "speed_time": 1.722826972453285
+    },
+    "settings": {
+      "friction": 0.8,
+      "motor_tau": 0.008
+    },
+    "phase0": 0.092902494287624,
+    "condition": "foot_slip",
+    "disturbance": {
+      "leg": 3,
+      "start": 3.0,
+      "end": 5.0,
+      "friction": 0.05
+    }
+  }
+]

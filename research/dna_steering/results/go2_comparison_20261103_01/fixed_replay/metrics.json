@@ -1,0 +1,53 @@
+{
+  "task": "straight",
+  "duration_simulated": 8.0,
+  "requested_duration": 8.0,
+  "fall": false,
+  "speed_mae": 0.015359569125395805,
+  "heading_mae": 0.07766484883526678,
+  "speed_mae_all": 0.01595178469381097,
+  "heading_mae_all": 0.25612674908248056,
+  "challenge_speed_mae": 0.01600867312678133,
+  "challenge_heading_mae": 0.3705731572372057,
+  "challenge_observed_seconds": 1.9000000000000001,
+  "challenge_joint_pass": false,
+  "actual_speed": 0.17363510278741998,
+  "height_min": 0.28493268819747175,
+  "warmup_height": 0.28885638880647485,
+  "roll_pitch_max": 0.09887789679796573,
+  "contact_samples": 1268,
+  "joint_pass": true,
+  "objective": 0.8763250690607896,
+  "wall_seconds": 1.2005117000080645,
+  "settings": {
+    "dt": 0.002,
+    "control_dt": 0.01,
+    "policy_dt": 0.02,
+    "height": 0.3,
+    "frequency": 3.0,
+    "duty": 0.7,
+    "lift": 0.055,
+    "scale": 1.5,
+    "kp": 65.0,
+    "kd": 2.0,
+    "motor_tau": 0.008,
+    "friction": 0.8
+  },
+  "method": "functional_memory",
+  "seed": 801,
+  "case_id": "test549301_0_nominal",
+  "scope": "Visualization and passive diagnosis of an already evaluated fixed case; not a new independent sample",
+  "mean_loaded_feet": 2.9458689458689458,
+  "foot_world_z_min": [
+    0.007512251859845248,
+    0.0036513558317281675,
+    0.007484829711901758,
+    0.004953867212479979
+  ],
+  "foot_world_z_max": [
+    0.05490102606013926,
+    0.051981238105185595,
+    0.054998585361567015,
+    0.05432027895718236
+  ]
+}

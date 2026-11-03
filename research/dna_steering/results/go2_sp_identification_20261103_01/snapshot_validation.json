@@ -1,0 +1,5 @@
+{
+  "unperturbed_continuation_max_qpos_difference": 2.6645352591003757e-15,
+  "scope": "one necessary exact state/low-level/neural history continuation check",
+  "passed": true
+}

@@ -1,0 +1,132 @@
+{
+  "fields": [
+    {
+      "name": "base_v",
+      "start": 0,
+      "stop": 3
+    },
+    {
+      "name": "com_v",
+      "start": 3,
+      "stop": 6
+    },
+    {
+      "name": "omega",
+      "start": 6,
+      "stop": 9
+    },
+    {
+      "name": "rpy",
+      "start": 9,
+      "stop": 12
+    },
+    {
+      "name": "height",
+      "start": 12,
+      "stop": 13
+    },
+    {
+      "name": "q",
+      "start": 13,
+      "stop": 25
+    },
+    {
+      "name": "dq",
+      "start": 25,
+      "stop": 37
+    },
+    {
+      "name": "torque",
+      "start": 37,
+      "stop": 49
+    },
+    {
+      "name": "target_torque",
+      "start": 49,
+      "stop": 61
+    },
+    {
+      "name": "qref",
+      "start": 61,
+      "stop": 73
+    },
+    {
+      "name": "foot_target",
+      "start": 73,
+      "stop": 85
+    },
+    {
+      "name": "foot_world",
+      "start": 85,
+      "stop": 97
+    },
+    {
+      "name": "foot_force",
+      "start": 97,
+      "stop": 109
+    },
+    {
+      "name": "foot_moment",
+      "start": 109,
+      "stop": 121
+    },
+    {
+      "name": "ground_force",
+      "start": 121,
+      "stop": 124
+    },
+    {
+      "name": "ground_moment",
+      "start": 124,
+      "stop": 127
+    },
+    {
+      "name": "raw",
+      "start": 127,
+      "stop": 135
+    },
+    {
+      "name": "filtered",
+      "start": 135,
+      "stop": 143
+    },
+    {
+      "name": "phase",
+      "start": 143,
+      "stop": 147
+    },
+    {
+      "name": "stance",
+      "start": 147,
+      "stop": 151
+    },
+    {
+      "name": "normal",
+      "start": 151,
+      "stop": 155
+    },
+    {
+      "name": "other_ground",
+      "start": 155,
+      "stop": 156
+    }
+  ],
+  "axes": "initial yaw-aligned world frame: x forward,y left,z up; actual joint order FL,RL,FR,RR",
+  "observer": "mj_copyData to scratch then mj_forward and mj_subtreeVel; observer does not modify integration data",
+  "force_convention_source": "https://mujoco.readthedocs.io/en/latest/programming/simulation.html",
+  "force_definition": "floor-to-robot force; moment about whole robot COM including contact torque; other ground contacts separate",
+  "field_frames": {
+    "base_v": "initial-yaw axes",
+    "com_v": "initial-yaw axes",
+    "omega": "initial-yaw axes",
+    "foot_force": "initial-yaw axes",
+    "foot_moment": "about whole robot COM in initial-yaw axes",
+    "ground_force": "initial-yaw axes",
+    "ground_moment": "about whole robot COM in initial-yaw axes",
+    "foot_world": "absolute world positions",
+    "foot_target": "current body-frame target positions",
+    "rpy": "actual world roll/pitch/yaw angles",
+    "q": "actual joint angles",
+    "dq": "joint angular velocities"
+  }
+}

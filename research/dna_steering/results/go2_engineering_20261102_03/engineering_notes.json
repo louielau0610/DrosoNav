@@ -1,0 +1,9 @@
+{
+  "stage": "development engineering; retained, not an independent confirmation",
+  "model": "MuJoCo Menagerie Go2, 12 actuators, free base",
+  "external_torso_support": false,
+  "goal_access": "explicit high-level reference only; low-level never reads commands",
+  "velocity_feedback": 0.3,
+  "intent_smoothing_seconds": 0.08,
+  "feedforward_offset": 0.046
+}

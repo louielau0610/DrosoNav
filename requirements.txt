@@ -1,4 +1,2 @@
-numpy
-scipy
-pytest
-# ROS2 Jazzy, ros_gz, colcon and Gazebo Harmonic are system dependencies.
+-r research/dna_steering/go2/identification_requirements.txt
+torch==2.11.0

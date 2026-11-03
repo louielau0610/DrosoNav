@@ -1,7 +1,0 @@
-{
-  "episode_rows": 1680,
-  "policy_checkpoints": 36,
-  "new_optimized_heads": 18,
-  "parent_copies": 18,
-  "independent_test_scenes": 30
-}

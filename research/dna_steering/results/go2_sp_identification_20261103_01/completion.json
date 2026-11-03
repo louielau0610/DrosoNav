@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "date": "2026-11-03",
+  "frozen_models": 9,
+  "training_performed": false,
+  "source_episodes": 72,
+  "used_unique_physical_start_states": 648,
+  "primary_state_condition_contexts": 1080,
+  "main_bundles": 264,
+  "main_physical_branches_including_baselines": 51792,
+  "replacement_targets": 192,
+  "replacement_physical_branches_including_baselines": 864,
+  "total_formal_branches": 52656,
+  "primary_matrix_rows": 86400,
+  "observed_branch_falls": 0,
+  "replacement_failed_or_unimproved_records": 23,
+  "original_controller_decoder_low_level_modified": false,
+  "historical_experiments_modified": false,
+  "report": "report_zh.md",
+  "handoff": "astra_handoff_zh.md",
+  "limitations": [
+    "local low-speed flat-ground model",
+    "bounded small probes, not long-term policy optimality",
+    "phase samples clustered by source episode/seed",
+    "some local linearizations and replacements fail",
+    "no real robot experiments"
+  ]
+}

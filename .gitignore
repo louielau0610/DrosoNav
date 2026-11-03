@@ -1,5 +1,5 @@
-# Python
 .venv/
+.venv-go2/
 venv/
 __pycache__/
 *.py[cod]
@@ -7,25 +7,6 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-
-# Native build outputs
 build/
-install/
-*.so
-*.o
-*.dll
-
-# Runtime logs
-logs/
+dist/
 *.log
-
-# Research artefacts stay local: weights, trajectories, episode dumps, raw data.
-# (`handoff_20261102/` carries its frozen weights on purpose and is force-added.)
-research/**/results/**/models/
-research/**/results/**/*.pt
-results/**/*.pt
-results/**/trajectories/
-*.npz
-*.npy
-*.feather
-research/dna_steering/biology/elife_102230/

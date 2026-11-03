@@ -1,0 +1,11 @@
+{
+  "task_vector": "delta vx,delta vy,nominal support radius * delta omega_world_z",
+  "support_radius_m": 0.23993240714834668,
+  "primary_normalization": "per initial actual S/P difference; 20ms pulse, asymmetric bounded secant flagged",
+  "step_normalization": "per 2epsilon readout-bias knob; not constant actual activity exposure",
+  "acceleration": "velocity difference between paired branches / elapsed time; not a hidden actuator torque or command derivative",
+  "contact_moment": "about whole robot COM, not equal to torso acceleration times a fixed inertia",
+  "sensitivity_cutoff": "task-vector norm >1e-5 m/s per activity for S/P cosine; otherwise unresolved",
+  "rank_threshold": "relative singular value >.05 and absolute >1e-6; descriptive, metric dependent",
+  "task_cost": "existing scale .08m/s/.20rad, speed and heading squared errors; diagnostic only, no training"
+}

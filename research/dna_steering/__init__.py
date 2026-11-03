@@ -1,2 +1,2 @@
-"""DNa01/DNa02 mechanism-inspired steering; no connectome weights in control."""
-VERSION = "dna-steering-phase02-v1"
+"""S/P motor primitives and temporal recruitment research on MuJoCo Go2."""
+VERSION = "sp-go2-current"

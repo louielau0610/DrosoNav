@@ -1,0 +1,11 @@
+{
+  "device": "cuda",
+  "torch": "2.11.0+cu128",
+  "seeds": [
+    801,
+    802,
+    803
+  ],
+  "updates": 1200,
+  "regime": "common real-physics demonstrations; one-step teacher-forced history; action loss plus .05 rate loss"
+}
