@@ -1,0 +1,150 @@
+{
+  "confirmation_world_seed": 1343301,
+  "base_worlds": 32,
+  "model_seeds": [
+    3601,
+    3602,
+    3603,
+    3604,
+    3605
+  ],
+  "methods": [
+    "hold_action",
+    "hold_eta",
+    "closed_action",
+    "closed_eta",
+    "e5_current",
+    "e5_long",
+    "heuristic"
+  ],
+  "episodes": 2240,
+  "model_provenance": [
+    {
+      "method": "hold_action",
+      "seed": 3601,
+      "source": "results\\go2_e6_aggregated_models_20261104_01\\models\\hold_action\\3601.npz"
+    },
+    {
+      "method": "hold_action",
+      "seed": 3602,
+      "source": "results\\go2_e6_aggregated_models_20261104_01\\models\\hold_action\\3602.npz"
+    },
+    {
+      "method": "hold_action",
+      "seed": 3603,
+      "source": "results\\go2_e6_aggregated_extra_models_20261104_01\\models\\hold_action\\3603.npz"
+    },
+    {
+      "method": "hold_action",
+      "seed": 3604,
+      "source": "results\\go2_e6_aggregated_extra_models_20261104_01\\models\\hold_action\\3604.npz"
+    },
+    {
+      "method": "hold_action",
+      "seed": 3605,
+      "source": "results\\go2_e6_aggregated_extra_models_20261104_01\\models\\hold_action\\3605.npz"
+    },
+    {
+      "method": "hold_eta",
+      "seed": 3601,
+      "source": "results\\go2_e6_aggregated_models_20261104_01\\models\\hold_eta\\3601.npz"
+    },
+    {
+      "method": "hold_eta",
+      "seed": 3602,
+      "source": "results\\go2_e6_aggregated_models_20261104_01\\models\\hold_eta\\3602.npz"
+    },
+    {
+      "method": "hold_eta",
+      "seed": 3603,
+      "source": "results\\go2_e6_aggregated_extra_models_20261104_01\\models\\hold_eta\\3603.npz"
+    },
+    {
+      "method": "hold_eta",
+      "seed": 3604,
+      "source": "results\\go2_e6_aggregated_extra_models_20261104_01\\models\\hold_eta\\3604.npz"
+    },
+    {
+      "method": "hold_eta",
+      "seed": 3605,
+      "source": "results\\go2_e6_aggregated_extra_models_20261104_01\\models\\hold_eta\\3605.npz"
+    },
+    {
+      "method": "closed_action",
+      "seed": 3601,
+      "source": "results\\go2_e6_aggregated_models_20261104_01\\models\\closed_action\\3601.npz"
+    },
+    {
+      "method": "closed_action",
+      "seed": 3602,
+      "source": "results\\go2_e6_aggregated_models_20261104_01\\models\\closed_action\\3602.npz"
+    },
+    {
+      "method": "closed_action",
+      "seed": 3603,
+      "source": "results\\go2_e6_aggregated_extra_models_20261104_01\\models\\closed_action\\3603.npz"
+    },
+    {
+      "method": "closed_action",
+      "seed": 3604,
+      "source": "results\\go2_e6_aggregated_extra_models_20261104_01\\models\\closed_action\\3604.npz"
+    },
+    {
+      "method": "closed_action",
+      "seed": 3605,
+      "source": "results\\go2_e6_aggregated_extra_models_20261104_01\\models\\closed_action\\3605.npz"
+    },
+    {
+      "method": "closed_eta",
+      "seed": 3601,
+      "source": "results\\go2_e6_aggregated_models_20261104_01\\models\\closed_eta\\3601.npz"
+    },
+    {
+      "method": "closed_eta",
+      "seed": 3602,
+      "source": "results\\go2_e6_aggregated_models_20261104_01\\models\\closed_eta\\3602.npz"
+    },
+    {
+      "method": "closed_eta",
+      "seed": 3603,
+      "source": "results\\go2_e6_aggregated_extra_models_20261104_01\\models\\closed_eta\\3603.npz"
+    },
+    {
+      "method": "closed_eta",
+      "seed": 3604,
+      "source": "results\\go2_e6_aggregated_extra_models_20261104_01\\models\\closed_eta\\3604.npz"
+    },
+    {
+      "method": "closed_eta",
+      "seed": 3605,
+      "source": "results\\go2_e6_aggregated_extra_models_20261104_01\\models\\closed_eta\\3605.npz"
+    }
+  ],
+  "frozen_e5_reference": "results\\go2_e5_frozen_study_20261104_01",
+  "final_updates": 600,
+  "shared_onpolicy_within_seed_only": true,
+  "primary_pairs": [
+    [
+      "hold_action",
+      "closed_action"
+    ],
+    [
+      "hold_eta",
+      "closed_eta"
+    ],
+    [
+      "closed_action",
+      "closed_eta"
+    ]
+  ],
+  "primary_metrics": [
+    "excess_fault_heading_iae",
+    "recovery_heading_iae"
+  ],
+  "primary_confidence": 0.9916666666666667,
+  "other_confidence": 0.95,
+  "no_noninferiority_claim_without_margin": true,
+  "confirmation_not_yet_opened": true,
+  "guard_branch": "development only; no joint positive signal, not extended",
+  "privileged_withdrawal": "development causal diagnosis only, not deployable"
+}

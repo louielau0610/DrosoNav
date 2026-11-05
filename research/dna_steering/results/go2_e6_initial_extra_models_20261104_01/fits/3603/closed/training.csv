@@ -1,0 +1,3 @@
+method,seed,parameters,inputs,updates,train_objective
+closed_eta,3603,957,43,600,0.6467816829681396
+closed_action,3603,957,43,600,0.7740079164505005

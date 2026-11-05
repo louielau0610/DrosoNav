@@ -1,0 +1,16 @@
+{
+  "methods": [
+    "guard_closed_eta",
+    "guard_closed_action"
+  ],
+  "seeds": [
+    3601
+  ],
+  "updates": 600,
+  "hidden": 12,
+  "lr": 0.003,
+  "objective": "expected normalized physical regret + 0.10 soft-label cross entropy",
+  "label_temperature": 0.005,
+  "checkpoint": "final only",
+  "batch": 64
+}
