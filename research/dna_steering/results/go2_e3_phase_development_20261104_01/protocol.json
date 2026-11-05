@@ -1,0 +1,35 @@
+{
+  "stage": "E3 development pilot; no confirmatory inference",
+  "world_seed": 1042201,
+  "base_count": 16,
+  "model_seeds": [
+    3301,
+    3302
+  ],
+  "methods": [
+    "ter_e2_frozen",
+    "ter_phase_calibrated",
+    "ter_phase_gated",
+    "functional_pooled_memory",
+    "functional_ff",
+    "generic_cross_gru",
+    "teacher_adaptive",
+    "teacher_phase_calibrated",
+    "teacher_phase_gated"
+  ],
+  "source_models": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\research\\dna_steering\\results\\go2_e2_adaptation_20261104_01\\formal\\models",
+  "source_budget": 12,
+  "recovery_config": {
+    "recovery_rate": 0.022,
+    "residual_deadzone": 0.105,
+    "excitation_floor": 0.17,
+    "clean_evidence_seconds": 0.1
+  },
+  "ramp_seconds": 0.0,
+  "balanced": true,
+  "calibration_path": "research\\dna_steering\\results\\go2_e3_phase_development_20261104_01\\calibration.json",
+  "confirmation_generated": false,
+  "training_performed": false,
+  "training_scope": "no policy training; calibration may be fitted separately on healthy data",
+  "episodes_expected": 960
+}
