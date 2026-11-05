@@ -115,9 +115,10 @@ research/dna_steering/capability_navigation/results/response_20261105_01/
 
 **重新分析是一次显式写入操作。** 分析器会在输入目录写出汇总表和 `responses.png`，并把报告写到输入目录上两级的 `pilot_results.md`。直接把原始结果目录传给它，会覆盖当前研究产物。
 
-需要重新分析时，先明确该操作的目的，并将已有预实验目录复制到独立工作位置，保持以下层级；原始目录及报告保持原样：
+需要重新分析时，先明确该操作的目的，并将已有预实验目录复制到独立工作位置，同时复制 [pilot_protocol.md](../research/dna_steering/capability_navigation/pilot_protocol.md)，保持以下层级；原始目录及报告保持原样：
 
 ```text
+<独立工作目录>/pilot_protocol.md
 <独立工作目录>/results/response_20261105_01/
 ```
 
@@ -127,7 +128,7 @@ research/dna_steering/capability_navigation/results/response_20261105_01/
 python -m research.dna_steering.go2.capability_analysis --input "<独立工作目录>/results/response_20261105_01"
 ```
 
-这里的 `python` 使用第 2 节创建的环境解释器。报告将写入该独立工作目录中的 `pilot_results.md`，派生表和图片写入副本。不要对原始证据目录直接执行此命令；下载完成本身也不代表已经重新分析或复现实验。
+这里的 `python` 使用第 2 节创建的环境解释器。报告将写入该独立工作目录中的 `pilot_results.md`，派生表和图片写入副本。报告模板中“全部轨迹保留”描述原始研究归档，而非保证该副本的所有 LFS 文件均已下载。若只使用 `pilot-analysis` 配置，副本中仅 `stop` 和 `left` 的 240 个轨迹已获取；其他轨迹可能仍是 LFS 指针，无法直接读取。若需查看其他轨迹，应另行下载所需文件后再复制。不要对原始证据目录直接执行此命令；下载完成本身也不代表已经重新分析或复现实验。
 
 ## 6. 实验执行边界
 
