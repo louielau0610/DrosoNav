@@ -1,0 +1,14 @@
+{
+  "seed": 1242101,
+  "base_worlds": 32,
+  "pulses": [
+    1.2
+  ],
+  "cloned": false,
+  "candidates": 33,
+  "libraries": "0:17 axes; 17:25 coordinated L2=.25; 25:33 full coordinated Linf<=.25",
+  "objective": "heading IAE + 1.5 speed IAE + 20 fall",
+  "horizon": 1.5,
+  "no_privileged_policy_inputs": true,
+  "base_policy": "frozen E3 FF3301"
+}

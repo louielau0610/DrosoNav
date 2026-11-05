@@ -1,0 +1,23 @@
+{
+  "stage": "natural_history_branches",
+  "seed": 1142202,
+  "base_worlds": 16,
+  "anchors_per_world": 2,
+  "hidden_states": 2,
+  "candidates": 17,
+  "amplitude": 0.25,
+  "pulse": 0.3,
+  "horizon": 1.5,
+  "baseline": "E3 adapted functional FF seed3301",
+  "loss": "heading_iae + 1.5*speed_iae + 20*fall",
+  "new_physics": false,
+  "history_seconds": 0.64,
+  "history_length": 32,
+  "practical_heading_value": 0.002,
+  "threshold_origin": "approximately 5% of E3 FF excess fault heading IAE",
+  "permitted_single_revision": {
+    "amplitude": 0.25,
+    "pulse": 0.3
+  },
+  "note": "Cloned-state probe is not evidence that natural history identifies hidden state."
+}

@@ -1,0 +1,14 @@
+{
+  "status": "stage_A_B_complete_no_go_for_full_TER_adaptation",
+  "physical_branches": 5440,
+  "validation_branches": 4,
+  "source_runs": 128,
+  "falls": 0,
+  "predictors": 20,
+  "formal_confirmation_opened": false,
+  "simulated_seconds": 8757.2,
+  "near_state_pairs_posthoc": 2,
+  "state_pairs": 32,
+  "median_state_distance": 0.2796007841825485,
+  "conclusion": "Small local information value; no stable history-based action-selection advantage at this budget. Not a proof of no history value."
+}

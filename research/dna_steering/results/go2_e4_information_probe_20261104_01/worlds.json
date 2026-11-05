@@ -1,0 +1,434 @@
+[
+  {
+    "id": "e4_1142201_000",
+    "base_id": 0,
+    "leg": 0,
+    "sign": -1,
+    "family": "turn_start",
+    "mode": "prop_loss",
+    "severity": 0.25,
+    "profile": "ramp",
+    "phase0": 0.6446285142478809,
+    "initial_speed": 0.1619116112956893,
+    "events": [
+      {
+        "time": 1.4309365163335024,
+        "heading": -0.5352227908852727
+      }
+    ],
+    "switch": 3.311136604591297,
+    "onset": 1.777384822054857,
+    "release": 4.37733335101005,
+    "anchor_times": [
+      3.1,
+      3.62
+    ]
+  },
+  {
+    "id": "e4_1142201_001",
+    "base_id": 1,
+    "leg": 1,
+    "sign": -1,
+    "family": "turn_start",
+    "mode": "brake_loss",
+    "severity": 0.25,
+    "profile": "ramp",
+    "phase0": 0.5359498496019268,
+    "initial_speed": 0.14939542165309733,
+    "events": [
+      {
+        "time": 1.4494766283373457,
+        "heading": -0.46958263016559687
+      }
+    ],
+    "switch": 3.264928693008166,
+    "onset": 1.7911162774294398,
+    "release": 4.15594055148941,
+    "anchor_times": [
+      3.04,
+      3.56
+    ]
+  },
+  {
+    "id": "e4_1142201_002",
+    "base_id": 2,
+    "leg": 2,
+    "sign": -1,
+    "family": "turn_start",
+    "mode": "prop_loss",
+    "severity": 0.5,
+    "profile": "repeat",
+    "phase0": 0.09605882026920709,
+    "initial_speed": 0.18419714057497913,
+    "events": [
+      {
+        "time": 1.2643421878483483,
+        "heading": -0.5168892447566326
+      }
+    ],
+    "switch": 3.224603013749827,
+    "onset": 1.7075477193881456,
+    "release": 3.9094299509014245,
+    "anchor_times": [
+      3.0,
+      3.52
+    ]
+  },
+  {
+    "id": "e4_1142201_003",
+    "base_id": 3,
+    "leg": 3,
+    "sign": -1,
+    "family": "turn_start",
+    "mode": "brake_loss",
+    "severity": 0.5,
+    "profile": "repeat",
+    "phase0": 0.6836840527102377,
+    "initial_speed": 0.16172404033359497,
+    "events": [
+      {
+        "time": 1.2170502908189254,
+        "heading": -0.5384519059374031
+      }
+    ],
+    "switch": 3.320999695773251,
+    "onset": 1.7891366165373286,
+    "release": 4.321150354135859,
+    "anchor_times": [
+      3.1,
+      3.62
+    ]
+  },
+  {
+    "id": "e4_1142201_004",
+    "base_id": 4,
+    "leg": 0,
+    "sign": 1,
+    "family": "turn_start",
+    "mode": "brake_loss",
+    "severity": 0.25,
+    "profile": "ramp",
+    "phase0": 0.8115904788491132,
+    "initial_speed": 0.16363916828705172,
+    "events": [
+      {
+        "time": 1.2675773921607074,
+        "heading": 0.45332985905361406
+      }
+    ],
+    "switch": 3.4065176357512703,
+    "onset": 1.8308035406263703,
+    "release": 3.9647465851440056,
+    "anchor_times": [
+      3.18,
+      3.7
+    ]
+  },
+  {
+    "id": "e4_1142201_005",
+    "base_id": 5,
+    "leg": 1,
+    "sign": 1,
+    "family": "turn_start",
+    "mode": "prop_loss",
+    "severity": 0.25,
+    "profile": "ramp",
+    "phase0": 0.6724149767431156,
+    "initial_speed": 0.18046434111803647,
+    "events": [
+      {
+        "time": 1.428117678831737,
+        "heading": 0.5066643823363399
+      }
+    ],
+    "switch": 3.199994067771839,
+    "onset": 1.8499989256893068,
+    "release": 4.129232101735575,
+    "anchor_times": [
+      2.98,
+      3.5
+    ]
+  },
+  {
+    "id": "e4_1142201_006",
+    "base_id": 6,
+    "leg": 2,
+    "sign": 1,
+    "family": "turn_start",
+    "mode": "brake_loss",
+    "severity": 0.5,
+    "profile": "repeat",
+    "phase0": 0.331421734742394,
+    "initial_speed": 0.14424123483942886,
+    "events": [
+      {
+        "time": 1.2142830774791455,
+        "heading": 0.5258189283670971
+      }
+    ],
+    "switch": 3.359777912163992,
+    "onset": 1.7288487912688064,
+    "release": 4.255741170762162,
+    "anchor_times": [
+      3.14,
+      3.66
+    ]
+  },
+  {
+    "id": "e4_1142201_007",
+    "base_id": 7,
+    "leg": 3,
+    "sign": 1,
+    "family": "turn_start",
+    "mode": "prop_loss",
+    "severity": 0.5,
+    "profile": "repeat",
+    "phase0": 0.770355200302623,
+    "initial_speed": 0.15467731854259828,
+    "events": [
+      {
+        "time": 1.3423710533735067,
+        "heading": 0.5140968964350021
+      }
+    ],
+    "switch": 3.444169019339422,
+    "onset": 1.785380583125846,
+    "release": 4.220415219776514,
+    "anchor_times": [
+      3.22,
+      3.74
+    ]
+  },
+  {
+    "id": "e4_1142201_008",
+    "base_id": 8,
+    "leg": 0,
+    "sign": -1,
+    "family": "reversal",
+    "mode": "prop_loss",
+    "severity": 0.25,
+    "profile": "repeat",
+    "phase0": 0.5625915256501552,
+    "initial_speed": 0.16008952572919827,
+    "events": [
+      {
+        "time": 1.2629144480220078,
+        "heading": -0.5014762259103752
+      },
+      {
+        "time": 3.4120090010922515,
+        "heading": 0.45
+      }
+    ],
+    "switch": 3.4120090010922515,
+    "onset": 1.9418362058407783,
+    "release": 3.9410568016238043,
+    "anchor_times": [
+      3.2,
+      3.72
+    ]
+  },
+  {
+    "id": "e4_1142201_009",
+    "base_id": 9,
+    "leg": 1,
+    "sign": -1,
+    "family": "reversal",
+    "mode": "brake_loss",
+    "severity": 0.25,
+    "profile": "repeat",
+    "phase0": 0.8372520247335618,
+    "initial_speed": 0.1899900815464175,
+    "events": [
+      {
+        "time": 1.4106548991001735,
+        "heading": -0.4701514819580526
+      },
+      {
+        "time": 3.2403602766706765,
+        "heading": 0.45
+      }
+    ],
+    "switch": 3.2403602766706765,
+    "onset": 1.678853912843037,
+    "release": 4.262375500610159,
+    "anchor_times": [
+      3.02,
+      3.54
+    ]
+  },
+  {
+    "id": "e4_1142201_010",
+    "base_id": 10,
+    "leg": 2,
+    "sign": -1,
+    "family": "reversal",
+    "mode": "prop_loss",
+    "severity": 0.5,
+    "profile": "ramp",
+    "phase0": 0.09752695121122223,
+    "initial_speed": 0.184733427130987,
+    "events": [
+      {
+        "time": 1.3629257207102894,
+        "heading": -0.48768773068903465
+      },
+      {
+        "time": 3.231345795546822,
+        "heading": 0.45
+      }
+    ],
+    "switch": 3.231345795546822,
+    "onset": 1.6753762359594964,
+    "release": 3.9469343753288255,
+    "anchor_times": [
+      3.02,
+      3.54
+    ]
+  },
+  {
+    "id": "e4_1142201_011",
+    "base_id": 11,
+    "leg": 3,
+    "sign": -1,
+    "family": "reversal",
+    "mode": "brake_loss",
+    "severity": 0.5,
+    "profile": "ramp",
+    "phase0": 0.08156858089868746,
+    "initial_speed": 0.1769630678296939,
+    "events": [
+      {
+        "time": 1.3597049311558018,
+        "heading": -0.4570239478044818
+      },
+      {
+        "time": 3.407550693562304,
+        "heading": 0.45
+      }
+    ],
+    "switch": 3.407550693562304,
+    "onset": 1.7570800529114425,
+    "release": 4.248274976862451,
+    "anchor_times": [
+      3.18,
+      3.7
+    ]
+  },
+  {
+    "id": "e4_1142201_012",
+    "base_id": 12,
+    "leg": 0,
+    "sign": 1,
+    "family": "reversal",
+    "mode": "brake_loss",
+    "severity": 0.25,
+    "profile": "repeat",
+    "phase0": 0.4054910142994608,
+    "initial_speed": 0.14465487501028287,
+    "events": [
+      {
+        "time": 1.4498344481817766,
+        "heading": 0.5437065365864608
+      },
+      {
+        "time": 3.126563933509921,
+        "heading": -0.45
+      }
+    ],
+    "switch": 3.126563933509921,
+    "onset": 1.9228261634969555,
+    "release": 4.014211909263179,
+    "anchor_times": [
+      2.9,
+      3.42
+    ]
+  },
+  {
+    "id": "e4_1142201_013",
+    "base_id": 13,
+    "leg": 1,
+    "sign": 1,
+    "family": "reversal",
+    "mode": "prop_loss",
+    "severity": 0.25,
+    "profile": "repeat",
+    "phase0": 0.6469763707651098,
+    "initial_speed": 0.16882545386356887,
+    "events": [
+      {
+        "time": 1.214460035944328,
+        "heading": 0.4500789315277964
+      },
+      {
+        "time": 3.1362266572917683,
+        "heading": -0.45
+      }
+    ],
+    "switch": 3.1362266572917683,
+    "onset": 1.8250841702314224,
+    "release": 4.2417123393098555,
+    "anchor_times": [
+      2.92,
+      3.44
+    ]
+  },
+  {
+    "id": "e4_1142201_014",
+    "base_id": 14,
+    "leg": 2,
+    "sign": 1,
+    "family": "reversal",
+    "mode": "brake_loss",
+    "severity": 0.5,
+    "profile": "ramp",
+    "phase0": 0.6637296359343574,
+    "initial_speed": 0.19563889096843753,
+    "events": [
+      {
+        "time": 1.4483161633750585,
+        "heading": 0.5171074515889722
+      },
+      {
+        "time": 3.415588323184853,
+        "heading": -0.45
+      }
+    ],
+    "switch": 3.415588323184853,
+    "onset": 1.8167389547569806,
+    "release": 4.1117399936400245,
+    "anchor_times": [
+      3.2,
+      3.72
+    ]
+  },
+  {
+    "id": "e4_1142201_015",
+    "base_id": 15,
+    "leg": 3,
+    "sign": 1,
+    "family": "reversal",
+    "mode": "prop_loss",
+    "severity": 0.5,
+    "profile": "ramp",
+    "phase0": 0.25116860275134456,
+    "initial_speed": 0.1868579051185593,
+    "events": [
+      {
+        "time": 1.3042866684520265,
+        "heading": 0.5480096716323091
+      },
+      {
+        "time": 3.178611915522319,
+        "heading": -0.45
+      }
+    ],
+    "switch": 3.178611915522319,
+    "onset": 1.6941134122640757,
+    "release": 4.040153879327862,
+    "anchor_times": [
+      2.96,
+      3.48
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "train_anchors": 128,
+  "dev_anchors": 64,
+  "models": 20,
+  "formal_confirmation_opened": false,
+  "full_closed_loop_adaptation": false
+}

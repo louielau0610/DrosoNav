@@ -1,0 +1,9 @@
+reference,candidate,metric,reference_mean,candidate_mean,benefit,low,high,confidence,seed_wins,seeds,base_worlds,analysis
+current_axis,current,fault_heading_iae,0.6656956314113518,0.6712536910393289,-0.005558059627977067,-0.008808991410619794,-0.002146106388553468,0.95,0,2,32,"post hoc fixed-weight action-set intervention, not model selection"
+current_axis,current,recovery_heading_iae,0.188583849240306,0.18948320486759868,-0.0008993556272926845,-0.0036717692752630793,0.0019482814434589571,0.95,0,2,32,"post hoc fixed-weight action-set intervention, not model selection"
+current_axis,current,fault_speed_iae,0.16275929269822736,0.15787862438067607,0.0048806683175512955,0.0034660204586205957,0.006241844876228124,0.95,2,2,32,"post hoc fixed-weight action-set intervention, not model selection"
+current_axis,current,recovery_speed_iae,0.06324865090764167,0.06113071088309405,0.002117940024547616,0.0008101517380243028,0.003501492440961085,0.95,2,2,32,"post hoc fixed-weight action-set intervention, not model selection"
+routing_axis,routing,fault_heading_iae,0.6710474633893371,0.6744474910623127,-0.0034000276729757393,-0.009384784007530593,0.0026089766072091335,0.95,0,2,32,"post hoc fixed-weight action-set intervention, not model selection"
+routing_axis,routing,recovery_heading_iae,0.19272206415965132,0.1943876420397027,-0.0016655778800514077,-0.008496483801224353,0.002969741997754417,0.95,0,2,32,"post hoc fixed-weight action-set intervention, not model selection"
+routing_axis,routing,fault_speed_iae,0.15476919841978332,0.15368583423984228,0.0010833641799410305,-0.003220689656592607,0.005883287762471861,0.95,1,2,32,"post hoc fixed-weight action-set intervention, not model selection"
+routing_axis,routing,recovery_speed_iae,0.0640339055508167,0.06336175789780685,0.0006721476530098469,-0.0018243653626820202,0.0027151651798282086,0.95,2,2,32,"post hoc fixed-weight action-set intervention, not model selection"

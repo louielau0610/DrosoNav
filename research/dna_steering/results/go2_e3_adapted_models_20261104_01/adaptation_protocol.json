@@ -1,0 +1,23 @@
+{
+  "stage": "E3 finite controller adaptation on training worlds only",
+  "train_world_seed": 1042101,
+  "base_count": 16,
+  "train_episodes": 64,
+  "updates_stage1": 300,
+  "updates_dagger": 300,
+  "es_candidates": 8,
+  "seeds": [
+    3301,
+    3302,
+    3303,
+    3304,
+    3305
+  ],
+  "methods": [
+    "ter_calibrated_adapted",
+    "ter_demand_adapted",
+    "functional_pooled_adapted",
+    "functional_ff_adapted"
+  ],
+  "elapsed_seconds": 1449.8363604000006
+}
