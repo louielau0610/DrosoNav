@@ -1,0 +1,26 @@
+{
+  "world_seed": 1242202,
+  "count": 16,
+  "methods": [
+    "ff",
+    "pooled",
+    "ter",
+    "current",
+    "short",
+    "long",
+    "efficacy",
+    "routing",
+    "heuristic"
+  ],
+  "model_seeds": [
+    3501,
+    3502
+  ],
+  "model_root": "research/dna_steering/results/go2_e5_coordination_models_20261104_01",
+  "correction_scale": 1.0,
+  "policy_dt": 0.02,
+  "decision_dt": 0.1,
+  "horizon": 6.4,
+  "parameter_selection": false,
+  "note": "Online actors receive observations and own action history only. True schedules are evaluator/environment metadata."
+}
