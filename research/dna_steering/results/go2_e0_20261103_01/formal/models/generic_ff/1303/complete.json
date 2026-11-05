@@ -1,0 +1,16 @@
+{
+  "method": "generic_ff",
+  "seed": 1303,
+  "rounds": 128,
+  "supervised_updates": 1200,
+  "actual_supervised_updates": 1200,
+  "parameter_count": 161,
+  "candidate_episodes": 2048,
+  "development_episodes": 90,
+  "physical_steps": 7910600,
+  "physical_simulated_seconds": 15821.2,
+  "episode_wall_seconds": 2015.3839703008998,
+  "elapsed_wall_seconds": 2019.997682500165,
+  "selected_round": 80,
+  "best_dev_cost": 2.3778454577810195
+}

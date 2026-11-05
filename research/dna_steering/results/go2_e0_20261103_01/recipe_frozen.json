@@ -1,0 +1,23 @@
+{
+  "methods": [
+    "functional_original",
+    "functional_repaired",
+    "generic_repaired",
+    "functional_ff",
+    "generic_ff",
+    "generic_gru",
+    "functional_compute_matched"
+  ],
+  "seeds": [
+    1301,
+    1302,
+    1303,
+    1304,
+    1305
+  ],
+  "updates": 1200,
+  "rounds": 128,
+  "history_and_label_ablations": false,
+  "confirmation_not_generated": true,
+  "independent_seed_data": true
+}

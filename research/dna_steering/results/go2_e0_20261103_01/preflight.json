@@ -1,0 +1,51 @@
+{
+  "scope": "Implementation checks and execution-time measurements; not learning-performance evidence",
+  "numpy_torch_max_activity_difference": 1.1920928955078125e-07,
+  "original_runner_qpos_difference": 0.0,
+  "execution_filter_reconstruction_error": 0.0,
+  "self_history_independent_of_teacher_history": true,
+  "parameter_counts": {
+    "functional_original": 181,
+    "functional_repaired": 181,
+    "generic_repaired": 181,
+    "functional_ff": 161,
+    "generic_ff": 161,
+    "generic_gru": 170
+  },
+  "device": "cuda",
+  "cuda_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "seconds_per_supervised_update_two_seeds": {
+    "functional_original": 0.0069432000163942575,
+    "functional_repaired": 0.1560580333073934,
+    "generic_repaired": 0.1586192000346879,
+    "functional_ff": 0.1788367333356291,
+    "generic_ff": 0.13557323340016106,
+    "generic_gru": 0.1446324000135064
+  },
+  "reference_actual_metric": {
+    "fall": false,
+    "simulated_seconds": 6.4,
+    "wall_seconds": 0.4030955999623984,
+    "physical_steps": 3700,
+    "speed_mae": 0.02045700983781468,
+    "heading_mae": 0.2078952011231864,
+    "height_min": 0.28468299720207785,
+    "roll_pitch_max": 0.0930639900007282,
+    "mechanical_work": 821.4421118570098,
+    "activity_change": 0.00031027802352275665,
+    "mean_S": 0.33520475073821016,
+    "mean_P": 0.0011441206564712849,
+    "early_heading_iae": 0.1252325690771901,
+    "early_speed_iae": 0.016687038366667073,
+    "late_heading_iae": 0.4015265420373443,
+    "late_speed_iae": 0.017708977680130064,
+    "response_delay": 0.54,
+    "response_censored": 0.0,
+    "directed_yaw_05": 0.04369046133242062,
+    "directed_yaw_15": 0.19445394064647453,
+    "missing_event_seconds": 0.0,
+    "task_cost": 1.8715842449845554,
+    "joint_pass": false,
+    "teacher_queries": 320
+  }
+}

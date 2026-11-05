@@ -1,0 +1,7 @@
+{
+  "initial_rounds": 64,
+  "maximum_rounds": 128,
+  "trigger": "If any ordinary recurrent, ordinary FF or ordinary GRU mean best development cost improves by >=2% over the last 32 rounds, continue all matched methods once to round 128 before generating confirmation worlds.",
+  "other_conditions": "Same data and physical-interaction allowance for every method; retain all earlier checkpoints and optimizer states; no test-based selection.",
+  "interpretation": "This is a resource gate, not a proof of convergence; still report every seed and all learning trends."
+}

@@ -1,0 +1,7 @@
+{
+  "reason": "Adaptive trajectories must be shared within seed only. Initial 400 updates used only exogenous reference data; reuse their weights and optimizer. Discard all later coupled fits for inference.",
+  "pilot_path": "development/formal_shared_pool_pilot.zip",
+  "resume_at": 400,
+  "reference_episodes": 40,
+  "dagger400_episodes": 60
+}

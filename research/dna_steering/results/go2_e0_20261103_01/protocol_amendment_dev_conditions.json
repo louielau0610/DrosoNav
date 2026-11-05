@@ -1,0 +1,7 @@
+{
+  "change": "Formal selection worlds: one nominal and one mildly perturbed case per task family; 5 nominal, 3 traction=.12 and 2 motor=.014.",
+  "reason": "Model selection must cover the trained local dynamics rather than nominal tracking alone.",
+  "timing": "Before any formal physical-optimizer evaluation; confirmation worlds not generated.",
+  "independent_confirm_conditions": "Unseen .022/.026 motor, .05 traction and their combination remain held out.",
+  "task_cost_unchanged": true
+}

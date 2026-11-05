@@ -1,0 +1,18 @@
+{
+  "original_dev_cost": 2.324925831497287,
+  "best_dev_cost": 2.263480623329535,
+  "selected_gains": [
+    0.9426728217327778,
+    0.4536702500416539,
+    1.0494846739065962,
+    0.03055190095069826,
+    0.1839318447240433
+  ],
+  "relative_improvement": 0.026428889616741134,
+  "episodes": 552,
+  "physical_steps": 2042400,
+  "teacher_policy_calls": 176640,
+  "same_observation_and_action_domain": true,
+  "no_future_information": true,
+  "selection": "Development only; explicit reference, not a learned neural architecture."
+}
