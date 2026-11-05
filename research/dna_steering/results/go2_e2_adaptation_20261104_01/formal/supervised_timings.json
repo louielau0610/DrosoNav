@@ -1,0 +1,86 @@
+[
+  {
+    "method": "functional_ff",
+    "stage": 300,
+    "updates": 300,
+    "seconds": 45.98201229999995
+  },
+  {
+    "method": "functional_memory",
+    "stage": 300,
+    "updates": 300,
+    "seconds": 47.783198000000084
+  },
+  {
+    "method": "generic_memory",
+    "stage": 300,
+    "updates": 300,
+    "seconds": 47.90093290000004
+  },
+  {
+    "method": "generic_gru",
+    "stage": 300,
+    "updates": 300,
+    "seconds": 48.241585000000214
+  },
+  {
+    "method": "generic_cross_gru",
+    "stage": 300,
+    "updates": 300,
+    "seconds": 58.4666158
+  },
+  {
+    "method": "functional_pooled_memory",
+    "stage": 300,
+    "updates": 300,
+    "seconds": 68.36381100000017
+  },
+  {
+    "method": "ter_efficacy_recruitment",
+    "stage": 300,
+    "updates": 300,
+    "seconds": 91.06325639999977
+  },
+  {
+    "method": "functional_ff",
+    "stage": 600,
+    "updates": 300,
+    "seconds": 47.1606941
+  },
+  {
+    "method": "functional_memory",
+    "stage": 600,
+    "updates": 300,
+    "seconds": 48.74075410000023
+  },
+  {
+    "method": "generic_memory",
+    "stage": 600,
+    "updates": 300,
+    "seconds": 48.58288540000012
+  },
+  {
+    "method": "generic_gru",
+    "stage": 600,
+    "updates": 300,
+    "seconds": 53.104009900000165
+  },
+  {
+    "method": "generic_cross_gru",
+    "stage": 600,
+    "updates": 300,
+    "seconds": 59.7349178999998
+  },
+  {
+    "method": "functional_pooled_memory",
+    "stage": 600,
+    "updates": 300,
+    "seconds": 64.56108210000002
+  },
+  {
+    "method": "ter_efficacy_recruitment",
+    "stage": 600,
+    "updates": 300,
+    "seconds": 90.18714649999993
+  }
+]

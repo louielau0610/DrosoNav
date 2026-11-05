@@ -1,0 +1,23 @@
+{
+  "methods": [
+    "functional_ff",
+    "functional_memory",
+    "generic_memory",
+    "generic_gru",
+    "generic_cross_gru",
+    "functional_pooled_memory",
+    "ter_efficacy_recruitment"
+  ],
+  "seeds": [
+    3301,
+    3302,
+    3303,
+    3304,
+    3305
+  ],
+  "updates_per_fit": 600,
+  "device": "cuda",
+  "elapsed_wall_seconds": 849.3377105,
+  "dagger_episodes": 140,
+  "independent_seed_data": true
+}

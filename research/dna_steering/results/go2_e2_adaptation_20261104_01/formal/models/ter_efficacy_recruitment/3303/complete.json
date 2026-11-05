@@ -1,0 +1,15 @@
+{
+  "method": "ter_efficacy_recruitment",
+  "seed": 3303,
+  "objective": "response_cost",
+  "rounds": 12,
+  "supervised_updates": 600,
+  "parameter_count": 221,
+  "candidate_episodes": 192,
+  "development_episodes": 24,
+  "physical_steps": 799200,
+  "episode_wall_seconds": 164.97980480000024,
+  "elapsed_wall_seconds": 165.37005319999935,
+  "selected_round": 12,
+  "best_dev_score": 2.0788320290713
+}

@@ -1,0 +1,15 @@
+{
+  "method": "functional_pooled_memory",
+  "seed": 3303,
+  "objective": "response_cost",
+  "rounds": 12,
+  "supervised_updates": 600,
+  "parameter_count": 221,
+  "candidate_episodes": 192,
+  "development_episodes": 24,
+  "physical_steps": 799200,
+  "episode_wall_seconds": 221.325106699996,
+  "elapsed_wall_seconds": 221.87012609999965,
+  "selected_round": 12,
+  "best_dev_score": 2.088586796184348
+}

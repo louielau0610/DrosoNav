@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-04",
+  "scope": "E2 unknown single-leg execution efficacy identification, cross-leg S/P recruitment, and TER evaluation.",
+  "methods": [
+    "functional_ff",
+    "functional_memory",
+    "generic_memory",
+    "generic_gru",
+    "generic_cross_gru",
+    "functional_pooled_memory",
+    "ter_efficacy_recruitment"
+  ],
+  "ter_ablations": [
+    "ter_no_eta",
+    "ter_scrambled_leg",
+    "ter_healthy_clamped"
+  ],
+  "frozen_e1_baselines": [
+    "e1_functional_ff_frozen",
+    "e1_functional_repaired_frozen",
+    "e1_generic_repaired_frozen",
+    "e1_generic_gru_frozen"
+  ],
+  "seeds": [
+    3301,
+    3302,
+    3303,
+    3304,
+    3305
+  ],
+  "supervised_updates": 600,
+  "es_rounds": 12,
+  "es_directions": 4,
+  "es_worlds_per_candidate": 2,
+  "train_world_seed": 942101,
+  "train_world_count": 24,
+  "dev_world_seed": 942201,
+  "dev_world_count": 8,
+  "diagnostic_world_seed": 910101,
+  "confirmation_world_seed": 943301,
+  "key_comparisons": [
+    [
+      "e1_functional_repaired_frozen",
+      "functional_memory"
+    ],
+    [
+      "functional_ff",
+      "functional_memory"
+    ],
+    [
+      "generic_memory",
+      "functional_memory"
+    ],
+    [
+      "generic_gru",
+      "functional_memory"
+    ],
+    [
+      "functional_memory",
+      "functional_pooled_memory"
+    ],
+    [
+      "generic_cross_gru",
+      "functional_pooled_memory"
+    ],
+    [
+      "functional_pooled_memory",
+      "ter_efficacy_recruitment"
+    ],
+    [
+      "ter_no_eta",
+      "ter_efficacy_recruitment"
+    ],
+    [
+      "ter_scrambled_leg",
+      "ter_efficacy_recruitment"
+    ],
+    [
+      "ter_healthy_clamped",
+      "ter_efficacy_recruitment"
+    ]
+  ],
+  "confirmation_generated": false
+}

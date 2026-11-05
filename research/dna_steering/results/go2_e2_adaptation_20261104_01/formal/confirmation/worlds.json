@@ -1,0 +1,4226 @@
+[
+  {
+    "id": "e2_943301_000_m0_fb0_nominal",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "nominal",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "nominal",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.20092558867245092,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": -0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_000_m0_fb0_prop_loss",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "prop_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.20092558867245092,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": -0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_000_m0_fb0_brake_loss",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "brake_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.20092558867245092,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": -0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_000_m0_fb0_joint_paralysis",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "joint_paralysis",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.20092558867245092,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": -0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_000_m0_fb1_nominal",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "nominal",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "nominal",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7009255886724509,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": -0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_000_m0_fb1_prop_loss",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "prop_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7009255886724509,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": -0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_000_m0_fb1_brake_loss",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "brake_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7009255886724509,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": -0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_000_m0_fb1_joint_paralysis",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "joint_paralysis",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7009255886724509,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": -0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_000_m1_fb0_nominal",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "nominal",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "nominal",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7009255886724509,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": 0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_000_m1_fb0_prop_loss",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "prop_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7009255886724509,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": 0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_000_m1_fb0_brake_loss",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "brake_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7009255886724509,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": 0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_000_m1_fb0_joint_paralysis",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "joint_paralysis",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7009255886724509,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": 0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_000_m1_fb1_nominal",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "nominal",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "nominal",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.20092558867245103,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": 0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_000_m1_fb1_prop_loss",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "prop_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.20092558867245103,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": 0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_000_m1_fb1_brake_loss",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "brake_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.20092558867245103,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": 0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_000_m1_fb1_joint_paralysis",
+    "base_id": "e2_943301_000",
+    "family": "turn_start",
+    "condition": "joint_paralysis",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.20092558867245103,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9220870785401138,
+        "heading": 0.43252008383193496
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_001_m0_fb0_nominal",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "nominal",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "nominal",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.030962263338587315,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": 0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": -0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_001_m0_fb0_prop_loss",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "prop_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.030962263338587315,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": 0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": -0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_001_m0_fb0_brake_loss",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "brake_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.030962263338587315,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": 0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": -0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_001_m0_fb0_joint_paralysis",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "joint_paralysis",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.030962263338587315,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": 0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": -0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_001_m0_fb1_nominal",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "nominal",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "nominal",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5309622633385873,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": 0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": -0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_001_m0_fb1_prop_loss",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "prop_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5309622633385873,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": 0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": -0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_001_m0_fb1_brake_loss",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "brake_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5309622633385873,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": 0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": -0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_001_m0_fb1_joint_paralysis",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "joint_paralysis",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5309622633385873,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": 0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": -0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_001_m1_fb0_nominal",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "nominal",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "nominal",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5309622633385873,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": -0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": 0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_001_m1_fb0_prop_loss",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "prop_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5309622633385873,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": -0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": 0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_001_m1_fb0_brake_loss",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "brake_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5309622633385873,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": -0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": 0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_001_m1_fb0_joint_paralysis",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "joint_paralysis",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5309622633385873,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": -0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": 0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_001_m1_fb1_nominal",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "nominal",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "nominal",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.030962263338587315,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": -0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": 0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_001_m1_fb1_prop_loss",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "prop_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.030962263338587315,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": -0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": 0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_001_m1_fb1_brake_loss",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "brake_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.030962263338587315,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": -0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": 0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_001_m1_fb1_joint_paralysis",
+    "base_id": "e2_943301_001",
+    "family": "reversal",
+    "condition": "joint_paralysis",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.030962263338587315,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7034258242941678,
+        "heading": -0.5401580677684154
+      },
+      {
+        "time": 3.860530038786228,
+        "heading": 0.4321264542147323
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_002_m0_fb0_nominal",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "nominal",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "nominal",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.3582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": -0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": 0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_002_m0_fb0_prop_loss",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "prop_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.3582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": -0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": 0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_002_m0_fb0_brake_loss",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "brake_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.3582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": -0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": 0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_002_m0_fb0_joint_paralysis",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "joint_paralysis",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.3582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": -0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": 0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_002_m0_fb1_nominal",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "nominal",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "nominal",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.8582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": -0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": 0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_002_m0_fb1_prop_loss",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "prop_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.8582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": -0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": 0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_002_m0_fb1_brake_loss",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "brake_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.8582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": -0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": 0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_002_m0_fb1_joint_paralysis",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "joint_paralysis",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.8582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": -0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": 0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_002_m1_fb0_nominal",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "nominal",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "nominal",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.8582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": 0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": -0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_002_m1_fb0_prop_loss",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "prop_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.8582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": 0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": -0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_002_m1_fb0_brake_loss",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "brake_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.8582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": 0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": -0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_002_m1_fb0_joint_paralysis",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "joint_paralysis",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.8582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": 0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": -0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_002_m1_fb1_nominal",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "nominal",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "nominal",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.3582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": 0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": -0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_002_m1_fb1_prop_loss",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "prop_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.3582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": 0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": -0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_002_m1_fb1_brake_loss",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "brake_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.3582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": 0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": -0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_002_m1_fb1_joint_paralysis",
+    "base_id": "e2_943301_002",
+    "family": "combined",
+    "condition": "joint_paralysis",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.3582700942725956,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8648382879129304,
+        "heading": 0.5195452100481057,
+        "speed": 0.25
+      },
+      {
+        "time": 3.8601915255783634,
+        "heading": -0.4156361680384846,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_003_m0_fb0_nominal",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "nominal",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "nominal",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7989152290785472,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_003_m0_fb0_prop_loss",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "prop_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7989152290785472,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_003_m0_fb0_brake_loss",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "brake_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7989152290785472,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_003_m0_fb0_joint_paralysis",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "joint_paralysis",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7989152290785472,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_003_m0_fb1_nominal",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "nominal",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "nominal",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.2989152290785473,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_003_m0_fb1_prop_loss",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "prop_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.2989152290785473,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_003_m0_fb1_brake_loss",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "brake_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.2989152290785473,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_003_m0_fb1_joint_paralysis",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "joint_paralysis",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.2989152290785473,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_003_m1_fb0_nominal",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "nominal",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "nominal",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.2989152290785473,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_003_m1_fb0_prop_loss",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "prop_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.2989152290785473,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_003_m1_fb0_brake_loss",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "brake_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.2989152290785473,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_003_m1_fb0_joint_paralysis",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "joint_paralysis",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.2989152290785473,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_003_m1_fb1_nominal",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "nominal",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "nominal",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7989152290785473,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_003_m1_fb1_prop_loss",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "prop_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7989152290785473,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_003_m1_fb1_brake_loss",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "brake_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7989152290785473,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_003_m1_fb1_joint_paralysis",
+    "base_id": "e2_943301_003",
+    "family": "speed_switch",
+    "condition": "joint_paralysis",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.7989152290785473,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.0132736000488802,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.8497999702885517,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_004_m0_fb0_nominal",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "nominal",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "nominal",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6057476151794485,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": -0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_004_m0_fb0_prop_loss",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "prop_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6057476151794485,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": -0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_004_m0_fb0_brake_loss",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "brake_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6057476151794485,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": -0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_004_m0_fb0_joint_paralysis",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "joint_paralysis",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6057476151794485,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": -0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_004_m0_fb1_nominal",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "nominal",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "nominal",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.10574761517944853,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": -0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_004_m0_fb1_prop_loss",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "prop_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.10574761517944853,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": -0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_004_m0_fb1_brake_loss",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "brake_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.10574761517944853,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": -0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_004_m0_fb1_joint_paralysis",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "joint_paralysis",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.10574761517944853,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": -0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_004_m1_fb0_nominal",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "nominal",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "nominal",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.10574761517944853,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": 0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_004_m1_fb0_prop_loss",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "prop_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.10574761517944853,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": 0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_004_m1_fb0_brake_loss",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "brake_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.10574761517944853,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": 0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_004_m1_fb0_joint_paralysis",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "joint_paralysis",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.10574761517944853,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": 0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_004_m1_fb1_nominal",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "nominal",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "nominal",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6057476151794485,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": 0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_004_m1_fb1_prop_loss",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "prop_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6057476151794485,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": 0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_004_m1_fb1_brake_loss",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "brake_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6057476151794485,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": 0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_004_m1_fb1_joint_paralysis",
+    "base_id": "e2_943301_004",
+    "family": "turn_start",
+    "condition": "joint_paralysis",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6057476151794485,
+    "initial_speed": 0.08,
+    "events": [
+      {
+        "time": 2.0378611979218353,
+        "heading": 0.5413969879334307
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_005_m0_fb0_nominal",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "nominal",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "nominal",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.11374189582760763,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": 0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": -0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_005_m0_fb0_prop_loss",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "prop_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.11374189582760763,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": 0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": -0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_005_m0_fb0_brake_loss",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "brake_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.11374189582760763,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": 0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": -0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_005_m0_fb0_joint_paralysis",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "joint_paralysis",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.11374189582760763,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": 0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": -0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_005_m0_fb1_nominal",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "nominal",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "nominal",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6137418958276076,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": 0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": -0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_005_m0_fb1_prop_loss",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "prop_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6137418958276076,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": 0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": -0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_005_m0_fb1_brake_loss",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "brake_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6137418958276076,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": 0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": -0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_005_m0_fb1_joint_paralysis",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "joint_paralysis",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6137418958276076,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": 0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": -0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_005_m1_fb0_nominal",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "nominal",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "nominal",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6137418958276076,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": -0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": 0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_005_m1_fb0_prop_loss",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "prop_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6137418958276076,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": -0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": 0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_005_m1_fb0_brake_loss",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "brake_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6137418958276076,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": -0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": 0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_005_m1_fb0_joint_paralysis",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "joint_paralysis",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.6137418958276076,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": -0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": 0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_005_m1_fb1_nominal",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "nominal",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "nominal",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.11374189582760774,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": -0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": 0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_005_m1_fb1_prop_loss",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "prop_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.11374189582760774,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": -0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": 0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_005_m1_fb1_brake_loss",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "brake_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.11374189582760774,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": -0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": 0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_005_m1_fb1_joint_paralysis",
+    "base_id": "e2_943301_005",
+    "family": "reversal",
+    "condition": "joint_paralysis",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.11374189582760774,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.8929995973497435,
+        "heading": -0.46205799963384636
+      },
+      {
+        "time": 3.6020777779869264,
+        "heading": 0.36964639970707713
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_006_m0_fb0_nominal",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "nominal",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "nominal",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5266685906419792,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": -0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": 0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_006_m0_fb0_prop_loss",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "prop_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5266685906419792,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": -0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": 0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_006_m0_fb0_brake_loss",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "brake_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5266685906419792,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": -0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": 0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_006_m0_fb0_joint_paralysis",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "joint_paralysis",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5266685906419792,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": -0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": 0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_006_m0_fb1_nominal",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "nominal",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "nominal",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.02666859064197924,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": -0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": 0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_006_m0_fb1_prop_loss",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "prop_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.02666859064197924,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": -0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": 0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_006_m0_fb1_brake_loss",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "brake_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.02666859064197924,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": -0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": 0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_006_m0_fb1_joint_paralysis",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "joint_paralysis",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.02666859064197924,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": -0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": 0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_006_m1_fb0_nominal",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "nominal",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "nominal",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.02666859064197924,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": 0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": -0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_006_m1_fb0_prop_loss",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "prop_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.02666859064197924,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": 0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": -0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_006_m1_fb0_brake_loss",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "brake_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.02666859064197924,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": 0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": -0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_006_m1_fb0_joint_paralysis",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "joint_paralysis",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.02666859064197924,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": 0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": -0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_006_m1_fb1_nominal",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "nominal",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "nominal",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5266685906419792,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": 0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": -0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_006_m1_fb1_prop_loss",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "prop_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5266685906419792,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": 0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": -0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_006_m1_fb1_brake_loss",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "brake_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5266685906419792,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": 0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": -0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_006_m1_fb1_joint_paralysis",
+    "base_id": "e2_943301_006",
+    "family": "combined",
+    "condition": "joint_paralysis",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5266685906419792,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 2.015364515033032,
+        "heading": 0.5325335878375655,
+        "speed": 0.25
+      },
+      {
+        "time": 3.5954365883358594,
+        "heading": -0.4260268702700525,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_007_m0_fb0_nominal",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "nominal",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "nominal",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.08523531418418262,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_007_m0_fb0_prop_loss",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "prop_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.08523531418418262,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_007_m0_fb0_brake_loss",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "brake_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.08523531418418262,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_007_m0_fb0_joint_paralysis",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "joint_paralysis",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.08523531418418262,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_007_m0_fb1_nominal",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "nominal",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "nominal",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5852353141841826,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_007_m0_fb1_prop_loss",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "prop_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5852353141841826,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_007_m0_fb1_brake_loss",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "brake_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5852353141841826,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_007_m0_fb1_joint_paralysis",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "joint_paralysis",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5852353141841826,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": 0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": 0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 0,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_007_m1_fb0_nominal",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "nominal",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "nominal",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5852353141841826,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_007_m1_fb0_prop_loss",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "prop_loss",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5852353141841826,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_007_m1_fb0_brake_loss",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "brake_loss",
+    "fault_leg": 2,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 2,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5852353141841826,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_007_m1_fb0_joint_paralysis",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "joint_paralysis",
+    "fault_leg": 0,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 0,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.5852353141841826,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 0
+  },
+  {
+    "id": "e2_943301_007_m1_fb1_nominal",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "nominal",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "nominal",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.08523531418418262,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_007_m1_fb1_prop_loss",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "prop_loss",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "prop_loss",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.08523531418418262,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_007_m1_fb1_brake_loss",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "brake_loss",
+    "fault_leg": 3,
+    "fault": {
+      "mode": "brake_loss",
+      "leg": 3,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.08523531418418262,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  },
+  {
+    "id": "e2_943301_007_m1_fb1_joint_paralysis",
+    "base_id": "e2_943301_007",
+    "family": "speed_switch",
+    "condition": "joint_paralysis",
+    "fault_leg": 1,
+    "fault": {
+      "mode": "joint_paralysis",
+      "leg": 1,
+      "onset": 1.1,
+      "end": 6.4,
+      "severity": 0.1
+    },
+    "phase0": 0.08523531418418262,
+    "initial_speed": 0.14,
+    "events": [
+      {
+        "time": 1.8996995303021826,
+        "speed": 0.26,
+        "heading": -0.25
+      },
+      {
+        "time": 3.9430230808588984,
+        "speed": 0.16,
+        "heading": -0.0
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": [],
+    "mirror": 1,
+    "phase_pair": 1
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "method": "functional_memory",
+  "seed": 3302,
+  "objective": "response_cost",
+  "rounds": 12,
+  "supervised_updates": 600,
+  "parameter_count": 181,
+  "candidate_episodes": 192,
+  "development_episodes": 24,
+  "physical_steps": 799200,
+  "episode_wall_seconds": 222.33514340000193,
+  "elapsed_wall_seconds": 222.94298720000006,
+  "selected_round": 12,
+  "best_dev_score": 2.168160424748988
+}

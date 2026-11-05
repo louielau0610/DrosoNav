@@ -1,0 +1,15 @@
+{
+  "method": "functional_ff",
+  "seed": 3304,
+  "objective": "response_cost",
+  "rounds": 12,
+  "supervised_updates": 600,
+  "parameter_count": 161,
+  "candidate_episodes": 192,
+  "development_episodes": 24,
+  "physical_steps": 799200,
+  "episode_wall_seconds": 220.85238140000547,
+  "elapsed_wall_seconds": 221.44217149999986,
+  "selected_round": 12,
+  "best_dev_score": 2.258261637574528
+}

@@ -1,0 +1,57 @@
+{
+  "trained_methods": [
+    "functional_ff",
+    "functional_memory",
+    "generic_memory",
+    "generic_gru",
+    "generic_cross_gru",
+    "functional_pooled_memory",
+    "ter_efficacy_recruitment"
+  ],
+  "ter_ablations": [
+    "ter_no_eta",
+    "ter_scrambled_leg",
+    "ter_healthy_clamped"
+  ],
+  "frozen_e1_baselines": [
+    "e1_functional_ff_frozen",
+    "e1_functional_repaired_frozen",
+    "e1_generic_repaired_frozen",
+    "e1_generic_gru_frozen"
+  ],
+  "all_methods": [
+    "functional_ff",
+    "functional_memory",
+    "generic_memory",
+    "generic_gru",
+    "generic_cross_gru",
+    "functional_pooled_memory",
+    "ter_efficacy_recruitment",
+    "ter_no_eta",
+    "ter_scrambled_leg",
+    "ter_healthy_clamped",
+    "e1_functional_ff_frozen",
+    "e1_functional_repaired_frozen",
+    "e1_generic_repaired_frozen",
+    "e1_generic_gru_frozen"
+  ],
+  "seeds": [
+    3301,
+    3302,
+    3303,
+    3304,
+    3305
+  ],
+  "budgets": [
+    0,
+    6,
+    12
+  ],
+  "independent_base_worlds": 8,
+  "paired_scenarios": 128,
+  "episodes": 17920,
+  "physical_steps": 66304000,
+  "elapsed_wall_seconds": 1603.5646305999999,
+  "opened": true,
+  "no_post_test_selection": true
+}
