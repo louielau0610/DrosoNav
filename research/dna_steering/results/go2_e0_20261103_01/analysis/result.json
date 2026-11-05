@@ -1,0 +1,135 @@
+{
+  "methods": [
+    "functional_original",
+    "functional_repaired",
+    "generic_repaired",
+    "functional_ff",
+    "generic_ff",
+    "generic_gru",
+    "functional_compute_matched"
+  ],
+  "seeds": [
+    1301,
+    1302,
+    1303,
+    1304,
+    1305
+  ],
+  "supervised_reference_episodes": 40,
+  "dagger_episodes": 120,
+  "training_teacher_queries": 51200,
+  "candidate_episodes": 71680,
+  "development_episodes": 3150,
+  "training_physical_steps": 277463000,
+  "episode_wall_seconds_sum": 67793.21038659941,
+  "confirmation_episodes": 9800,
+  "final_episodes": 5600,
+  "independent_base_worlds": 10,
+  "diagnostic_confirmation_teacher_queries": 1792000,
+  "final_falls": 0,
+  "primary": [
+    {
+      "reference": "functional_original",
+      "candidate": "functional_repaired",
+      "metric": "task_cost",
+      "benefit": -0.002023749378269315,
+      "low": -0.017829811053692874,
+      "high": 0.02063382152576429,
+      "confidence": 0.9833333333333333,
+      "seeds": 5,
+      "base_worlds": 10
+    },
+    {
+      "reference": "functional_compute_matched",
+      "candidate": "functional_repaired",
+      "metric": "task_cost",
+      "benefit": -0.020518274595646934,
+      "low": -0.06746641243213944,
+      "high": 0.027147631904558087,
+      "confidence": 0.9833333333333333,
+      "seeds": 5,
+      "base_worlds": 10
+    },
+    {
+      "reference": "generic_repaired",
+      "candidate": "functional_repaired",
+      "metric": "task_cost",
+      "benefit": 0.03303281422632213,
+      "low": 0.00018735131636553603,
+      "high": 0.0644447727674675,
+      "confidence": 0.9833333333333333,
+      "seeds": 5,
+      "base_worlds": 10
+    }
+  ],
+  "tail_improvement_by_method": {
+    "functional_compute_matched": 0.004632418026405462,
+    "functional_ff": 0.0023235959033769743,
+    "functional_original": 0.004413267245479498,
+    "functional_repaired": 0.002941826569253351,
+    "generic_ff": 0.001742976258512173,
+    "generic_gru": 0.006027602133918823,
+    "generic_repaired": 0.0023233350629033025
+  },
+  "cumulative_updates_per_model_lineage_sum": 100000,
+  "unique_executed_seed_gradient_updates": 94000,
+  "batched_optimizer_step_calls": 18800,
+  "supervised_learning_state_presentations": 90240000,
+  "formal_training_wall_seconds": 6874.601920900168,
+  "confirmation_wall_seconds": 884.787354500033,
+  "supervised_group_wall_seconds": 932.1289367999416,
+  "compute_matching": {
+    "method": "functional_compute_matched",
+    "seeds": [
+      1301,
+      1302,
+      1303,
+      1304,
+      1305
+    ],
+    "actual_updates": 12800,
+    "repaired_measured_seconds": 185.84016049979255,
+    "old_initial_seconds": 16.951314200181514,
+    "topup_seconds": 169.69204570003785,
+    "corpus_episodes": 160,
+    "budget_file_label": 1200,
+    "note": "Same physical-interaction budget; extra old-recipe gradient steps reuse the final common corpus."
+  },
+  "closed_loop_weight_updates": 4480,
+  "development_and_excluded_budget": {
+    "development": {
+      "fits": 12,
+      "supervised_updates": 7200,
+      "data_episodes": 68,
+      "candidate_and_development_episodes": 6432,
+      "physical_steps": 24050000,
+      "teacher_queries": 21760,
+      "supervision_wall_seconds": 460.84147049998865,
+      "search_wall_seconds": 792.7523195999674
+    },
+    "manual_reference": {
+      "episodes": 552,
+      "physical_steps": 2042400,
+      "episode_wall_seconds_sum": 313.5413613016717,
+      "calls_are_not_neural_supervision": true
+    },
+    "excluded_shared_pool_attempt": {
+      "discarded_student_episodes": 60,
+      "discarded_student_teacher_queries": 19200,
+      "discarded_core_supervised_updates": 24000,
+      "discarded_extra_old_recipe_updates": 59000,
+      "discarded_supervised_group_seconds": 802.9646751000546,
+      "completed_round0_dev_episodes": 100,
+      "interrupted_candidate_episodes": null,
+      "note": "Unflushed candidate episodes in the interrupted attempt are unknown. Do not present a fabricated exact whole-project interaction total. Independent prefix reused, not charged twice."
+    }
+  },
+  "reused_prefix_supervised_group_seconds": 308.8777089000214,
+  "independent_seed_training_data": {
+    "1301": 64,
+    "1302": 64,
+    "1303": 64,
+    "1304": 64,
+    "1305": 64
+  }
+}

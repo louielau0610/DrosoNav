@@ -1,0 +1,8 @@
+method,actual_supervised_updates,parameter_count,supervised_wall_seconds_five_seed_batch
+functional_compute_matched,12800,181,186.64335990021937
+functional_ff,1200,161,181.50140610011294
+functional_original,1200,181,16.951314200181514
+functional_repaired,1200,181,185.84016049979255
+generic_ff,1200,161,176.67100059986115
+generic_gru,1200,170,185.32911370019428
+generic_repaired,1200,181,185.83594169979915

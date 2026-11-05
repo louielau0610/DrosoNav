@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-03",
+  "scope": "E1 mainline: verify S/P yaw reachability, repair response objective and teacher, keep architecture and control.py unchanged.",
+  "methods": [
+    "functional_e0_control",
+    "functional_teacher_only",
+    "functional_repaired",
+    "generic_repaired",
+    "functional_ff",
+    "generic_gru"
+  ],
+  "seeds": [
+    2301,
+    2302,
+    2303,
+    2304,
+    2305
+  ],
+  "supervised_updates": 600,
+  "es_rounds": 16,
+  "es_directions": 4,
+  "es_worlds_per_candidate": 2,
+  "train_world_seed": 842101,
+  "train_world_count": 20,
+  "dev_world_seed": 842201,
+  "dev_world_count": 10,
+  "reachability_world_seed": 810101,
+  "confirmation_world_seed": 843301,
+  "primary_comparisons": [
+    [
+      "functional_e0_control",
+      "functional_repaired"
+    ],
+    [
+      "functional_teacher_only",
+      "functional_repaired"
+    ],
+    [
+      "generic_repaired",
+      "functional_repaired"
+    ]
+  ],
+  "primary_confidence": 0.9833333333333333,
+  "no_P_reward": true,
+  "no_new_observations": true,
+  "no_TER": true,
+  "confirmation_generated": false
+}

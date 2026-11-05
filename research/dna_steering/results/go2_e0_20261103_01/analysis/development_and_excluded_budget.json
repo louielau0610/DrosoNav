@@ -1,0 +1,28 @@
+{
+  "development": {
+    "fits": 12,
+    "supervised_updates": 7200,
+    "data_episodes": 68,
+    "candidate_and_development_episodes": 6432,
+    "physical_steps": 24050000,
+    "teacher_queries": 21760,
+    "supervision_wall_seconds": 460.84147049998865,
+    "search_wall_seconds": 792.7523195999674
+  },
+  "manual_reference": {
+    "episodes": 552,
+    "physical_steps": 2042400,
+    "episode_wall_seconds_sum": 313.5413613016717,
+    "calls_are_not_neural_supervision": true
+  },
+  "excluded_shared_pool_attempt": {
+    "discarded_student_episodes": 60,
+    "discarded_student_teacher_queries": 19200,
+    "discarded_core_supervised_updates": 24000,
+    "discarded_extra_old_recipe_updates": 59000,
+    "discarded_supervised_group_seconds": 802.9646751000546,
+    "completed_round0_dev_episodes": 100,
+    "interrupted_candidate_episodes": null,
+    "note": "Unflushed candidate episodes in the interrupted attempt are unknown. Do not present a fabricated exact whole-project interaction total. Independent prefix reused, not charged twice."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "method": "functional_repaired",
+  "seed": 1102,
+  "rounds": 32,
+  "supervised_updates": 600,
+  "actual_supervised_updates": 600,
+  "parameter_count": 181,
+  "candidate_episodes": 512,
+  "development_episodes": 24,
+  "physical_steps": 1983200,
+  "physical_simulated_seconds": 3966.4,
+  "episode_wall_seconds": 521.4706307013985,
+  "elapsed_wall_seconds": 522.4887883998454,
+  "selected_round": 32,
+  "best_dev_cost": 2.3309430762994694
+}

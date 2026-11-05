@@ -1,0 +1,218 @@
+[
+  {
+    "id": "e1_842201_000",
+    "base_id": "e1_842201_000",
+    "family": "speed_switch",
+    "phase0": 0.47290236286113696,
+    "initial_speed": 0.12,
+    "events": [
+      {
+        "time": 1.7858538589628437,
+        "speed": 0.28
+      },
+      {
+        "time": 3.932833677545413,
+        "speed": 0.18
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": []
+  },
+  {
+    "id": "e1_842201_001",
+    "base_id": "e1_842201_001",
+    "family": "turn_start",
+    "phase0": 0.35088387492544093,
+    "initial_speed": 0.0,
+    "events": [
+      {
+        "time": 1.7114050014719164,
+        "heading": 0.6213232973832523
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": []
+  },
+  {
+    "id": "e1_842201_002",
+    "base_id": "e1_842201_002",
+    "family": "reversal",
+    "phase0": 0.7003095448925464,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9513216119193624,
+        "heading": -0.4914952523270487
+      },
+      {
+        "time": 3.6217022728084327,
+        "heading": 0.393196201861639
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": []
+  },
+  {
+    "id": "e1_842201_003",
+    "base_id": "e1_842201_003",
+    "family": "turn_stop",
+    "phase0": 0.8901357019940425,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.9154263721670859,
+        "heading": 0.5933950269965065
+      },
+      {
+        "time": 2.7643325784014277,
+        "hold_heading": true
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": []
+  },
+  {
+    "id": "e1_842201_004",
+    "base_id": "e1_842201_004",
+    "family": "combined",
+    "phase0": 0.6551104188311996,
+    "initial_speed": 0.12,
+    "events": [
+      {
+        "time": 1.9184728111488196,
+        "heading": -0.4792020589572937,
+        "speed": 0.28
+      },
+      {
+        "time": 3.738079991212113,
+        "heading": 0.383361647165835,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": []
+  },
+  {
+    "id": "e1_842201_005",
+    "base_id": "e1_842201_005",
+    "family": "speed_switch",
+    "phase0": 0.8665633889071082,
+    "initial_speed": 0.12,
+    "events": [
+      {
+        "time": 2.0140831177305936,
+        "speed": 0.28
+      },
+      {
+        "time": 3.60293267752651,
+        "speed": 0.18
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": []
+  },
+  {
+    "id": "e1_842201_006",
+    "base_id": "e1_842201_006",
+    "family": "turn_start",
+    "phase0": 0.8970992730850651,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.827104954455586,
+        "heading": -0.6281667112418818
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": []
+  },
+  {
+    "id": "e1_842201_007",
+    "base_id": "e1_842201_007",
+    "family": "reversal",
+    "phase0": 0.22727666855583528,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 1.7603681535866058,
+        "heading": 0.4500516514611333
+      },
+      {
+        "time": 3.717241954198429,
+        "heading": -0.36004132116890664
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": []
+  },
+  {
+    "id": "e1_842201_008",
+    "base_id": "e1_842201_008",
+    "family": "turn_stop",
+    "phase0": 0.1914155379995226,
+    "initial_speed": 0.18,
+    "events": [
+      {
+        "time": 2.134217806579074,
+        "heading": -0.526544875992465
+      },
+      {
+        "time": 2.9212236549331823,
+        "hold_heading": true
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": []
+  },
+  {
+    "id": "e1_842201_009",
+    "base_id": "e1_842201_009",
+    "family": "combined",
+    "phase0": 0.8049647255585353,
+    "initial_speed": 0.12,
+    "events": [
+      {
+        "time": 1.6596534691456208,
+        "heading": 0.630615161635428,
+        "speed": 0.28
+      },
+      {
+        "time": 3.8261652719845998,
+        "heading": -0.5044921293083424,
+        "speed": 0.16
+      }
+    ],
+    "settings": {
+      "motor_tau": 0.008,
+      "friction": 0.8
+    },
+    "changes": []
+  }
+]

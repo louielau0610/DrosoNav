@@ -1,0 +1,24 @@
+{
+  "numpy_torch_max_activity_difference": 1.1920928955078125e-07,
+  "parameter_counts": {
+    "functional_e0_control": 181,
+    "functional_teacher_only": 181,
+    "functional_repaired": 181,
+    "generic_repaired": 181,
+    "functional_ff": 161,
+    "generic_gru": 170
+  },
+  "stance_endpoint_theorem": {
+    "max_full_stance_displacement_unscaled": 0.0,
+    "max_full_stance_displacement_meters": 0.0,
+    "min_full_stance_displacement_meters": -0.21000000000000002,
+    "can_reverse_full_stance_stride": false,
+    "formula": "delta_l = -0.06*(1 - S_TD) - 0.04*(P_TD + P_LO) <= 0"
+  },
+  "responsive_teacher_yaw15_check": {
+    "old_yaw15": 0.08091073722809737,
+    "responsive_yaw15": 0.4364827329101595,
+    "old_response_cost": 3.1911220809878165,
+    "responsive_response_cost": 2.1056103309845726
+  }
+}

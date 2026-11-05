@@ -1,0 +1,156 @@
+{
+  "recording_scope": "Explicit snapshot of implemented E0 hyperparameters during formal training, before confirmation. Actual final budget is in recipe_frozen.json; exact train/dev/test worlds are separately persisted.",
+  "python": "3.12.3",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.6",
+    "mujoco": "3.17.0",
+    "pandas": "3.0.3",
+    "matplotlib": "3.10.9"
+  },
+  "plant_default_settings": {
+    "dt": 0.002,
+    "control_dt": 0.01,
+    "policy_dt": 0.02,
+    "height": 0.3,
+    "frequency": 3.0,
+    "duty": 0.7,
+    "lift": 0.055,
+    "scale": 1.5,
+    "kp": 65.0,
+    "kd": 2.0,
+    "motor_tau": 0.008,
+    "friction": 0.8
+  },
+  "parameter_counts": {
+    "functional_original": 181,
+    "functional_repaired": 181,
+    "generic_repaired": 181,
+    "functional_ff": 161,
+    "generic_ff": 161,
+    "generic_gru": 170
+  },
+  "supervised": {
+    "core_updates": 1200,
+    "stages": [
+      400,
+      800,
+      1200
+    ],
+    "seeds": [
+      1301,
+      1302,
+      1303,
+      1304,
+      1305
+    ],
+    "optimizer": "Adam",
+    "lr": 0.003,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "gradient_clip_norm_per_seed": 2.0,
+    "sequence_batch_per_seed": 32,
+    "burn_steps": 20,
+    "learn_steps": 30,
+    "policy_dt": 0.02,
+    "initial_activity": [
+      1.0,
+      0.0
+    ],
+    "GRU_initial_hidden": 0.0,
+    "old_sampled_states_per_update": 960,
+    "trajectory_scale": 0.06,
+    "activity_label_weight_original": 0.05,
+    "activity_label_weight_repaired": 0.0,
+    "sequence_activity_change_weight": 0.002,
+    "student_episodes_per_method_seed_release": 2,
+    "seed_sharing": "Common exogenous reference; adaptive trajectories shared within seed only"
+  },
+  "closed_loop": {
+    "initial_rounds": 64,
+    "conditional_maximum": 128,
+    "directions": 4,
+    "worlds_per_candidate": 2,
+    "antithetic_signs": [
+      1,
+      -1
+    ],
+    "sigma_start": 0.02,
+    "sigma_end": 0.01,
+    "lr_start": 0.008,
+    "lr_end": 0.002,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "gradient_clip_norm": 2.0,
+    "evaluate_every": 16,
+    "extension": "Continue last weights and Adam moments; restart sigma and lr schedule over the extension block",
+    "selection": "Best development cost within each budget",
+    "weights_vector_dtype": "float64",
+    "policy_dtype": "float32"
+  },
+  "task_cost": {
+    "early_weight": 0.5,
+    "early_heading_scale": 0.1,
+    "early_speed_scale": 0.04,
+    "late_weight": 0.3,
+    "late_heading_scale": 0.2,
+    "late_speed_scale": 0.08,
+    "whole_weight": 0.2,
+    "whole_heading_scale": 0.2,
+    "whole_speed_scale": 0.08,
+    "posture_weight": 0.1,
+    "posture_scale": 0.2,
+    "height_weight": 0.2,
+    "height_deficit_threshold": 0.27,
+    "height_scale": 0.05,
+    "positive_work_weight": 0.02,
+    "positive_work_normalizer": 190.9376,
+    "activity_variation_weight": 0.03,
+    "activity_variation_scale": 0.0025000000000000005,
+    "fall_penalty": 20.0,
+    "termination_fraction_penalty": 10.0,
+    "missing_heading_rate": 3.141592653589793,
+    "missing_speed_rate": 0.5,
+    "P_reward": 0.0,
+    "yaw_and_delay": "Separately reported; heading IAE is the continuous response-time proxy"
+  },
+  "confirmation": {
+    "base_world_seed": 743301,
+    "base_worlds": 10,
+    "mirrors": 2,
+    "phase_pairs": 2,
+    "conditions": [
+      "nominal",
+      "motor",
+      "traction",
+      "combined"
+    ],
+    "policy_dt": 0.02,
+    "physics_dt": 0.002,
+    "low_level_dt": 0.01,
+    "primitive_filter_tau": 0.08,
+    "final_cases": 160,
+    "motor_unseen": [
+      0.022,
+      0.026
+    ],
+    "traction_unseen": 0.05,
+    "no_post_test_tuning": true
+  },
+  "compute_control": "Old supervision reuses its1200-step prefix and continues gradient updates to match measured repaired supervision time; both get the same ES budget.",
+  "actual_execution": {
+    "final_rounds": 128,
+    "initial_workers": 10,
+    "extension_workers": 16,
+    "confirmation_workers": 16,
+    "decision": "Retain architecture; repair response objective before considering TER; sufficiency remains unresolved.",
+    "no_post_test_training": true
+  }
+}

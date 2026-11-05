@@ -1,0 +1,31 @@
+{
+  "methods": [
+    "functional_original",
+    "functional_repaired",
+    "generic_repaired",
+    "functional_ff",
+    "generic_ff",
+    "generic_gru",
+    "functional_compute_matched"
+  ],
+  "seeds": [
+    1301,
+    1302,
+    1303,
+    1304,
+    1305
+  ],
+  "budgets": [
+    0,
+    16,
+    64,
+    128
+  ],
+  "independent_base_worlds": 10,
+  "paired_scenarios": 160,
+  "episodes": 9800,
+  "physical_steps": 36260000,
+  "elapsed_wall_seconds": 884.787354500033,
+  "opened": true,
+  "no_post_test_selection": true
+}

@@ -1,0 +1,11 @@
+{
+  "reference": "functional_repaired",
+  "candidate": "functional_original",
+  "metric": "clamp_cost_increase",
+  "benefit": 0.0019658089900565574,
+  "low": -8.302072679744672e-05,
+  "high": 0.00398270370004693,
+  "confidence": 0.95,
+  "seeds": 5,
+  "base_worlds": 8
+}

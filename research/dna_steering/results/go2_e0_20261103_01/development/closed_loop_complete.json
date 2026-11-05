@@ -1,0 +1,67 @@
+{
+  "fits": [
+    {
+      "method": "functional_original",
+      "seed": 1101,
+      "best_dev": 2.335423603227301
+    },
+    {
+      "method": "functional_original",
+      "seed": 1102,
+      "best_dev": 2.3355154590786347
+    },
+    {
+      "method": "functional_repaired",
+      "seed": 1101,
+      "best_dev": 2.3286591558074003
+    },
+    {
+      "method": "functional_repaired",
+      "seed": 1102,
+      "best_dev": 2.3309430762994694
+    },
+    {
+      "method": "generic_repaired",
+      "seed": 1101,
+      "best_dev": 2.435715784030059
+    },
+    {
+      "method": "generic_repaired",
+      "seed": 1102,
+      "best_dev": 2.4229657954453905
+    },
+    {
+      "method": "functional_ff",
+      "seed": 1101,
+      "best_dev": 2.3421310657605394
+    },
+    {
+      "method": "functional_ff",
+      "seed": 1102,
+      "best_dev": 2.349095659268673
+    },
+    {
+      "method": "generic_ff",
+      "seed": 1101,
+      "best_dev": 2.3937415486076192
+    },
+    {
+      "method": "generic_ff",
+      "seed": 1102,
+      "best_dev": 2.466818165853394
+    },
+    {
+      "method": "generic_gru",
+      "seed": 1101,
+      "best_dev": 2.4401293879483776
+    },
+    {
+      "method": "generic_gru",
+      "seed": 1102,
+      "best_dev": 2.5863465968424015
+    }
+  ],
+  "rounds": 32,
+  "workers": 10,
+  "elapsed_wall_seconds": 792.7523195999674
+}

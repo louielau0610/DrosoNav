@@ -1,0 +1,21 @@
+{
+  "methods": [
+    "functional_e0_control",
+    "functional_teacher_only",
+    "functional_repaired",
+    "generic_repaired",
+    "functional_ff",
+    "generic_gru"
+  ],
+  "seeds": [
+    2301,
+    2302,
+    2303,
+    2304,
+    2305
+  ],
+  "updates": 600,
+  "rounds": 16,
+  "elapsed_wall_seconds": 1503.1041914001107,
+  "confirmation_not_generated": true
+}

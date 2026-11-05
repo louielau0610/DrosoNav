@@ -1,0 +1,40 @@
+{
+  "costs": {
+    "functional_original": [
+      2.335423603227301,
+      2.3355154590786347
+    ],
+    "functional_repaired": [
+      2.3286591558074003,
+      2.3309430762994694
+    ],
+    "generic_repaired": [
+      2.435715784030059,
+      2.4229657954453905
+    ],
+    "functional_ff": [
+      2.3421310657605394,
+      2.349095659268673
+    ],
+    "generic_ff": [
+      2.3937415486076192,
+      2.466818165853394
+    ],
+    "generic_gru": [
+      2.4401293879483776,
+      2.5863465968424015
+    ]
+  },
+  "functional_repair_development_benefit": 0.005668415099532531,
+  "formal_rounds": 64,
+  "formal_updates": 1200,
+  "include_two_ablations": false,
+  "explanation": "Development repair effect is small; start with seven matched core/compute-control methods. Two targeted ablations require a material development signal, not just a positive numerical difference. Budget 64 unless ordinary baselines improve >2% in the last 16 development rounds; no test has been generated.",
+  "old_supervision_relative_repair_benefit": 0.0024270987156634685,
+  "development_tail_improvements": {
+    "functional_original": 0.006989900402171928,
+    "generic_repaired": 0.005762865685229547,
+    "generic_ff": 0.004419884890006063,
+    "generic_gru": 0.017127453588436835
+  }
+}

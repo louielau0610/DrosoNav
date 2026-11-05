@@ -1,0 +1,8 @@
+{
+  "episodes": 640,
+  "independent_base_worlds": 8,
+  "physical_steps": 2368000,
+  "elapsed_wall_seconds": 68.07982679991983,
+  "no_training": true,
+  "interpretation": "Necessity of healthy-leg closed-loop feedback; not proof of optimal allocation or causal efficacy of individual S/P channels. Nominal tape is a privileged diagnostic intervention, not a deployment policy."
+}

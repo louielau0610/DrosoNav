@@ -1,0 +1,15 @@
+{
+  "method": "functional_repaired",
+  "seed": 2303,
+  "objective": "response_cost",
+  "rounds": 16,
+  "supervised_updates": 600,
+  "parameter_count": 181,
+  "candidate_episodes": 256,
+  "development_episodes": 30,
+  "physical_steps": 1058200,
+  "episode_wall_seconds": 306.29440929810517,
+  "elapsed_wall_seconds": 307.1372570001986,
+  "selected_round": 16,
+  "best_dev_score": 1.5952489356316093
+}

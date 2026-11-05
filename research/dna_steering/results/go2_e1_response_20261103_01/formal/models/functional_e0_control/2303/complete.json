@@ -1,0 +1,15 @@
+{
+  "method": "functional_e0_control",
+  "seed": 2303,
+  "objective": "task_cost",
+  "rounds": 16,
+  "supervised_updates": 600,
+  "parameter_count": 181,
+  "candidate_episodes": 256,
+  "development_episodes": 30,
+  "physical_steps": 1058200,
+  "episode_wall_seconds": 307.3131399990525,
+  "elapsed_wall_seconds": 308.1536030001007,
+  "selected_round": 16,
+  "best_dev_score": 2.3036303461729926
+}

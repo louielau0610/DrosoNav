@@ -1,0 +1,15 @@
+{
+  "method": "generic_gru",
+  "seed": 2302,
+  "objective": "response_cost",
+  "rounds": 16,
+  "supervised_updates": 600,
+  "parameter_count": 170,
+  "candidate_episodes": 256,
+  "development_episodes": 30,
+  "physical_steps": 1057880,
+  "episode_wall_seconds": 352.2917622975074,
+  "elapsed_wall_seconds": 359.056591300061,
+  "selected_round": 8,
+  "best_dev_score": 3.040733009672238
+}
