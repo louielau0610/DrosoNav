@@ -1,0 +1,3 @@
+method,seed,parameters,inputs,updates,train_objective
+hold_eta,3604,957,43,600,0.3681754767894745
+hold_action,3604,957,43,600,0.37262964248657227

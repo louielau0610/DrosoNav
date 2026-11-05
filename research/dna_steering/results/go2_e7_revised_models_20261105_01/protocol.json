@@ -1,0 +1,48 @@
+{
+  "seeds": [
+    3701,
+    3702
+  ],
+  "labels": [
+    "long"
+  ],
+  "hidden": 12,
+  "updates": 600,
+  "allocated_parameters": 957,
+  "active_parameters": 861,
+  "details": [
+    {
+      "seed": 3701,
+      "states": 192,
+      "paths": [
+        "research/dna_steering/results/go2_e7_initial_3701_20261105_01",
+        "research/dna_steering/results/go2_e7_onpolicy_3701_20261105_01"
+      ],
+      "phase_scales": [
+        0.01603798382919844,
+        0.009773314236295752,
+        0.009700062348987213,
+        0.008898618573679004
+      ],
+      "physical_scale": 0.03193853909090048
+    },
+    {
+      "seed": 3702,
+      "states": 192,
+      "paths": [
+        "research/dna_steering/results/go2_e7_initial_3702_20261105_01",
+        "research/dna_steering/results/go2_e7_onpolicy_3702_20261105_01"
+      ],
+      "phase_scales": [
+        0.01831016115443146,
+        0.01096287755330723,
+        0.012269697884613521,
+        0.008492629620233104
+      ],
+      "physical_scale": 0.035382245868374275
+    }
+  ],
+  "objective": "max of standardized four-window candidate regrets; see e7_protocol.md",
+  "final_checkpoint_only": true,
+  "development_used_for_gradient": false
+}

@@ -1,0 +1,18 @@
+{
+  "seeds": [
+    3601,
+    3602
+  ],
+  "data_paths": [
+    "research/dna_steering/results/go2_e6_initial_labels_20261104_01",
+    "research/dna_steering/results/go2_e6_onpolicy_{seed}_20261104_01"
+  ],
+  "updates": 600,
+  "hidden": 12,
+  "allocated_inputs": 43,
+  "allocated_parameters": 957,
+  "active_action_parameters": 861,
+  "active_eta_parameters": 957,
+  "final_checkpoint_only": true,
+  "development_used_for_gradient": false
+}

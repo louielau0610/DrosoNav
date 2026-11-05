@@ -1,0 +1,12 @@
+{
+  "exact_snapshot_replay": true,
+  "short_prefix_matches_e6": true,
+  "previous_is_real_command": true,
+  "eta_masked": true,
+  "source_runs": 1,
+  "source_simulated_seconds": 6.4,
+  "settle_simulated_seconds": 1,
+  "branches": 3,
+  "branch_simulated_seconds": 10.5,
+  "research_effect": false
+}
