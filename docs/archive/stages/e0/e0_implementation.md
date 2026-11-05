@@ -78,7 +78,7 @@ L=\operatorname{mean}_{t=20\ldots49}\left[
 
 ## 文件与命令
 
-`go2/e0_world.py`：任务、冻结NumPy推断、真实回合和事件指标。`e0_models.py`：未改网络的训练适配、GRU对照、连续监督。`e0_config.py`：方法定义。`e0_train.py`：种子内共享示范/学生数据、监督、计算匹配、真实ES、冻结确认。`e0_workers.py`：不导入Torch的轻量CPU物理进程。`e0_reference.py`：同动作域人工参考5个原有增益的开发整定，未改变共同训练教师。`e0_run.py`：阶段入口和必要实现检查。`e0_analysis.py`：只读分析、曲线与实际结果。
+`go2/e0_world.py`：任务、冻结NumPy推断、真实回合和事件指标。`e0_models.py`：未改网络的训练适配、GRU对照、连续监督。`e0_config.py`：方法定义。`e0_train.py`：种子内共享示范/学生数据、监督、计算匹配、真实ES、冻结确认。`e0_workers.py`：不导入Torch的轻量CPU物理进程。`e0_reference.py`：同动作域人工参考5个原有增益的开发整定，未改变共同训练教师。`e0_run.py`：阶段入口和必要实现检查。`e0_analysis.py`：读取已有结果并写入分析目录、曲线与报告，不运行物理或拟合。
 
 项目根使用`.venv-go2`。新批次依次执行：
 
@@ -92,6 +92,8 @@ L=\operatorname{mean}_{t=20\ldots49}\left[
 # 分析生成后，回放事先固定的组合变化案例
 .\.venv-go2\Scripts\python.exe -m research.dna_steering.go2.e0_run visualize <新目录>
 ```
+
+重新分析会在输入批次的 `analysis/` 中写入或覆盖派生数据，并将生成报告写到该目录的 `e0_results.md`。需要保留原结果时，先复制完整批次到独立目录，再对副本运行；归档中的原报告不被该入口覆盖。
 
 已存在批次不得重复init/confirm。原始轨迹、世界、教师查询、实际物理步数、更新数、运行时间、模型与优化器状态均保留；源码以ZIP保存，避免重复源码目录增加后续阅读成本。检查只证明接口正确，学习结果须来自实际训练与冻结确认。
 

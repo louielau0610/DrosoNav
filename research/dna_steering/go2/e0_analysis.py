@@ -348,7 +348,7 @@ def analyze(out):
     supervised_table.to_csv(dest/'supervision_compute.csv',index=False)
     report=f'''# E0实际训练与独立确认结果
 
-本报告从已保存结果生成；完整配置、轨迹、优化器和失败均在[本轮目录](../../../../research/dna_steering/results/{out.name})。原语、观测、坐标核心、Go2和共同低层未改。原配方指共同新任务/身体目标下的原单步监督方式，不是完整历史流水线复刻。
+本报告从已保存结果生成；完整配置、轨迹、优化器和失败均在[本轮目录](..)。原语、观测、坐标核心、Go2和共同低层未改。原配方指共同新任务/身体目标下的原单步监督方式，不是完整历史流水线复刻。
 
 ## 实际执行
 
@@ -413,7 +413,7 @@ joint_pass是本轮预先设定的方向/速度工程阈值联合通过率，不
 
 ## 预算、曲线与失败
 
-逐拟合更新、实际物理步、时间与末段改善见[预算表](../../../../research/dna_steering/results/{out.name}/analysis/training_budget_by_fit.csv)。旧监督计算匹配组的真实额外更新见compute_matched_supervision.json；不能只按文件标签1200解释其实际更新数。
+逐拟合更新、实际物理步、时间与末段改善见[预算表](training_budget_by_fit.csv)。旧监督计算匹配组的真实额外更新见compute_matched_supervision.json；不能只按文件标签1200解释其实际更新数。
 
 正式唯一执行的种子梯度更新共{summary['unique_executed_seed_gradient_updates']}，按5种子批处理实际调用Adam共{summary['batched_optimizer_step_calls']}次，学习段状态呈现共{summary['supervised_learning_state_presentations']}。时间匹配组复用原组的1200步前缀，只对之后的额外更新计费，避免把复用计算重复相加；序列预热不计入学习段状态数，但已包含在墙钟。
 
@@ -423,21 +423,21 @@ joint_pass是本轮预先设定的方向/速度工程阈值联合通过率，不
 
 开发、人工参考整定和被排除尝试另列analysis/development_and_excluded_budget.json。被中断尝试在首次16轮写盘前执行的部分候选回合数无法恢复，明确记为未知，不虚构全项目精确总交互数；正式完成各拟合的回合和物理步完整记录。正式重启墙钟不含复用前400步的监督耗时{summary['reused_prefix_supervised_group_seconds']:.1f}秒，该时间单列，不能把重启时间冒充全流程耗时。
 
-![学习曲线](../../../../research/dna_steering/results/{out.name}/analysis/learning_curves.png)
+![学习曲线](learning_curves.png)
 
-![实际转向响应学习曲线](../../../../research/dna_steering/results/{out.name}/analysis/response_learning.png)
+![实际转向响应学习曲线](response_learning.png)
 
 响应曲线仅含名义条件中的开始转向、反向和同步切换三族，排除速度单任务与停止转向，以免把停止时的零响应需求与主动转向混为一谈。该图是冻结结果的探索性解释，未用于选模。
 
-![按相位的招募](../../../../research/dna_steering/results/{out.name}/analysis/phase_recruitment.png)
+![按相位的招募](phase_recruitment.png)
 
-![预选案例](../../../../research/dna_steering/results/{out.name}/analysis/fixed_case.png)
+![预选案例](fixed_case.png)
 
-![实际路径](../../../../research/dna_steering/results/{out.name}/analysis/fixed_case_path.png)
+![实际路径](fixed_case_path.png)
 
 失败/阈值未通过均保留在analysis/failures_and_threshold_misses.csv，完整条件、逐种子和任务族表见analysis。相位图为描述性，不能把时间采样点当独立样本或据活动相关关系断言因果补偿。
 
 正式确认后未再修改权重、配方或选择规则。科学判断与A/B决策另见e0_interpretation.md及e0_handoff.md。
 '''
-    (Path(__file__).resolve().parents[3]/'docs/archive/stages/e0/e0_results.md').write_text(report,encoding='utf-8')
+    (dest/'e0_results.md').write_text(report,encoding='utf-8')
     print(json.dumps(summary,ensure_ascii=False,indent=2),flush=True)
