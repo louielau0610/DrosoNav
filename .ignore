@@ -1,0 +1,3 @@
+# Raw experiment artifacts are indexed by the research handoff documents.
+# Use rg --no-ignore with an explicit result directory when needed.
+research/dna_steering/results/
