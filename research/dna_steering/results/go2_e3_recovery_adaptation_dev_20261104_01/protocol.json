@@ -1,0 +1,52 @@
+{
+  "stage": "E3 development evaluation; no confirmatory inference",
+  "world_seed": 1042202,
+  "base_count": 8,
+  "model_seeds": [
+    3301,
+    3302
+  ],
+  "methods": [
+    "ter_e2_frozen",
+    "ter_phase_calibrated",
+    "ter_phase_gated",
+    "ter_phase_fast_recovery",
+    "ter_calibrated_matched",
+    "ter_matched_no_relax",
+    "ter_demand_frozen",
+    "ter_calibrated_adapted",
+    "ter_demand_adapted",
+    "functional_pooled_memory",
+    "functional_ff",
+    "functional_pooled_adapted",
+    "functional_ff_adapted",
+    "ter_demand_adapted_no_eta",
+    "ter_demand_adapted_self_only",
+    "teacher_matched_recovery",
+    "teacher_demand_aligned"
+  ],
+  "source_models": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\research\\dna_steering\\results\\go2_e2_adaptation_20261104_01\\formal\\models",
+  "adapted_models": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\research\\dna_steering\\results\\go2_e3_adapted_models_20261104_01",
+  "source_budget": 12,
+  "recovery_config": {
+    "recovery_rate": 0.022,
+    "residual_deadzone": 0.105,
+    "excitation_floor": 0.17,
+    "clean_evidence_seconds": 0.1
+  },
+  "matched_recovery_config": {
+    "recovery_rate": 0.095,
+    "residual_deadzone": 0.095,
+    "excitation_floor": 0.1,
+    "confirm_seconds": 0.06,
+    "uncertainty_hold_seconds": 0.7,
+    "uncertainty_relax_rate": 0.035
+  },
+  "ramp_seconds": 0.0,
+  "balanced": true,
+  "calibration_path": "research\\dna_steering\\results\\go2_e3_recovery_adaptation_dev_20261104_01\\calibration.json",
+  "confirmation_generated": false,
+  "training_performed": true,
+  "training_scope": "finite adaptation on 1042101 only; calibration fitted on healthy 1042101",
+  "episodes_expected": 1024
+}
