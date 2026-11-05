@@ -1,8 +1,8 @@
 # E3实现索引
 
-当前阶段入口：[恢复与控制适配正式结果](../../research/dna_steering/e3_control_results.md)、[最终交接](../../research/dna_steering/e3_control_handoff.md)、[完成阶段协议](../../research/dna_steering/e3_control_protocol.md)。下方早期协议/先导保留历史上下文。
+当前阶段入口：[恢复与控制适配正式结果](../archive/stages/e3/e3_control_results.md)、[最终交接](../archive/stages/e3/e3_control_handoff.md)、[完成阶段协议](../archive/stages/e3/e3_control_protocol.md)。下方早期协议/先导保留历史上下文。
 
-[协议](../../research/dna_steering/e3_protocol.md) | [原理](e3_principles.md) | [先导](../../research/dna_steering/e3_handoff.md)
+[协议](../archive/stages/e3/e3_protocol.md) | [原理](e3_principles.md) | [先导](../archive/stages/e3/e3_handoff.md)
 
 | research/dna_steering/go2/e3_adaptation.py:29 | RecoveryConfig: Initial engineering choices, not fitted values or established optima. |
 | research/dna_steering/go2/e3_adaptation.py:38 | MatchedRecoveryConfig: Excitation-time-matched recovery configuration with unexcited uncertainty relaxation. |
@@ -68,4 +68,4 @@ episodes.csv保留所有情景与删失/资格/时长。配对名义轨迹只在
 
 analyze同时输出逐种子汇总、校准方法相对冻结TER的配对差；对phase_gated方法读取恢复窗口日志，生成recovery_evidence_budget.csv。最低更新次数是假定没有新的负向误差时的必要条件，不是精确恢复时间预测。
 
-当前已有名义残差校准、有限神经适配、开发/确认和研究统计入口；本阶段协议见[E3恢复与控制适配协议](../../research/dna_steering/e3_control_protocol.md)。
+当前已有名义残差校准、有限神经适配、开发/确认和研究统计入口；本阶段协议见[E3恢复与控制适配协议](../archive/stages/e3/e3_control_protocol.md)。

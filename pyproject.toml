@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "malecns-fusion-nav"
 version = "0.3.0"
-description = "S/P neural motor primitives and temporal recruitment research on MuJoCo Go2"
+description = "S/P motor primitives and capability-aware local navigation research on MuJoCo Go2"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "mujoco==3.17.0",

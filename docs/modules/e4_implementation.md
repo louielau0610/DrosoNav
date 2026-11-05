@@ -1,8 +1,8 @@
 # E4实现索引
 
-[研究协议](../../research/dna_steering/e4_protocol.md) | [原理](e4_principles.md)
+[研究协议](../archive/stages/e4/e4_protocol.md) | [原理](e4_principles.md)
 
-当前已完成物理动作分支、自然历史采样及20个有限动作预测模型；[首轮报告](../../research/dna_steering/e4_results.md)判定不进入完整TER控制适配。未打开正式确认。
+当前已完成物理动作分支、自然历史采样及20个有限动作预测模型；[首轮报告](../archive/stages/e4/e4_results.md)判定不进入完整TER控制适配。未打开正式确认。
 
 | 路径:起始行（相对项目根） | 责任 |
 |---|---|

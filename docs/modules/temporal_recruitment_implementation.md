@@ -1,6 +1,6 @@
 # 时序效能招募：实现索引
 
-研究入口：[完整设计与结果解释](../../research/dna_steering/temporal_recruitment_research_20261103.md)、[一手文献](../../research/dna_steering/temporal_recruitment_sources_20261103.md)。这是独立实验模块，现有控制、训练、辨识代码未改。
+研究入口：[完整设计与结果解释](../archive/temporal_recruitment/temporal_recruitment_research_20261103.md)、[一手文献](../archive/temporal_recruitment/temporal_recruitment_sources_20261103.md)。这是独立实验模块，现有控制、训练、辨识代码未改。
 
 路径前缀 `research/dna_steering/go2/`：
 

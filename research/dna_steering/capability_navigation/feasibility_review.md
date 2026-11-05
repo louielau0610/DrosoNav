@@ -4,7 +4,7 @@
 
 ## 1. 工程依据与已冻结结论
 
-已阅读并沿依赖核对：[E7结果](../e7_results.md)、[E7交接](../e7_handoff.md)、[E7协议](../e7_protocol.md)、[E7实现](../../../docs/modules/e7_implementation.md)、[E7原理](../../../docs/modules/e7_principles.md)、[E6结果](../e6_results.md)、[E6交接](../e6_handoff.md)、[E5结果](../e5_results.md)、[E5交接](../e5_handoff.md)及其冻结模型加载链、物理/分支/控制源码。旧确认结论仅引用上述已发布报告；本轮未重新打开旧确认原始轨迹或封存场景，不用旧确认选参。
+已阅读并沿依赖核对：[E7结果](../../../docs/archive/stages/e7/e7_results.md)、[E7交接](../../../docs/archive/stages/e7/e7_handoff.md)、[E7协议](../../../docs/archive/stages/e7/e7_protocol.md)、[E7实现](../../../docs/modules/e7_implementation.md)、[E7原理](../../../docs/modules/e7_principles.md)、[E6结果](../../../docs/archive/stages/e6/e6_results.md)、[E6交接](../../../docs/archive/stages/e6/e6_handoff.md)、[E5结果](../../../docs/archive/stages/e5/e5_results.md)、[E5交接](../../../docs/archive/stages/e5/e5_handoff.md)及其冻结模型加载链、物理/分支/控制源码。旧确认结论仅引用上述已发布报告；本轮未重新打开旧确认原始轨迹或封存场景，不用旧确认选参。
 
 | 对象 | 已核实能力与边界 |
 |---|---|

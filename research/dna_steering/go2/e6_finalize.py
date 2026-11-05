@@ -24,7 +24,7 @@ def freeze():
     code=out/"source";code.mkdir()
     for file in Path(__file__).parent.glob("e6_*.py"):
         (code/file.name).write_bytes(file.read_bytes())
-    (out/"e6_protocol.md").write_bytes((ROOT.parent/"e6_protocol.md").read_bytes())
+    (out/"e6_protocol.md").write_bytes((Path(__file__).resolve().parents[3]/"docs/archive/stages/e6/e6_protocol.md").read_bytes())
     (out/"calibration.json").write_bytes(CALIBRATION.read_bytes())
     study=dict(confirmation_world_seed=1343301,base_worlds=32,model_seeds=list(range(3601,3606)),
         methods=list(METHODS)+["e5_current","e5_long","heuristic"],episodes=2240,

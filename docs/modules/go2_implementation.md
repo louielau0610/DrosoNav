@@ -1,6 +1,6 @@
 # Current S/P / Go2 implementation index
 
-E3 transient fault/recovery and finite adaptation remain isolated in `go2/e3_*.py`; see [implementation](e3_implementation.md), [principles](e3_principles.md), and [final results](../../research/dna_steering/e3_control_results.md). Twenty-five adapted models and 4,608 independent confirmation episodes are complete. Calibration/recovery did not establish a stable advantage over equally adapted simpler controllers.
+E3 transient fault/recovery and finite adaptation remain isolated in `go2/e3_*.py`; see [implementation](e3_implementation.md), [principles](e3_principles.md), and [final results](../archive/stages/e3/e3_control_results.md). Twenty-five adapted models and 4,608 independent confirmation episodes are complete. Calibration/recovery did not establish a stable advantage over equally adapted simpler controllers.
 
 Current code has no dependency on retired planar, navigation or connectome modules.
 
@@ -44,7 +44,7 @@ Run commands and interfaces: [Go2 README](../../research/dna_steering/go2/README
 
 ## E0 implementation index
 
-The original policy, physics and low-level code above remain unchanged. Start with [E0 handoff](../../research/dna_steering/e0_handoff.md); training details are in [implementation](../../research/dna_steering/e0_implementation.md).
+The original policy, physics and low-level code above remain unchanged. Start with [E0 handoff](../archive/stages/e0/e0_handoff.md); training details are in [implementation](../archive/stages/e0/e0_implementation.md).
 
 | Source and line | Definition |
 |---|---|
@@ -109,7 +109,7 @@ The original policy, physics and low-level code above remain unchanged. Start wi
 
 ## E1 yaw response repair & reachability index (Mainline)
 
-`policy.py` and `go2/control.py` remain untouched. Start with [E1 handoff](../../research/dna_steering/e1_handoff.md) and [E1 results](../../research/dna_steering/e1_results.md).
+`policy.py` and `go2/control.py` remain untouched. Start with [E1 handoff](../archive/stages/e1/e1_handoff.md) and [E1 results](../archive/stages/e1/e1_results.md).
 
 | Source and line | Definition |
 |---|---|
@@ -150,7 +150,7 @@ Details and findings in [side-branch report](../../research/dna_steering/side_br
 
 ## E2 unknown single-leg efficacy adaptation & TER index (Independent research branch)
 
-`policy.py`, `go2/control.py`, `e0_*.py`, and `e1_*.py` remain untouched. Start with [E2 handoff](../../research/dna_steering/e2_handoff.md) and [E2 results](../../research/dna_steering/e2_results.md).
+`policy.py`, `go2/control.py`, `e0_*.py`, and `e1_*.py` remain untouched. Start with [E2 handoff](../archive/stages/e2/e2_handoff.md) and [E2 results](../archive/stages/e2/e2_results.md).
 
 | Source and line | Definition |
 |---|---|

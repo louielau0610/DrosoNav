@@ -1,6 +1,6 @@
 # E6实现索引
 
-科学问题、划分和预算见[协议](../../research/dna_steering/e6_protocol.md)。所有新物理及模型位于research/dna_steering/results/go2_e6_*；旧E0–E5源文件、权重和物理低层不改。
+科学问题、划分和预算见[协议](../archive/stages/e6/e6_protocol.md)。所有新物理及模型位于research/dna_steering/results/go2_e6_*；旧E0–E5源文件、权重和物理低层不改。
 
 | 入口（相对项目根目录） | 职责 |
 |---|---|

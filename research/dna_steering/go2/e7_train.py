@@ -171,7 +171,7 @@ def fit(out,data_paths,seeds=(3701,3702),labels=("long","short"),method_prefix="
         pd.DataFrame(diagnostics).to_csv(out/"horizon_diagnostics.csv",index=False)
     (out/"protocol.json").write_text(json.dumps(dict(seeds=list(seeds),labels=list(labels),
         hidden=12,updates=updates,allocated_parameters=957,active_parameters=861,
-        details=details,objective="max of standardized four-window candidate regrets; see e7_protocol.md",
+        details=details,objective="max of standardized four-window candidate regrets; see docs/archive/stages/e7/e7_protocol.md",
         final_checkpoint_only=True,development_used_for_gradient=False),indent=2),encoding="utf-8")
 
 
