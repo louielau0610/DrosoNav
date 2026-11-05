@@ -1,0 +1,17 @@
+run,category,count,simulated_seconds,falls
+research\dna_steering\results\go2_e7_initial_3701_20261105_01,candidate_branch,4224,10982.399999999996,0
+research\dna_steering\results\go2_e7_initial_3701_20261105_01,source_episode,32,204.8,0
+research\dna_steering\results\go2_e7_initial_3701_20261105_01,source_settle,32,32.0,0
+research\dna_steering\results\go2_e7_initial_3702_20261105_01,candidate_branch,4224,10982.399999999996,0
+research\dna_steering\results\go2_e7_initial_3702_20261105_01,source_episode,32,204.8,0
+research\dna_steering\results\go2_e7_initial_3702_20261105_01,source_settle,32,32.0,0
+research\dna_steering\results\go2_e7_onpolicy_3701_20261105_01,candidate_branch,2112,5048.999999999999,0
+research\dna_steering\results\go2_e7_onpolicy_3701_20261105_01,source_episode,32,204.8,0
+research\dna_steering\results\go2_e7_onpolicy_3701_20261105_01,source_settle,32,32.0,0
+research\dna_steering\results\go2_e7_onpolicy_3702_20261105_01,candidate_branch,2112,5075.4,0
+research\dna_steering\results\go2_e7_onpolicy_3702_20261105_01,source_episode,32,204.8,0
+research\dna_steering\results\go2_e7_onpolicy_3702_20261105_01,source_settle,32,32.0,0
+research\dna_steering\results\go2_e7_initial_dev_20261105_01,evaluation_episode,320,2047.9999999999998,0
+research\dna_steering\results\go2_e7_initial_dev_20261105_01,evaluation_settle,320,320.0,0
+research\dna_steering\results\go2_e7_revised_dev_20261105_01,evaluation_episode,64,409.59999999999997,0
+research\dna_steering\results\go2_e7_revised_dev_20261105_01,evaluation_settle,64,64.0,0

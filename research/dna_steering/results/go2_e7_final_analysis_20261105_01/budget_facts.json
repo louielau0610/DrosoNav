@@ -1,0 +1,47 @@
+{
+  "research_totals": {
+    "candidate_branch": {
+      "count": 12672,
+      "simulated_seconds": 32089.19999999999,
+      "falls": 0
+    },
+    "evaluation_episode": {
+      "count": 384,
+      "simulated_seconds": 2457.6,
+      "falls": 0
+    },
+    "evaluation_settle": {
+      "count": 384,
+      "simulated_seconds": 384.0,
+      "falls": 0
+    },
+    "source_episode": {
+      "count": 128,
+      "simulated_seconds": 819.2,
+      "falls": 0
+    },
+    "source_settle": {
+      "count": 128,
+      "simulated_seconds": 128.0,
+      "falls": 0
+    }
+  },
+  "saved_research_simulated_seconds": 35877.999999999985,
+  "serial_collection_evaluation_wall_seconds": 1267.9030660000135,
+  "completed_fits": 6,
+  "validation": {
+    "exact_snapshot_replay": true,
+    "short_prefix_matches_e6": true,
+    "previous_is_real_command": true,
+    "eta_masked": true,
+    "source_runs": 1,
+    "source_simulated_seconds": 6.4,
+    "settle_simulated_seconds": 1,
+    "branches": 3,
+    "branch_simulated_seconds": 10.5,
+    "research_effect": false
+  },
+  "research_and_validation_branches": 12675,
+  "independent_confirmation_opened": false,
+  "note": "Branches, source episodes, evaluation episodes, fits and time steps are different units; no sum is an independent sample count."
+}

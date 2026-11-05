@@ -1,0 +1,26 @@
+[
+  {
+    "family": "reversal",
+    "mode": "prop_loss",
+    "method": "e7_revised_long",
+    "seed": 3702,
+    "base_id": 13,
+    "criterion": "censored cases first if present, then largest paired recovery heading distance within this task/mode"
+  },
+  {
+    "family": "turn_start",
+    "mode": "prop_loss",
+    "method": "e7_revised_long",
+    "seed": 3701,
+    "base_id": 2,
+    "criterion": "censored cases first if present, then largest paired recovery heading distance within this task/mode"
+  },
+  {
+    "family": "reversal",
+    "mode": "brake_loss",
+    "method": "e7_revised_long",
+    "seed": 3701,
+    "base_id": 9,
+    "criterion": "censored cases first if present, then largest paired recovery heading distance within this task/mode"
+  }
+]
