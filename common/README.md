@@ -24,6 +24,10 @@
 
 [policy.py](sp/policy.py) 定义 `InterfacePolicy`；[control.py](sp/control.py) 定义 `Go2Plant`、IK、公共支撑和 `ReferencePolicy`。主要权限是足端前后步幅/偏置；步频、抬脚和相位由公共步态提供，PD 使用正确的 `dqref-dq`。
 
-它仍是独立 Go2 仿真组件，尚未整合进 Go2-W。旧训练检查点已移除，随机初始化不能冒称已训练策略。旧观察和支撑包含仿真接触、姿态及动力学信息，不能冒充实机感觉。模型来源和许可证见 [provenance.json](sp/assets/provenance.json) 与 `assets/LICENSE`。
+[Go2Plant.low_level](sp/control.py#L153) 接受可选 `feedback`：先生成当前名义关节位置/速度参考，再由反馈模块给出有界 S/P 活动修正，最后重新求 IK 与正确参考 PD。名义/实际关节与足端目标分别记录在 `reference_trace`。逐腿任务提供已知动作意图与计划相位，共同姿态控制的仿真信息假设保持显式。
+
+[sensory.py](sp/sensory.py#L11) 的 `SensingParameters`、`forward_kinematics`（21 行）、`foot_kinematics`（30 行）、`SharedSensing`（38 行）提供共享 IMU 与接触/速度估计。IMU 100 Hz、20 ms 延迟，采用比力与角速度；编码器接口仍由任务传入。接触来自足端相对高度，速度融合运动学与加速度，并使用模型足端半径补偿滚动；接口不接受接触真值、外力或机身速度。局部平地假设、噪声、估计误差与输入消融见方向一 README。`make_model`（31 行）添加被动 IMU 传感器，不新增控制权限。
+
+它仍是独立 Go2 仿真组件，尚未整合进 Go2-W。旧训练检查点已移除，随机初始化不能冒称已训练策略。公共 PD 使用当前理想仿真关节状态；观察和支撑包含仿真接触、姿态及动力学信息。附加模块的延迟编码器测试不代表整个执行链均采用该传感接口。模型来源和许可证见 [provenance.json](sp/assets/provenance.json) 与 `assets/LICENSE`。
 
 安装与测试见[项目入口](../README.md)。新日志进入所属方向 `results/`，不在共享目录堆积批次或源码快照。

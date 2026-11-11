@@ -1,0 +1,1170 @@
+{
+  "experiment": "leg-role active/passive mixture, A same-leg force; B other support-leg force plus low friction",
+  "date": "2026-11-11",
+  "task": {
+    "duration": 4.5,
+    "settle": 0.8,
+    "speed": 0.16,
+    "action_after": 2.0,
+    "action_leg": 1,
+    "support_leg": 3,
+    "action_phase": 0.55,
+    "action_cycles": 0.6,
+    "adjustment": 0.2,
+    "push_phase": 0.78,
+    "push_duration": 0.04,
+    "push_force": -14.0,
+    "support_friction": 0.1,
+    "slip_duration": 0.1
+  },
+  "method_parameters": {
+    "fixed": {
+      "position_gain": 0.6,
+      "movement_gain": 0.04,
+      "strength": 0.85,
+      "tau": 0.025,
+      "context_gain": 4.0,
+      "activity_limit": 0.15
+    },
+    "predictive": {
+      "position_gain": 0.6,
+      "movement_gain": 0.005,
+      "strength": 0.85,
+      "tau": 0.025,
+      "context_gain": 4.0,
+      "activity_limit": 0.15
+    },
+    "scheduled": {
+      "position_gain": 0.3,
+      "movement_gain": 0.04,
+      "strength": 0.85,
+      "tau": 0.025,
+      "context_gain": 4.0,
+      "activity_limit": 0.15
+    },
+    "dynamic": {
+      "position_gain": 0.3,
+      "movement_gain": 0.04,
+      "strength": 0.85,
+      "tau": 0.025,
+      "context_gain": 4.0,
+      "activity_limit": 0.15
+    },
+    "global": {
+      "position_gain": 0.3,
+      "movement_gain": 0.04,
+      "strength": 0.85,
+      "tau": 0.025,
+      "context_gain": 4.0,
+      "activity_limit": 0.15
+    },
+    "shuffled": {
+      "position_gain": 0.3,
+      "movement_gain": 0.04,
+      "strength": 0.85,
+      "tau": 0.025,
+      "context_gain": 4.0,
+      "activity_limit": 0.15
+    },
+    "all_gate": {
+      "position_gain": 0.3,
+      "movement_gain": 0.04,
+      "strength": 0.85,
+      "tau": 0.025,
+      "context_gain": 4.0,
+      "activity_limit": 0.15
+    }
+  },
+  "predictor": {
+    "lags": 12,
+    "mean": [
+      0.009796463973472419,
+      0.0033407481890850984,
+      4.705587663685895e-05,
+      0.009969214096771019,
+      0.0034327127609149427,
+      5.0633787333560816e-05,
+      0.009745347848915769,
+      0.003493982732956339,
+      5.311787121777156e-05,
+      0.009437238766423961,
+      0.0034964154602931882,
+      5.435832067870842e-05,
+      0.008770285966137827,
+      0.0033800128287609864,
+      5.424750983235329e-05,
+      0.00753354931055921,
+      0.0031658391675371787,
+      5.4806152657793806e-05,
+      0.005927287968708714,
+      0.002932195749851038,
+      5.651724651359198e-05,
+      0.004255320842073264,
+      0.0027119378883095906,
+      5.684217964969556e-05,
+      0.0025801601122844233,
+      0.002503239540179759,
+      5.5141853102944616e-05,
+      0.0008554894443443426,
+      0.0023168274477262944,
+      5.242155426314708e-05,
+      -0.0008087884502539695,
+      0.0021626335804750055,
+      5.136277344511751e-05,
+      -0.002380729017797173,
+      0.002039564777826318,
+      5.2398526556998486e-05,
+      -4.030506087612399e-17,
+      -1.1586961548967371e-16,
+      1.5381545243846923e-16,
+      3.6002946655701505e-17,
+      0.0
+    ],
+    "scale": [
+      0.32392093976137787,
+      2.3064807829194263,
+      3.9016230983710996,
+      0.3237555843047093,
+      2.306491037997886,
+      3.901614370202248,
+      0.32345188724824514,
+      2.306505304947818,
+      3.901608905496364,
+      0.323177326951799,
+      2.3065284853636236,
+      3.901605049329106,
+      0.3229756212093666,
+      2.306573517820327,
+      3.90159696748577,
+      0.3227281444711876,
+      2.306668941900233,
+      3.901586498330596,
+      0.3222956819084907,
+      2.3068223313142164,
+      3.901576136104976,
+      0.32181415870235597,
+      2.30697538159283,
+      3.901565151006752,
+      0.3213331182151184,
+      2.307157486027983,
+      3.901565574012186,
+      0.32082230984481064,
+      2.307395180890989,
+      3.901580863244912,
+      0.3203200375957936,
+      2.3076744861670653,
+      3.9015908381592235,
+      0.31982931345267995,
+      2.3079294279866978,
+      3.9015835642874266,
+      0.7071067811865476,
+      0.7071067811865477,
+      0.7071067811865515,
+      0.7071067811865435,
+      1.0
+    ],
+    "weights": [
+      [
+        0.22692583599708088,
+        -0.00122774532576088,
+        0.0015711584654007256
+      ],
+      [
+        -0.061962235933957936,
+        0.46732895980509725,
+        0.4058329095764231
+      ],
+      [
+        -0.0416600601707429,
+        -0.01793242931050524,
+        0.3380051848343002
+      ],
+      [
+        -0.054808975286199844,
+        0.008864627784284632,
+        -0.005849904186140323
+      ],
+      [
+        -0.05603026169617726,
+        0.5577985756847246,
+        -0.6646482325389713
+      ],
+      [
+        -0.040977191052683846,
+        -0.34566843136685477,
+        1.329189843909425
+      ],
+      [
+        0.043201063235653904,
+        -0.00700694668341872,
+        -0.0028034525116805943
+      ],
+      [
+        -0.035808618878150886,
+        0.2576902505860883,
+        -0.46413483312902964
+      ],
+      [
+        -0.015991937182147253,
+        -0.5807825846726204,
+        1.0222124422430972
+      ],
+      [
+        0.005270301539080285,
+        0.004851232034194678,
+        0.004731283629363294
+      ],
+      [
+        -0.01466800253273855,
+        -0.07128567913170568,
+        0.19194812527768745
+      ],
+      [
+        0.016338455072724526,
+        -0.2511103849643039,
+        0.3659310574426014
+      ],
+      [
+        0.009955171392588124,
+        -0.0046195413941242875,
+        0.0028203365895931726
+      ],
+      [
+        0.010609586775599249,
+        -0.0888501370753433,
+        0.5611682284323182
+      ],
+      [
+        0.027517982267618774,
+        -0.10927146728632424,
+        0.45939473236300654
+      ],
+      [
+        0.015763796861893654,
+        -0.0031201617742801944,
+        -0.0012539008958724225
+      ],
+      [
+        0.02495668900871262,
+        -0.024362853898176745,
+        0.5276282311680262
+      ],
+      [
+        0.033195355936480826,
+        -0.026043405087993948,
+        0.47950784160525256
+      ],
+      [
+        0.02020207514515978,
+        0.004275787482448513,
+        -0.0056831020984106535
+      ],
+      [
+        0.024880339994479982,
+        0.14289409939637246,
+        -0.012320035225727171
+      ],
+      [
+        0.029500082314573003,
+        0.08385461271073248,
+        0.020924874168493986
+      ],
+      [
+        -0.04506297002367398,
+        -0.0019234308570325025,
+        0.008326462501766392
+      ],
+      [
+        0.017727728713065768,
+        0.27398749215129264,
+        -0.6306682166426041
+      ],
+      [
+        0.016689133565639717,
+        0.1608540381426223,
+        -0.4924562701992565
+      ],
+      [
+        0.028824072247790787,
+        0.000895634553334272,
+        0.0028417023888048405
+      ],
+      [
+        0.004575940757119765,
+        0.23165991332492508,
+        -0.5980851071441938
+      ],
+      [
+        0.004013455312904652,
+        0.19540346171526413,
+        -0.5331763938419131
+      ],
+      [
+        -0.005979532208132947,
+        0.0035424065316403265,
+        -0.00855419104574294
+      ],
+      [
+        0.008519325936077866,
+        0.08343005938499089,
+        -0.21733673121096087
+      ],
+      [
+        0.0007204407181996685,
+        0.07284117730258828,
+        0.002873910817178045
+      ],
+      [
+        0.05641305711356522,
+        -0.0057855639515898465,
+        0.008084922777430484
+      ],
+      [
+        -0.0033877232475412584,
+        0.08748030112066238,
+        0.2961376840683255
+      ],
+      [
+        0.005552769688859727,
+        -0.14365671724418314,
+        -0.010961462230066736
+      ],
+      [
+        -0.02944266533974801,
+        0.004220587353023698,
+        -0.003959086315433089
+      ],
+      [
+        0.015696149579539256,
+        -0.08475061666588309,
+        -0.2469679000760963
+      ],
+      [
+        -0.007309539359983325,
+        -0.03944963280272293,
+        0.1579116385569753
+      ],
+      [
+        0.022475971127407932,
+        0.25559759895068135,
+        -0.2689804653344271
+      ],
+      [
+        -0.03288608276970151,
+        -0.029015270073421456,
+        -0.09509466516191259
+      ],
+      [
+        0.010198545744300562,
+        0.3448903107945676,
+        -0.2439278458862455
+      ],
+      [
+        -0.023768307254645828,
+        -0.11719461951951468,
+        0.1816062464852396
+      ],
+      [
+        0.007477425799642497,
+        0.0033549183115689804,
+        -0.00262608742142309
+      ]
+    ],
+    "ridge": 0.002,
+    "samples": 5600,
+    "fit_rmse_rad_s": 0.198262537458508,
+    "sources": [
+      {
+        "folder": "active_disturbance\\results\\roles_feasibility_01",
+        "episode": "initial_base_A_s11_C00"
+      },
+      {
+        "folder": "active_disturbance\\results\\roles_feasibility_01",
+        "episode": "initial_base_A_s11_C10"
+      },
+      {
+        "folder": "active_disturbance\\results\\roles_slip_probe_01",
+        "episode": "initial_base_A_s12_C00"
+      },
+      {
+        "folder": "active_disturbance\\results\\roles_slip_probe_01",
+        "episode": "initial_base_A_s12_C10"
+      }
+    ],
+    "fit_seconds": 0.00397520000115037
+  },
+  "validation_tasks": [
+    {
+      "duration": 4.5,
+      "settle": 0.8,
+      "speed": 0.16,
+      "action_after": 2.0,
+      "action_leg": 1,
+      "support_leg": 3,
+      "action_phase": 0.55,
+      "action_cycles": 0.6,
+      "adjustment": 0.2,
+      "push_phase": 0.78,
+      "push_duration": 0.04,
+      "push_force": -14.0,
+      "support_friction": 0.1,
+      "slip_duration": 0.1
+    },
+    {
+      "duration": 4.5,
+      "settle": 0.8,
+      "speed": 0.12,
+      "action_after": 2.0,
+      "action_leg": 2,
+      "support_leg": 0,
+      "action_phase": 0.55,
+      "action_cycles": 0.6,
+      "adjustment": 0.3,
+      "push_phase": 0.9,
+      "push_duration": 0.04,
+      "push_force": 10.0,
+      "support_friction": 0.06,
+      "slip_duration": 0.1
+    }
+  ],
+  "validation_seeds": [
+    21,
+    22
+  ],
+  "selection": {
+    "base": {
+      "parameter_set": "initial",
+      "parameters": {
+        "position_gain": 0.15,
+        "movement_gain": 0.02,
+        "strength": 0.85,
+        "tau": 0.025,
+        "context_gain": 4.0,
+        "activity_limit": 0.15
+      },
+      "score_m": 0.010598917944886332
+    },
+    "fixed": {
+      "parameter_set": "p60_v040",
+      "parameters": {
+        "position_gain": 0.6,
+        "movement_gain": 0.04,
+        "strength": 0.85,
+        "tau": 0.025,
+        "context_gain": 4.0,
+        "activity_limit": 0.15
+      },
+      "score_m": 0.007790208380315348
+    },
+    "predictive": {
+      "parameter_set": "p60_v005",
+      "parameters": {
+        "position_gain": 0.6,
+        "movement_gain": 0.005,
+        "strength": 0.85,
+        "tau": 0.025,
+        "context_gain": 4.0,
+        "activity_limit": 0.15
+      },
+      "score_m": 0.009183247419381452
+    },
+    "scheduled": {
+      "parameter_set": "p30_v040",
+      "parameters": {
+        "position_gain": 0.3,
+        "movement_gain": 0.04,
+        "strength": 0.85,
+        "tau": 0.025,
+        "context_gain": 4.0,
+        "activity_limit": 0.15
+      },
+      "score_m": 0.008096084050665791
+    },
+    "dynamic": {
+      "parameter_set": "p30_v040",
+      "parameters": {
+        "position_gain": 0.3,
+        "movement_gain": 0.04,
+        "strength": 0.85,
+        "tau": 0.025,
+        "context_gain": 4.0,
+        "activity_limit": 0.15
+      },
+      "score_m": 0.008099151640055844
+    }
+  },
+  "development": {
+    "seed": 11,
+    "readout_candidates_per_method": 7,
+    "common_grid": {
+      "position_gain": [
+        0.0,
+        0.3,
+        0.6
+      ],
+      "movement_gain": [
+        0.005,
+        0.04
+      ]
+    },
+    "additional_pair": {
+      "position_gain": 0.15,
+      "movement_gain": 0.02
+    },
+    "criterion": "mean A/B four-condition task-leg fore/aft RMSE; upright required; no composite body-recovery optimization",
+    "gate_parameters": "engineering initialization strength=.85, tau=.025, context_gain=4; not optimized in this round"
+  },
+  "ablations": "global, shuffled and all_gate use selected dynamic parameters without retuning; scheduled is an independently selected ordinary per-leg gain schedule",
+  "aggregate": [
+    {
+      "method": "base",
+      "scenario": "A",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.011000164925556931,
+      "action_response_rmse_m": 0.005163045443085389,
+      "paired_speed_area_m": 0.007604609292192631,
+      "paired_foot_area_m_s": 0.0014326593789596874,
+      "max_tilt_rad": 0.060222836924324064,
+      "correction_rms": 0.0,
+      "effort_nm2_s": 2665.755926604311,
+      "feedback_us": 0.0,
+      "predictor_us": 23.529541019039847,
+      "recovery_s": [
+        0.03400000000000025,
+        0.03400000000000025,
+        0.03599999999999959,
+        0.03599999999999959,
+        0.04400000000000004,
+        0.03400000000000025,
+        0.04599999999999982,
+        0.03600000000000003
+      ]
+    },
+    {
+      "method": "base",
+      "scenario": "B",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.00908119435485852,
+      "action_response_rmse_m": 0.005163045443085389,
+      "paired_speed_area_m": 0.005982901381668842,
+      "paired_foot_area_m_s": 0.0012538584445442981,
+      "max_tilt_rad": 0.05688883540221686,
+      "correction_rms": 0.0,
+      "effort_nm2_s": 2664.8925442735804,
+      "feedback_us": 0.0,
+      "predictor_us": 23.10883357293076,
+      "recovery_s": [
+        0.004000000000000448,
+        0.004000000000000448,
+        0.005999999999999783,
+        0.005999999999999783,
+        0.0039999999999995595,
+        0.0039999999999995595,
+        0.006000000000000227,
+        0.006000000000000227
+      ]
+    },
+    {
+      "method": "fixed",
+      "scenario": "A",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.00884850266391346,
+      "action_response_rmse_m": 0.005174574266885709,
+      "paired_speed_area_m": 0.0073816061127863685,
+      "paired_foot_area_m_s": 0.001557258572594521,
+      "max_tilt_rad": 0.06194330191651866,
+      "correction_rms": 0.08857029870624832,
+      "effort_nm2_s": 2988.3170914347147,
+      "feedback_us": 48.99477692864214,
+      "predictor_us": 23.805902261907853,
+      "recovery_s": [
+        0.03400000000000025,
+        0.03400000000000025,
+        0.03599999999999959,
+        0.03599999999999959,
+        0.024000000000000465,
+        0.03400000000000025,
+        0.1759999999999997,
+        0.03600000000000003
+      ]
+    },
+    {
+      "method": "fixed",
+      "scenario": "B",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.007259653926061734,
+      "action_response_rmse_m": 0.005174574266885709,
+      "paired_speed_area_m": 0.009718466473217915,
+      "paired_foot_area_m_s": 0.0016818865782916416,
+      "max_tilt_rad": 0.06283350148182822,
+      "correction_rms": 0.08906840255615331,
+      "effort_nm2_s": 2987.529725585343,
+      "feedback_us": 48.04129188414663,
+      "predictor_us": 23.222277054123374,
+      "recovery_s": [
+        0.004000000000000448,
+        0.12399999999999967,
+        0.005999999999999783,
+        0.08599999999999985,
+        0.0039999999999995595,
+        0.0039999999999995595,
+        0.006000000000000227,
+        0.006000000000000227
+      ]
+    },
+    {
+      "method": "predictive",
+      "scenario": "A",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.009828100885091484,
+      "action_response_rmse_m": 0.0044902044583503675,
+      "paired_speed_area_m": 0.004883275607991294,
+      "paired_foot_area_m_s": 0.000899902202907031,
+      "max_tilt_rad": 0.06707536192115865,
+      "correction_rms": 0.06209887533538179,
+      "effort_nm2_s": 2922.4830527010618,
+      "feedback_us": 48.31561120226979,
+      "predictor_us": 23.305013843734436,
+      "recovery_s": [
+        0.03400000000000025,
+        0.03400000000000025,
+        0.0259999999999998,
+        0.03599999999999959,
+        0.01399999999999979,
+        0.01399999999999979,
+        0.01600000000000046,
+        0.01600000000000046
+      ]
+    },
+    {
+      "method": "predictive",
+      "scenario": "B",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.008179091313992703,
+      "action_response_rmse_m": 0.0044902044583503675,
+      "paired_speed_area_m": 0.009651059025780038,
+      "paired_foot_area_m_s": 0.0018551429627820357,
+      "max_tilt_rad": 0.0646168836255949,
+      "correction_rms": 0.06202907173090627,
+      "effort_nm2_s": 2921.383412117483,
+      "feedback_us": 47.744416596186866,
+      "predictor_us": 23.034806330947,
+      "recovery_s": [
+        0.004000000000000448,
+        0.004000000000000448,
+        0.005999999999999783,
+        0.005999999999999783,
+        0.0039999999999995595,
+        0.0039999999999995595,
+        0.006000000000000227,
+        0.006000000000000227
+      ]
+    },
+    {
+      "method": "scheduled",
+      "scenario": "A",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.00886725866747511,
+      "action_response_rmse_m": 0.004769447106779148,
+      "paired_speed_area_m": 0.006029530209171796,
+      "paired_foot_area_m_s": 0.0012033954572778162,
+      "max_tilt_rad": 0.0580281464301506,
+      "correction_rms": 0.07656477278989567,
+      "effort_nm2_s": 2898.8793564585217,
+      "feedback_us": 46.92069335659552,
+      "predictor_us": 22.90737469189076,
+      "recovery_s": [
+        0.03400000000000025,
+        0.03400000000000025,
+        0.03599999999999959,
+        0.03599999999999959,
+        0.024000000000000465,
+        0.024000000000000465,
+        0.026000000000000245,
+        0.026000000000000245
+      ]
+    },
+    {
+      "method": "scheduled",
+      "scenario": "B",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.007207833749957432,
+      "action_response_rmse_m": 0.004769447106779148,
+      "paired_speed_area_m": 0.009189837248934133,
+      "paired_foot_area_m_s": 0.0015114914716625471,
+      "max_tilt_rad": 0.05657435991803163,
+      "correction_rms": 0.07691108036636181,
+      "effort_nm2_s": 2897.5724461131267,
+      "feedback_us": 47.785305456879236,
+      "predictor_us": 23.575889273262067,
+      "recovery_s": [
+        0.05400000000000027,
+        0.0940000000000003,
+        0.005999999999999783,
+        0.08599999999999985,
+        0.0039999999999995595,
+        0.0039999999999995595,
+        0.006000000000000227,
+        0.006000000000000227
+      ]
+    },
+    {
+      "method": "dynamic",
+      "scenario": "A",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.00886159403244936,
+      "action_response_rmse_m": 0.004833058000017751,
+      "paired_speed_area_m": 0.006024933498873764,
+      "paired_foot_area_m_s": 0.0012127704683989157,
+      "max_tilt_rad": 0.0583582244839803,
+      "correction_rms": 0.07516969971072568,
+      "effort_nm2_s": 2882.384120683003,
+      "feedback_us": 46.25987529935729,
+      "predictor_us": 22.68602732025708,
+      "recovery_s": [
+        0.03400000000000025,
+        0.03400000000000025,
+        0.03599999999999959,
+        0.03599999999999959,
+        0.024000000000000465,
+        0.024000000000000465,
+        0.026000000000000245,
+        0.026000000000000245
+      ]
+    },
+    {
+      "method": "dynamic",
+      "scenario": "B",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.0072029477563305905,
+      "action_response_rmse_m": 0.004833058000017751,
+      "paired_speed_area_m": 0.008855733292914631,
+      "paired_foot_area_m_s": 0.0014903807812432944,
+      "max_tilt_rad": 0.05671357517159999,
+      "correction_rms": 0.07546736816375263,
+      "effort_nm2_s": 2881.0870602630475,
+      "feedback_us": 47.19985998235643,
+      "predictor_us": 22.90334786973997,
+      "recovery_s": [
+        0.004000000000000448,
+        0.08399999999999963,
+        0.005999999999999783,
+        0.08599999999999985,
+        0.0039999999999995595,
+        0.0039999999999995595,
+        0.006000000000000227,
+        0.006000000000000227
+      ]
+    },
+    {
+      "method": "global",
+      "scenario": "A",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.009083780166991481,
+      "action_response_rmse_m": 0.004816377289350698,
+      "paired_speed_area_m": 0.006193360375618515,
+      "paired_foot_area_m_s": 0.0011720216007819187,
+      "max_tilt_rad": 0.054232235381097046,
+      "correction_rms": 0.06832492305507273,
+      "effort_nm2_s": 2877.4685557929006,
+      "feedback_us": 50.88233282246317,
+      "predictor_us": 22.789666917459627,
+      "recovery_s": [
+        0.03400000000000025,
+        0.03400000000000025,
+        0.03599999999999959,
+        0.03599999999999959,
+        0.024000000000000465,
+        0.024000000000000465,
+        0.026000000000000245,
+        0.026000000000000245
+      ]
+    },
+    {
+      "method": "global",
+      "scenario": "B",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.007478772798616091,
+      "action_response_rmse_m": 0.004816377289350698,
+      "paired_speed_area_m": 0.008185964370548821,
+      "paired_foot_area_m_s": 0.0014164423805807125,
+      "max_tilt_rad": 0.05176103246327521,
+      "correction_rms": 0.0684185234039107,
+      "effort_nm2_s": 2876.0375345219045,
+      "feedback_us": 52.11009679543269,
+      "predictor_us": 23.218846504783464,
+      "recovery_s": [
+        0.0940000000000003,
+        0.13400000000000034,
+        0.08599999999999985,
+        0.1859999999999995,
+        0.0039999999999995595,
+        0.0039999999999995595,
+        0.006000000000000227,
+        0.006000000000000227
+      ]
+    },
+    {
+      "method": "shuffled",
+      "scenario": "A",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.009467577097724802,
+      "action_response_rmse_m": 0.005537042602375356,
+      "paired_speed_area_m": 0.007532301234589868,
+      "paired_foot_area_m_s": 0.0015453265175636869,
+      "max_tilt_rad": 0.056157229270084166,
+      "correction_rms": 0.07634263008959681,
+      "effort_nm2_s": 2912.705732177744,
+      "feedback_us": 50.51209788588393,
+      "predictor_us": 23.445735860150307,
+      "recovery_s": [
+        0.03400000000000025,
+        0.03400000000000025,
+        0.03599999999999959,
+        0.03599999999999959,
+        0.1339999999999999,
+        0.04400000000000004,
+        0.14600000000000035,
+        0.03600000000000003
+      ]
+    },
+    {
+      "method": "shuffled",
+      "scenario": "B",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.007601930032639598,
+      "action_response_rmse_m": 0.005537042602375356,
+      "paired_speed_area_m": 0.008914087780364972,
+      "paired_foot_area_m_s": 0.001402987980491233,
+      "max_tilt_rad": 0.05387076734912426,
+      "correction_rms": 0.07640628552608603,
+      "effort_nm2_s": 2911.15420537666,
+      "feedback_us": 50.14905510405596,
+      "predictor_us": 23.14441623942306,
+      "recovery_s": [
+        0.0940000000000003,
+        0.14400000000000013,
+        0.19599999999999929,
+        0.20599999999999996,
+        0.0039999999999995595,
+        0.0039999999999995595,
+        0.006000000000000227,
+        0.006000000000000227
+      ]
+    },
+    {
+      "method": "all_gate",
+      "scenario": "A",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.008758842700909559,
+      "action_response_rmse_m": 0.0048497836560724775,
+      "paired_speed_area_m": 0.00636525440848997,
+      "paired_foot_area_m_s": 0.0013492652137907094,
+      "max_tilt_rad": 0.057055201184700845,
+      "correction_rms": 0.07212946273695128,
+      "effort_nm2_s": 2781.195669482954,
+      "feedback_us": 50.32565302422477,
+      "predictor_us": 23.57091744973635,
+      "recovery_s": [
+        0.03400000000000025,
+        0.03400000000000025,
+        0.03599999999999959,
+        0.03599999999999959,
+        0.03400000000000025,
+        0.024000000000000465,
+        0.026000000000000245,
+        0.026000000000000245
+      ]
+    },
+    {
+      "method": "all_gate",
+      "scenario": "B",
+      "episodes": 16,
+      "upright": 16,
+      "task_foot_rmse_m": 0.007137324327783152,
+      "action_response_rmse_m": 0.0048497836560724775,
+      "paired_speed_area_m": 0.008481434248531294,
+      "paired_foot_area_m_s": 0.001405200050474,
+      "max_tilt_rad": 0.05543475088877247,
+      "correction_rms": 0.07238799946481099,
+      "effort_nm2_s": 2779.8995659637417,
+      "feedback_us": 48.8030551868077,
+      "predictor_us": 22.7730011586876,
+      "recovery_s": [
+        0.06400000000000006,
+        0.08399999999999963,
+        0.06599999999999939,
+        0.08599999999999985,
+        0.0039999999999995595,
+        0.0039999999999995595,
+        0.006000000000000227,
+        0.006000000000000227
+      ]
+    }
+  ],
+  "per_variant_B": [
+    {
+      "task": {
+        "duration": 4.5,
+        "settle": 0.8,
+        "speed": 0.16,
+        "action_after": 2.0,
+        "action_leg": 1,
+        "support_leg": 3,
+        "action_phase": 0.55,
+        "action_cycles": 0.6,
+        "adjustment": 0.2,
+        "push_phase": 0.78,
+        "push_duration": 0.04,
+        "push_force": -14.0,
+        "support_friction": 0.1,
+        "slip_duration": 0.1
+      },
+      "results": [
+        {
+          "method": "base",
+          "task_foot_rmse_m": 0.00904958392579631,
+          "action_response_rmse_m": 0.004308178253088898,
+          "paired_speed_area_m": 0.007252475396096051,
+          "paired_foot_area_m_s": 0.0015983021509227752
+        },
+        {
+          "method": "fixed",
+          "task_foot_rmse_m": 0.007764143236641985,
+          "action_response_rmse_m": 0.004522822567130951,
+          "paired_speed_area_m": 0.013425560825458076,
+          "paired_foot_area_m_s": 0.001967225756940102
+        },
+        {
+          "method": "predictive",
+          "task_foot_rmse_m": 0.008658250161900556,
+          "action_response_rmse_m": 0.0038738594958759205,
+          "paired_speed_area_m": 0.01146217093994716,
+          "paired_foot_area_m_s": 0.001683461269678923
+        },
+        {
+          "method": "scheduled",
+          "task_foot_rmse_m": 0.007711552032273297,
+          "action_response_rmse_m": 0.00407266918419083,
+          "paired_speed_area_m": 0.012535443942711402,
+          "paired_foot_area_m_s": 0.0017232286151874303
+        },
+        {
+          "method": "dynamic",
+          "task_foot_rmse_m": 0.007693362391604142,
+          "action_response_rmse_m": 0.004097462067708473,
+          "paired_speed_area_m": 0.012054228857581836,
+          "paired_foot_area_m_s": 0.0016861660929068396
+        },
+        {
+          "method": "global",
+          "task_foot_rmse_m": 0.007941694011029064,
+          "action_response_rmse_m": 0.004064876855300784,
+          "paired_speed_area_m": 0.01250830990087842,
+          "paired_foot_area_m_s": 0.0018688726494729593
+        },
+        {
+          "method": "shuffled",
+          "task_foot_rmse_m": 0.007982170733320613,
+          "action_response_rmse_m": 0.004562556439224361,
+          "paired_speed_area_m": 0.013002838944015115,
+          "paired_foot_area_m_s": 0.0018735028195281936
+        },
+        {
+          "method": "all_gate",
+          "task_foot_rmse_m": 0.007662945216718763,
+          "action_response_rmse_m": 0.003995874236114876,
+          "paired_speed_area_m": 0.011704010252166332,
+          "paired_foot_area_m_s": 0.0016046890680702164
+        }
+      ]
+    },
+    {
+      "task": {
+        "duration": 4.5,
+        "settle": 0.8,
+        "speed": 0.12,
+        "action_after": 2.0,
+        "action_leg": 2,
+        "support_leg": 0,
+        "action_phase": 0.55,
+        "action_cycles": 0.6,
+        "adjustment": 0.3,
+        "push_phase": 0.9,
+        "push_duration": 0.04,
+        "push_force": 10.0,
+        "support_friction": 0.06,
+        "slip_duration": 0.1
+      },
+      "results": [
+        {
+          "method": "base",
+          "task_foot_rmse_m": 0.009112804783920729,
+          "action_response_rmse_m": 0.0060179126330818815,
+          "paired_speed_area_m": 0.004713327367241633,
+          "paired_foot_area_m_s": 0.0009094147381658211
+        },
+        {
+          "method": "fixed",
+          "task_foot_rmse_m": 0.006755164615481481,
+          "action_response_rmse_m": 0.005826325966640468,
+          "paired_speed_area_m": 0.006011372120977754,
+          "paired_foot_area_m_s": 0.001396547399643181
+        },
+        {
+          "method": "predictive",
+          "task_foot_rmse_m": 0.007699932466084852,
+          "action_response_rmse_m": 0.005106549420824814,
+          "paired_speed_area_m": 0.007839947111612917,
+          "paired_foot_area_m_s": 0.0020268246558851487
+        },
+        {
+          "method": "scheduled",
+          "task_foot_rmse_m": 0.006704115467641567,
+          "action_response_rmse_m": 0.005466225029367464,
+          "paired_speed_area_m": 0.005844230555156864,
+          "paired_foot_area_m_s": 0.001299754328137664
+        },
+        {
+          "method": "dynamic",
+          "task_foot_rmse_m": 0.006712533121057038,
+          "action_response_rmse_m": 0.005568653932327029,
+          "paired_speed_area_m": 0.005657237728247426,
+          "paired_foot_area_m_s": 0.001294595469579749
+        },
+        {
+          "method": "global",
+          "task_foot_rmse_m": 0.007015851586203117,
+          "action_response_rmse_m": 0.005567877723400613,
+          "paired_speed_area_m": 0.0038636188402192246,
+          "paired_foot_area_m_s": 0.0009640121116884655
+        },
+        {
+          "method": "shuffled",
+          "task_foot_rmse_m": 0.0072216893319585855,
+          "action_response_rmse_m": 0.0065115287655263514,
+          "paired_speed_area_m": 0.004825336616714826,
+          "paired_foot_area_m_s": 0.0009324731414542726
+        },
+        {
+          "method": "all_gate",
+          "task_foot_rmse_m": 0.006611703438847542,
+          "action_response_rmse_m": 0.005703693076030079,
+          "paired_speed_area_m": 0.005258858244896256,
+          "paired_foot_area_m_s": 0.0012057110328777835
+        }
+      ]
+    }
+  ],
+  "cost": {
+    "episodes": 504,
+    "simulated_seconds": 2671.2,
+    "episode_wall_seconds_sum": 213.58250770298764,
+    "neural_training": 0,
+    "system_identification": {
+      "clean_episodes": 4,
+      "simulated_seconds_included_in_probes": 21.2,
+      "leg_samples": 5600,
+      "fit_seconds": 0.00397520000115037,
+      "coefficients": 123
+    },
+    "batches": [
+      {
+        "episodes": 8,
+        "simulated_seconds": 42.39999999999711,
+        "wall_seconds": 2.8652170001296327,
+        "fallen": 0,
+        "neural_training": 0,
+        "identification_fit_seconds": 0.0,
+        "batch": "roles_feasibility_01"
+      },
+      {
+        "episodes": 8,
+        "simulated_seconds": 42.39999999999711,
+        "wall_seconds": 2.766494899871759,
+        "fallen": 0,
+        "neural_training": 0,
+        "identification_fit_seconds": 0.0,
+        "batch": "roles_slip_probe_01"
+      },
+      {
+        "episodes": 40,
+        "simulated_seconds": 211.99999999998553,
+        "wall_seconds": 15.851266300305724,
+        "fallen": 0,
+        "neural_training": 0,
+        "identification_fit_seconds": 0.00397520000115037,
+        "batch": "roles_initial_01"
+      },
+      {
+        "episodes": 192,
+        "simulated_seconds": 1017.5999999999306,
+        "wall_seconds": 78.6155958006857,
+        "fallen": 0,
+        "neural_training": 0,
+        "identification_fit_seconds": 0.0,
+        "batch": "roles_calibration_01"
+      },
+      {
+        "episodes": 128,
+        "simulated_seconds": 678.3999999999537,
+        "wall_seconds": 56.76806200144347,
+        "fallen": 0,
+        "neural_training": 0,
+        "identification_fit_seconds": 0.0,
+        "batch": "roles_validation_01"
+      },
+      {
+        "episodes": 128,
+        "simulated_seconds": 678.3999999999537,
+        "wall_seconds": 56.71587170055136,
+        "fallen": 0,
+        "neural_training": 0,
+        "identification_fit_seconds": 0.0,
+        "batch": "roles_validation_02"
+      }
+    ]
+  },
+  "checks": {
+    "unit_tests": 41,
+    "paired_validation_prefixes": 128,
+    "maximum_pre_force_body_difference": 0.0,
+    "validation_force_impulses_ns": [
+      -0.56,
+      0.4
+    ],
+    "falls": 0,
+    "recovery": "after complete event: max(force_end,friction_end) for B; velocity norm <=.03 m/s and target-leg displacement <=.005 m for .20 s",
+    "predictor_validation_rmse_rad_s": [
+      0.2125039505555419,
+      0.20180309285002487
+    ]
+  },
+  "interpretation": [
+    "Local tracking improved, but B paired body-speed disturbance area exceeded base for all four tuned feedback methods in both new tasks.",
+    "Dynamic and ordinary per-leg scheduling were nearly equal; global and shuffled context worsened tracking, while gating both sensory branches did not worsen it. No selective sensory-channel or dynamic-memory advantage established.",
+    "These are four-state role gates with engineering mappings, not a reconstructed MaleCNS network; no connectivity-specific advantage claimed.",
+    "Selection optimized local task RMSE. Next computation question is how to allocate local correction while preserving whole-body recovery; shared IMU/contact estimation and a joint task objective can test whether this is an information/readout limitation."
+  ],
+  "limitations": [
+    "Two held-out task settings, two seeds; scope is these simulations.",
+    "Common PD uses current ideal simulation joint states; posture/reference uses simulation body state and dynamics. Local feedback alone uses delayed synthetic encoders and software commands.",
+    "Initial force-only B did not create meaningful slip; that feasibility batch is retained in cost, excluded from calibration.",
+    "No pretrained controller used; historical engineering cost of shared hand controller is unknown."
+  ]
+}

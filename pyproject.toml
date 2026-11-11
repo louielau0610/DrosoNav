@@ -9,12 +9,15 @@ description = "MaleCNS-inspired embodied feedback: active motion, motor competit
 requires-python = ">=3.12,<3.13"
 dependencies = ["numpy==2.4.6", "mujoco==3.17.0", "torch==2.11.0", "PyYAML>=6,<7"]
 
+[project.optional-dependencies]
+analysis = ["matplotlib>=3.8,<4"]
+
 [tool.setuptools.packages.find]
 include = ["common*", "active_disturbance*", "channel_competition*", "transient_persistent*"]
 
 [tool.setuptools.package-data]
 "common.go2w" = ["sources.json", "vendor/*", "vendor/model/*", "vendor/model/assets/*", "vendor/policy/*", "vendor/reference/*"]
 "common.sp" = ["assets/*", "assets/assets/*"]
-"active_disturbance" = ["evidence/*.csv"]
+"active_disturbance" = ["evidence/*.csv", "sp_results.json", "sp_role_results.json", "sp_coordination_results.json"]
 "channel_competition" = ["evidence/*.csv", "evidence/*.json"]
 "transient_persistent" = ["evidence/*.json"]

@@ -50,6 +50,10 @@ def make_model(settings, visual=False, obstacles=()):
     for leg in LEGS:
         body = root.find(f".//body[@name='{leg}_calf']")
         ET.SubElement(body, "site", name=f"{leg}_toe", pos="-.002 0 -.213", size=".006", rgba="1 .2 .1 1")
+    ET.SubElement(root.find(".//body[@name='base']"), "site", name="study_imu", size=".001")
+    sensors = ET.SubElement(root, "sensor")
+    ET.SubElement(sensors, "accelerometer", name="study_acc", site="study_imu")
+    ET.SubElement(sensors, "gyro", name="study_gyro", site="study_imu")
     return mujoco.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
 
@@ -103,6 +107,7 @@ class Go2Plant:
         feet = HIP.copy(); feet[:, 0] -= .025; feet[:, 1] += SIDE*.0955; feet[:, 2] = -.278
         self.data.qpos[self.qadr] = ik(feet)
         self.torque[:] = 0.; self.last_qref = self.data.qpos[self.qadr].copy()
+        self.last_nominal_qref = self.last_qref.copy()
         self.filtered_activity[:] = [1., 0.]
         mujoco.mj_forward(self.model, self.data)
 
@@ -145,7 +150,7 @@ class Go2Plant:
         local = np.stack([q/.06, slip, self.contact(), np.sin(2*np.pi*u), cosine], -1).astype(np.float32)
         return global_obs[None], local[None]
 
-    def low_level(self, activity, time, standing=False):
+    def low_level(self, activity, time, standing=False, feedback=None):
         """Receives S/P intent and measured state only, never heading/speed demand."""
         c, m, d = self.c, self.model, self.data
         rotation, angles, velocity, omega = self.body_state()
@@ -162,11 +167,34 @@ class Go2Plant:
         # Remove measured roll/pitch from the desired ground-aligned foot geometry.
         yaw = angles[2]
         yaw_rotation = np.array([[np.cos(yaw), -np.sin(yaw), 0.], [np.sin(yaw), np.cos(yaw), 0.], [0., 0., 1.]])
-        feet = feet@(yaw_rotation.T@rotation)
+        leveling = yaw_rotation.T@rotation
+        feet = feet@leveling
         qref = ik(feet)
         qref = np.clip(qref, m.jnt_range[self.joints, 0]+.02, m.jnt_range[self.joints, 1]-.02)
+        nominal_qref = qref.copy()
+        nominal_feet = feet.copy()
+        nominal_dqref = np.clip((qref-self.last_nominal_qref)/c.control_dt, -15., 15.)
+        self.last_nominal_qref = nominal_qref.copy()
+        applied_activity = self.filtered_activity.copy()
+        if feedback is not None:
+            # Numeric kinematic projection along the same fore/aft direction
+            # used by S/P. No contact, external force or event label is passed.
+            direction = leveling[0]
+            epsilon = 1e-5
+            jacobian = (ik(feet+epsilon*direction)-ik(feet-epsilon*direction))/(2*epsilon)
+            applied_activity = feedback.correct(self.filtered_activity, nominal_qref,
+                                                nominal_dqref, jacobian, cosine, c.scale)
+            delta = applied_activity-self.filtered_activity
+            shift = c.scale*(-.03*(1+cosine)*delta[:, 0]+.04*cosine*delta[:, 1])
+            feet = feet+shift[:, None]*direction
+            qref = np.clip(ik(feet), m.jnt_range[self.joints, 0]+.02, m.jnt_range[self.joints, 1]-.02)
         dqref = np.clip((qref-self.last_qref)/c.control_dt, -15., 15.)
         self.last_qref = qref.copy()
+        self.reference_trace = dict(nominal_qref=nominal_qref, nominal_dqref=nominal_dqref,
+                                    nominal_feet=nominal_feet, applied_feet=feet.copy(),
+                                    qref=qref.copy(), dqref=dqref.copy(),
+                                    nominal_activity=self.filtered_activity.copy(),
+                                    applied_activity=applied_activity.copy())
         tau = c.kp*(qref-d.qpos[self.qadr])+c.kd*(dqref-d.qvel[self.vadr])+d.qfrc_bias[self.vadr]
         # Upright/height support wrench only: no x/y velocity or yaw target wrench.
         active = np.flatnonzero(stance)
