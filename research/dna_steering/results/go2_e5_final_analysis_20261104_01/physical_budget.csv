@@ -1,8 +1,0 @@
-batch,branches,episodes,source_runs,falls,simulated_seconds
-go2_e5_coordination_probe_20261104_01,4224,0,16,0,6409.58
-go2_e5_coordination_train_20261104_01,8448,0,64,0,13050.88
-go2_e5_coordination_dev_20261104_01,2112,0,32,0,3315.28
-go2_e5_continuous_dev_20261104_01,0,576,0,0,4262.400000000001
-go2_e5_continuous_confirmation_20261104_01,0,2880,0,0,21312.0
-go2_e5_teacher_reference_20261104_01,0,64,0,0,473.6
-go2_e5_axis_intervention_20261104_01,0,256,0,0,1894.4

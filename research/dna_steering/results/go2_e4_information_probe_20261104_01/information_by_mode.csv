@@ -1,3 +1,0 @@
-mode,base_id,anchor,common_action,healthy_action,damaged_action,information_value,heading_benefit,speed_benefit,same_best_action
-brake_loss,7.5,0.5,7.4375,8.0625,5.9375,0.0003585060603727842,0.0001600712666353694,0.00013228986249161378,0.5
-prop_loss,7.5,0.5,6.5,7.25,8.0625,0.00024967357338148526,-6.591462925282761e-05,0.0002103921350895422,0.5

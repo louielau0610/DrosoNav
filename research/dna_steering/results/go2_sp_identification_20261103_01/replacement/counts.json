@@ -1,6 +1,0 @@
-{
-  "plans": 192,
-  "physical_branches": 864,
-  "source_reruns": 12,
-  "stage": "post-identification bounded linear prediction validation, not policy training or tuning"
-}

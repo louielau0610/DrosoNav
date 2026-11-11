@@ -1,5 +1,0 @@
-batch,branches,falls,source_runs,source_task_seconds,standing_seconds,branch_seconds,validation_branches,validation_seconds,snapshot_difference
-go2_e4_information_probe_20261104_01,1088,0,16,57.800000000000004,16,1632.0,1,1.5,0.0
-go2_e4_information_probe_20261104_02,1088,0,16,57.800000000000004,16,1632.0,1,1.5,0.0
-go2_e4_history_train_20261104_01,2176,0,64,231.20000000000002,64,3264.0,1,1.5,0.0
-go2_e4_history_dev_20261104_01,1088,0,32,116.4,32,1632.0,1,1.5,0.0

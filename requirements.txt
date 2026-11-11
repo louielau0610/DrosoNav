@@ -1,2 +1,4 @@
--r research/dna_steering/go2/identification_requirements.txt
+numpy==2.4.6
+mujoco==3.17.0
 torch==2.11.0
+PyYAML>=6,<7

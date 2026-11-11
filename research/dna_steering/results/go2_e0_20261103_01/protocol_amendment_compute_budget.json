@@ -1,5 +1,0 @@
-{
-  "reason": "Measured sequential supervision costs substantially more than random single-step updates.",
-  "control": "Add a functional old-supervision arm with measured supervised wall-time matched to repaired supervision and identical ES interactions.",
-  "no_test_generated": true
-}

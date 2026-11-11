@@ -1,9 +1,0 @@
-{
-  "prior_attempt": "development/formal_shared_pool_pilot.zip",
-  "valid_prefix_updates": 400,
-  "formal_independent_seed_corpora": true,
-  "common_reference_episodes": 40,
-  "adaptive_episodes_per_seed_per_release": 12,
-  "final_episodes_per_seed": 64,
-  "confirmation_not_generated": true
-}

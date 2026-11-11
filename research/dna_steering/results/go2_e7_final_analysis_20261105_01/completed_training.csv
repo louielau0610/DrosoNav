@@ -1,7 +1,0 @@
-method,seed,parameters,inputs,updates,train_objective,run
-e7_long,3701,957,43,600,0.7353016138076782,research/dna_steering/results/go2_e7_initial_models_20261105_01
-e7_short,3701,957,43,600,0.7851709723472595,research/dna_steering/results/go2_e7_initial_models_20261105_01
-e7_long,3702,957,43,600,0.7931428551673889,research/dna_steering/results/go2_e7_initial_models_20261105_01
-e7_short,3702,957,43,600,0.7373640537261963,research/dna_steering/results/go2_e7_initial_models_20261105_01
-e7_revised_long,3701,957,43,600,0.867020845413208,research/dna_steering/results/go2_e7_revised_models_20261105_01
-e7_revised_long,3702,957,43,600,0.7374289631843567,research/dna_steering/results/go2_e7_revised_models_20261105_01

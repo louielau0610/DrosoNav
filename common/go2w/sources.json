@@ -1,0 +1,211 @@
+{
+  "retrieved_utc": "2026-11-10T07:45:51.639260+00:00",
+  "reference": "main; retained local snapshot, no implicit future update",
+  "policy_origin": "rl_sar go2w/robot_lab, externally pretrained",
+  "source_license": "rl_sar Apache-2.0; zoo root has no standalone LICENSE in inspected tree; retain source attribution, review model terms before redistribution",
+  "files": [
+    {
+      "repository": "rl_sar",
+      "upstream_path": "policy/go2w/base.yaml",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/policy/go2w/base.yaml",
+      "local_path": "vendor/policy/base.yaml",
+      "bytes": 1764
+    },
+    {
+      "repository": "rl_sar",
+      "upstream_path": "policy/go2w/robot_lab/config.yaml",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/policy/go2w/robot_lab/config.yaml",
+      "local_path": "vendor/policy/config.yaml",
+      "bytes": 2268
+    },
+    {
+      "repository": "rl_sar",
+      "upstream_path": "policy/go2w/robot_lab/policy.pt",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/policy/go2w/robot_lab/policy.pt",
+      "local_path": "vendor/policy/policy.pt",
+      "bytes": 796120
+    },
+    {
+      "repository": "rl_sar",
+      "upstream_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/LICENSE",
+      "local_path": "vendor/rl_sar_LICENSE",
+      "bytes": 11342
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "VERSION",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/VERSION",
+      "local_path": "vendor/zoo_VERSION",
+      "bytes": 6
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "README.md",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/README.md",
+      "local_path": "vendor/zoo_README.md",
+      "bytes": 525
+    },
+    {
+      "repository": "rl_sar",
+      "upstream_path": "src/rl_sar/library/core/rl_sdk/rl_sdk.cpp",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/src/rl_sar/library/core/rl_sdk/rl_sdk.cpp",
+      "local_path": "vendor/reference/rl_sdk.cpp",
+      "bytes": 24391
+    },
+    {
+      "repository": "rl_sar",
+      "upstream_path": "src/rl_sar/library/core/rl_sdk/rl_sdk.hpp",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/src/rl_sar/library/core/rl_sdk/rl_sdk.hpp",
+      "local_path": "vendor/reference/rl_sdk.hpp",
+      "bytes": 8054
+    },
+    {
+      "repository": "rl_sar",
+      "upstream_path": "src/rl_sar/src/rl_sim_mujoco.cpp",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/src/rl_sar/src/rl_sim_mujoco.cpp",
+      "local_path": "vendor/reference/rl_sim_mujoco.cpp",
+      "bytes": 18008
+    },
+    {
+      "repository": "rl_sar",
+      "upstream_path": "src/rl_sar/fsm_robot/fsm_go2w.hpp",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/src/rl_sar/fsm_robot/fsm_go2w.hpp",
+      "local_path": "vendor/reference/fsm_go2w.hpp",
+      "bytes": 7795
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/go2w.xml",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/go2w.xml",
+      "local_path": "vendor/model/go2w.xml",
+      "bytes": 16916
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/scene.xml",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/scene.xml",
+      "local_path": "vendor/model/scene.xml",
+      "bytes": 1474
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/base_0.obj",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/base_0.obj",
+      "local_path": "vendor/model/assets/base_0.obj",
+      "bytes": 1330465
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/base_1.obj",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/base_1.obj",
+      "local_path": "vendor/model/assets/base_1.obj",
+      "bytes": 811791
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/base_2.obj",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/base_2.obj",
+      "local_path": "vendor/model/assets/base_2.obj",
+      "bytes": 294090
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/base_3.obj",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/base_3.obj",
+      "local_path": "vendor/model/assets/base_3.obj",
+      "bytes": 379093
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/base_4.obj",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/base_4.obj",
+      "local_path": "vendor/model/assets/base_4.obj",
+      "bytes": 7776234
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/calf.stl",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/calf.stl",
+      "local_path": "vendor/model/assets/calf.stl",
+      "bytes": 2247484
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/calf_mirror.stl",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/calf_mirror.stl",
+      "local_path": "vendor/model/assets/calf_mirror.stl",
+      "bytes": 1652384
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/calf_mirror_0.obj",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/calf_mirror_0.obj",
+      "local_path": "vendor/model/assets/calf_mirror_0.obj",
+      "bytes": 876538
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/calf_mirror_1.obj",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/calf_mirror_1.obj",
+      "local_path": "vendor/model/assets/calf_mirror_1.obj",
+      "bytes": 327261
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/foot.obj",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/foot.obj",
+      "local_path": "vendor/model/assets/foot.obj",
+      "bytes": 1144729
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/hip_0.obj",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/hip_0.obj",
+      "local_path": "vendor/model/assets/hip_0.obj",
+      "bytes": 2863864
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/hip_1.obj",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/hip_1.obj",
+      "local_path": "vendor/model/assets/hip_1.obj",
+      "bytes": 2767918
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/thigh_0.obj",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/thigh_0.obj",
+      "local_path": "vendor/model/assets/thigh_0.obj",
+      "bytes": 2841868
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/thigh_1.obj",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/thigh_1.obj",
+      "local_path": "vendor/model/assets/thigh_1.obj",
+      "bytes": 1491320
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/thigh_mirror_0.obj",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/thigh_mirror_0.obj",
+      "local_path": "vendor/model/assets/thigh_mirror_0.obj",
+      "bytes": 2817674
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/thigh_mirror_1.obj",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/thigh_mirror_1.obj",
+      "local_path": "vendor/model/assets/thigh_mirror_1.obj",
+      "bytes": 1482261
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2w_description/mjcf/assets/wheel.stl",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2w_description/mjcf/assets/wheel.stl",
+      "local_path": "vendor/model/assets/wheel.stl",
+      "bytes": 906584
+    }
+  ]
+}

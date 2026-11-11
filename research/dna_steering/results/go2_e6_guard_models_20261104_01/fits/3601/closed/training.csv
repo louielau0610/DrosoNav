@@ -1,3 +1,0 @@
-method,seed,parameters,inputs,updates,train_objective
-guard_closed_eta,3601,957,43,600,0.6606597900390625
-guard_closed_action,3601,957,43,600,0.6687464714050293

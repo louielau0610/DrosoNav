@@ -1,5 +1,0 @@
-,weak_relative_error,weak_relative_error,weak_relative_error,replacement_relative_error,replacement_relative_error,replacement_relative_error,predicted_relative_error,predicted_relative_error,predicted_relative_error,improved,improved,improved
-,mean,median,count,mean,median,count,mean,median,count,mean,median,count
-mode,,,,,,,,,,,,
-feedback,0.7566488872165501,0.7524112797964047,192,0.15406750619999748,0.0802377220495622,192,0.10657166046742711,1.0010322671622283e-15,192,0.9791666666666666,1.0,192
-tape,0.7428077075959515,0.7561416540933328,192,0.11627164079233869,0.01986464850396125,192,0.10866669443491055,1.0590087403088426e-15,192,0.9947916666666666,1.0,192

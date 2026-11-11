@@ -1,7 +1,0 @@
-{
-  "episodes": 800,
-  "elapsed_wall_seconds": 82.35993160004728,
-  "physical_steps": 2960000,
-  "training_or_model_selection": false,
-  "note": "Historical seeds differ from the paired E0 seeds; reference gains were frozen in development."
-}

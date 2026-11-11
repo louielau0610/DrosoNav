@@ -1,8 +1,0 @@
-reference,candidate,metric,benefit,low,high,confidence,seeds,base_worlds
-functional_repaired,functional_original,clamp_cost_increase,0.0019658089900565574,-8.302072679744672e-05,0.00398270370004693,0.95,5,8
-functional_repaired,functional_original,clamp_change_early_heading_iae_increase,-2.0084453370490275e-05,-7.413132164818871e-05,2.8600949425106666e-05,0.95,5,8
-functional_repaired,functional_original,clamp_change_late_heading_iae_increase,-0.00027808461281763616,-0.0008384000902407389,0.00027428601514920047,0.95,5,8
-functional_repaired,functional_original,clamp_change_early_speed_iae_increase,3.792143644476102e-05,-4.932704108184095e-05,0.00015491839893406304,0.95,5,8
-functional_repaired,functional_original,clamp_change_late_speed_iae_increase,0.0004969385010114959,8.4245527323253e-05,0.0009155802625352828,0.95,5,8
-functional_repaired,functional_original,clamp_mechanical_work_increase,0.20450826203988726,-0.0263070701394719,0.5160333426079196,0.95,5,8
-functional_repaired,functional_original,clamp_fall_increase,0.0,0.0,0.0,0.95,5,8

@@ -1,6 +1,0 @@
-{
-  "scope": "Formal train/dev and future confirmation only; no formal fitting or test generation has started.",
-  "change": "Stop-turn events hold measured current heading 0.55-0.85 s after turn onset. Development pilot retains its originally collected tasks.",
-  "reason": "Exercise stopping during a turn rather than after it has largely settled.",
-  "no_architecture_or_primitive_change": true
-}

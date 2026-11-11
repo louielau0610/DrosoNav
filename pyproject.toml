@@ -4,23 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "malecns-fusion-nav"
-version = "0.3.0"
-description = "S/P motor primitives and capability-aware local navigation research on MuJoCo Go2"
+version = "0.4.0"
+description = "MaleCNS-inspired embodied feedback: active motion, motor competition and persistent change"
 requires-python = ">=3.12,<3.13"
-dependencies = [
-    "mujoco==3.17.0",
-    "numpy==2.4.6",
-    "pandas==3.0.3",
-    "matplotlib==3.10.9",
-    "imageio==2.38.1",
-    "imageio-ffmpeg==0.6.0",
-    "scipy==1.17.1",
-    "torch==2.11.0",
-]
+dependencies = ["numpy==2.4.6", "mujoco==3.17.0", "torch==2.11.0", "PyYAML>=6,<7"]
 
 [tool.setuptools.packages.find]
-include = ["research", "research.dna_steering*"]
-namespaces = true
+include = ["common*", "active_disturbance*", "channel_competition*", "transient_persistent*"]
 
 [tool.setuptools.package-data]
-"research.dna_steering.go2" = ["assets/*.xml", "assets/*.json", "assets/LICENSE", "assets/assets/*.obj"]
+"common.go2w" = ["sources.json", "vendor/*", "vendor/model/*", "vendor/model/assets/*", "vendor/policy/*", "vendor/reference/*"]
+"common.sp" = ["assets/*", "assets/assets/*"]
+"active_disturbance" = ["evidence/*.csv"]
+"channel_competition" = ["evidence/*.csv", "evidence/*.json"]
+"transient_persistent" = ["evidence/*.json"]

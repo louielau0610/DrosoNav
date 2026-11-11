@@ -1,6 +1,0 @@
-# Default search focuses on current code and documents.
-# This does not change Git tracking or runtime access.
-# Read historical evidence with rg --no-ignore and an explicit directory.
-research/dna_steering/results/
-research/dna_steering/capability_navigation/results/
-docs/archive/

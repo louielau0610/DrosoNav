@@ -1,9 +1,0 @@
-{
-  "rounds": 64,
-  "supervised_updates": 1200,
-  "candidate_episodes_per_fit": 1024,
-  "teacher": "Original ReferencePolicy; tuned-gain reference remains a benchmark only.",
-  "reason": "Last-16-round development gains are below 2%; formal runs double pilot ES length. This is a finite-budget choice, not proof of convergence.",
-  "include_ablations": false,
-  "confirmation_generated": false
-}
