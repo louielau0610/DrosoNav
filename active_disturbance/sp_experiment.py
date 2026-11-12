@@ -6,6 +6,7 @@ from pathlib import Path
 import time
 
 import numpy as np
+from common.experiment import save_json
 
 from common.sp.control import Go2Plant, ReferencePolicy
 from active_disturbance.sp_feedback import EncoderStream, FeedbackParameters, SelectiveFeedback
@@ -115,10 +116,6 @@ def run_episode(method, parameters, task, seed, active, disturbed):
                   applied_activity=np.asarray(applied_log), gate=np.asarray(gate_log))
     arrays.update(applied_qref=np.asarray(applied_qref_log), applied_dqref=np.asarray(applied_dqref_log))
     return result, arrays
-
-
-def save_json(path, value):
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False)+'\n', encoding='utf-8')
 
 
 def main():

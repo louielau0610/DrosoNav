@@ -2,6 +2,8 @@
 
 三个方向共用身体、感觉、执行和任务组件，参数只在所属代码定义一次。研究职责、结果和计划集中在各方向 README。
 
+[allocation.py](allocation.py) 的 `box_quadratic`（5 行）是共用有界二次分配器，服务于 S/P 足端修正及 Go2-W 轮目标仲裁；旧 `active_disturbance.sp_allocation` 导入路径保持兼容。[experiment.py](experiment.py) 的 `save_json`（6 行）和 `nondominated`（10 行）共用结果序列化与多物理指标帕累托选择，旧方向一入口仍转导出相同函数。求解器及帕累托算法保持原行为，分别由分配最优性/可达性及取舍测试覆盖。
+
 ## Go2-W
 
 | 文件 | 职责 |

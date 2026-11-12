@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from common.experiment import nondominated
 
 from active_disturbance.sp_experiment import save_json
 
@@ -78,13 +79,6 @@ def plot_diagnosis(folder,out):
             ax.set_title(title);ax.set_xlabel('Time from force onset (s)');ax.grid(alpha=.2);ax.legend(fontsize=7)
             ax.axvspan(0.,.1,alpha=.08,color='orange')
         fig.tight_layout();fig.savefig(out/'mechanism.png',dpi=150);plt.close(fig)
-
-
-def nondominated(values):
-    """Minimize each physical metric separately; no weighted scalar score."""
-    values=np.asarray(values)
-    return [i for i,value in enumerate(values)
-            if not any(np.all(other<=value) and np.any(other<value) for other in values)]
 
 
 def tradeoffs(folders):

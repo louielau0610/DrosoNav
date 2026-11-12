@@ -1,8 +1,55 @@
 # 方向一：主动动作与外扰混杂
 
-研究逐腿选择性感觉反馈能否改善主动动作、扰动恢复与姿态的取舍，并固定参数迁移。**最新结果：已定位腿部职责与外力顺序的敏感性；多条件标定后，动态通道门出现小幅增量收益，但普通双时间常数滤波基本复现了收益。当前得到的是时序计算线索，尚未证明具体生物结构或标定成本优势。**
+研究感觉如何在不同支撑职责下形成有效整机修正，并检查现有动作接口的能力边界。**最新物理诊断确认 S/P 有非零可用控制余量，但作用随相位和速度变化，部分请求受可达区间限制；已知扰动下的小幅离线校正不能当作可部署性能或复杂扰动的可控性证明。近期研究重点转向方向二筛选，保留本方向平台和前轮证据。**
 
-## 本轮设计与执行
+## S/P 物理作用与接口诊断
+
+2026-11-12 完成 **122 回合、390.40 模拟秒，无跌倒**。110 回合包含两个条件下的干净底座、各腿正负 2/4 mm 脉冲及正负 12 N、40 ms 足端外力；12 回合为离线已知扰动的配对校正。每回合包含 0.8 秒站立建立和 2.4 秒任务；这是简短作用诊断，不再搜索反馈门。
+
+参考腿步态相位为 0.15、0.55、0.85，其他腿按原步态偏移；脉冲为 60 ms 正弦平方包络，S/P 活动修正仍限于 ±0.15，实际足端位移通过原有界几何实现。开发条件为 0.14 m/s、初相位 0.13；迁移条件为 0.17 m/s、初相位 0.47。使用配对干净轨迹，在 40/100/250 ms 读取机身前后/侧向速度、滚转/俯仰和偏航角速度变化。延迟编码器/IMU 估计与评价真值分别保存；公共参考、姿态及 PD 仍保留此前声明的仿真状态依赖。
+
+有限差分映射只使用开发条件的正负 2 mm 回合，并以实际脉冲面积归一化；4 mm 与新速度条件用于检查非线性和迁移。100 ms 响应的归一化相对预测误差，在开发 2/4 mm 条件为 **7.56% / 8.93%**，迁移条件为 **26.08% / 27.15%**。这是全输出范数误差，原始分量也保留；不能将其解释为单个物理量的误差百分比。最受限请求实际仅实现目标脉冲面积的 **23.5%**，说明“允许 ±0.15 活动”不等于各腿/各相位都能实现相同毫米级修正。
+
+离线校正明确知道外力的时刻、方向和力作用后的评价响应，使用开发映射求每腿 ±2 mm 内的组合，再放回物理仿真检验。100 ms 归一化残差和 300 ms 水平速度偏差积分均在 **12/12** 案例下降，但 0.85 相位的四个案例倾角偏差峰值上升。这说明现有权限能改善这些小扰动的部分身体响应，并仍有方向/姿态取舍；不是因果部署控制器，也不是生物机制优势。
+
+此处只隔离外力，没有叠加前轮的短暂低附着；原水平偏差积分仅约 0.00015–0.00024 m。尚不能据此判断复杂滑动或长期整机恢复是否需要扩大相位、抬脚或力矩权限，也不能因局部线性映射不完美而断言接口不可控。下一步若针对原复杂扰动继续，应使用同等信息的因果作用估计，并独立比较扩大权限的增量。
+
+结果：[sp_authority_results.json](sp_authority_results.json)；图：[sp_authority_comparison.png](sp_authority_comparison.png)；原始数据：`results/authority_01`。地图是现有步态、公共参考和姿态闭环共同作用下的有效响应，不是独立肌肉模型。没有外部策略或梯度训练；回合墙钟时间之和为 63.26 秒，8 进程执行。
+
+## 支撑职责读出实验
+
+2026-11-12 接续支撑职责研究。假设是：在估计接触且计划支撑、没有额外主动动作的腿上，减弱局部跟踪修正可能改善全身恢复，同时保留摆动腿和动作腿的局部权限。统一减弱、按接触减弱和按职责减弱均作为可标定的工程读出；动态方向门与普通双时间常数滤波使用同样读出。暂不把职责规则解释为新提取的生物连接。
+
+读出为 `shift = (1 - blend * weight) * local_shift + body_shift`。`uniform` 的 weight 为 1，`contact` 为已有接触估计，`support` 为接触估计乘计划支撑，`role` 再乘 `(1-intent)`；`support` 用于移除主动意图保留的对照。公共全身增益、分配器、感觉及 S/P 权限不变，不传入扰动腿编号、事件标签或真实接触。`support_blend=0` 保持旧行为。
+
+先在已看过的参考、换腿职责和换外力顺序条件做诊断；随后使用原四组开发条件，在两个时间模型和三类读出中共享局部增益与读出强度组合。新验证序列在诊断前写入 protocol，以职责映射 × 外力顺序的四组组合、三个新初相位/噪声种子检验。参数只按开发集的跟踪、恢复、姿态帕累托极值及底座恢复/姿态范围内的跟踪选择；配对验证另一时间模型，并加入移除主动意图的对照。结果仍保留 C00/C10/C01/C11、仅外扰/混合恢复及交互量；不以统一总分代替取舍。
+
+已完成 **2260 回合、15368.00 模拟秒，无跌倒，62 项测试通过**：诊断 180 回合、读出标定 944 回合、预先指定的新组合验证 1008 回合、支撑期动作补充 128 回合。入口为 [sp_support_experiment.py](sp_support_experiment.py)，结果为 [sp_support_results.json](sp_support_results.json)，主验证图为 [sp_support_comparison.png](sp_support_comparison.png)，原始记录为 `results/support_01`。各回合墙钟时间之和为 3549.16 秒，采用 8 进程执行，不能将该和当作实际经过时间。前轮 3312 回合及更早研究属于已有开发成本，本轮没有新模型辨识、外部预训练或梯度训练。
+
+每个时间模型/读出家族共享强反馈锚点，以及局部增益倍率 `[0.3,1,2]` × 读出强度 `[0.25,0.6,0.9]` 的九个配置；锚点只执行一次并共享比较。内部时间参数固定为前轮 a00/m06，本轮不是全参数重新优化。另保留前轮弱反馈和低倾角参数，总计 59 个开发配置；每个配置执行四组开发条件的四条件试验。按开发集选择及配对补齐后，验证 21 个配置 × 四组新组合 × 三个新初相位/噪声种子 × 四条件，共 12 个案例。新组合仍属原六事件任务类别，未扩展到新机器人或实机。
+
+以下主验证均使用普通双时间常数滤波，跟踪与恢复为均值，倾角为所有对应回合的最大值；越小越好。标签 `00` 表示局部增益倍率 0.3、读出强度 0.25，`20` 表示倍率 2、强度 0.25。统一读出 `uniform_20` 因而等价于将锚点局部增益乘 1.5；不能把名称“减弱”理解为它一定弱于原锚点。
+
+| 配置 | 局部 RMSE（mm） | 机身扰动积分（m） | 最大倾角（rad） |
+| --- | ---: | ---: | ---: |
+| 共享底座，无附加局部反馈 | 10.060 | 0.026282 | 0.076336 |
+| 原强反馈锚点 | 8.663 | 0.027996 | 0.068936 |
+| 统一读出 uniform_20 | 8.775 | 0.029832 | 0.065952 |
+| 接触读出 contact_20 | 8.803 | 0.030199 | 0.065984 |
+| 职责读出 role_20 | 8.966 | 0.029837 | 0.065361 |
+| 去掉主动意图 support_20 | 8.966 | 0.029839 | 0.065425 |
+
+`role_20` 相对 `uniform_20`：倾角下降 **0.896%**，12/12 案例同向；局部误差增加 **2.184%**，12/12 变差；恢复积分增加 **0.015%**，仅 5/12 改善。配对主动响应误差下降 1.297%，8/12 改善。它保留小幅姿态/主动响应取舍，不能说被所有普通对照支配，也不支持稳定的联合改善。较弱 `role_00` 相对同参数 `contact_00` 恢复改善 0.424%（7/12），局部误差增加 0.354%（12/12），最大倾角增加 0.153%。
+
+移除主动意图后，`role_20` 与 `support_20` 的局部误差、恢复和倾角差异分别仅为 +0.006%、−0.007%、−0.097%；仅外扰 C01 的恢复完全相同。主验证中，按意图幅度加权的计划支撑/接触重合比例约 **22.8%**，说明当前动作安排只有限地检验了“动作腿同时支撑”。该比例采用估计接触，不能解释为真实承载比例。
+
+因此增加了明确标记为后续探索的支撑期动作试验：动作从步态相位 0.05 开始、持续 0.60 周期，扰动相位为 0.15；其余幅值、感觉和权限不变。两组职责、两个新初相位/噪声种子，直接使用八个已有配置，不重新标定。上述意图重合比例提高到 **95.3%**；评价记录中扰动期间受扰脚接触比例为 100%，真实接触仍不进入反馈。此时 `role_20` 相对统一读出恢复均值改善 1.048%（3/4 案例），但局部误差增加 1.653%、最大倾角增加 0.752%；仅外扰恢复改善 3.412%，动作＋外扰反而变差 1.245%。相对去掉意图，局部误差改善 0.324%、恢复改善 0.097%、倾角增加 0.041%；恢复只有 1/4 案例改善。扩大支撑期重合仍未建立稳定意图保留优势，不能外推为所有职责信息无用。
+
+两个时间模型的结果仍接近。主验证 `role_20` 的动态门相对普通双时间常数滤波，局部误差增加 0.023%、恢复改善 0.032%、最大倾角下降 0.948%；不足以建立特定生物连接或标定效率优势。完整条件、帕累托点、主动响应和交互量保留在 JSON，不宣称统计显著性。
+
+本轮更新了下一步问题：三组诊断的普通锚点 C01 近似支撑残差 RMS 均值为 1.252 mm，完全职责减弱后降到 0.488 mm，但恢复反而变差。应进一步用已知小幅 S/P 修正及因果感觉，辨识不同支撑相位/职责对机身运动的实际作用，检验现有基于接触和关节几何的分配近似是否足够；目前不能断言它是唯一原因。保留当前强基线与有价值的取舍，暂不继续增加门控状态或高层网络。
+
+## 前轮：因素诊断与多条件标定
 
 2026-11-12 完成 **3312 回合、22521.60 模拟秒，无跌倒，58 项测试通过**。数据、配置、各条件指标、容量与成本见 [sp_transfer_results.json](sp_transfer_results.json)，图见[因素诊断与新条件比较](sp_transfer_comparison.png)。阶段为：320 回合单因素诊断、16 回合开发底座、1728 回合多条件标定、720 回合新条件验证、192 回合双时间常数标定、336 回合新初相位复现。
 
@@ -72,7 +119,7 @@
 
 预测补偿在八个无扰动开发底座回合中重新辨识 123 个系数，共 16000 个腿样本、54.4 模拟秒；这些回合已包含在 16 回合底座费用中。全部重复、标定、较差参数和补充确认均计入 3312 回合。没有外部预训练策略、强化学习或神经梯度训练，参数搜索和线性模型辨识不是零训练/零标定。前轮序列研究 1944 回合与此前分配研究 1976 回合另列为既有成本。
 
-当前保留动态门与双时间常数滤波，后者作为新的普通强基线。可检验的计算线索已从单纯“抑制强弱”收敛到“激活/释放时间尺度”，而腿部职责及外力顺序的敏感性仍需通过支撑反馈作用和共用分配层研究。下一轮不优先扩大网络或追查每条连接；先检验最小的职责/支撑相关读出是否在同等权限下形成更大的、可迁移的增量，再验证生物先验能否减少其标定成本。
+保留动态门与双时间常数滤波，后者作为普通强基线。此轮计算线索从单纯“抑制强弱”收敛到“激活/释放时间尺度”，而腿部职责及外力顺序的敏感性仍需通过支撑反馈作用和共用分配层研究。随后执行的最小职责/支撑读出实验及当前接续问题见上文；标定成本优势仍未建立。
 
 [FlyCNS](https://arxiv.org/html/2609.28816v1) 已覆盖连接组先验、局部模块与可训练协调组合；模块化或连接组标签本身不作为新贡献。
 
@@ -92,15 +139,39 @@
 
 | 文件 | 入口与职责 |
 | --- | --- |
-| [sp_roles.py](sp_roles.py) | `RoleTask`、`event_schedule`、`action_command`：单事件/连续职责；`world_disturbances`、`apply_toe_forces`：世界事件；`run_episode`、`episode_metrics`、`paired_metrics`：闭环与四条件评价 |
-| [sp_role_feedback.py](sp_role_feedback.py) | `RoleParameters`、`CoordinationParameters`、`CommandPredictor`、`RoleFeedback`：共享权限下各类反馈与方向通道候选 |
+| [sp_roles.py](sp_roles.py) | `RoleTask`、`event_schedule`、`action_command`：单事件/连续职责；`world_disturbances`、`apply_toe_forces`：世界事件；`run_episode`（151 行）记录闭环及 `readout_gain`；`episode_metrics`、`paired_metrics`：四条件评价 |
+| [sp_role_feedback.py](sp_role_feedback.py) | `RoleParameters`：局部参数；`CoordinationParameters`（24 行）加入职责读出规则；`CommandPredictor`：因果预测；`RoleFeedback`（74 行）、`observe`（92 行）、`correct`（101 行）：共享权限下方向通道与职责读出 |
 | [sp_allocation.py](sp_allocation.py) | `shift_geometry`、`box_quadratic`、`realize_shift`、`allocate_shift`：可达区间、有界分配与精确 S/P 读出；支撑力为工程近似 |
 | [sp_transfer_experiment.py](sp_transfer_experiment.py) | 本轮单因素诊断、多条件标定、独立确认、四条件交互汇总、容量/成本及结果图 |
+| [sp_support_experiment.py](sp_support_experiment.py) | `previous`（20 行）、`anchor`（24 行）：已有结果与参数；`protocol`（32 行）、`stance_protocol`（73 行）：预先指定与后续探索条件；`modified`（64 行）、`probes`（82 行）、`designs`（91 行）：匹配读出；`select`（106 行）：仅开发集选择及时间模型/意图对照；`report`（132 行）：分条件结果、成本与读出诊断；`main`（245 行）：阶段执行 |
+| [sp_authority.py](sp_authority.py) | `protocol`（23 行）、`pulse_time`（38 行）、`Pulse`（43 行）：物理探针设计与输入；`run`（58 行）、`batch`（102 行）、`probe_items`（114 行）：配对执行；`responses`（132 行）、`fit_maps`（155 行）：真实/估计响应及有限差分；`oracle_items`（172 行）：明确先知权限的离线容量诊断；`report`（187 行）、`main`（244 行）：结果与运行 |
 | [sp_sequence_experiment.py](sp_sequence_experiment.py) | 前轮连续序列设计与公共预测模型辨识 |
 | [sp_allocation_experiment.py](sp_allocation_experiment.py) | 共用四条件批处理与汇总；前轮分配实验入口 |
 | [common](../common/README.md) | 身体、感觉、PD 和 S/P 接口；当前仍为独立 Go2 仿真，不是 Go2-W 或实机验证 |
 
 Windows 可将 `python` 替换为 `.venv-go2/Scripts/python.exe`。输出根目录应未占用；重跑已查看条件属于复现。
+
+物理作用诊断（`oracle` 仅为离线先知对照）：
+
+```bash
+python -m active_disturbance.sp_authority --root active_disturbance/results/my_authority --stage probe
+python -m active_disturbance.sp_authority --root active_disturbance/results/my_authority --stage oracle
+python -m active_disturbance.sp_authority --root active_disturbance/results/my_authority --stage report
+```
+
+支撑职责实验：
+
+[test_sp_support.py](../tests/test_sp_support.py) 检查主动/摆动腿权限、公共全身反馈保留、零读出强度兼容性，以及新职责/外力组合不改变事件时刻；共用有界分配的可达性由 `test_sp_allocation.py` 继续覆盖。
+
+```bash
+python -m active_disturbance.sp_support_experiment --root active_disturbance/results/my_support --stage probe
+python -m active_disturbance.sp_support_experiment --root active_disturbance/results/my_support --stage calibrate
+python -m active_disturbance.sp_support_experiment --root active_disturbance/results/my_support --stage validate
+python -m active_disturbance.sp_support_experiment --root active_disturbance/results/my_support --stage stance
+python -m active_disturbance.sp_support_experiment --root active_disturbance/results/my_support --stage report
+```
+
+前轮因素诊断与双时间常数实验：
 
 ```bash
 python -m active_disturbance.sp_transfer_experiment --root active_disturbance/results/my_transfer --stage diagnose

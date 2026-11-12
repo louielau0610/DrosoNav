@@ -167,7 +167,7 @@ def run_episode(method, parameters, task, seed, active, disturbed, scenario, mod
             'encoder_q','encoder_dq', 'predictor_features', 'predicted_dq', 'gate', 'force', 'toe_friction',
             'contact_force', 'requested_shift', 'applied_shift', 'joint_torque',
             'estimated_contact','estimated_velocity','estimated_angles','imu_acc','imu_gyro','local_shift','body_shift',
-            'allocated_shift','support_residual','toe_force','channel_gate')}
+            'allocated_shift','support_residual','toe_force','channel_gate','readout_gain')}
     impulse = effort = 0.; force_steps = 0; upright = True
     feedback_seconds = prediction_seconds = 0.; control_calls = 0
 
@@ -229,7 +229,8 @@ def run_episode(method, parameters, task, seed, active, disturbed, scenario, mod
                     body_shift=feedback.last['body_shift'] if feedback else np.zeros(4),
                     allocated_shift=feedback.last['allocated_shift'] if feedback else np.zeros(4),
                     support_residual=feedback.last['support_residual'] if feedback else np.zeros(2),
-                    channel_gate=feedback.last['channel_gate'] if feedback else np.ones((4, 2)))
+                    channel_gate=feedback.last['channel_gate'] if feedback else np.ones((4, 2)),
+                    readout_gain=feedback.last['readout_gain'] if feedback else np.ones(4))
                 for key, value in values.items():
                     logs[key].append(value)
                 if plant.data.qpos[2] < .18 or np.linalg.norm(angles[:2]) > .8:

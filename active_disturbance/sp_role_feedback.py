@@ -27,6 +27,7 @@ class CoordinationParameters:
     support_blend: float = 0.
     allocator: bool = False
     allocation_gain: float = 0.
+    support_rule: str = 'contact'
 
 
 class CommandPredictor:
@@ -83,12 +84,15 @@ class RoleFeedback:
         self.movement_state = np.zeros(4)
         self.last = {}
         self.coordination=coordination or CoordinationParameters()
+        if self.coordination.support_rule not in ('uniform', 'contact', 'support', 'role'):
+            raise ValueError(self.coordination.support_rule)
         if self.coordination.allocator and self.coordination.mode == 'none':
             raise ValueError('Allocation requires an explicit shared sensing mode')
 
     def observe(self, q, dq, phase, intent, predicted_dq, body=None):
         self.q, self.dq = q, dq
         # Engineering role hypothesis: planned swing and explicit local action.
+        self.planned_support = (np.asarray(phase) < .70).astype(float)
         self.context = (np.asarray(phase) >= .70).astype(float)+intent
         self.intent = np.asarray(intent)
         self.predicted_dq = predicted_dq
@@ -139,13 +143,21 @@ class RoleFeedback:
             shift = gate*(p.position_gain*position+p.movement_gain*movement)
         if self.method == 'base':
             shift=np.zeros(4)
-        local_shift=shift.copy(); body_shift=np.zeros(4)
+        local_shift=shift.copy(); body_shift=np.zeros(4); readout_gain=np.ones(4)
         c=self.coordination
         if c.mode!='none':
             contact=self.body[{'phase':'phase_contact','estimated':'contact','kinematic':'encoder_contact'}[c.mode]]
             velocity=self.body[{'phase':'phase_velocity','estimated':'velocity','kinematic':'kinematic_velocity'}[c.mode]]
             body_shift=c.body_gain*contact*(velocity[0]-self.body['desired_speed'])
-            shift=(1-c.support_blend*contact)*local_shift+body_shift
+            support = np.ones(4) if c.support_rule == 'uniform' else contact.copy()
+            if c.support_rule in ('support', 'role'):
+                support *= self.planned_support
+            if c.support_rule == 'role':
+                support *= 1-np.clip(self.intent, 0., 1.)
+            # Engineering readout: retain active/swing targets while attenuating
+            # local corrections on estimated supporting, non-acting legs.
+            readout_gain = 1-c.support_blend*support
+            shift=readout_gain*local_shift+body_shift
         allocated = shift.copy(); support_residual = np.zeros(2)
         if c.allocator:
             geometry = shift_geometry(activity, cosine, scale, p.activity_limit)
@@ -157,6 +169,7 @@ class RoleFeedback:
         self.last = dict(gate=gate.copy(), state=self.h.copy(), position=position,
                          movement=movement, shift=shift, increment=applied-activity,
                          local_shift=local_shift,body_shift=body_shift,
-                         allocated_shift=allocated, support_residual=support_residual)
+                         allocated_shift=allocated, support_residual=support_residual,
+                         readout_gain=readout_gain)
         self.last['channel_gate'] = channel_gate
         return applied
