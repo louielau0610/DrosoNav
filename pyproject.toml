@@ -16,6 +16,7 @@ analysis = ["matplotlib>=3.8,<4"]
 include = ["common*", "active_disturbance*", "channel_competition*", "transient_persistent*"]
 
 [tool.setuptools.package-data]
+"common.go2" = ["sources.json", "vendor/*", "vendor/model/*", "vendor/policy/*"]
 "common.go2w" = ["sources.json", "vendor/*", "vendor/model/*", "vendor/model/assets/*", "vendor/policy/*", "vendor/reference/*"]
 "common.sp" = ["assets/*", "assets/assets/*"]
 "active_disturbance" = ["evidence/*.csv", "sp_results.json", "sp_role_results.json", "sp_coordination_results.json"]

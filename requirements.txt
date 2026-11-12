@@ -3,3 +3,6 @@ mujoco==3.17.0
 torch==2.11.0
 PyYAML>=6,<7
 matplotlib>=3.8,<4
+imageio==2.38.1
+imageio-ffmpeg==0.6.0
+opencv-python-headless==5.0.0.93

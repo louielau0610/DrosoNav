@@ -1,0 +1,108 @@
+{
+  "platform": "go2",
+  "date": "2026-11-12",
+  "purpose": "Engineering base migration; not independent research validation",
+  "nominal_calibration": {
+    "platform": "go2",
+    "efficiency": 1.0,
+    "seed": 0,
+    "source": "channel_competition\\results\\legged_migration_01\\integration\\calibration\\gain1_s0.npz",
+    "simulated_seconds": 19.50000000000085,
+    "wall_seconds": 1.2214735000161454,
+    "control_samples": 800,
+    "fallen": false,
+    "forward_mps": 0.5997344207998149,
+    "left_rps": 0.48550852468043904,
+    "right_rps": 0.355481859467649,
+    "brake_distance_m": 0.07991185609408324,
+    "brake_mps2": 2.666327175605598,
+    "delay_s": 0.15999999999999992
+  },
+  "ordinary_navigation": {
+    "method": "ordinary",
+    "completed": true,
+    "safe_completed": true,
+    "reported_complete": true,
+    "collision": false,
+    "fallen": false,
+    "safety_violation": false,
+    "elapsed_s": 27.32,
+    "simulated_seconds": 30.820000000014684,
+    "final_position_error_m": 0.024390312483856407,
+    "final_heading_error_rad": 0.011166395311430932,
+    "heading_rmse_rad": 0.005269200642114434,
+    "min_clearance_m": 0.1806914160962236
+  },
+  "mapping_navigation": {
+    "method": "legged_context_bank",
+    "completed": false,
+    "safe_completed": false,
+    "reported_complete": false,
+    "collision": false,
+    "fallen": false,
+    "safety_violation": false,
+    "elapsed_s": 45.0,
+    "simulated_seconds": 48.49999999997767,
+    "final_position_error_m": 0.7387966220582335,
+    "final_heading_error_rad": 0.17015829679132688,
+    "heading_rmse_rad": 0.22117615078646433,
+    "min_clearance_m": 0.31441603769863313
+  },
+  "motion_check": {
+    "segments": [
+      {
+        "segment": "stand",
+        "forward_displacement_m": -0.0003286066431039254,
+        "final_speed_mps": 0.02749436225135707,
+        "final_yaw_rate_rps": 0.1128937578141208
+      },
+      {
+        "segment": "forward",
+        "forward_displacement_m": 0.904235352455396,
+        "final_speed_mps": 0.23507857282704847,
+        "final_yaw_rate_rps": 0.30039349292998246
+      },
+      {
+        "segment": "turn",
+        "forward_displacement_m": 0.21641808959844538,
+        "final_speed_mps": 0.27944269437596475,
+        "final_yaw_rate_rps": 0.7676634308636838
+      },
+      {
+        "segment": "reverse",
+        "forward_displacement_m": -0.16557758319119348,
+        "final_speed_mps": 0.061787330295053025,
+        "final_yaw_rate_rps": 0.19221191691909179
+      },
+      {
+        "segment": "stop",
+        "forward_displacement_m": 0.04203241791363724,
+        "final_speed_mps": 0.04576920444389187,
+        "final_yaw_rate_rps": 0.09667953508962965
+      }
+    ],
+    "min_height_m": 0.2861365073973284,
+    "max_tilt_rad": 0.06214140088574257,
+    "simulated_seconds": 13.499999999997957
+  },
+  "new_physical_episodes": 3,
+  "initial_resource_probe_simulated_seconds": 5.5,
+  "new_training_updates": 0,
+  "external_pretraining_cost": "unknown",
+  "actual_monetary_cost": "unknown",
+  "hardware_runs": 0,
+  "tests": {
+    "suite": "python -m unittest discover -s tests -q",
+    "passed": 107
+  },
+  "sources": [
+    "channel_competition\\results\\legged_migration_01\\integration\\results.json",
+    "channel_competition\\results\\legged_migration_01\\smoke\\base_smoke.json"
+  ],
+  "videos": [
+    "channel_competition\\results\\legged_migration_01\\videos\\legged_motion.mp4",
+    "channel_competition\\results\\legged_migration_01\\videos\\legged_navigation.mp4",
+    "channel_competition\\results\\legged_migration_01\\videos\\legged_mapping_timeout.mp4"
+  ],
+  "conclusion": "Legged control and ordinary navigation execute. The unchanged mapping configuration timed out; old Go2-W research performance is not validated on Go2."
+}

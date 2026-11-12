@@ -181,6 +181,17 @@ class LandmarkMappingEKF:
         return dict(heading=self.heading, yaw_rate=float(gyro-self.x[1]), bias=float(self.x[1]),
                     concentration=None, visible=len(phases), activity=np.empty(0))
 
+    def correct_heading(self, heading, variance, transport_age=0.):
+        """Shared course constraint, including its gyro-bias correlation."""
+        h = np.zeros(len(self.x)); h[0] = 1.; h[1] = transport_age
+        prior = self.covariance
+        gain = prior@h/(h@prior@h+variance)
+        self.x += gain*wrap(heading-self.x[0])
+        self.x[0] = wrap(self.x[0]); self.x[2:] = wrap(self.x[2:])
+        a = np.eye(len(self.x))-np.outer(gain, h)
+        self.covariance = a@prior@a.T+variance*np.outer(gain, gain)
+        self.heading = float(self.x[0])
+
     def predict_from_cue(self, identity, phase):
         return float(wrap(phase+self.x[self.indices[identity]])), 1.
 

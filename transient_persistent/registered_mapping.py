@@ -113,7 +113,7 @@ class RegisteredHeading:
     def _add(self, identity, phase, position, age):
         index = len(self.x)
         association = CircularAssociation(self.backend, wrap(self.x[0]-phase), self.p)
-        entry = dict(index=index, origin=position.copy(), association=association)
+        entry = dict(index=index, origin=position.copy(), association=association, memory_id=self.creations)
         h = np.zeros(index); h[0] = 1.; h[1] = age
         old = self.covariance
         cross = old@h
@@ -166,13 +166,21 @@ class RegisteredHeading:
         selected = min(candidates, key=lambda c: c['error']**2/c['variance']+np.log(c['variance']))
         gate = self.p.expression_gate+3*np.sqrt(selected['variance'])
         if not self.p.selective or abs(selected['error']) <= gate:
-            self.pending.pop(identity, None)
-            entry = selected['entry']
-            if self.last_active.get(identity) is not entry:
-                if entry['association'].uses: self.retrievals += 1
-                self.last_active[identity] = entry
-            entry['association'].uses += 1
-            return selected
+            return self._accept(identity, selected)
+        self._quarantine(identity, phase, position, age, elapsed)
+        return None
+
+    def _accept(self, identity, selected):
+        self.pending.pop(identity, None)
+        entry = selected['entry']
+        if self.last_active.get(identity) is not entry:
+            if entry['association'].uses: self.retrievals += 1
+            self.last_active[identity] = entry
+        entry['association'].uses += 1
+        entry['last_used_step'] = self.history.step
+        return selected
+
+    def _quarantine(self, identity, phase, position, age, elapsed):
         self.rejections += 1
         target = float(wrap(self.x[0]-phase))
         old_target, duration = self.pending.get(identity, (target, 0.))
@@ -182,7 +190,17 @@ class RegisteredHeading:
         if duration >= self.p.confirmation_seconds and self.covariance[0, 0] < (self.p.expression_gate/2)**2:
             self._add(identity, phase, position, age)
             self.pending.pop(identity)
-        return None
+
+    def _choose(self, phases, position, age, elapsed, new):
+        chosen = []
+        for identity, phase in phases.items():
+            if identity not in new:
+                item = self._select(identity, phase, position, age, elapsed)
+                if item is not None: chosen.append((item['entry'], phase))
+        return chosen
+
+    def _after_observations(self, accepted, position, age, elapsed):
+        pass
 
     def update(self, gyro, packets, step, position=None, velocity=None):
         phases, fresh, age, dt, angular_velocity = self.history.update(gyro, packets, step, self.x[1])
@@ -208,15 +226,12 @@ class RegisteredHeading:
                 if identity not in self.memories:
                     self._add(identity, phase, acquired, age)
                     new.add(identity)
-            chosen = []
-            for identity, phase in phases.items():
-                if identity not in new:
-                    item = self._select(identity, phase, acquired, age, elapsed)
-                    if item is not None: chosen.append((item['entry'], phase))
+            chosen = self._choose(phases, acquired, age, elapsed, new)
             # Selection can augment/evict states. Rebuild H after all decisions.
             for entry, phase in chosen:
                 accepted.append(self._measurement(entry, phase, acquired, age))
             if accepted: self._correct(accepted, age)
+            self._after_observations(accepted, acquired, age, elapsed)
         self.heading = float(self.x[0])
         self.last = dict(accepted=len(accepted), created=self.creations,
                          retrieved=self.retrievals, rejected=self.rejections)
@@ -261,6 +276,27 @@ class RegisteredHeading:
         a = np.eye(len(self.x))-gain@h
         self.covariance = a@prior@a.T+gain@noise@gain.T
 
+    def correct_heading(self, heading, variance, transport_age=0.):
+        """Joint correction from a declared external/model heading constraint.
+
+        Inactive associations move with their correlated reference too; this
+        does not count as new sensory association learning.
+        """
+        h = np.zeros(len(self.x)); h[0] = 1.; h[1] = transport_age
+        prior = self.covariance
+        gain = prior@h/(h@prior@h+variance)
+        correction = gain*wrap(heading-self.x[0])
+        self.x += correction
+        self.x[0] = wrap(self.x[0])
+        for bank in self.memories.values():
+            for entry in bank:
+                index = entry['index']
+                entry['association'].shift_reference(correction[index])
+                self.x[index] = entry['association'].angle()
+        a = np.eye(len(self.x))-np.outer(gain, h)
+        self.covariance = a@prior@a.T+variance*np.outer(gain, gain)
+        self.heading = float(self.x[0])
+
     def predict_from_cue(self, identity, phase, position=None):
         candidates = []
         for entry in self.memories[identity]:
@@ -298,5 +334,9 @@ class RegisteredHeading:
 
 
 def make_registered(method, parameters=None):
+    if method.startswith('registered_cross'):
+        from transient_persistent.cross_cue_mapping import CrossCueHeading, CrossCueParameters
+        return CrossCueHeading('plastic' if 'plastic' in method else 'ordinary',
+                               CrossCueParameters(**(parameters or {})))
     return RegisteredHeading('plastic' if 'plastic' in method else 'vector' if 'vector' in method else 'ordinary',
                              RegisteredParameters(**(parameters or {})))

@@ -1,5 +1,7 @@
 # MaleCNS：感知与执行变化下的自适应导航
 
+**当前按研究方向选择底座：方向一保持腿式，方向二恢复轮足。** 方向一继续使用 `common/sp` 的纯腿式 Go2／S/P 底控；方向二导航及方向三状态组件使用 `common/go2w` 的 Go2-W 底座、轮速感觉与轮足响应标定。`common/go2` 和本次腿式迁移数据保留作为诊断历史，腿式导航集成入口不再启用。恢复检查的映射案例在 18.5 s 安全到达，与原轮足记录的主要指标一致；这属于工程复现，不是新增独立验证。实现见 [common](common/README.md#当前平台分工)，结果见[方向二](channel_competition/README.md#当前底座轮足恢复)。
+
 研究生物神经回路的计算机制，能否在身体状态、任务目标和环境变化时提高机器人感觉与动作协调的效率，并在明确任务类别内固定参数迁移。MaleCNS 提供结构先验；权重、时间常数、感觉增益、读出和必要连接允许优化。研究从实际计算需求出发，结合连接与生理证据，并与合理标定的普通方法比较。普通方法能完成任务不否定生物机制价值；网络标签、更多状态或局部消融有效也不自动构成新贡献。
 
 ## 三个研究方向
@@ -7,10 +9,10 @@
 | 目录 | 问题 | 当前安排 |
 | --- | --- | --- |
 | [active_disturbance](active_disturbance/README.md) | 主动动作与外扰混杂：允许预期运动，同时保留抗扰反馈 | 保留反馈平台；物理诊断确认小扰动下存在有效修正，作用随相位变化，复杂扰动权限仍待确认 |
-| [channel_competition](channel_competition/README.md) | 融合主方向二：感知与执行变化下的状态适应导航 | 联合几何／偏置与选择性映射调用；估计机制改善，物理导航尚无优势，保留全部失败 |
+| [channel_competition](channel_competition/README.md) | 融合主方向二：感知与执行变化下的状态适应导航 | 完成关系变化、恢复和再次调用；普通记忆库有功能价值，熟悉度先验尚无增量 |
 | [transient_persistent](transient_persistent/README.md) | 原方向三，现为主方向二的状态算法组件 | 保留原生理模型，新增共享联合估计及普通／可塑／向量后端；身体经验记忆尚未实现 |
 
-[common](common/README.md) 保存一份 Go2-W 底座、感觉/执行接口、连续任务组件和 S/P 实现；[tests](tests) 保存行为测试。每个方向的 README 是该方向唯一的规划、现状和实现入口。饱和反向属于基础对照。
+[common](common/README.md) 保存方向一的腿式 S/P、方向二启用的 Go2-W，以及保留的纯腿式 Go2 实现、感觉/执行接口、连续任务组件和 S/P 实现；[tests](tests) 保存行为测试。每个方向的 README 是该方向唯一的规划、现状和实现入口。饱和反向属于基础对照。
 
 ## 使用
 
@@ -25,6 +27,20 @@ python -m common.go2w.smoke
 现有 Windows 环境可将 `python` 替换为 `.venv-go2/Scripts/python.exe`。资源随仓库保存，无需下载历史实验或冻结模型。`smoke` 只检查资源加载与短时仿真，不代表研究实验或硬件验收。
 
 ## 当前进度与下一步
+
+最新完成**选择性映射调用实现与 48 个物理回合（16 开发＋32 固定验证）**，融合累计 **1138 回合**。新增线索差值判据、延后重映射和可关闭的熟悉度先验；继续使用已经修复的感觉、运动约束、导航与停车接口，在原地图中加入检测方位偏移、恢复和重现。开发中熟悉度先验从未改变线索选择，闭环命令与普通差值判据逐值相同，因此退出该先验候选，没有继续换场景或调参寻优。
+
+独立验证的覆盖重学／保留调用两组均 **16/16 实际到达并停稳**；在截止前满足冻结完成协议分别为 **13/16、16/16**，全部零碰撞、零安全违反。覆盖式三次超时来自失去旧映射后不确定性较大、拒绝宣布完成。保留调用在 36 个已见关系重现事件均读回原记忆，重新接纳所需观测包中位数从 12 降到 1；这是普通记忆库的功能收益，不能归因于果蝇连接。配对声明耗时差异区间仍跨零，不宣称普遍更快。
+
+代码、真实到达与完成声明的区别、后验诊断和成本统一见[选择性调用实验](channel_competition/README.md#选择性映射调用与机制筛选)，完整数据见 [selective_recall_results.json](channel_competition/selective_recall_results.json)。本地新视频：[保留调用成功](channel_competition/results/selective_recall_01/videos/context_recall_success.mp4)、[覆盖后已到达但无法确认完成](channel_competition/results/selective_recall_01/videos/overwrite_unconfirmed.mp4)、[同时存在驱动变化](channel_competition/results/selective_recall_01/videos/recall_with_drive_change.mp4)。保留普通记忆库作为基线，停止扩充本熟悉度先验；尚未建立新的生物计算贡献。
+
+### 前轮可靠性修复（历史记录）
+
+最新可靠性修复新增 **72 个物理回合＝12 开发＋60 固定参数验证**，融合累计 **1090 回合**。复用原三类场景、公共策略和传感信息，增加有条件的运动方向约束、合理的启动不确定性及带余量的停车声明。旧映射 EKF／修复 EKF／旧联合几何／修复联合几何安全到达 **14/15、15/15、12/15、15/15**；60 回合全部零碰撞、零安全违反。修复联合几何航向 RMSE 从 0.0640 降至 0.0188 rad，共同成功案例平均快 4.61 s，错误完成声明由 3 次降为 0。独立验证为 5 个新种子，不代表任意地图、侧滑工况或实机可靠性。
+
+当前工程基线可继续使用，**收益属于普通状态约束和停车判定修复，尚不是生物计算贡献**。先不扩展受限神经表示。完整协议、失败、成本与复现入口见[可靠性修复](channel_competition/README.md#可靠性修复与固定验证)，结构化数据见 [navigation_reliability_results.json](channel_competition/navigation_reliability_results.json)。本地视频包括[镜像绕障](channel_competition/results/navigation_reliability_01/videos/validated_mirror.mp4)、[驱动变化](channel_competition/results/navigation_reliability_01/videos/validated_drive_change.mp4)、[近地标修复版](channel_competition/results/navigation_reliability_01/videos/validated_near_cues.mp4)及[同条件原版失败](channel_competition/results/navigation_reliability_01/videos/original_false_completion.mp4)。视频由实际记录的完整关节状态渲染，原始轨迹与视频保存在本地 results 目录。
+
+### 前轮联合映射修订（历史记录）
 
 融合导航累计 **1018 个物理仿真回合**。最新算法修订新增 **35 回合＝8 开发＋27 固定验证**，另有 70 次模型运行和 133 次已记录输入重放。没有更换场景或重训低层策略。新代码联合估计航向、陀螺偏置、地标参考方位和逆深度，把记忆内容、当前调用与参考系校准分开，并提供同信息的普通更新和精确圆形向量替代。
 

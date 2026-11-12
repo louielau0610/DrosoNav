@@ -152,8 +152,21 @@ def visibility(spec, pose):
     return ['tag17', 'tag42']
 
 
-def navigate(job):
+def cue_offsets(events, acquisition_time, position=None, scale=1.):
+    """Environment/evaluation only: detector offsets, never cause labels in packets."""
+    offsets = {}
+    for event in events:
+        coordinate = position[0]/scale if event.get('coordinate') == 'route_x' else acquisition_time
+        if event['start'] <= coordinate < event['end']:
+            identity = event['identity']
+            offsets[identity] = offsets.get(identity, 0.)+event['offset']
+    return offsets
+
+
+def navigate(job, options=None):
     folder, method, spec, seed, table, config, nav_config = job
+    options = options or {}
+    label = options.get('label', method)
     started = time.perf_counter()
     path = Detour(spec.get('mirror', 1), spec.get('scale', 1.))
     base = Go2WBase(obstacles=path.obstacles); base.set_friction(.8); base.prepare(seed)
@@ -169,6 +182,13 @@ def navigate(job):
     points = landmarks(spec.get('landmark_distance', 80.), spec.get('landmark_rotation', 0.))
     rng = np.random.default_rng(seed+390031)
     navigator, pi = CapabilityNavigator(path, **nav_config), LocalModule('pi')
+    motion = completion = None
+    if options.get('course') is not None:
+        from transient_persistent.motion_heading import MotionHeading, CourseParameters
+        motion = MotionHeading(CourseParameters(**options['course']))
+    if options.get('completion') is not None:
+        from common.go2w.completion import ObservedCompletion, CompletionParameters
+        completion = ObservedCompletion(CompletionParameters(**options['completion']))
     # Existing nominal calibration only. No current physical gain is read by
     # this planner; response-memory adaptation is not asserted in this stage.
     capability = capability_at(table, 1.)
@@ -177,8 +197,16 @@ def navigate(job):
             'visible', 'efficiency', 'planned_speed', 'bias', 'mapping_error', 'activity')
     if method.startswith('registered_'):
         keys += ('mapping_accepted', 'mapping_created', 'mapping_retrieved', 'mapping_rejected', 'heading_variance')
+    elif options:
+        keys += ('heading_variance',)
+    if options:
+        keys += ('course_used', 'course_heading', 'observed_dwell_s', 'heading_bound_rad')
+    if options.get('recall_diagnostics'):
+        keys += ('cue_offsets', 'active_contexts', 'contrast_conflicts', 'familiar_decisions')
     log = {k: [] for k in keys}
     sensor_log = []
+    video_qpos, video_time = [], []
+    command = np.zeros(2)
     reported = False; dwell = 0.
     for step in range(round(45./DT)):
         t = step*DT
@@ -187,7 +215,8 @@ def navigate(job):
         efficiency = spec.get('drive_gain', 1.) if 2.8 <= x < 5.8 else 1.
         base.model.actuator_gainprm[base.aids[12:], 0] = gains*efficiency
         localized = localization.update(pose, gyro_true, step)
-        packets = sensor.sample(pose, step, points, visibility(spec, pose))
+        offsets = cue_offsets(spec.get('cue_events', []), t, pose[:2], spec.get('scale', 1.))
+        packets = sensor.sample(pose, step, points, visibility(spec, pose), offsets)
         gyro = gyro_true+spec.get('gyro_bias', .006)+rng.normal(0., .008)
         frame = packets[-1] if packets else None
         bearings = {o['identity']: o['bearing'] for o in frame['observations']} if frame else {}
@@ -202,6 +231,12 @@ def navigate(job):
                 velocity=localization.velocity_world)
         else:
             estimate = estimator.update(gyro, packets, step)
+        motion_info = dict(course_used=False, course_heading=np.nan)
+        if motion is not None:
+            motion_info = motion.update(estimator, gyro,
+                localized['pose'][:2] if localized is not None else None, command, step)
+            estimate.update(heading=estimator.heading, bias=float(estimator.x[1]),
+                            yaw_rate=float(gyro-estimator.x[1]))
         if localized is None:
             base.step([0., 0., 0.], step_observer=contact); continue
         # Localization's simulated yaw is deliberately not used. The public
@@ -210,6 +245,9 @@ def navigate(job):
         forward = np.array([np.cos(estimate['heading']), np.sin(estimate['heading'])])
         measured = np.array([localization.velocity_world@forward, estimate['yaw_rate']])
         desired = navigator.command(observed, measured, capability)
+        settled = (completion.update(observed, localization.velocity_world, estimate['yaw_rate'],
+                   estimator.covariance[0, 0], path.goal, navigator.terminal)
+                   if completion is not None else navigator.tracker.settled)
         command = pi.update(desired, measured)
         latency = 1000*(time.perf_counter()-tick)
         error = float(wrap(estimate['heading']-pose[2]))
@@ -224,6 +262,8 @@ def navigate(job):
                        if method.startswith('registered_') else estimator.predict_from_cue(identity, phase)[0])
             errors.append(float(wrap(decoded-pose[2])) if decoded is not None else np.nan)
         base.step([command[0], 0., command[1]], step_observer=contact)
+        if options.get('record_video') and (step % 2 == 0 or settled):
+            video_qpos.append(base.data.qpos.copy()); video_time.append((step+1)*DT)
         truth = base.measure()
         actual = np.array([truth['x_m'], truth['y_m'], truth['yaw_rad']])
         good = (np.linalg.norm(actual[:2]-path.goal[:2]) < .05 and abs(wrap(actual[2]-path.goal[2])) < .1
@@ -241,25 +281,45 @@ def navigate(job):
         if method.startswith('registered_'):
             values.update({'mapping_'+key: estimate[key] for key in ('accepted', 'created', 'retrieved', 'rejected')})
             values['heading_variance'] = estimator.covariance[0, 0]
+        if options:
+            values.update(motion_info, heading_variance=estimator.covariance[0, 0],
+                **(completion.last if completion is not None else dict(
+                    observed_dwell_s=navigator.tracker.good_duration,
+                    heading_bound_rad=abs(wrap(observed[2]-path.goal[2])))))
+        if options.get('recall_diagnostics'):
+            values.update(cue_offsets=[offsets.get(identity, 0.) for identity in ('tag17', 'tag42')],
+                active_contexts=[next((entry['memory_id'] for entry in estimator.memories.get(identity, [])
+                    if entry is estimator.last_active.get(identity) and entry.get('last_used_step') == step), -1)
+                    for identity in ('tag17', 'tag42')],
+                contrast_conflicts=estimator.last.get('contrast_conflicts', 0),
+                familiar_decisions=estimator.last.get('familiar_decisions', 0))
         for key in keys: log[key].append(values[key])
         if truth['height_m'] < .22 or truth['tilt_rad'] > .7: break
-        if navigator.tracker.settled:
+        if settled:
             reported = True; break
     a = {k: np.asarray(v) for k, v in log.items()}
-    source = folder/f'{method}_{spec["name"]}_s{seed}.npz'
+    source = folder/f'{label}_{spec["name"]}_s{seed}.npz'
     memory = (estimator.snapshot() if hasattr(estimator, 'snapshot') else
               {'map_'+key: value for key, value in estimator.weights.items()} if hasattr(estimator, 'weights')
               else dict(state=estimator.x, covariance=estimator.covariance))
-    np.savez_compressed(source, **a, **memory, sensor_replay=np.asarray(sensor_log))
-    row = dict(method=method, task=spec['name'], spec=spec, seed=seed, config=config, source=str(source),
+    np.savez_compressed(source, **a, **memory, sensor_replay=np.asarray(sensor_log),
+                        video_qpos=np.asarray(video_qpos), video_time=np.asarray(video_time))
+    row = dict(method=label, task=spec['name'], spec=spec, seed=seed, config=config, source=str(source),
         **episode_metrics(a, path, contact, reported, (step+1)*DT),
         simulated_seconds=float(base.data.time), wall_seconds=time.perf_counter()-started,
         budget=estimator.budget(), gradient_updates=0, body_memory_implemented=False,
         extra_control_l1=float(np.abs(a['command']-a['desired']).sum()*DT),
         extra_control_interpretation='PI correction includes necessary tracking; not identified erroneous compensation.')
     if method.startswith('registered_'): row['estimator_diagnostics'] = estimator.last
+    if options:
+        row.update(estimator_family=method, options=options,
+            course_budget=motion.budget() if motion is not None else None,
+            final_observed_dwell_s=values['observed_dwell_s'],
+            final_heading_bound_rad=values['heading_bound_rad'],
+            false_completion=bool(reported and not row['completed']),
+            video_frames=len(video_qpos))
     save_json(source.with_suffix('.json'), row)
-    print(method, spec['name'], seed, 'safe', row['safe_completed'], 'collision', row['collision'],
+    print(label, spec['name'], seed, 'safe', row['safe_completed'], 'collision', row['collision'],
           'heading', round(row['heading_rmse_rad'], 3), 'time', row['elapsed_s'], flush=True)
     return row
 
@@ -358,7 +418,7 @@ def report(root):
         checks = result['input_replay_check']['checks']
         result['cost']['offline_replayed_samples'] = sum(c['samples'] for c in checks)
         result['cost']['offline_replay_wall_seconds'] = sum(c['wall_seconds'] for c in checks)
-    save_json(HERE/'mapping_results.json', result)
+    save_json(root/'mapping_results.json', result)
     print(json.dumps(dict(summary=result['validation_summary'], cost=result['cost']), ensure_ascii=False, indent=2))
 
 
@@ -422,7 +482,7 @@ def replay(root):
 def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('stage', choices=['numerics', 'mechanism', 'pilot', 'validate', 'parallax', 'replay', 'report'])
-    parser.add_argument('--root', type=Path, default=HERE/'results'/'mapping_01')
+    parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=3)
     args = parser.parse_args()
     if args.stage == 'numerics': numerics(args.root)

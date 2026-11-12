@@ -16,7 +16,7 @@ class LandmarkBearings:
         self.noise, self.period, self.delay = noise, period_steps, delay_steps
         self.queue = deque()
 
-    def sample(self, pose, step, landmarks, visible):
+    def sample(self, pose, step, landmarks, visible, offsets=None):
         """Environment-only API; returned packets have no world coordinates.
 
         Draw noise for every landmark at acquisition, including hidden ones,
@@ -27,7 +27,7 @@ class LandmarkBearings:
             for identity, xy in landmarks.items():
                 delta = np.asarray(xy) - pose[:2]
                 bearing = wrap(np.arctan2(delta[1], delta[0]) - pose[2]
-                               + self.rng.normal(0., self.noise))
+                               + self.rng.normal(0., self.noise)+(offsets or {}).get(identity, 0.))
                 if identity in visible:
                     observations.append(dict(identity=identity, bearing=float(bearing)))
             self.queue.append(dict(step=step, observations=observations))

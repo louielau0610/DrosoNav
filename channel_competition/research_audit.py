@@ -70,10 +70,41 @@ def cost_capacity():
             model_only_cost={key: value for key, value in cost.items() if 'model' in key or 'replay' in key},
             new_calibration_episodes=0, gradient_updates=0)
         revision_capacity = {r['method']: r['budget'] for r in revision['stages']['validate_physics']}
+    reliability_capacity = None
+    reliability_path = HERE / 'navigation_reliability_results.json'
+    if reliability_path.exists():
+        reliability = json.loads(reliability_path.read_text(encoding='utf-8'))
+        cost = reliability['cost']
+        physical = [r for rows in reliability['stages'].values() for r in rows if 'simulated_seconds' in r]
+        costs['navigation_reliability_results'] = dict(source='channel_competition/navigation_reliability_results.json',
+            episodes=cost['new_physical_episodes'], simulated_seconds=cost['physical_simulated_seconds'],
+            control_samples=cost['physical_control_samples'], episode_wall_seconds=cost['episode_wall_seconds'],
+            fallen=sum(r['fallen'] for r in physical),
+            stage_episodes={stage: len(rows) for stage, rows in reliability['stages'].items()
+                            if rows and 'simulated_seconds' in rows[0]},
+            offline_replay_cost={k: v for k, v in cost.items() if 'replay' in k},
+            new_calibration_episodes=0, gradient_updates=0)
+        reliability_capacity = {r['method']: dict(estimator=r['budget'], course=r['course_budget'])
+                                for r in reliability['stages']['validate']}
+    recall_capacity = None
+    recall_path = HERE / 'selective_recall_results.json'
+    if recall_path.exists():
+        recall = json.loads(recall_path.read_text(encoding='utf-8'))
+        cost = recall['cost']
+        physical = [r for rows in recall['stages'].values() for r in rows if 'simulated_seconds' in r]
+        costs['selective_recall_results'] = dict(source='channel_competition/selective_recall_results.json',
+            episodes=cost['new_physical_episodes'], simulated_seconds=cost['physical_simulated_seconds'],
+            control_samples=cost['physical_control_samples'], episode_wall_seconds=cost['episode_wall_seconds'],
+            fallen=sum(r['fallen'] for r in physical),
+            stage_episodes={stage:len(rows) for stage,rows in recall['stages'].items()
+                            if rows and 'simulated_seconds' in rows[0]},
+            offline_replay_cost={k:v for k,v in cost.items() if 'replay' in k},
+            compatibility=recall['compatibility'], new_calibration_episodes=0, gradient_updates=0)
+        recall_capacity = {r['method']:r['budget'] for r in physical}
     totals = {key: sum(c[key] for c in costs.values())
               for key in ('episodes', 'simulated_seconds', 'episode_wall_seconds', 'fallen')}
     fusion = {key: sum(costs[name][key] for name in
-                      ('fusion_results', 'fusion_fixed_results', 'joint_results', 'mapping_results', 'mapping_revision_results') if name in costs)
+                      ('fusion_results', 'fusion_fixed_results', 'joint_results', 'mapping_results', 'mapping_revision_results', 'navigation_reliability_results', 'selective_recall_results') if name in costs)
               for key in ('episodes', 'simulated_seconds', 'control_samples', 'fallen')}
     sources = json.loads((ROOT / 'common/go2w/sources.json').read_text(encoding='utf-8'))
     policy_path = ROOT / 'common/go2w/vendor/policy/policy.pt'
@@ -101,6 +132,8 @@ def cost_capacity():
         capacity=dict(
             plastic_sensory_mapping=mapping_capacity,
             registered_mapping=revision_capacity,
+            navigation_reliability=reliability_capacity,
+            selective_recall=recall_capacity,
             information_value_five_groups='Same adaptive heading estimator, tracker, PI and frozen policy; '
                 'truth assistance changes information, not learned model capacity. No new neural candidate.',
             adaptive=dict(active_state_scalars=2, covariance_stored_scalars=4,
