@@ -8,7 +8,7 @@ from dataclasses import dataclass, asdict
 
 import numpy as np
 
-from common.go2w.navigation import DT
+from common.go2w.navigation import DT, wrap
 
 
 @dataclass
@@ -86,3 +86,25 @@ def causal_history(x, horizons=(5, 20)):
         start = np.maximum(0, end - horizon)
         pieces.append((prefix[end] - prefix[start]) / (end - start)[:, None])
     return np.concatenate(pieces, axis=1)
+
+
+class HeadingCues:
+    """Two simulated landmark-heading sources: 25 Hz and 40 ms delay.
+
+    This is a declared observation model, not image processing. Distortions
+    are applied at acquisition and are never returned as labels or variances.
+    Missing packets/visibility and timestamps are observable to every method.
+    """
+    def __init__(self, seed):
+        self.rng=np.random.default_rng(seed+280031)
+        self.queue=deque()
+
+    def sample(self, yaw, step, offsets=(0.,0.), noise=(.03,.03), visible=(True,True)):
+        if step%2==0:
+            values=wrap(yaw+np.asarray(offsets)+self.rng.normal(0.,noise,2))
+            valid=np.asarray(visible,dtype=bool)
+            self.queue.append(dict(step=step,yaw=np.where(valid,values,0.),valid=valid.copy()))
+        ready=[]
+        while self.queue and self.queue[0]['step']<=step-2:
+            ready.append(self.queue.popleft())
+        return ready
