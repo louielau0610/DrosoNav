@@ -160,7 +160,12 @@ def navigate(job):
     gains = base.model.actuator_gainprm[base.aids[12:], 0].copy()
     contact = ContactObserver(base, [o['name'] for o in path.obstacles])
     localization = Localization(SensorConfig(), seed)
-    sensor, estimator = LandmarkBearings(seed), make_mapper(method, config)
+    if method.startswith('registered_'):
+        from transient_persistent.registered_mapping import make_registered
+        estimator = make_registered(method, config)
+    else:
+        estimator = make_mapper(method, config)
+    sensor = LandmarkBearings(seed)
     points = landmarks(spec.get('landmark_distance', 80.), spec.get('landmark_rotation', 0.))
     rng = np.random.default_rng(seed+390031)
     navigator, pi = CapabilityNavigator(path, **nav_config), LocalModule('pi')
@@ -170,6 +175,8 @@ def navigate(job):
     keys = ('time', 'pose', 'true_twist', 'heading', 'measured', 'command', 'desired',
             'clearance', 'tilt', 'height', 'true_dwell_s', 'latency_ms', 'heading_error', 'speed_error',
             'visible', 'efficiency', 'planned_speed', 'bias', 'mapping_error', 'activity')
+    if method.startswith('registered_'):
+        keys += ('mapping_accepted', 'mapping_created', 'mapping_retrieved', 'mapping_rejected', 'heading_variance')
     log = {k: [] for k in keys}
     sensor_log = []
     reported = False; dwell = 0.
@@ -189,7 +196,12 @@ def navigate(job):
             *(localized['pose'][:2] if localized is not None else [np.nan, np.nan]),
             *localization.velocity_world])
         tick = time.perf_counter()
-        estimate = estimator.update(gyro, packets, step)
+        if method.startswith('registered_'):
+            estimate = estimator.update(gyro, packets, step,
+                position=localized['pose'][:2] if localized is not None else None,
+                velocity=localization.velocity_world)
+        else:
+            estimate = estimator.update(gyro, packets, step)
         if localized is None:
             base.step([0., 0., 0.], step_observer=contact); continue
         # Localization's simulated yaw is deliberately not used. The public
@@ -208,7 +220,8 @@ def navigate(job):
         for identity in bank:
             delta = points[identity]-pose[:2]
             phase = wrap(pose[2]-np.arctan2(delta[1], delta[0]))
-            decoded = estimator.predict_from_cue(identity, phase)[0]
+            decoded = (estimator.predict_from_cue(identity, phase, pose[:2])[0]
+                       if method.startswith('registered_') else estimator.predict_from_cue(identity, phase)[0])
             errors.append(float(wrap(decoded-pose[2])) if decoded is not None else np.nan)
         base.step([command[0], 0., command[1]], step_observer=contact)
         truth = base.measure()
@@ -225,13 +238,17 @@ def navigate(job):
         # Fixed two-ID evaluation columns, with NaN only inside raw numeric
         # traces before first observation; summary JSON never includes NaN.
         values['mapping_error'] = errors+[float('nan')]*(2-len(errors))
+        if method.startswith('registered_'):
+            values.update({'mapping_'+key: estimate[key] for key in ('accepted', 'created', 'retrieved', 'rejected')})
+            values['heading_variance'] = estimator.covariance[0, 0]
         for key in keys: log[key].append(values[key])
         if truth['height_m'] < .22 or truth['tilt_rad'] > .7: break
         if navigator.tracker.settled:
             reported = True; break
     a = {k: np.asarray(v) for k, v in log.items()}
     source = folder/f'{method}_{spec["name"]}_s{seed}.npz'
-    memory = ({'map_'+key: value for key, value in estimator.weights.items()} if hasattr(estimator, 'weights')
+    memory = (estimator.snapshot() if hasattr(estimator, 'snapshot') else
+              {'map_'+key: value for key, value in estimator.weights.items()} if hasattr(estimator, 'weights')
               else dict(state=estimator.x, covariance=estimator.covariance))
     np.savez_compressed(source, **a, **memory, sensor_replay=np.asarray(sensor_log))
     row = dict(method=method, task=spec['name'], spec=spec, seed=seed, config=config, source=str(source),
@@ -240,6 +257,7 @@ def navigate(job):
         budget=estimator.budget(), gradient_updates=0, body_memory_implemented=False,
         extra_control_l1=float(np.abs(a['command']-a['desired']).sum()*DT),
         extra_control_interpretation='PI correction includes necessary tracking; not identified erroneous compensation.')
+    if method.startswith('registered_'): row['estimator_diagnostics'] = estimator.last
     save_json(source.with_suffix('.json'), row)
     print(method, spec['name'], seed, 'safe', row['safe_completed'], 'collision', row['collision'],
           'heading', round(row['heading_rmse_rad'], 3), 'time', row['elapsed_s'], flush=True)

@@ -184,18 +184,43 @@
       },
       "new_calibration_episodes": 0,
       "gradient_updates": 0
+    },
+    "mapping_revision_results": {
+      "source": "channel_competition/mapping_revision_results.json",
+      "episodes": 35,
+      "simulated_seconds": 985.8600000003237,
+      "control_samples": 43098,
+      "episode_wall_seconds": 308.2494681995595,
+      "fallen": 0,
+      "stage_episodes": {
+        "pilot": 4,
+        "pilot_joint": 4,
+        "validate_physics": 27
+      },
+      "model_only_cost": {
+        "model_estimator_runs": 70,
+        "independent_model_estimator_runs": 36,
+        "model_seconds": 6300.0,
+        "model_samples": 315000,
+        "model_wall_seconds": 99.99620020005386,
+        "offline_replay_runs": 133,
+        "offline_replay_samples": 147266,
+        "offline_replay_wall_seconds": 13.969969600788318
+      },
+      "new_calibration_episodes": 0,
+      "gradient_updates": 0
     }
   },
   "retained_direction2_3_total": {
-    "episodes": 1423,
-    "simulated_seconds": 42257.46000000588,
-    "episode_wall_seconds": 8617.821616499219,
+    "episodes": 1458,
+    "simulated_seconds": 43243.3200000062,
+    "episode_wall_seconds": 8926.071084698779,
     "fallen": 4
   },
   "fusion_total": {
-    "episodes": 983,
-    "simulated_seconds": 26482.660000003434,
-    "control_samples": 1150162,
+    "episodes": 1018,
+    "simulated_seconds": 27468.52000000376,
+    "control_samples": 1193260,
     "fallen": 4
   },
   "this_audit": {
@@ -293,6 +318,81 @@
           "initial_weight_norm": 1.5
         },
         "scope": "Estimator arrays, excluding shared history, Python containers and policy."
+      }
+    },
+    "registered_mapping": {
+      "mapping_ekf": {
+        "active_means": 4,
+        "covariance_scalars": 16,
+        "learned_scalars": 2,
+        "memory_banks": 2,
+        "allocated_numeric_bytes": 160,
+        "parameters": {
+          "initial_heading_std": 0.01,
+          "heading_variance_rate": 2e-05,
+          "bias_variance_rate": 1e-06,
+          "offset_variance_rate": 2e-05,
+          "bearing_variance": 0.000225
+        },
+        "scope": "Estimator arrays, excluding shared history, Python containers and policy."
+      },
+      "registered_ordinary": {
+        "backend": "ordinary",
+        "active_means": 6,
+        "covariance_scalars": 36,
+        "learned_mapping_scalars": 2,
+        "effective_mapping_degrees_per_context": 1,
+        "memory_banks": 2,
+        "allocated_numeric_array_bytes": 368,
+        "parameters": {
+          "units": 32,
+          "bearing_std": 0.015,
+          "position_std": 0.004,
+          "gyro_std": 0.008,
+          "heading_walk": 2e-05,
+          "bias_walk": 1e-07,
+          "mapping_walk": 1e-07,
+          "inverse_depth_std": 0.03,
+          "initial_heading_std": 0.01,
+          "expression_gate": 0.12,
+          "confirmation_seconds": 0.4,
+          "maximum_contexts": 2,
+          "geometry": true,
+          "estimate_bias": true,
+          "selective": true,
+          "learn": true,
+          "readout": true
+        },
+        "scope": "Owned state/map arrays; excludes shared bounded histories, Python objects and scalar metadata. Plastic first moment also stores concentration; 32 weights are not 32 free degrees."
+      },
+      "registered_plastic": {
+        "backend": "plastic",
+        "active_means": 6,
+        "covariance_scalars": 36,
+        "learned_mapping_scalars": 64,
+        "effective_mapping_degrees_per_context": 2,
+        "memory_banks": 2,
+        "allocated_numeric_array_bytes": 2416,
+        "parameters": {
+          "units": 32,
+          "bearing_std": 0.015,
+          "position_std": 0.004,
+          "gyro_std": 0.008,
+          "heading_walk": 2e-05,
+          "bias_walk": 1e-07,
+          "mapping_walk": 1e-07,
+          "inverse_depth_std": 0.03,
+          "initial_heading_std": 0.01,
+          "expression_gate": 0.12,
+          "confirmation_seconds": 0.4,
+          "maximum_contexts": 2,
+          "geometry": true,
+          "estimate_bias": true,
+          "selective": true,
+          "learn": true,
+          "readout": true
+        },
+        "scope": "Owned state/map arrays; excludes shared bounded histories, Python objects and scalar metadata. Plastic first moment also stores concentration; 32 weights are not 32 free degrees."
       }
     },
     "information_value_five_groups": "Same adaptive heading estimator, tracker, PI and frozen policy; truth assistance changes information, not learned model capacity. No new neural candidate.",
@@ -510,7 +610,7 @@
       "These anatomical data are not wired into the existing cosine ring or the navigation controllers."
     ]
   },
-  "cost_updated_utc": "2026-11-12T09:03:26.693672+00:00",
+  "cost_updated_utc": "2026-11-12T13:14:32.435236+00:00",
   "monetary_cost": {
     "amount": null,
     "currency": null,

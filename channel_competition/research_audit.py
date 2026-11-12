@@ -55,10 +55,25 @@ def cost_capacity():
             model_only_cost={key: value for key, value in cost.items() if 'model' in key or 'unsaved' in key},
             new_calibration_episodes=0, gradient_updates=0)
         mapping_capacity = {row['method']: row['budget'] for row in mapping['stages'].get('validate', [])}
+    revision_path = HERE / 'mapping_revision_results.json'
+    revision_capacity = None
+    if revision_path.exists():
+        revision = json.loads(revision_path.read_text(encoding='utf-8'))
+        cost = revision['cost']
+        physical = [r for rows in revision['stages'].values() for r in rows if 'simulated_seconds' in r]
+        costs['mapping_revision_results'] = dict(source='channel_competition/mapping_revision_results.json',
+            episodes=cost['new_physical_episodes'], simulated_seconds=cost['physical_simulated_seconds'],
+            control_samples=cost['physical_control_samples'], episode_wall_seconds=cost['episode_wall_seconds'],
+            fallen=sum(r['fallen'] for r in physical),
+            stage_episodes={stage: len([r for r in rows if 'simulated_seconds' in r])
+                            for stage, rows in revision['stages'].items() if any('simulated_seconds' in r for r in rows)},
+            model_only_cost={key: value for key, value in cost.items() if 'model' in key or 'replay' in key},
+            new_calibration_episodes=0, gradient_updates=0)
+        revision_capacity = {r['method']: r['budget'] for r in revision['stages']['validate_physics']}
     totals = {key: sum(c[key] for c in costs.values())
               for key in ('episodes', 'simulated_seconds', 'episode_wall_seconds', 'fallen')}
     fusion = {key: sum(costs[name][key] for name in
-                      ('fusion_results', 'fusion_fixed_results', 'joint_results', 'mapping_results') if name in costs)
+                      ('fusion_results', 'fusion_fixed_results', 'joint_results', 'mapping_results', 'mapping_revision_results') if name in costs)
               for key in ('episodes', 'simulated_seconds', 'control_samples', 'fallen')}
     sources = json.loads((ROOT / 'common/go2w/sources.json').read_text(encoding='utf-8'))
     policy_path = ROOT / 'common/go2w/vendor/policy/policy.pt'
@@ -85,6 +100,7 @@ def cost_capacity():
             'across workers, not elapsed batch time. Prior heading selection also consumed the state batch.',
         capacity=dict(
             plastic_sensory_mapping=mapping_capacity,
+            registered_mapping=revision_capacity,
             information_value_five_groups='Same adaptive heading estimator, tracker, PI and frozen policy; '
                 'truth assistance changes information, not learned model capacity. No new neural candidate.',
             adaptive=dict(active_state_scalars=2, covariance_stored_scalars=4,

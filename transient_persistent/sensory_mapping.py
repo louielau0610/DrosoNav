@@ -123,6 +123,7 @@ class PlasticHeadingRing:
 
 @dataclass
 class MappingEKFParameters:
+    initial_heading_std: float = .01
     heading_variance_rate: float = .00002
     bias_variance_rate: float = .000001
     offset_variance_rate: float = .00002
@@ -140,7 +141,7 @@ class LandmarkMappingEKF:
     def __init__(self, parameters=None, initial_heading=0.):
         self.p = parameters or MappingEKFParameters()
         self.x = np.array([initial_heading, 0.])
-        self.covariance = np.diag([.01**2, .02**2])
+        self.covariance = np.diag([self.p.initial_heading_std**2, .02**2])
         self.indices = {}
         self.history = BearingHistory()
         self.heading = float(initial_heading)
