@@ -148,7 +148,7 @@ class Go2WBase:
         self.inference_ms.clear()
         return state
 
-    def step(self, command, delay_steps=0, noise_std=0.0, rng=None, target_adapter=None):
+    def step(self, command, delay_steps=0, noise_std=0.0, rng=None, target_adapter=None, step_observer=None):
         # Delay/noise experiments should be explicit; not silently applied here.
         if delay_steps or noise_std:
             raise NotImplementedError("sensor delay/noise belongs to a declared later experiment")
@@ -163,6 +163,8 @@ class Go2WBase:
                 self.pd()
             mujoco.mj_step(self.model, self.data)
             self.tick += 1
+            if step_observer is not None:
+                step_observer(self)
 
     def measure(self):
         d, m = self.data, self.model

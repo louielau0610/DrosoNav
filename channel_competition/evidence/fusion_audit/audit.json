@@ -1,0 +1,404 @@
+{
+  "created_utc": "2026-11-12T06:02:51.970206+00:00",
+  "external_pretraining": {
+    "origin": "rl_sar go2w/robot_lab, externally pretrained",
+    "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/policy/go2w/robot_lab/policy.pt",
+    "retrieved_utc": "2026-11-10T07:45:51.639260+00:00",
+    "checkpoint_bytes": 796120,
+    "parameters": 195984,
+    "layers": [
+      {
+        "name": "actor.0.weight",
+        "shape": [
+          512,
+          57
+        ],
+        "parameters": 29184
+      },
+      {
+        "name": "actor.0.bias",
+        "shape": [
+          512
+        ],
+        "parameters": 512
+      },
+      {
+        "name": "actor.2.weight",
+        "shape": [
+          256,
+          512
+        ],
+        "parameters": 131072
+      },
+      {
+        "name": "actor.2.bias",
+        "shape": [
+          256
+        ],
+        "parameters": 256
+      },
+      {
+        "name": "actor.4.weight",
+        "shape": [
+          128,
+          256
+        ],
+        "parameters": 32768
+      },
+      {
+        "name": "actor.4.bias",
+        "shape": [
+          128
+        ],
+        "parameters": 128
+      },
+      {
+        "name": "actor.6.weight",
+        "shape": [
+          16,
+          128
+        ],
+        "parameters": 2048
+      },
+      {
+        "name": "actor.6.bias",
+        "shape": [
+          16
+        ],
+        "parameters": 16
+      }
+    ],
+    "episodes": null,
+    "interaction_samples": null,
+    "gpu_hours": null,
+    "limitation": "Training history is not available in the retained artifact; unknown is not zero."
+  },
+  "retained_stages": {
+    "screening_results": {
+      "source": "channel_competition/screening_results.json",
+      "episodes": 146,
+      "simulated_seconds": 4744.140000001839,
+      "episode_wall_seconds": 899.6822342991363,
+      "fallen": 0,
+      "neural_training": 0,
+      "external_pretraining_cost": "unknown; existing policy reused",
+      "stage_episodes": {
+        "pilot": 2,
+        "calibrate": 72,
+        "validate": 72
+      }
+    },
+    "state_results": {
+      "source": "channel_competition/state_results.json",
+      "episodes": 294,
+      "simulated_seconds": 11030.660000000604,
+      "episode_wall_seconds": 2494.7183919001836,
+      "fallen": 0,
+      "neural_gradient_updates": 0,
+      "external_pretraining_cost": "unknown; shared pretrained policy",
+      "stage_episodes": {
+        "pilot": 12,
+        "calibrate": 64,
+        "refine_existing": 16,
+        "refine_new": 40,
+        "validate": 108,
+        "ablate": 36,
+        "matched": 18
+      }
+    },
+    "fusion_results": {
+      "source": "channel_competition/fusion_results.json",
+      "episodes": 170,
+      "simulated_seconds": 4401.160000000581,
+      "episode_wall_seconds": 857.4560127996374,
+      "control_samples": 189988,
+      "fallen": 4,
+      "neural_gradient_updates": 0,
+      "external_pretraining_cost": "unknown",
+      "stage_episodes": {
+        "calibrate": 6,
+        "calibrate_deep": 4,
+        "pilot": 20,
+        "refine": 20,
+        "validate": 60,
+        "confirm": 60
+      }
+    },
+    "fusion_fixed_results": {
+      "source": "channel_competition/fusion_fixed_results.json",
+      "episodes": 480,
+      "simulated_seconds": 13083.700000001327,
+      "episode_wall_seconds": 2528.0337793997023,
+      "control_samples": 569225,
+      "fallen": 0,
+      "new_calibration_episodes": 0,
+      "new_parameter_search_episodes": 0,
+      "new_gradient_updates": 0,
+      "reused_calibration_episodes": 6,
+      "previous_executed_episodes": 170,
+      "external_pretraining_cost": "unknown",
+      "stage_episodes": {}
+    },
+    "joint_results": {
+      "source": "channel_competition/joint_results.json",
+      "new_episodes": 270,
+      "simulated_seconds": 7082.660000001141,
+      "control_samples": 306343,
+      "episode_wall_seconds": 1446.553011300275,
+      "fallen": 0,
+      "gradient_updates": 0,
+      "new_calibration_episodes": 0,
+      "reused_calibration_episodes": 6,
+      "reused_calibration_fit_samples": 4794,
+      "external_pretraining_cost": null,
+      "prior_fusion_episodes": 650,
+      "episodes": 270,
+      "stage_episodes": {
+        "develop": 42,
+        "refinement": 12,
+        "separated": 24,
+        "validation": 192
+      }
+    }
+  },
+  "retained_direction2_3_total": {
+    "episodes": 1360,
+    "simulated_seconds": 40342.32000000549,
+    "episode_wall_seconds": 8226.443429698935,
+    "fallen": 4
+  },
+  "fusion_total": {
+    "episodes": 920,
+    "simulated_seconds": 24567.52000000305,
+    "control_samples": 1065556,
+    "fallen": 4
+  },
+  "this_audit": {
+    "new_navigation_episodes": 0,
+    "new_calibration_episodes": 0,
+    "gradient_updates": 0
+  },
+  "accounting": "Totals cover retained direction 2/3 batches, not all historical direction 1 work. Six body-calibration episodes are reused, not recounted. Episode wall times are summed across workers, not elapsed batch time. Prior heading selection also consumed the state batch.",
+  "capacity": {
+    "information_value_five_groups": "Same adaptive heading estimator, tracker, PI and frozen policy; truth assistance changes information, not learned model capacity. No new neural candidate.",
+    "adaptive": {
+      "active_state_scalars": 2,
+      "covariance_stored_scalars": 4,
+      "covariance_unique_scalars": 3,
+      "source_inconsistency_scalars": 2,
+      "effective_tuned_fields": [
+        "process_variance",
+        "reliability_tau"
+      ]
+    },
+    "prior_ring": {
+      "activity_scalars": 32,
+      "activity_independent_degrees": 31,
+      "source_inconsistency_scalars": 2,
+      "gyro_bias_estimated": false,
+      "fixed_recurrence_entries": 1024,
+      "learned_recurrence_entries": 0,
+      "effective_tuned_fields": [
+        "cue_strength",
+        "reliability_tau"
+      ]
+    },
+    "shared_heading_time_alignment": {
+      "gyro_integral_scalars": 1,
+      "maximum_history_values": 10,
+      "maximum_history_timestamps": 10
+    },
+    "allocated_numpy_buffers": {
+      "covariance": {
+        "shape": [
+          2,
+          2
+        ],
+        "bytes": 32
+      },
+      "variance": {
+        "shape": [
+          2
+        ],
+        "bytes": 16
+      },
+      "weights": {
+        "shape": [
+          2
+        ],
+        "bytes": 16
+      },
+      "angles": {
+        "shape": [
+          32
+        ],
+        "bytes": 256
+      },
+      "basis": {
+        "shape": [
+          32
+        ],
+        "bytes": 512
+      },
+      "recurrence": {
+        "shape": [
+          32,
+          32
+        ],
+        "bytes": 8192
+      },
+      "activity": {
+        "shape": [
+          32
+        ],
+        "bytes": 256
+      },
+      "innovation": {
+        "shape": [
+          2
+        ],
+        "bytes": 16
+      }
+    },
+    "allocated_numpy_bytes": 9296,
+    "allocation_note": "The unified class allocates the same arrays for adaptive and ring, including unused arrays. This is NumPy payload, not total RAM or active state capacity. Derived weights/heading readouts are not independent states. Shared navigation, sensor, PI and policy last-action buffers are outside these estimator counts.",
+    "capability_table": {
+      "knots": 3,
+      "measured_values_per_knot": 5,
+      "measured_values": 15,
+      "information_value_online_capability_states": 0,
+      "training_episodes": 6,
+      "assistance": "In the information-value experiments, current motor gain chooses/interpolates the shared table; ordinary uses the nominal row. Joint-stage controllers instead use online mode scores when capability readout is enabled."
+    },
+    "joint_ordinary": {
+      "modes": 3,
+      "continuous_states_per_mode": 8,
+      "active_state_scalars": 24,
+      "covariance_stored_scalars": 192,
+      "mode_probability_scalars": 3,
+      "mode_probability_degrees": 2,
+      "fitted_arx_coefficients": 12,
+      "fitted_process_variances": 5,
+      "gradient_trained_parameters": 0
+    },
+    "separated_ordinary": {
+      "active_state_scalars": 5,
+      "covariance_stored_scalars": 25,
+      "source_inconsistency_scalars": 2,
+      "mode_probability_scalars": 3,
+      "mode_probability_degrees": 2,
+      "previous_twist_scalars": 2,
+      "fitted_arx_coefficients": 12,
+      "fitted_process_variances": 5,
+      "gradient_trained_parameters": 0
+    },
+    "motion_only": {
+      "active_state_scalars": 5,
+      "covariance_stored_scalars": 25,
+      "source_inconsistency_scalars": 2,
+      "mode_probability_scalars": 0,
+      "previous_twist_scalars": 0,
+      "fitted_arx_coefficients": 0,
+      "inherited_process_variances_used": 4,
+      "gradient_trained_parameters": 0,
+      "new_physical_episodes": 0,
+      "scope": "Shared perception core extracted from the separated observer. State and nominal-capability navigation outputs match in the targeted synthetic contract. No claim of new physical validation, measured latency reduction, or less calibration."
+    },
+    "joint_alignment": "Joint and separated filters also retain three timestamped snapshots and recent sensor/input values for a two-tick delay. Counts above exclude this replay storage and shared navigation/policy state; they are not whole-process RAM.",
+    "joint_comparison": "The separated filter changes state count, cue-bias parameterization, kinematics and weighting together. Its advantage over this IMM is not an isolated state-separation ablation or evidence against all joint Bayesian estimators. The observer and planner-readout separated pair share capacity and parameters.",
+    "confounds": "The prior 32-unit ring and two-state Kalman are not capacity matched; Kalman also estimates gyro bias. Their search budgets differed. Time-scale matching explains the main source-swap benefit, but does not establish equal-budget superiority of either."
+  },
+  "anatomy": {
+    "dataset": "male-cns:v1.0; minconf 0.5 flat connectome",
+    "selection_regex": "^(?:EPG|EPGt|ER\\d[^ ]*|PEN_a\\(PEN1\\)|PEN_b\\(PEN2\\)|PEG|Delta7|FC2[ABC]|PFL[123]|DNa0[23]|DNg60|DNg97|DNg100|DNge050|DNge053|DNg55|IN09A012)$",
+    "annotated_bodies": 211577,
+    "selected_bodies": 597,
+    "rows_scanned": 151856684,
+    "selected_edges": 52903,
+    "type_counts": {
+      "DNa02": 2,
+      "DNa03": 2,
+      "DNg100": 2,
+      "DNg55": 1,
+      "DNg60": 2,
+      "DNg97": 2,
+      "DNge050": 2,
+      "DNge053": 2,
+      "Delta7": 42,
+      "EPG": 46,
+      "EPGt": 4,
+      "ER1_a": 11,
+      "ER1_b": 13,
+      "ER1_c": 4,
+      "ER2_a": 12,
+      "ER2_b": 4,
+      "ER2_c": 20,
+      "ER2_d": 5,
+      "ER3a_a": 15,
+      "ER3a_b": 6,
+      "ER3a_c": 4,
+      "ER3a_d": 5,
+      "ER3d_a": 7,
+      "ER3d_b": 20,
+      "ER3d_c": 9,
+      "ER3d_d": 11,
+      "ER3d_e": 7,
+      "ER3m": 18,
+      "ER3p_a": 14,
+      "ER3p_b": 4,
+      "ER3w_a": 7,
+      "ER3w_b": 18,
+      "ER3w_c": 6,
+      "ER4d": 26,
+      "ER4m": 11,
+      "ER5": 21,
+      "ER6": 4,
+      "FC2A": 18,
+      "FC2B": 27,
+      "FC2C": 47,
+      "IN09A012": 6,
+      "PEG": 18,
+      "PEN_a(PEN1)": 20,
+      "PEN_b(PEN2)": 22,
+      "PFL1": 14,
+      "PFL2": 12,
+      "PFL3": 24
+    },
+    "source_files": {
+      "annotations": {
+        "name": "body-annotations-male-cns-v1.0-minconf-0.5.feather",
+        "bytes": 14483314,
+        "url": "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/body-annotations-male-cns-v1.0-minconf-0.5.feather"
+      },
+      "neurotransmitters": {
+        "name": "body-neurotransmitters-male-cns-v1.0.feather",
+        "bytes": 43282834,
+        "url": "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/body-neurotransmitters-male-cns-v1.0.feather"
+      },
+      "weights": {
+        "name": "connectome-weights-male-cns-v1.0-minconf-0.5.feather",
+        "bytes": 1051241946,
+        "url": "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/connectome-weights-male-cns-v1.0-minconf-0.5.feather"
+      }
+    },
+    "old_bluebell_extract": {
+      "edges": 17,
+      "exact_weight_matches": 17
+    },
+    "elapsed_seconds": 4.81431619997602,
+    "boundaries": [
+      "Anatomical weights are synapse counts at the release confidence threshold, not functional strengths, delays, plasticity, reliability or fault labels.",
+      "Neurotransmitter ground_truth is a release annotation, not a new per-cell measurement. Predicted transmitter and confidence are retained separately; receptor-specific signs are unknown.",
+      "Flat edges contain no neuropil or synapse location; this query cannot identify compartment-specific pathways.",
+      "Only declared types are retained. Fractions use all incoming/outgoing edges for those bodies, including partners outside this selection. Missing direct edges do not rule out indirect paths.",
+      "Annotations include incompletely reviewed neurons; statusLabel is preserved. EPGt is not pooled with EPG.",
+      "These anatomical data are not wired into the existing cosine ring or the navigation controllers."
+    ]
+  },
+  "cost_updated_utc": "2026-11-12T07:20:52.118771+00:00",
+  "monetary_cost": {
+    "amount": null,
+    "currency": null,
+    "status": "No retained billing or energy-cost measurement. Monetary expense is unknown, not zero; runtime and sample counts are reported separately."
+  }
+}
