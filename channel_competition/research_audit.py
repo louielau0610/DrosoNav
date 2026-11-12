@@ -41,10 +41,24 @@ def cost_capacity():
             **joint['cost'], episodes=joint['cost']['new_episodes'],
             stage_episodes={key: len(joint[key]['episodes'])
                             for key in ('develop', 'refinement', 'separated', 'validation')})
+    mapping_path = HERE / 'mapping_results.json'
+    mapping_capacity = None
+    if mapping_path.exists():
+        mapping = json.loads(mapping_path.read_text(encoding='utf-8'))
+        cost = mapping['cost']
+        physical = [row for stage in ('pilot', 'validate', 'parallax') for row in mapping['stages'].get(stage, [])]
+        costs['mapping_results'] = dict(source='channel_competition/mapping_results.json',
+            episodes=cost['new_physical_episodes'], simulated_seconds=cost['physical_simulated_seconds'],
+            control_samples=cost['physical_control_samples'], episode_wall_seconds=cost['episode_wall_seconds'],
+            fallen=sum(row['fallen'] for row in physical),
+            stage_episodes={stage: len(mapping['stages'].get(stage, [])) for stage in ('pilot', 'validate', 'parallax')},
+            model_only_cost={key: value for key, value in cost.items() if 'model' in key or 'unsaved' in key},
+            new_calibration_episodes=0, gradient_updates=0)
+        mapping_capacity = {row['method']: row['budget'] for row in mapping['stages'].get('validate', [])}
     totals = {key: sum(c[key] for c in costs.values())
               for key in ('episodes', 'simulated_seconds', 'episode_wall_seconds', 'fallen')}
     fusion = {key: sum(costs[name][key] for name in
-                      ('fusion_results', 'fusion_fixed_results', 'joint_results') if name in costs)
+                      ('fusion_results', 'fusion_fixed_results', 'joint_results', 'mapping_results') if name in costs)
               for key in ('episodes', 'simulated_seconds', 'control_samples', 'fallen')}
     sources = json.loads((ROOT / 'common/go2w/sources.json').read_text(encoding='utf-8'))
     policy_path = ROOT / 'common/go2w/vendor/policy/policy.pt'
@@ -70,6 +84,7 @@ def cost_capacity():
             'Six body-calibration episodes are reused, not recounted. Episode wall times are summed '
             'across workers, not elapsed batch time. Prior heading selection also consumed the state batch.',
         capacity=dict(
+            plastic_sensory_mapping=mapping_capacity,
             information_value_five_groups='Same adaptive heading estimator, tracker, PI and frozen policy; '
                 'truth assistance changes information, not learned model capacity. No new neural candidate.',
             adaptive=dict(active_state_scalars=2, covariance_stored_scalars=4,

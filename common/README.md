@@ -12,6 +12,7 @@
 | [navigation.py](go2w/navigation.py) | `Localization`、路径/终点跟踪器、公共反馈 |
 | [obstacle_navigation.py](go2w/obstacle_navigation.py) | `Detour`（12 行）：实体绕障地图、参考路线和包络净空；`capability_at`（36 行）：当前轮增益到实测响应的诊断查表；`CapabilityNavigator`（47 行）：曲率／制动约束速度规划，复用终点跟踪 |
 | [sensory_interface.py](go2w/sensory_interface.py) | `Proprioception`、因果历史与特征；`HeadingCues`（91 行）提供两路有时间戳的模拟地标航向 |
+| [landmark_sensing.py](go2w/landmark_sensing.py) | `LandmarkBearings`（13 行）：身份／相对方位观测；`BearingHistory`（40 行）：因果陀螺时间运输，不提供已经解算的航向 |
 | [target_adapter.py](go2w/target_adapter.py) | `BoundedTargetAdapter`：腿/轮目标增量与变化率限制 |
 | [geometry.py](go2w/geometry.py) | 轮顺序及机身/轮通道工程投影 |
 | [coordination_task.py](go2w/coordination_task.py) | `route`、`Workspace`、`WorldEvents`：连续参考、实体边界与评价专用扰动；旧网格已移除 |
@@ -26,6 +27,10 @@
 `HeadingCues.sample`（102 行）在采集时施加声明的偏移/噪声/可见性，再按 25 Hz、40 ms 延迟输出。无效观测的数值清零且带可见标记；不返回真实方差或故障标签。它是抽象观测模型，不包含图像、真实地标提取或硬件验证。方向二的新状态实验只替换提供给跟踪器的航向和角速度，位置定位仍可用；公共预训练策略内部的理想 IMU/关节状态接口保持显式。
 
 后续普通联合／分离估计实验复用同一底座、感觉、导航及接触评价，没有改变这些公共接口。新增估计器联合处理已有位置历史、两路航向、陀螺和已执行命令，输出位姿／速度；明确不读取 `Localization` 包中的额外理想航向。身体评分只可通过同一个 `CapabilityNavigator` 改变速度／制动，未增加轮腿权限；实现和固定验证见[主方向二](../channel_competition/README.md)。
+
+新的 `LandmarkBearings.sample` 在环境侧从声明的世界地标坐标和机身姿态生成相对方位；25 Hz、40 ms 延迟、0.015 rad 噪声，向算法只返回采集时间及可见身份／方位列表。当前为解析式全向检测，遮挡由声明的空间可见区域模拟，没有图像处理。新鲜空帧表示本次没有地标，未收到帧则暂时保持上一次观测；超过 0.12 s 过期。`BearingHistory` 用过去测得的陀螺对负方位相位做运输，缓存 20 拍，不添加未知世界方位。调用方的身份不能携带故障或环境状态标签。
+
+映射实验仅取公共定位的 XY 和由 XY 历史差分的世界速度，丢弃定位包自带的航向／身体速度；航向必须来自映射估计器。共同初始方向为零，之后没有真值校正。有限距离地标会产生真实几何视差，首版网络没有自动补偿该效应。所有方法沿用原导航器、PI、策略及动作边界；新接口没有修改旧 `HeadingCues` 的历史实验行为。
 
 [sources.json](go2w/sources.json) 与 `vendor` 保存已有 [rl_sar](https://github.com/fan-ziqi/rl_sar) / [rl_sar_zoo](https://github.com/fan-ziqi/rl_sar_zoo) 资源来源、许可证和适配参考。实际 TorchScript 策略为 57→512→256→128→16，共 195,984 个参数；外部训练回合、样本与算力成本未知，本研究冻结复用，不能把未知记为零。各阶段新增成本、模型容量和复现审计见[主方向二](../channel_competition/README.md)。
 

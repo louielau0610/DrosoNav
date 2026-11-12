@@ -159,18 +159,43 @@
         "separated": 24,
         "validation": 192
       }
+    },
+    "mapping_results": {
+      "source": "channel_competition/mapping_results.json",
+      "episodes": 63,
+      "simulated_seconds": 1915.1400000003841,
+      "control_samples": 84606,
+      "episode_wall_seconds": 391.3781868002843,
+      "fallen": 0,
+      "stage_episodes": {
+        "pilot": 9,
+        "validate": 45,
+        "parallax": 9
+      },
+      "model_only_cost": {
+        "saved_model_only_sequences": 25,
+        "saved_model_seconds": 1350.0,
+        "saved_model_samples": 67500,
+        "model_wall_seconds": 17.603939099935815,
+        "initial_unsaved_sanity_sequences": 4,
+        "initial_unsaved_model_seconds": 200.0,
+        "initial_unsaved_samples": 10000,
+        "initial_unsaved_note": "Three noiseless 60 s constant-turn mapping checks and one 20 s dark check, before saved numerical development. Console-only, not validation."
+      },
+      "new_calibration_episodes": 0,
+      "gradient_updates": 0
     }
   },
   "retained_direction2_3_total": {
-    "episodes": 1360,
-    "simulated_seconds": 40342.32000000549,
-    "episode_wall_seconds": 8226.443429698935,
+    "episodes": 1423,
+    "simulated_seconds": 42257.46000000588,
+    "episode_wall_seconds": 8617.821616499219,
     "fallen": 4
   },
   "fusion_total": {
-    "episodes": 920,
-    "simulated_seconds": 24567.52000000305,
-    "control_samples": 1065556,
+    "episodes": 983,
+    "simulated_seconds": 26482.660000003434,
+    "control_samples": 1150162,
     "fallen": 4
   },
   "this_audit": {
@@ -180,6 +205,96 @@
   },
   "accounting": "Totals cover retained direction 2/3 batches, not all historical direction 1 work. Six body-calibration episodes are reused, not recounted. Episode wall times are summed across workers, not elapsed batch time. Prior heading selection also consumed the state batch.",
   "capacity": {
+    "plastic_sensory_mapping": {
+      "gyro_only": {
+        "active_means": 1,
+        "learned_scalars": 0,
+        "memory_banks": 0,
+        "allocated_numeric_bytes": 8,
+        "parameters": {},
+        "scope": "One heading scalar, excluding shared history and Python containers."
+      },
+      "mapping_ekf": {
+        "active_means": 4,
+        "covariance_scalars": 16,
+        "learned_scalars": 2,
+        "memory_banks": 2,
+        "allocated_numeric_bytes": 160,
+        "parameters": {
+          "heading_variance_rate": 2e-05,
+          "bias_variance_rate": 1e-06,
+          "offset_variance_rate": 2e-05,
+          "bearing_variance": 0.000225
+        },
+        "scope": "Estimator arrays, excluding shared history, Python containers and policy."
+      },
+      "ring_static": {
+        "active_rates": 32,
+        "learned_scalars": 0,
+        "fixed_mapping_scalars": 2048,
+        "memory_banks": 2,
+        "allocated_numeric_bytes": 17408,
+        "parameters": {
+          "units": 32,
+          "tau": 0.05,
+          "self_excitation": -8.93,
+          "neighbor_excitation": 5.19,
+          "global_inhibition": 0.11,
+          "velocity_scale": 3.84,
+          "substep": 0.0025,
+          "learning_rate": 0.034,
+          "maximum_weight": 0.058823529411764705,
+          "cue_amplitude": 1.0,
+          "cue_width": 0.8,
+          "initial_weight_norm": 1.5
+        },
+        "scope": "Estimator arrays, excluding shared history, Python containers and policy."
+      },
+      "plastic_ring": {
+        "active_rates": 32,
+        "learned_scalars": 2048,
+        "fixed_mapping_scalars": 0,
+        "memory_banks": 2,
+        "allocated_numeric_bytes": 17408,
+        "parameters": {
+          "units": 32,
+          "tau": 0.05,
+          "self_excitation": -8.93,
+          "neighbor_excitation": 5.19,
+          "global_inhibition": 0.11,
+          "velocity_scale": 3.84,
+          "substep": 0.0025,
+          "learning_rate": 0.034,
+          "maximum_weight": 0.058823529411764705,
+          "cue_amplitude": 1.0,
+          "cue_width": 0.8,
+          "initial_weight_norm": 1.5
+        },
+        "scope": "Estimator arrays, excluding shared history, Python containers and policy."
+      },
+      "retained_ring": {
+        "active_rates": 32,
+        "learned_scalars": 2048,
+        "fixed_mapping_scalars": 0,
+        "memory_banks": 2,
+        "allocated_numeric_bytes": 17408,
+        "parameters": {
+          "units": 32,
+          "tau": 0.05,
+          "self_excitation": -8.93,
+          "neighbor_excitation": 5.19,
+          "global_inhibition": 0.11,
+          "velocity_scale": 3.84,
+          "substep": 0.0025,
+          "learning_rate": 0.034,
+          "maximum_weight": 0.058823529411764705,
+          "cue_amplitude": 1.0,
+          "cue_width": 0.8,
+          "initial_weight_norm": 1.5
+        },
+        "scope": "Estimator arrays, excluding shared history, Python containers and policy."
+      }
+    },
     "information_value_five_groups": "Same adaptive heading estimator, tracker, PI and frozen policy; truth assistance changes information, not learned model capacity. No new neural candidate.",
     "adaptive": {
       "active_state_scalars": 2,
@@ -395,7 +510,7 @@
       "These anatomical data are not wired into the existing cosine ring or the navigation controllers."
     ]
   },
-  "cost_updated_utc": "2026-11-12T07:20:52.118771+00:00",
+  "cost_updated_utc": "2026-11-12T09:03:26.693672+00:00",
   "monetary_cost": {
     "amount": null,
     "currency": null,
