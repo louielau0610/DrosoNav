@@ -17,6 +17,7 @@ class RoleParameters:
     context_gain: float = 4.
     activity_limit: float = .15
     direction_speed: float = .05
+    release_tau: float = .05
 
 
 @dataclass
@@ -71,7 +72,7 @@ class CommandPredictor:
 
 class RoleFeedback:
     methods = ('base', 'fixed', 'predictive', 'scheduled', 'dynamic', 'filtered', 'error_filtered',
-               'channels', 'channels_static', 'channels_filtered', 'global', 'shuffled', 'all_gate')
+               'channels', 'channels_static', 'channels_filtered', 'channels_asymmetric', 'global', 'shuffled', 'all_gate')
 
     def __init__(self, method, parameters=None, dt=.01, coordination=None):
         if method not in self.methods:
@@ -121,6 +122,8 @@ class RoleFeedback:
             excitation = p.context_gain*context[:, None]*np.stack([1+direction, 1-direction], axis=1)/2
             equilibrium = excitation/(1+excitation)
             rate = 1. if self.method == 'channels_filtered' else 1+excitation
+            if self.method == 'channels_asymmetric':
+                rate = p.tau/np.where(equilibrium > self.channel_state, p.tau, p.release_tau)
             self.channel_state = equilibrium+(self.channel_state-equilibrium)*np.exp(-rate*self.dt/p.tau)
             selected = equilibrium if self.method == 'channels_static' else self.channel_state
             channel_gate = 1-p.strength*selected

@@ -33,6 +33,7 @@ class RoleTask:
     support_friction: float = .08
     slip_duration: float = .10
     sequence: tuple = ()
+    phase0: float | None = None
 
 
 def event_schedule(task, phase0, frequency, dt):
@@ -149,7 +150,8 @@ def episode_metrics(arrays, task, events, disturbed_leg, scenario='B'):
 
 def run_episode(method, parameters, task, seed, active, disturbed, scenario, model=None, coordination=None):
     started = time.perf_counter()
-    plant = Go2Plant(); plant.reset(phase0=float(np.random.default_rng(seed).uniform()))
+    plant = Go2Plant()
+    plant.reset(phase0=float(np.random.default_rng(seed).uniform()) if task.phase0 is None else task.phase0)
     # Foot priority makes its friction explicit rather than max-mixed with floor.
     plant.model.geom_priority[plant.geoms] = 1
     events = event_schedule(task, plant.phase0, plant.c.frequency, plant.c.dt)
@@ -268,6 +270,13 @@ def paired_metrics(rows, folder):
                     starts = sorted(e['push_start'] for e in items)
                     after = t[:n] >= starts[0]-1e-9
                     row['paired_speed_area_m'] = float(np.sum(speed_delta[after])*.01)
+                    if row['active']:
+                        passive = lookup[(*prefix, 0, 1)]; neutral = lookup[(*prefix, 0, 0)]
+                        with np.load(folder/(passive['name']+'.npz')) as passive_data, np.load(folder/(neutral['name']+'.npz')) as neutral_data:
+                            count = min(n, len(passive_data['time']), len(neutral_data['time']))
+                            interaction = (data['body'][:count, :2]-baseline['body'][:count, :2]
+                                -passive_data['body'][:count, :2]+neutral_data['body'][:count, :2])
+                            row['body_interaction_area_m'] = float(np.linalg.norm(interaction[after[:count]], axis=1).sum()*.01)
                     row['paired_foot_area_m_s'] = float(np.sum(foot_delta[after])*.01)
                     row['recovery_s'] = None
                     ends = [max(e['push_end'], e['slip_end']) if row['scenario'] == 'B' else e['push_end'] for e in items]
