@@ -6,7 +6,7 @@
 
 | 目录 | 问题 | 当前安排 |
 | --- | --- | --- |
-| [active_disturbance](active_disturbance/README.md) | 主动动作与外扰混杂：允许预期运动，同时保留抗扰反馈 | 已完成共享感觉与帕累托比较；动态门未超出普通调度的跟踪—恢复取舍，未进入结构消融 |
+| [active_disturbance](active_disturbance/README.md) | 主动动作与外扰混杂：允许预期运动，同时保留抗扰反馈 | 已完成连续换腿与方向通道比较；开发联合收益未迁移，动态门保留低倾角取舍 |
 | [channel_competition](channel_competition/README.md) | 共享执行器下的多运动通道竞争与动作交接 | 第二方向；选择性抑制、普通仲裁与约束分配 |
 | [transient_persistent](transient_persistent/README.md) | 短暂打滑与持续能力下降：估计何时更新、保留、释放 | 作为前两方向的扰动维度，单独管理计算模块 |
 
@@ -26,7 +26,7 @@ python -m common.go2w.smoke
 
 ## 研究状态
 
-S/P＋VNC 首轮已完成 152 回合、1337.60 模拟秒（含初始化），本轮训练为 0。正确参考反馈、静态门与动态选择性门均已闭环；新条件中未建立动态门控对基础 S/P 的任务优势。代码、结果、成本及复现入口见[方向一](active_disturbance/README.md)和[结构化结果](active_disturbance/sp_results.json)。本轮使用独立 Go2 S/P 仿真，不是 Go2-W 迁移或实机验证。
+S/P＋VNC 最新一轮完成 1944 回合、13219.20 模拟秒，53 项测试通过，无跌倒。所有方法共享跨腿协调器，新增连续职责切换、普通误差低通和方向感觉通道，并重新标定普通对照。六组新条件中局部跟踪改善仍伴随机身恢复代价；动态通道门保留低倾角取舍，尚未建立目标联合收益或标定成本优势。代码、帕累托图、容量与成本见[方向一](active_disturbance/README.md)和[结构化结果](active_disturbance/sp_sequence_results.json)。前轮 1976 回合的共享分配收益保留为共同基础；当前仍为独立 Go2 S/P 仿真，不是 Go2-W 或实机验证。
 
 清理前的 Go2-W 感觉门控、快慢状态和动作交接实验也未建立稳定结构优势。动作交接批次为 212 回合、8723.26 模拟秒；此前双路线批次为 201 回合、4759.70 模拟秒，均非项目总成本。旧 v7 有状态增益的强弱反馈取舍，v8 操作分支结果不构成 Go2-W 优势证据。
 

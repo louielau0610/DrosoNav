@@ -4,6 +4,8 @@ from dataclasses import dataclass
 import numpy as np
 
 from active_disturbance.sp_feedback import project_shift
+from active_disturbance.sp_allocation import shift_geometry, realize_shift, allocate_shift
+from common.sp.sensory import forward_kinematics
 
 
 @dataclass
@@ -14,6 +16,7 @@ class RoleParameters:
     tau: float = .025
     context_gain: float = 4.
     activity_limit: float = .15
+    direction_speed: float = .05
 
 
 @dataclass
@@ -21,6 +24,8 @@ class CoordinationParameters:
     mode: str = 'none'
     body_gain: float = 0.
     support_blend: float = 0.
+    allocator: bool = False
+    allocation_gain: float = 0.
 
 
 class CommandPredictor:
@@ -65,20 +70,26 @@ class CommandPredictor:
 
 
 class RoleFeedback:
-    methods = ('base', 'fixed', 'predictive', 'scheduled', 'dynamic', 'global', 'shuffled', 'all_gate')
+    methods = ('base', 'fixed', 'predictive', 'scheduled', 'dynamic', 'filtered', 'error_filtered',
+               'channels', 'channels_static', 'channels_filtered', 'global', 'shuffled', 'all_gate')
 
     def __init__(self, method, parameters=None, dt=.01, coordination=None):
         if method not in self.methods:
             raise ValueError(method)
         self.method, self.p, self.dt = method, parameters or RoleParameters(), dt
         self.h = np.zeros(4)
+        self.channel_state = np.zeros((4, 2))
+        self.movement_state = np.zeros(4)
         self.last = {}
         self.coordination=coordination or CoordinationParameters()
+        if self.coordination.allocator and self.coordination.mode == 'none':
+            raise ValueError('Allocation requires an explicit shared sensing mode')
 
     def observe(self, q, dq, phase, intent, predicted_dq, body=None):
         self.q, self.dq = q, dq
         # Engineering role hypothesis: planned swing and explicit local action.
         self.context = (np.asarray(phase) >= .70).astype(float)+intent
+        self.intent = np.asarray(intent)
         self.predicted_dq = predicted_dq
         self.body=body
 
@@ -95,9 +106,31 @@ class RoleFeedback:
             context = context[[2, 3, 0, 1]]
         excitation = p.context_gain*context
         equilibrium = excitation/(1+excitation)
-        self.h = equilibrium+(self.h-equilibrium)*np.exp(-(1+excitation)*self.dt/p.tau)
+        rate = 1. if self.method == 'filtered' else 1+excitation
+        self.h = equilibrium+(self.h-equilibrium)*np.exp(-rate*self.dt/p.tau)
         state = equilibrium if self.method == 'scheduled' else self.h
-        gate = np.ones(4) if self.method in ('fixed', 'predictive') else 1-p.strength*state
+        gate = np.ones(4) if self.method in ('fixed', 'predictive', 'error_filtered') else 1-p.strength*state
+        channel_gate = np.ones((4, 2))
+        if self.method == 'error_filtered':
+            self.movement_state += (1-np.exp(-self.dt/p.tau))*(movement-self.movement_state)
+            movement = self.movement_state.copy()
+        if self.method.startswith('channels'):
+            reference = np.sum(jacobian*dqref, axis=1)/norm
+            measured = np.sum(jacobian*self.dq, axis=1)/norm
+            direction = np.tanh(reference/p.direction_speed)
+            excitation = p.context_gain*context[:, None]*np.stack([1+direction, 1-direction], axis=1)/2
+            equilibrium = excitation/(1+excitation)
+            rate = 1. if self.method == 'channels_filtered' else 1+excitation
+            self.channel_state = equilibrium+(self.channel_state-equilibrium)*np.exp(-rate*self.dt/p.tau)
+            selected = equilibrium if self.method == 'channels_static' else self.channel_state
+            channel_gate = 1-p.strength*selected
+            # Apply identical channel encoding/gating to reference and measurement:
+            # exact tracking always produces zero correction, including reversals.
+            reference_channels = np.maximum(np.stack([reference, -reference], axis=1), 0.)
+            measured_channels = np.maximum(np.stack([measured, -measured], axis=1), 0.)
+            residual = channel_gate*(reference_channels-measured_channels)
+            movement = residual[:, 0]-residual[:, 1]
+            gate = np.ones(4)
         shift = p.position_gain*position+p.movement_gain*gate*movement
         if self.method == 'all_gate':
             shift = gate*(p.position_gain*position+p.movement_gain*movement)
@@ -110,8 +143,17 @@ class RoleFeedback:
             velocity=self.body[{'phase':'phase_velocity','estimated':'velocity','kinematic':'kinematic_velocity'}[c.mode]]
             body_shift=c.body_gain*contact*(velocity[0]-self.body['desired_speed'])
             shift=(1-c.support_blend*contact)*local_shift+body_shift
-        applied = project_shift(activity, shift, cosine, scale, p.activity_limit)
+        allocated = shift.copy(); support_residual = np.zeros(2)
+        if c.allocator:
+            geometry = shift_geometry(activity, cosine, scale, p.activity_limit)
+            allocated, support_residual = allocate_shift(shift, body_shift, contact, norm,
+                forward_kinematics(self.q)[:, 1], self.intent, geometry, c.allocation_gain)
+            applied = realize_shift(activity, allocated, geometry)
+        else:
+            applied = project_shift(activity, shift, cosine, scale, p.activity_limit)
         self.last = dict(gate=gate.copy(), state=self.h.copy(), position=position,
                          movement=movement, shift=shift, increment=applied-activity,
-                         local_shift=local_shift,body_shift=body_shift)
+                         local_shift=local_shift,body_shift=body_shift,
+                         allocated_shift=allocated, support_residual=support_residual)
+        self.last['channel_gate'] = channel_gate
         return applied

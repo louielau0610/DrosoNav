@@ -1,6 +1,6 @@
 """A/B four-condition probe: local S/P action x unannounced toe force."""
 import argparse
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import json
 from pathlib import Path
 import time
@@ -32,9 +32,15 @@ class RoleTask:
     push_force: float = -12.
     support_friction: float = .08
     slip_duration: float = .10
+    sequence: tuple = ()
 
 
 def event_schedule(task, phase0, frequency, dt):
+    if task.sequence:
+        items = [event_schedule(replace(task, sequence=(), **item), phase0, frequency, dt)
+                 for item in task.sequence]
+        items.sort(key=lambda event: event['action_start'])
+        return dict(items[0], items=items)
     offsets = (0., .5, .5, 0.)
     phase = (task.action_after*frequency+phase0+offsets[task.action_leg]) % 1.
     start = task.action_after+((task.action_phase-phase) % 1.)/frequency
@@ -44,15 +50,20 @@ def event_schedule(task, phase0, frequency, dt):
                 touchdown=start+(1-task.action_phase)/frequency,
                 push_start=round(push/dt)*dt,
                 push_end=round(push/dt)*dt+round(task.push_duration/dt)*dt,
-                slip_end=round(push/dt)*dt+round(task.slip_duration/dt)*dt)
+                slip_end=round(push/dt)*dt+round(task.slip_duration/dt)*dt,
+                action_leg=task.action_leg, support_leg=task.support_leg, adjustment=task.adjustment,
+                push_force=task.push_force, support_friction=task.support_friction)
 
 
 def action_command(activity, t, active, task, events):
-    fraction = (t-events['action_start'])/(events['action_end']-events['action_start'])
-    envelope = float(np.sin(np.pi*fraction)**2) if active and 0. < fraction < 1. else 0.
     command = activity.copy()
-    command[task.action_leg, 0] -= task.adjustment*envelope
-    intent = np.zeros(4); intent[task.action_leg] = envelope
+    intent = np.zeros(4)
+    for event in events.get('items', [events]):
+        fraction = (t-event['action_start'])/(event['action_end']-event['action_start'])
+        envelope = float(np.sin(np.pi*fraction)**2) if active and 0. < fraction < 1. else 0.
+        leg = event['action_leg']
+        command[leg, 0] -= event['adjustment']*envelope
+        intent[leg] = max(intent[leg], envelope)
     return np.clip(command, 0., 1.), intent
 
 
@@ -60,12 +71,30 @@ def local_force(t, disturbed, task, events):
     return task.push_force if disturbed and events['push_start']-1e-10 <= t < events['push_end']-1e-10 else 0.
 
 
-def apply_toe_force(plant, leg, force):
+def world_disturbances(t, disturbed, task, events, scenario, nominal_friction):
+    """World-side events only; these packets never enter the feedback module."""
+    forces = np.zeros(4); friction = np.full(4, nominal_friction)
+    for event in events.get('items', [events]):
+        leg = event['action_leg'] if scenario == 'A' else event['support_leg']
+        if disturbed and event['push_start']-1e-10 <= t < event['push_end']-1e-10:
+            forces[leg] += event['push_force']
+        if scenario == 'B' and disturbed and event['push_start']-1e-10 <= t < event['slip_end']-1e-10:
+            friction[leg] = min(friction[leg], event['support_friction'])
+    return forces, friction
+
+
+def apply_toe_forces(plant, forces):
     plant.data.qfrc_applied[:] = 0.
-    site = int(plant.sites[leg])
-    mujoco.mj_applyFT(plant.model, plant.data, np.array([force, 0., 0.]), np.zeros(3),
-                     plant.data.site_xpos[site], int(plant.model.site_bodyid[site]),
-                     plant.data.qfrc_applied)
+    for leg in np.flatnonzero(forces):
+        site = int(plant.sites[leg])
+        mujoco.mj_applyFT(plant.model, plant.data, np.array([forces[leg], 0., 0.]), np.zeros(3),
+                         plant.data.site_xpos[site], int(plant.model.site_bodyid[site]),
+                         plant.data.qfrc_applied)
+
+
+def apply_toe_force(plant, leg, force):
+    forces = np.zeros(4); forces[leg] = force
+    apply_toe_forces(plant, forces)
 
 
 def contact_forces(plant):
@@ -82,7 +111,22 @@ def contact_forces(plant):
     return forces
 
 
-def episode_metrics(arrays, task, events, disturbed_leg):
+def episode_metrics(arrays, task, events, disturbed_leg, scenario='B'):
+    if 'items' in events:
+        records = []
+        for event in events['items']:
+            local_task = replace(task, action_leg=event['action_leg'], sequence=())
+            leg = event['action_leg'] if scenario == 'A' else event['support_leg']
+            row = episode_metrics(arrays, local_task, event, leg)
+            during = (arrays['time'] >= event['push_start']) & (arrays['time'] < event['push_end'])
+            row['scheduled_contact_fraction'] = float(arrays['contact'][during, leg].mean()) if during.any() else None
+            row['push_contact_fraction'] = row['scheduled_contact_fraction'] if np.any(arrays['toe_force'][during, leg]) else None
+            records.append(row)
+        result = dict(records[0])
+        for key in ('task_foot_rmse_m', 'action_foot_rmse_m', 'correction_rms'):
+            result[key] = float(np.sqrt(np.mean([r[key]**2 for r in records])))
+        result['event_metrics'] = records
+        return result
     t = arrays['time']; body = arrays['body']
     window = (t >= events['action_start']) & (t < events['action_end']+1/3)
     error = arrays['feet'][:, :, 0]-arrays['nominal_feet'][:, :, 0]
@@ -120,7 +164,8 @@ def run_episode(method, parameters, task, seed, active, disturbed, scenario, mod
             'contact', 'phase', 'intent', 'nominal_activity', 'applied_activity', 'applied_dqref',
             'encoder_q','encoder_dq', 'predictor_features', 'predicted_dq', 'gate', 'force', 'toe_friction',
             'contact_force', 'requested_shift', 'applied_shift', 'joint_torque',
-            'estimated_contact','estimated_velocity','estimated_angles','imu_acc','imu_gyro','local_shift','body_shift')}
+            'estimated_contact','estimated_velocity','estimated_angles','imu_acc','imu_gyro','local_shift','body_shift',
+            'allocated_shift','support_residual','toe_force','channel_gate')}
     impulse = effort = 0.; force_steps = 0; upright = True
     feedback_seconds = prediction_seconds = 0.; control_calls = 0
 
@@ -135,9 +180,8 @@ def run_episode(method, parameters, task, seed, active, disturbed, scenario, mod
     timed_feedback = TimedFeedback()
     for step in range(round((task.settle+task.duration)/plant.c.dt)):
         t = step*plant.c.dt-task.settle
-        slipping = scenario == 'B' and disturbed and events['push_start']-1e-10 <= t < events['slip_end']-1e-10
-        friction = task.support_friction if slipping else plant.c.friction
-        plant.model.geom_friction[plant.geoms[disturbed_leg], 0] = friction
+        forces, friction = world_disturbances(t, disturbed, task, events, scenario, plant.c.friction)
+        plant.model.geom_friction[plant.geoms, 0] = friction
         if step % policy_every == 0 and t >= 0:
             policy(plant.observe(0., task.speed, t)); activity = policy.activity[0].copy()
         if step % every == 0:
@@ -169,7 +213,7 @@ def run_episode(method, parameters, task, seed, active, disturbed, scenario, mod
                     nominal_activity=trace['nominal_activity'], applied_activity=trace['applied_activity'],
                     applied_dqref=trace['dqref'], encoder_q=q,encoder_dq=dq, predictor_features=features,
                     predicted_dq=predicted, gate=feedback.last['gate'] if feedback else np.ones(4),
-                    force=local_force(t, disturbed, task, events), toe_friction=friction,
+                    force=float(forces.sum()), toe_friction=friction[disturbed_leg], toe_force=forces.copy(),
                     contact_force=contact_forces(plant),
                     requested_shift=feedback.last['shift'] if feedback else np.zeros(4),
                     applied_shift=np.sign((trace['applied_feet']-trace['nominal_feet'])[:,0])*np.linalg.norm(trace['applied_feet']-trace['nominal_feet'],axis=1),
@@ -180,26 +224,30 @@ def run_episode(method, parameters, task, seed, active, disturbed, scenario, mod
                     imu_acc=body_packet['acc'] if observer else np.zeros(3),
                     imu_gyro=body_packet['gyro'] if observer else np.zeros(3),
                     local_shift=feedback.last['local_shift'] if feedback else np.zeros(4),
-                    body_shift=feedback.last['body_shift'] if feedback else np.zeros(4))
+                    body_shift=feedback.last['body_shift'] if feedback else np.zeros(4),
+                    allocated_shift=feedback.last['allocated_shift'] if feedback else np.zeros(4),
+                    support_residual=feedback.last['support_residual'] if feedback else np.zeros(2),
+                    channel_gate=feedback.last['channel_gate'] if feedback else np.ones((4, 2)))
                 for key, value in values.items():
                     logs[key].append(value)
                 if plant.data.qpos[2] < .18 or np.linalg.norm(angles[:2]) > .8:
                     upright = False
                     break
-        force = local_force(t, disturbed, task, events)
-        apply_toe_force(plant, disturbed_leg, force)
-        impulse += force*plant.c.dt; force_steps += int(force != 0.)
+        apply_toe_forces(plant, forces)
+        impulse += forces.sum()*plant.c.dt; force_steps += int(np.count_nonzero(forces))
         plant.step(target)
         if t >= 0:
             effort += float(np.sum(plant.data.ctrl**2))*plant.c.dt
     arrays = {k: np.asarray(v) for k, v in logs.items()}
     result = dict(method=method, scenario=scenario, seed=seed, active=active, disturbed=disturbed,
                   action_leg=task.action_leg, disturbed_leg=disturbed_leg, phase0=plant.phase0, events=events,
+                  disturbed_legs=sorted(set(e['action_leg'] if scenario == 'A' else e['support_leg']
+                      for e in events.get('items', [events]))),
                   upright=upright, force_impulse_ns=impulse, force_steps=force_steps, effort_nm2_s=effort,
                   simulated_seconds=float(plant.data.time), wall_seconds=time.perf_counter()-started,
                   feedback_us=feedback_seconds/max(control_calls, 1)*1e6,
                   predictor_us=prediction_seconds/max(control_calls, 1)*1e6)
-    result.update(episode_metrics(arrays, task, events, disturbed_leg))
+    result.update(episode_metrics(arrays, task, events, disturbed_leg, scenario))
     return result, arrays
 
 
@@ -214,12 +262,19 @@ def paired_metrics(rows, folder):
                 with np.load(folder/(clean['name']+'.npz')) as baseline:
                     n = min(len(t), len(baseline['time']))
                     speed_delta = np.linalg.norm(data['body'][:n, :2]-baseline['body'][:n, :2], axis=1)
-                    foot_delta = np.abs(data['feet'][:n, row['disturbed_leg'], 0]-baseline['feet'][:n, row['disturbed_leg'], 0])
-                    after = t[:n] >= events['push_start']-1e-9
+                    legs = row.get('disturbed_legs', [row['disturbed_leg']])
+                    foot_delta = np.max(np.abs(data['feet'][:n, legs, 0]-baseline['feet'][:n, legs, 0]), axis=1)
+                    items = events.get('items', [events])
+                    starts = sorted(e['push_start'] for e in items)
+                    after = t[:n] >= starts[0]-1e-9
                     row['paired_speed_area_m'] = float(np.sum(speed_delta[after])*.01)
                     row['paired_foot_area_m_s'] = float(np.sum(foot_delta[after])*.01)
                     row['recovery_s'] = None
-                    event_end = max(events['push_end'], events['slip_end']) if row['scenario'] == 'B' else events['push_end']
+                    ends = [max(e['push_end'], e['slip_end']) if row['scenario'] == 'B' else e['push_end'] for e in items]
+                    event_end = max(ends)
+                    row['event_body_area_m'] = [float(speed_delta[(t[:n] >= start-1e-9) &
+                        (t[:n] < (starts[j+1]-1e-9 if j+1 < len(starts) else np.inf))].sum()*.01)
+                        for j, start in enumerate(starts)]
                     for i in np.flatnonzero(t[:n] >= event_end-1e-9):
                         if i+20 <= n and np.all(speed_delta[i:i+20] <= .03) and np.all(foot_delta[i:i+20] <= .005):
                             row['recovery_s'] = max(0., float(t[i]-event_end))
@@ -227,13 +282,20 @@ def paired_metrics(rows, folder):
             if row['active'] and not row['disturbed']:
                 clean = lookup[(*prefix, 0, 0)]
                 with np.load(folder/(clean['name']+'.npz')) as baseline:
-                    n = min(len(t), len(baseline['time'])); leg = row['action_leg']
-                    window = (t[:n] >= events['action_start']) & (t[:n] < events['action_end']+.1)
-                    requested = data['nominal_feet'][:n, leg, 0]-baseline['nominal_feet'][:n, leg, 0]
-                    actual = data['feet'][:n, leg, 0]-baseline['feet'][:n, leg, 0]
-                    row['action_response_rmse_m'] = float(np.sqrt(np.mean((actual[window]-requested[window])**2)))
-                    row['requested_peak_m'] = float(np.max(np.abs(requested[window])))
-                    row['actual_peak_m'] = float(np.max(np.abs(actual[window])))
+                    n = min(len(t), len(baseline['time']))
+                    response = []
+                    for event in events.get('items', [events]):
+                        leg = event.get('action_leg', row['action_leg'])
+                        window = (t[:n] >= event['action_start']) & (t[:n] < event['action_end']+.1)
+                        requested = data['nominal_feet'][:n, leg, 0]-baseline['nominal_feet'][:n, leg, 0]
+                        actual = data['feet'][:n, leg, 0]-baseline['feet'][:n, leg, 0]
+                        response.append(dict(rmse_m=float(np.sqrt(np.mean((actual[window]-requested[window])**2))),
+                            requested_peak_m=float(np.max(np.abs(requested[window]))),
+                            actual_peak_m=float(np.max(np.abs(actual[window])))))
+                    row['action_response_rmse_m'] = float(np.sqrt(np.mean([r['rmse_m']**2 for r in response])))
+                    for key in ('requested_peak_m', 'actual_peak_m'):
+                        row[key] = float(np.mean([r[key] for r in response]))
+                    row['event_action_response'] = response
 
 
 def summarize(rows):
