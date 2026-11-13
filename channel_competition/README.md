@@ -1,5 +1,73 @@
 # 主方向二：感知与执行变化下的状态适应导航
 
+## 动态局部导航与目标转向读出
+
+2026-11-13 按用户要求先升级生物启发算法，再接入动态任务。新增 **90 个物理回合：52 开发、36 固定验证、1 旧路线回归、1 验证案例录像复现**。实现了根据观测等待、减速、左右绕行、后退和继续前进；固定验证的动态安全到达仍只有普通方法 1/6、PFL 版 2/6。**当前结论是动态规划可靠性需要修正，尚未建立生物计算增量。** 原路线、普通记忆库和历史负结果保留。
+
+### 算法、状态与生物依据
+
+新增 [goal_steering.py](../transient_persistent/goal_steering.py) 的 `GoalSteering`（30 行），实现 [Westeinde 等，Nature 2024，Transforming a head direction signal into a goal-oriented steering command](https://pmc.ncbi.nlm.nih.gov/articles/PMC10881397/) 的抽象模型：PFL2／左右 PFL3 接收分别偏移 180°／±67.5° 的航向与共同目标输入，经归一化 ELU 后，PFL3 直接作用于 DNa02，PFL2／PFL3 经 DNa03 间接作用于 DNa02，左右差产生转向。采用论文抽象连接比例 1:4:12；每群 12 个均匀方向单元，统一小误差增益 2.0、转向上限 0.95 rad/s。归一化只用固定角度网格，不使用实验轨迹统计。论文正文、作者模型代码和 2025 更正已核查，来源保存在 [evidence/dynamic_navigation/sources.json](evidence/dynamic_navigation/sources.json)。
+
+生理证据来自成年初期雌蝇；抽象权重参考 hemibrain 1.2.1，没有加载 MaleCNS 实测权重。12 单元均匀采样、机器人增益、世界坐标目标保持与动作表达门属于工程实现。等待时保留目标坐标、暂停转向表达，继续运动时再读出；PFL 群体活动由当前航向和目标计算，不将这些瞬时活动冒称额外的持久神经状态。`predict`（73 行）直接参与候选轨迹预测，`command`（78 行）驱动实际转向，所以该模块会改变动作选择与执行。
+
+三方法共用已经修复的陀螺偏置、几何运输、运动航向约束和停车判断：`single_map` 为普通单映射；`memory_bank` 为普通双映射库；`bio_goal` 为已有可塑映射后端加 PFL 读出。航向、陀螺偏置、各映射参考方位与逆深度及联合协方差继续由 `RegisteredHeading` 维护；地图、感觉时间戳、动作权限、局部规划、PI 和预训练策略相同。生物版同时改变映射后端和转向读出，本轮没有将二者的物理贡献单独分离。
+
+新增共享 [dynamic_sensing.py](../common/go2w/dynamic_sensing.py)：10 Hz、80 ms 延迟、0.025 m 噪声、5 m 范围的障碍检测只给出身份、机身相对位置、半径和采集步。`ObstacleTracks`（48 行）用采集时估计位姿注册，维护每个物体六维位置／速度／加速度及 6×6 协方差；不可见时继续传播。它保存的是障碍运动状态，与地标映射记忆分开。物体轨迹和未来位置仅存在于环境侧。
+
+共享 [dynamic_navigation.py](../common/go2w/dynamic_navigation.py) 的 `LocalNavigator`（83 行）每 0.1 s 比较 25 个候选，用 1.2 s 预测、0.12 s 步长和共同一阶响应模型；0.2 m 网格距离提供绕障终端代价。候选包括不同前视距离、左右偏移、两档速度、三个后退方向及等待。预测实体净空过滤不可行动作，协方差扩展作为不确定性代价。无可行候选时选预测最小净空最大的动作，并记录此情况。每 0.02 s 输出机身命令，近终点接回原停车接口。地图输入只包含目标、边界和静态停车墙；控制器不持有环境事件对象。
+
+### 场景、开发与固定验证
+
+采用“静态／动态障碍 × 地标始终可见／实体几何遮挡”四条件。两个实体方块分别横穿并返回、暂时占据通路后离开；遮挡由物体及墙与地标视线相交产生。障碍由 mocap 逐物理步移动，碰撞只统计机器人与障碍的接触。任务没有额外的地标关系偏移或身体能力变化。参考 [DynaBARN，SSRR 2022](https://www.cs.utexas.edu/~pstone/Papers/bib2html/b2hd-ssrr22-nair.html) 分开改变运动条件，但本场景不是该基准。规划实现是候选轨迹滚动比较；[OA-MPC](https://arxiv.org/abs/2211.09156) 的可达集与终端停止设计作为下一阶段的相关方法依据。
+
+先完成 721 个角度、完整 PFL／去 PFL2 后重匹配小误差增益／普通读出的机制扫描，随后使用种子 20201 开发。52 回合包括三个早期批次、四个单回合诊断及最终 12 回合；全部失败保留。修改集中在网格代价、障碍加速度预测、共同参考系下的测量协方差、无解动作选择及连续距离代价，生物参数与障碍运动规则没有随结果修改。最终开发普通两方法各 4/4 安全完成，生物版 3/4；后一例已到达但净空不足，仍记为安全失败。另有 751 帧离线轨迹诊断，不算物理回合或训练。
+
+保存 `frozen.json` 和 `frozen_code/` 后使用新种子 **20301–20303**：路线长度分别为 7.6／8.4／8.0 m，同时改变镜像与障碍运动相位。三方法 × 四条件 × 三种子共 36 回合。四条件族已在开发中出现，验证新种子及预先规定的几何／时序变化；验证后只增加报告诊断和录像，没有调控制器。成功标准沿用真实位置误差 <0.05 m、航向误差 <0.1 rad、平面速度 <0.04 m/s、转速 <0.08 rad/s，连续停稳至少 0.6 s；分别报告物理到达和控制器宣布完成。安全到达另要求全程无接触、无低于 0.05 m 的保守足迹净空。时限 60 s。
+
+| 固定方法 | 物理到达 | 宣布完成且真实停稳 | 安全到达 | 碰撞回合 | 安全违反回合 | 航向 RMSE rad |
+| --- | --- | --- | --- | --- | --- | --- |
+| 普通单映射 | 10/12 | 10/12 | 7/12 | 5/12 | 5/12 | 0.02746 |
+| 普通记忆库 | 10/12 | 10/12 | 7/12 | 5/12 | 5/12 | 0.02746 |
+| 可塑映射＋PFL | 11/12 | 10/12 | 8/12 | 2/12 | 4/12 | 0.02378 |
+
+三方法静态条件均 **6/6 安全到达**；动态条件分别 **1/6、1/6、2/6**。普通两方法最差条件为动态遮挡 0/3；PFL 版两种动态条件均 1/3。三方法各有一次跌倒，没有错误完成声明。安全成功条件下时间为 31.354／31.354／31.375 s，路径效率为 0.7612／0.7612／0.7655。PFL 与普通记忆库均安全的 7 对中，时间差均值 −0.606 s，95% 种子块区间 **[−1.56, +1.23] s**；只有三个种子块，当前没有确立稳定加速收益。
+
+普通单映射和双映射库在全部 12 对中航向、命令与轨迹逐值相同。本任务的映射关系没有改变，仅有间歇可见，额外映射记忆没有产生作用。PFL 实际运动阶段没有进入超过 135° 的反目标区间，故角度扫描中的 PFL2 大偏差作用尚未获得任务检验。不能把本轮结果归因于 PFL2、目标保持或某条连接的独立贡献。
+
+### 失败定位与科研决策
+
+事后诊断显示，所有动态安全失败的首次越界都发生在横穿障碍附近，之前约一秒持续没有可行候选；当时航向误差多数为 0.004–0.022 rad，另一次约 0.070 rad。首个验证种子的动态遮挡普通／生物两版分别在 9.96／9.92 s 首次违反净空，并发生碰撞。生物版第三种子的两个动态条件虽未接触，但保守足迹净空约 −0.036／−0.030 m，同样记为失败。第二种子的生物动态遮挡案例在 35.76 s 安全完成。
+
+上述证据将下一步重点指向**进入横穿区之前的等待位置、停止后续轨迹和可行性保持**；目前的短时最优候选及无解回退不足以完成动态安全导航。保持本轮 PFL 参数，先修共同规划层。已有单路线回归 18.08 s 安全完成，可继续用作接口检查。当前不扩大神经结构，也不把较少碰撞或较小航向误差直接写成可重复的生物优势。
+
+等待均值普通记忆库为 0.550 s、PFL 为 0.433 s，模式切换均值 19.75／14.42；较短失败轨迹也影响这些统计，不能解释为减少了“不必要等待”。尚未单独建立恢复代价、身体状态误写或主动辨识指标；此次实际报告的任务、估计、动作与成本指标见完整 JSON。
+
+### 成本、复现和视频
+
+完整结果：[dynamic_navigation_results.json](dynamic_navigation_results.json)。原始观测、控制记录、冻结配置、各开发版本和逐回合失败位于 `results/dynamic_navigation_01/`。90 回合共 **4046.58 模拟秒、186399 控制样本**，回合墙钟总和 **1142.18 s**（并行工作者之和）；零新增梯度训练、零新增身体标定。复用 195984 参数的低层策略，外部预训练及货币成本未记录。录像复现单独计一个物理回合，不加入独立验证样本。
+
+本批普通估计器为 6 均值＋36 协方差标量＋2 个映射标量，数组 368 字节；可塑后端保存 64 个受限映射权重，估计器数组 2416 字节。PFL 另计算 36 个群体单元、12 个目标输入及 4 个下行单元，实际持久目标为两个坐标。共同障碍跟踪器最多 12 均值＋72 协方差标量。估计器字节数不包含共享规划网格、历史和 Python 对象；64 个权重也不等于 64 个独立自由度。估计／规划／PI 平均延迟普通单映射／记忆库／PFL 为 **0.997／0.991／1.273 ms**，p95 为 **6.399／6.379／7.869 ms**。当前无计算或容量优势。
+
+研究入口 [dynamic_experiment.py](dynamic_experiment.py)：`protocol`（34 行）、`navigate`（54 行）、`mechanism`（169 行）、`physics`（187 行）、`freeze`（205 行）、`decision_diagnostics`（230 行）、`report`（262 行）。以下以新目录复现最终配置；这些已查看种子再次运行属于复现：
+
+```bash
+python -m channel_competition.dynamic_experiment mechanism --root channel_competition/results/dynamic_reproduction
+python -m channel_competition.dynamic_experiment develop --root channel_competition/results/dynamic_reproduction --workers 3
+python -m channel_competition.dynamic_experiment freeze --root channel_competition/results/dynamic_reproduction
+python -m channel_competition.dynamic_experiment validate --root channel_competition/results/dynamic_reproduction --workers 3
+python -m channel_competition.dynamic_experiment report --root channel_competition/results/dynamic_reproduction
+```
+
+Windows 使用 `.venv-go2/Scripts/python.exe`。当前保存批次只重新生成报告可执行 `python -m channel_competition.dynamic_experiment report`。本轮未新增单元测试文件；算法检查来自角度扫描、旧路线回归和实际闭环实验。
+
+录像以保存的完整 qpos 和障碍 mocap 同步渲染，25 fps、双视角；橙线为当时预测轨迹，地标射线反映几何可见性。每个视频旁有源记录及渲染成本 JSON：
+
+- [动态遮挡安全完成，35.76 s](results/dynamic_navigation_01/videos/dynamic_occluded_success_reproduced.mp4)：第二验证种子的明确录像复现；位姿、航向和命令与原记录逐值一致。
+- [静态绕行固定验证，30.16 s](results/dynamic_navigation_01/videos/validation_static_detour.mp4)：第一验证种子的原始物理状态重放。
+- [动态遮挡碰撞失败，12.28 s](results/dynamic_navigation_01/videos/validation_dynamic_failure.mp4)：第一验证种子的原始物理状态重放。
+
+离线重渲染示例：`python -m common.go2w.simulation_video channel_competition/results/dynamic_navigation_01/validate/bio_goal_dynamic_occluded_s20301.npz --output channel_competition/results/dynamic_failure_replay.mp4`。
+
 ## 当前底座：轮足恢复
 
 按用户后续决定，方向二恢复 [Go2-W](../common/README.md#go2-w方向二启用)，方向一保留腿式。`fusion_experiment.calibrate`（31 行）与 `navigate`（173 行）、`joint_experiment.run`（32 行）、`mapping_experiment.navigate`（166 行）、`state_experiment.run`（91 行）均使用 `Go2WBase`；执行器扰动只作用于四个轮电机，感觉恢复轮编码器／轮目标。`transient_persistent` 随本方向恢复轮足接口。轮专用控制和仲裁入口恢复可用，使用原轮足标定和响应库，腿式数据另行保留。

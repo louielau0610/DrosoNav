@@ -101,10 +101,26 @@ def cost_capacity():
             offline_replay_cost={k:v for k,v in cost.items() if 'replay' in k},
             compatibility=recall['compatibility'], new_calibration_episodes=0, gradient_updates=0)
         recall_capacity = {r['method']:r['budget'] for r in physical}
+    dynamic_capacity = None
+    dynamic_path = HERE / 'dynamic_navigation_results.json'
+    if dynamic_path.exists():
+        dynamic = json.loads(dynamic_path.read_text(encoding='utf-8'))
+        cost = dynamic['costs']
+        physical = [r for rows in dynamic['stages'].values() for r in rows]
+        costs['dynamic_navigation_results'] = dict(source='channel_competition/dynamic_navigation_results.json',
+            episodes=cost['physical_episodes'], simulated_seconds=cost['simulated_seconds'],
+            control_samples=cost['control_samples'], episode_wall_seconds=cost['episode_wall_seconds'],
+            fallen=sum(r['fallen'] for r in physical),
+            stage_episodes={stage:len(rows) for stage,rows in dynamic['stages'].items()},
+            new_calibration_episodes=0, gradient_updates=0,
+            offline_diagnostic_frames=cost['diagnostic_replay_frames'],
+            angular_model_samples=cost['mechanism_angles']*cost['mechanism_variants'])
+        dynamic_capacity = {r['method']:dict(estimator=r['estimator_budget'],planner=r['planner_budget'],tracks=r['track_budget'])
+                            for r in dynamic['stages'].get('validate',[])}
     totals = {key: sum(c[key] for c in costs.values())
               for key in ('episodes', 'simulated_seconds', 'episode_wall_seconds', 'fallen')}
     fusion = {key: sum(costs[name][key] for name in
-                      ('fusion_results', 'fusion_fixed_results', 'joint_results', 'mapping_results', 'mapping_revision_results', 'navigation_reliability_results', 'selective_recall_results') if name in costs)
+                      ('fusion_results', 'fusion_fixed_results', 'joint_results', 'mapping_results', 'mapping_revision_results', 'navigation_reliability_results', 'selective_recall_results', 'dynamic_navigation_results') if name in costs)
               for key in ('episodes', 'simulated_seconds', 'control_samples', 'fallen')}
     sources = json.loads((ROOT / 'common/go2w/sources.json').read_text(encoding='utf-8'))
     policy_path = ROOT / 'common/go2w/vendor/policy/policy.pt'
@@ -134,6 +150,7 @@ def cost_capacity():
             registered_mapping=revision_capacity,
             navigation_reliability=reliability_capacity,
             selective_recall=recall_capacity,
+            dynamic_navigation=dynamic_capacity,
             information_value_five_groups='Same adaptive heading estimator, tracker, PI and frozen policy; '
                 'truth assistance changes information, not learned model capacity. No new neural candidate.',
             adaptive=dict(active_state_scalars=2, covariance_stored_scalars=4,

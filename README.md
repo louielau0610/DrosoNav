@@ -9,8 +9,8 @@
 | 目录 | 问题 | 当前安排 |
 | --- | --- | --- |
 | [active_disturbance](active_disturbance/README.md) | 主动动作与外扰混杂：允许预期运动，同时保留抗扰反馈 | 保留反馈平台；物理诊断确认小扰动下存在有效修正，作用随相位变化，复杂扰动权限仍待确认 |
-| [channel_competition](channel_competition/README.md) | 融合主方向二：感知与执行变化下的状态适应导航 | 完成关系变化、恢复和再次调用；普通记忆库有功能价值，熟悉度先验尚无增量 |
-| [transient_persistent](transient_persistent/README.md) | 原方向三，现为主方向二的状态算法组件 | 保留原生理模型，新增共享联合估计及普通／可塑／向量后端；身体经验记忆尚未实现 |
+| [channel_competition](channel_competition/README.md) | 融合主方向二：感知与执行变化下的状态适应导航 | 已接入动态障碍、几何遮挡及局部决策；静态验证保持成功，动态安全可靠性仍需修正 |
+| [transient_persistent](transient_persistent/README.md) | 原方向三，现为主方向二的状态算法组件 | 保留可塑映射与联合估计，新增 PFL 目标转向读出；尚无新生物计算优势 |
 
 [common](common/README.md) 保存方向一的腿式 S/P、方向二启用的 Go2-W，以及保留的纯腿式 Go2 实现、感觉/执行接口、连续任务组件和 S/P 实现；[tests](tests) 保存行为测试。每个方向的 README 是该方向唯一的规划、现状和实现入口。饱和反向属于基础对照。
 
@@ -27,6 +27,14 @@ python -m common.go2w.smoke
 现有 Windows 环境可将 `python` 替换为 `.venv-go2/Scripts/python.exe`。资源随仓库保存，无需下载历史实验或冻结模型。`smoke` 只检查资源加载与短时仿真，不代表研究实验或硬件验收。
 
 ## 当前进度与下一步
+
+2026-11-13 已把生物启发实现推进到**目标保持与 PFL2/PFL3 转向读出**，接入共用滚动时域规划、带延迟的障碍跟踪和实体遮挡。机器人现在可以等待、左右绕行、后退及恢复前进。新增 **90 个物理回合：52 开发＋36 固定验证＋1 旧路线回归＋1 验证案例录像复现**，没有新增低层训练。
+
+固定验证中，普通单映射／普通记忆库／PFL 版安全到达为 **7/12、7/12、8/12**。三者静态条件均为 6/6，动态分别为 **1/6、1/6、2/6**；碰撞回合分别为 5、5、2。升级已进入实际动作闭环，但动态可靠性尚未达标。所有动态安全失败之前均出现可行候选耗尽，航向误差多数较小；下一阶段优先修正进入横穿区域前的可行性保持和避让，而不是继续增加神经结构。普通单映射与记忆库在本批输入下行为逐值相同；没有建立新的生物增益结论。
+
+完整算法、冻结配置、成本和结果见[动态局部导航](channel_competition/README.md#动态局部导航与目标转向读出)及 [dynamic_navigation_results.json](channel_competition/dynamic_navigation_results.json)。视频：[静态绕行独立验证](channel_competition/results/dynamic_navigation_01/videos/validation_static_detour.mp4)、[动态遮挡成功案例复现](channel_competition/results/dynamic_navigation_01/videos/dynamic_occluded_success_reproduced.mp4)、[动态遮挡独立验证失败](channel_competition/results/dynamic_navigation_01/videos/validation_dynamic_failure.mp4)。复现录像的位姿、航向和命令与原独立记录逐值一致，另计一个物理回合。
+
+### 前轮选择性映射调用（历史记录）
 
 最新完成**选择性映射调用实现与 48 个物理回合（16 开发＋32 固定验证）**，融合累计 **1138 回合**。新增线索差值判据、延后重映射和可关闭的熟悉度先验；继续使用已经修复的感觉、运动约束、导航与停车接口，在原地图中加入检测方位偏移、恢复和重现。开发中熟悉度先验从未改变线索选择，闭环命令与普通差值判据逐值相同，因此退出该先验候选，没有继续换场景或调参寻优。
 

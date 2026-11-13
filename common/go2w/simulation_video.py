@@ -34,8 +34,13 @@ def render(source, output):
     a = np.load(source)
     if len(a['video_qpos']) == 0: raise ValueError('Episode has no recorded joint configurations')
     output.parent.mkdir(parents=True, exist_ok=True)
-    path = Detour(row['spec'].get('mirror', 1), row['spec'].get('scale', 1.))
-    model = mujoco.MjModel.from_xml_string(scene_xml(obstacles=path.obstacles))
+    dynamic = 'video_mocap' in a
+    if dynamic:
+        from common.go2w.dynamic_navigation import DynamicCourse
+        path = DynamicCourse(row['spec'])
+    else:
+        path = Detour(row['spec'].get('mirror', 1), row['spec'].get('scale', 1.))
+    model = mujoco.MjModel.from_xml_string(scene_xml(obstacles=path.obstacles+(path.actors if dynamic else [])))
     data = mujoco.MjData(model)
     model.vis.global_.offwidth, model.vis.global_.offheight = 640, 480
     renderer = mujoco.Renderer(model, height=480, width=640)
@@ -49,7 +54,9 @@ def render(source, output):
     route = np.column_stack([path.pose[::8, :2], np.full(len(path.pose[::8]), .015)])
     try:
         for number, (qpos, t) in enumerate(zip(a['video_qpos'], a['video_time'])):
-            data.qpos[:] = qpos; mujoco.mj_forward(model, data)
+            data.qpos[:] = qpos
+            if dynamic: data.mocap_pos[:] = a['video_mocap'][number]
+            mujoco.mj_forward(model, data)
             index = min(len(a['time'])-1, int(np.searchsorted(a['time']+.02, t-1e-8)))
             follow.lookat[:] = qpos[:3]
             panels = []
@@ -57,6 +64,13 @@ def render(source, output):
                 renderer.update_scene(data, camera)
                 for first, second in zip(route[:-1], route[1:]):
                     line(renderer.scene, first, second, [.3, .9, .7, 1.])
+                if dynamic:
+                    planned = a['planned_path'][index]
+                    for first, second in zip(planned[:-1], planned[1:]):
+                        line(renderer.scene, np.r_[first[:2],.025], np.r_[second[:2],.025], [1.,.65,.15,1.],3.)
+                    for j, point in enumerate(path.landmarks.values()):
+                        colour = [.25,.7,1.,1.] if a['visible'][index,j] else [.8,.3,.3,1.]
+                        line(renderer.scene,np.r_[qpos[:2],.3],np.r_[point,.3],colour)
                 goal = np.r_[path.goal[:2], .02]
                 line(renderer.scene, goal-[.08, 0., 0.], goal+[.08, 0., 0.], [.9, .9, .2, 1.], 5.)
                 line(renderer.scene, goal-[0., .08, 0.], goal+[0., .08, 0.], [.9, .9, .2, 1.], 5.)
@@ -73,6 +87,12 @@ def render(source, output):
                 texts[2] = (texts[2][0]+f'   Cue offsets [{shifts[0]:+.2f}, {shifts[1]:+.2f}] rad', texts[2][1])
                 contexts = a['active_contexts'][index].astype(int)
                 texts[3] = (texts[3][0]+f'   Read memory IDs [{contexts[0]}, {contexts[1]}]', texts[3][1])
+            if dynamic:
+                mode = ('WAIT','ADVANCE','LEFT DETOUR','RIGHT DETOUR','DOCK','RETREAT')[int(a['mode'][index])]
+                scope = 'fixed validation' if source.parent.name=='validate' else 'video reproduction' if source.parent.name=='video_reproduction' else 'development'
+                texts[0] = (texts[0][0]+' | '+scope,texts[0][1])
+                texts[1] = (f't = {t:.2f} s   {mode}   Orange: predicted local path   Blue/red: visible/occluded landmarks',texts[1][1])
+                texts[2] = (texts[2][0]+f'   Visible cues {int(a["visible"][index].sum())}/2   Goal error {a["goal_error"][index]:+.2f}',texts[2][1])
             for text, point in texts:
                 cv2.putText(frame, text, point, cv2.FONT_HERSHEY_SIMPLEX, .60, (235, 240, 245), 1, cv2.LINE_AA)
             writer.append_data(frame)
@@ -91,6 +111,7 @@ def render(source, output):
     metadata = dict(source=str(source.resolve()), video=str(output.resolve()), fps=25,
         frames=row['video_frames']+25, final_still_seconds=1., render_wall_seconds=time.perf_counter()-start,
         physics_reexecuted=False, note='MuJoCo renders recorded full qpos; line overlays are visualization only.')
+    if dynamic: metadata['recording_scope'] = scope
     save_json(output.with_suffix('.json'), metadata)
     print(output.resolve(), flush=True)
     return metadata

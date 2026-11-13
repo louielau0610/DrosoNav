@@ -30,8 +30,11 @@ def scene_xml(payload_kg=0.0, obstacles=None):
                   rgba="0.28 0.32 0.36 1", friction="1 0.005 0.0001")
     for obstacle in obstacles or []:
         # Optional physical task geometry; legacy flat-floor runs are identical.
-        ET.SubElement(world, "geom", name=obstacle["name"], type="box",
-                      pos=f'{obstacle["center"][0]} {obstacle["center"][1]} 0.25',
+        moving = obstacle.get('moving', False)
+        parent = (ET.SubElement(world, 'body', name=obstacle['name']+'_body', mocap='true',
+                  pos=f'{obstacle["center"][0]} {obstacle["center"][1]} 0.25') if moving else world)
+        ET.SubElement(parent, "geom", name=obstacle["name"], type="box",
+                      pos='0 0 0' if moving else f'{obstacle["center"][0]} {obstacle["center"][1]} 0.25',
                       size=f'{obstacle["half_size"][0]} {obstacle["half_size"][1]} 0.25',
                       euler=f'0 0 {obstacle["yaw"]}', rgba="0.65 0.3 0.2 1",
                       friction="0.8 0.005 0.0001")
