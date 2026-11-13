@@ -9,10 +9,12 @@
 | 目录 | 问题 | 当前安排 |
 | --- | --- | --- |
 | [active_disturbance](active_disturbance/README.md) | 主动动作与外扰混杂：允许预期运动，同时保留抗扰反馈 | 保留反馈平台；物理诊断确认小扰动下存在有效修正，作用随相位变化，复杂扰动权限仍待确认 |
-| [channel_competition](channel_competition/README.md) | 融合主方向二：感知与执行变化下的状态适应导航 | 已完成首次无解重放与完整通行候选；新开发验收未通过，保留诊断、失败及明确的接口边界 |
+| [channel_competition](channel_competition/README.md) | 融合主方向二：感知与执行变化下的状态适应导航 | 已实现可训练的可撤销通行记忆及因果物理接入；双群体优势未建立，保留公共规划诊断与全部负结果 |
 | [transient_persistent](transient_persistent/README.md) | 原方向三，现为主方向二的状态算法组件 | 保留可塑映射与联合估计，新增 PFL 目标转向读出；尚无新生物计算优势 |
 
 [common](common/README.md) 保存方向一的腿式 S/P、方向二启用的 Go2-W，以及保留的纯腿式 Go2 实现、感觉/执行接口、连续任务组件和 S/P 实现；[tests](tests) 保存行为测试。每个方向的 README 是该方向唯一的规划、现状和实现入口。饱和反向属于基础对照。
+
+最新网络设计和最小验证集中于[可撤销通行意图设计](channel_competition/intent/DESIGN.md)，对应 `channel_competition/results/intent_memory_01/`。本原型已经实际改变导航选择，但未改善所测窗口的连续通过效率，没有替换当前公共导航。
 
 ## 使用
 

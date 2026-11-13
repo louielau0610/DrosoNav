@@ -26,7 +26,7 @@ def line(scene, start, end, color, width=2.):
     scene.ngeom += 1
 
 
-def render(source, output):
+def render(source, output, window=False):
     start = time.perf_counter()
     source, output = Path(source), Path(output)
     if output.exists(): raise FileExistsError(output)
@@ -128,11 +128,13 @@ def render(source, output):
                 if 'object_status' in a:
                     for j,name in enumerate(('Crossing','Second')):
                         passed=a['object_tail_passed'][index,j]
-                        tail=f'{passed:.2f} s' if np.isfinite(passed) else 'not yet'
                         clearance=a['object_clearance'][index,j]
-                        prediction=f'{clearance:.2f} m' if np.isfinite(clearance) else 'n/a in docking'
+                        recorded=np.isfinite(clearance)
+                        tail=f'{passed:.2f} s' if np.isfinite(passed) else ('not yet' if recorded else 'unrecorded')
+                        prediction=f'{clearance:.2f} m' if recorded else 'unrecorded'
+                        rejected=str(a['object_rejections'][index,j]) if recorded else 'unrecorded'
                         texts.append((f'{name}: {a["object_status"][index,j]}  age {a["track_age"][index,j]:.2f} s'
-                            f'  path clearance {prediction}  rejects {a["object_rejections"][index,j]}'
+                            f'  path clearance {prediction}  rejects {rejected}'
                             f'  tail passed {tail}',(18,772+28*j)))
             for text, point in texts:
                 cv2.putText(frame, text, point, cv2.FONT_HERSHEY_SIMPLEX, .60, (235, 240, 245), 1, cv2.LINE_AA)
@@ -143,6 +145,7 @@ def render(source, output):
         cv2.rectangle(final, (180, 180), (1100, 250), (22, 29, 38), -1)
         message = ('SAFE TRUE ARRIVAL' if row['safe_completed'] else
                    'UNSAFE RUN' if row['collision'] or row['safety_violation'] else
+                   'WINDOW ENDED: task incomplete' if window else
                    'TIMEOUT: at goal, completion unconfirmed' if not row['reported_complete']
                    and a['true_dwell_s'][-1] >= .6 else 'TASK FAILED - retained in results')
         cv2.putText(final, message+' | final recorded state', (205, 224),
@@ -152,6 +155,7 @@ def render(source, output):
     finally:
         writer.close(); renderer.close(); a.close()
     metadata = dict(source=str(source.resolve()), video=str(output.resolve()), fps=25,
+        evaluation_scope='interaction_window' if window else 'episode',
         frames=row['video_frames']+25, final_still_seconds=1., render_wall_seconds=time.perf_counter()-start,
         physics_reexecuted=False, note='MuJoCo renders recorded full qpos; line overlays are visualization only.')
     if dynamic: metadata['recording_scope'] = scope
@@ -164,8 +168,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--window', action='store_true', help='Label a bounded interaction window without claiming a full-task failure.')
     args = parser.parse_args()
-    render(args.source, args.output)
+    render(args.source, args.output, window=args.window)
 
 
 if __name__ == '__main__': main()

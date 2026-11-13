@@ -85,6 +85,12 @@ def navigate(job):
         navigator = ContinuationNavigator(nav_map,item['steering'],ContinuationParameters(**plan['continuation']))
     else:
         navigator = LocalNavigator(nav_map, item['steering'], PlannerParameters(**plan['planner']))
+    intent_selector = None
+    if item.get('intent'):
+        from channel_competition.intent.adapter import IntentSelector
+        intent_selector = IntentSelector(item['intent'], plan['intent_model_folder'], course.goal,
+                                         intervention=item.get('intent_intervention'))
+        navigator.intent_selector = intent_selector
     navigator.tracker.completion = completion.p
     navigator.tracker.terminal_parameters.update(plan.get('terminal',{}))
     rng = np.random.default_rng(seed+390031)
@@ -143,6 +149,8 @@ def navigate(job):
         yaw_rate = gyro-estimator.x[1]
         forward = np.array([np.cos(estimator.heading), np.sin(estimator.heading)])
         measured = np.array([localization.velocity_world@forward, yaw_rate])
+        if intent_selector is not None:
+            intent_selector.previous_command = command.copy()
         desired = navigator.command(observed, measured, estimator.covariance[0, 0], tracks, step)
         if item.get('navigator')=='passage' and step%navigator.p.replan_steps==0 and not navigator.terminal:
             planner_audit.append(dict(step=step,time_s=t,**navigator.diagnostics))
@@ -227,6 +235,15 @@ def navigate(job):
         estimator_budget=estimator.budget(),planner_budget=navigator.budget(),track_budget=tracks.budget(),motion_budget=motion.budget(),
         video_frames=len(video_qpos),gradient_updates=0)
     row['penalized_time_s'] = row['elapsed_s'] if row['completed'] else plan['deadline_s']
+    if intent_selector is not None:
+        intent_path = source.with_name(source.stem+'_intent.json')
+        intent_selector.save(intent_path)
+        records = intent_selector.records
+        row['intent'] = dict(method=item['intent'], trace=str(intent_path),
+            plans=len(records), changed_candidates=sum(r['changed_candidate'] for r in records),
+            overrides={reason:sum(r['override']==reason for r in records)
+                       for reason in sorted({r['override'] for r in records})},
+            intervention_applied=intent_selector.intervened)
     if planner_audit:
         audit_path=source.with_name(source.stem+'_planner.json')
         save_json(audit_path,planner_audit)

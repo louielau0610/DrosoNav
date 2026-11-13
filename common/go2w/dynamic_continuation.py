@@ -41,6 +41,7 @@ class ContinuationNavigator(LocalNavigator):
         self.reserve_step = 0
         self.audit = False
         self.diagnostics = {}
+        self.intent_selector = None
 
     def crossing_axes(self, tracks, step=0):
         """Remember an observed motion axis, including through a reversal."""
@@ -274,7 +275,7 @@ class ContinuationNavigator(LocalNavigator):
         forecasts=self.forecasts(tracks,step,times)
         nominal=np.full(n,np.inf);uncertain=np.full(n,np.inf);braking=np.full(n,np.inf)
         paths=[poses.copy()];distance=np.zeros(n);turning=np.zeros(n);proximity=np.zeros(n)
-        near=np.full(n,np.inf);future_risk=np.zeros(n);waiting=np.zeros(n)
+        near=np.full(n,np.inf);near_nominal=np.full(n,np.inf);future_risk=np.zeros(n);waiting=np.zeros(n)
         progress_time=np.zeros(n)
         for k,t in enumerate(times):
             if k < travel_steps:
@@ -290,6 +291,7 @@ class ContinuationNavigator(LocalNavigator):
             if t<=p.trusted_s+1e-9:
                 bounded=self.margins(poses,forecasts,k,variance)
                 near=np.minimum(near,bounded)
+                near_nominal=np.minimum(near_nominal,clear)
                 if k==0:
                     backup_safe,backup_clear,backup_paths,backup_kind=self.continuations(
                         poses,v,w,bounded,forecasts,variance,axes,step)
@@ -343,6 +345,26 @@ class ContinuationNavigator(LocalNavigator):
             # If even these are unavailable, report an uncertified emergency.
             selected=int(np.argmax(np.where(backup_safe,backup_clear,-np.inf))) if backup_safe.any() else int(np.argmax(near))
             self.no_feasible+=1;self.certified=False;self.recovery=True
+        if self.intent_selector is not None:
+            rejection_details=[]
+            for forecast in forecasts:
+                for uncertain_check,condition in ((False,'nominal'),(True,'uncertainty')):
+                    first_failure=np.zeros(n,dtype=bool)
+                    for k,t in enumerate(times):
+                        if t>p.trusted_s+1e-9:break
+                        clear=self.margins(paths[k+1],[forecast],k,variance,
+                                           uncertainty=uncertain_check,include_map=False)
+                        rejected=(clear<p.margin_m)&(~first_failure)&(~feasible)
+                        for candidate in np.flatnonzero(rejected):
+                            rejection_details.append(dict(candidate=int(candidate),condition=condition,
+                                obstacle=str(forecast['identity']),prediction_time_s=float(t)))
+                        first_failure|=rejected
+            selected = self.intent_selector.choose(
+                pose=pose, twist=twist, variance=variance, tracks=tracks, step=step,
+                routes=routes, speeds=speeds, departure=departure, cost=cost,
+                feasible=feasible, near=near, near_nominal=near_nominal,
+                backup_safe=backup_safe, default=selected, margin=p.margin_m,
+                rejection_details=rejection_details)
         self.recovery_command=first_command[selected].copy()
         if self.audit:self.diagnostics['selected']=selected
         self.reserve_path=np.vstack([pose,backup_paths[:,selected]])
