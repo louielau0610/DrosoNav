@@ -90,7 +90,7 @@ def render(source, output):
                 line(renderer.scene,center-[0.,.035,0.],center+[0.,.035,0.],[1.,1.,1.,1.],4.)
                 panels.append(renderer.render().copy())
             frame = np.vstack([np.zeros((64, 1280, 3), dtype=np.uint8),
-                               np.hstack(panels), np.zeros((224, 1280, 3), dtype=np.uint8)])
+                               np.hstack(panels), np.zeros((288 if 'object_status' in a else 224, 1280, 3), dtype=np.uint8)])
             texts = [(f'MuJoCo Go2-W | {row["method"]} | {row["task"]} | seed {row["seed"]}', (18, 27)),
                 (f't = {t:.2f} s    Actual recorded joint states    Left: route / Right: robot', (18, 53)),
                 (f'Heading ESTIMATION error {a["heading_error"][index]:+.3f} rad   Clearance {a["clearance"][index]:.3f} m', (18, 575)),
@@ -108,9 +108,11 @@ def render(source, output):
                 texts[1] = (f't = {t:.2f} s   {mode}   Orange: predicted local path   Blue/red: visible/occluded landmarks',texts[1][1])
                 texts[2] = (texts[2][0]+f'   Visible cues {int(a["visible"][index].sum())}/2',texts[2][1])
                 details=f'Feasible candidates {int(a["feasible_candidates"][index])}'
-                if row.get('navigator')=='continuation' and a['mode'][index]!=4:
-                    phase=('HOLD / ALIGN','BYPASS','REJOIN')[int(a['route_phase'][index])]
+                if row.get('navigator') in ('continuation','passage') and a['mode'][index]!=4:
+                    phases=('HOLD / ALIGN','PASSAGE','ROUTE') if row.get('navigator')=='passage' else ('HOLD / ALIGN','BYPASS','REJOIN')
+                    phase=phases[int(a['route_phase'][index])]
                     details+=f'   {phase}   Route replacements {int(a["route_changes"][index])}   Brake clearance {a["brake_clearance"][index]:.2f} m'
+                    if row.get('navigator')=='passage':details+=f'   Tail clear in {a["passage_tail_clear_s"][index]:.1f} s'
                 elif a['mode'][index]==4 and 'terminal_mode' in a:
                     details=f'Terminal maneuver checked   Brake clearance {a["brake_clearance"][index]:.2f} m'
                 texts[4]=(details,texts[4][1])
@@ -123,6 +125,15 @@ def render(source, output):
                         ('Green circle: 5 cm true goal tolerance   Yellow arrow: final heading   White cross: body reference',(18,744))]
                 elif a['mode'][index]==4:
                     texts.append(('Historical log: terminal path and completion blockers were not recorded.',(18,660)))
+                if 'object_status' in a:
+                    for j,name in enumerate(('Crossing','Second')):
+                        passed=a['object_tail_passed'][index,j]
+                        tail=f'{passed:.2f} s' if np.isfinite(passed) else 'not yet'
+                        clearance=a['object_clearance'][index,j]
+                        prediction=f'{clearance:.2f} m' if np.isfinite(clearance) else 'n/a in docking'
+                        texts.append((f'{name}: {a["object_status"][index,j]}  age {a["track_age"][index,j]:.2f} s'
+                            f'  path clearance {prediction}  rejects {a["object_rejections"][index,j]}'
+                            f'  tail passed {tail}',(18,772+28*j)))
             for text, point in texts:
                 cv2.putText(frame, text, point, cv2.FONT_HERSHEY_SIMPLEX, .60, (235, 240, 245), 1, cv2.LINE_AA)
             writer.append_data(frame)

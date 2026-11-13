@@ -51,9 +51,12 @@ class ObstacleTracks:
     Transform only with the saved estimated pose at acquisition. Future motion
     uses estimated acceleration and jerk covariance, never an event trajectory.
     """
-    def __init__(self, jerk_std=.35, measurement_std=.025, maximum_age_s=1.2):
+    def __init__(self, jerk_std=.35, measurement_std=.025, maximum_age_s=1.2, maximum_speed_mps=1.2,
+                 retain_occluded_occupancy=True):
         self.jerk_std, self.measurement_std = jerk_std, measurement_std
         self.maximum_age_s = maximum_age_s
+        self.maximum_speed_mps = maximum_speed_mps
+        self.retain_occluded_occupancy = retain_occluded_occupancy
         self.tracks = {}
         self.updates = 0
 
@@ -96,18 +99,29 @@ class ObstacleTracks:
     def forecasts(self, step, times):
         result = []
         for identity, track in self.tracks.items():
-            # A lost track is not a calibrated prediction of the entire map.
-            # Expire its motion estimate; a new detection initializes it again.
-            if (step-track['step'])*DT > self.maximum_age_s:continue
+            age=(step-track['step'])*DT
+            if age > self.maximum_age_s:
+                if not self.retain_occluded_occupancy:
+                    # Historical comparison mode has the known occlusion gap.
+                    continue
+                # Motion confidence expires; physical existence does not. This
+                # reachable disk uses a declared speed bound, not stale acceleration.
+                elapsed=age+np.asarray(times,dtype=float)
+                result.append(dict(identity=identity,centers=np.tile(track['x'][:2],(len(times),1)),
+                    radius=track['radius']+2*np.sqrt(np.linalg.eigvalsh(track['p'][:2,:2])[-1])+
+                           self.maximum_speed_mps*elapsed,
+                    physical_radius=track['radius'],status='occluded',age_s=age))
+                continue
             states, radii = [], []
             for t in times:
                 state, covariance = self.predict(track, (step-track['step'])*DT+float(t))
                 states.append(state[:2])
                 radii.append(track['radius']+2*np.sqrt(np.linalg.eigvalsh(covariance[:2, :2])[-1]))
             result.append(dict(identity=identity, centers=np.asarray(states), radius=np.asarray(radii),
-                               physical_radius=track['radius']))
+                               physical_radius=track['radius'],status='tracked',age_s=age))
         return result
 
     def budget(self):
         return dict(model='constant acceleration', tracks=len(self.tracks), means=6*len(self.tracks),
-                    covariance_scalars=36*len(self.tracks), updates=self.updates,maximum_age_s=self.maximum_age_s)
+                    covariance_scalars=36*len(self.tracks), updates=self.updates,maximum_age_s=self.maximum_age_s,
+                    retain_occluded_occupancy=self.retain_occluded_occupancy,maximum_speed_mps=self.maximum_speed_mps)

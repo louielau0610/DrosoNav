@@ -9,7 +9,7 @@
 | 目录 | 问题 | 当前安排 |
 | --- | --- | --- |
 | [active_disturbance](active_disturbance/README.md) | 主动动作与外扰混杂：允许预期运动，同时保留抗扰反馈 | 保留反馈平台；物理诊断确认小扰动下存在有效修正，作用随相位变化，复杂扰动权限仍待确认 |
-| [channel_competition](channel_competition/README.md) | 融合主方向二：感知与执行变化下的状态适应导航 | 已修复停靠／完成判定空档、终端显示及目标网格；动态安全验收仍未通过，保留失败与被拒绝的退出改法 |
+| [channel_competition](channel_competition/README.md) | 融合主方向二：感知与执行变化下的状态适应导航 | 已完成首次无解重放与完整通行候选；新开发验收未通过，保留诊断、失败及明确的接口边界 |
 | [transient_persistent](transient_persistent/README.md) | 原方向三，现为主方向二的状态算法组件 | 保留可塑映射与联合估计，新增 PFL 目标转向读出；尚无新生物计算优势 |
 
 [common](common/README.md) 保存方向一的腿式 S/P、方向二启用的 Go2-W，以及保留的纯腿式 Go2 实现、感觉/执行接口、连续任务组件和 S/P 实现；[tests](tests) 保存行为测试。每个方向的 README 是该方向唯一的规划、现状和实现入口。饱和反向属于基础对照。
@@ -27,6 +27,14 @@ python -m common.go2w.smoke
 现有 Windows 环境可将 `python` 替换为 `.venv-go2/Scripts/python.exe`。资源随仓库保存，无需下载历史实验或冻结模型。`smoke` 只检查资源加载与短时仿真，不代表研究实验或硬件验收。
 
 ## 当前进度与下一步
+
+最新审查后，精确重放三例共 346 次规划，定位首次候选耗尽及短备用无法保证完整通过的问题；另发现机体 Z 轴陀螺被误当平面航向角速度。新增同源预测边界、区外制动、多障碍连续退出、失踪占据、逐障碍诊断及两种第二障碍条件；已有终端死区与显示修复保留。
+
+**39 项相关测试通过，但新增 28 回合开发／回归仍未通过整体验收。** 最终通行候选三例仅一例安全完成，另外两例分别为等待超时、真实到达但未确认。新规划器保持实验候选，偏置校正候选关闭；16 回合独立验证未执行，没有升级默认方案或宣称生物优势。下一项主导问题是预测区间与共同参考误差，以及利用可见空闲区域释放未知占据。代码、成本、未解决问题及全部失败见[完整通行交互诊断](channel_competition/README.md#完整通行交互诊断与候选实现)和 [passage_results.json](channel_competition/passage_results.json)。
+
+新录像：[安全完成但停退仍多](channel_competition/results/dynamic_passage_04/videos/coupled_dynamic_success.mp4)、[评审种子等待超时](channel_competition/results/dynamic_passage_04/videos/coupled_review_timeout.mp4)、[第二障碍持续占道的较早开发版](channel_competition/results/dynamic_passage_04/videos/persistent_second_development_success.mp4)。
+
+### 前轮评审修复（历史记录）
 
 2026-11-13 根据评审定位并修复终端保持死区、停靠交接与环境检查、缓存显示、过期障碍预测及目标网格取整缺陷。最终 **30 项针对性测试通过**，六个选定开发案例安全完成；随后首次固定验证仅 **8/24 安全完成**，有八次接触、八次全程等待超时，以及两次未满足真实朝向要求的完成声明。后续退出改法因回归退化被撤回，仅保留明确修复与目标网格补丁；该补丁的两个已见静态案例分别在 21.48／21.08 s 安全完成。
 

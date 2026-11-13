@@ -18,6 +18,7 @@ from common.go2w.base import Go2WBase
 from common.go2w.navigation import DT, Localization, SensorConfig, LocalModule, sensor_reading, wrap
 from common.go2w.landmark_sensing import LandmarkBearings
 from common.go2w.completion import ObservedCompletion, CompletionParameters
+from common.go2w.coordination_task import FOOTPRINT
 from common.go2w.dynamic_sensing import ObstacleDetections, ObstacleTracks
 from common.go2w.dynamic_navigation import DynamicCourse, MovingWorld, LocalNavigator, PlannerParameters
 from transient_persistent.registered_mapping import RegisteredParameters, RegisteredHeading
@@ -60,14 +61,26 @@ def navigate(job):
     world = MovingWorld(base, course)
     localization, cues = Localization(SensorConfig(), seed), LandmarkBearings(seed)
     detector = ObstacleDetections(seed)
-    tracks = ObstacleTracks(jerk_std=plan['track_jerk_std'],maximum_age_s=plan.get('track_maximum_age_s',1.2))
+    from common.go2w.planar_gyro import PlanarGyro
+    planar_gyro=PlanarGyro(seed) if plan.get('tilt_compensated_gyro',False) else None
+    tracks = ObstacleTracks(jerk_std=plan['track_jerk_std'],maximum_age_s=plan.get('track_maximum_age_s',1.2),
+        retain_occluded_occupancy=plan.get('retain_occluded_occupancy',False))
+    if item.get('navigator')=='passage':
+        from common.go2w.dynamic_prediction import MotionTubeTracks, MotionParameters
+        tracks=MotionTubeTracks(MotionParameters(**plan.get('motion_prediction',{})),
+            workspace_limits=course.limits,jerk_std=plan['track_jerk_std'],maximum_age_s=plan.get('track_maximum_age_s',1.2))
     settings = dict(plan['estimator'], maximum_contexts=item['contexts'])
     estimator = RegisteredHeading(item['backend'], RegisteredParameters(**settings))
     motion = MotionHeading(CourseParameters(**plan.get('motion_heading',{})))
+    from transient_persistent.bearing_rate_bias import BearingRateBias
+    bias_observer=BearingRateBias() if plan.get('bearing_rate_bias',False) else None
     completion, pi = ObservedCompletion(CompletionParameters(**plan.get('completion',{}))), LocalModule('pi')
     # This map object contains no actor schedule or environment methods.
     nav_map = SimpleNamespace(goal=course.goal.copy(), limits=list(course.limits), obstacles=course.obstacles)
-    if item.get('navigator') == 'continuation':
+    if item.get('navigator')=='passage':
+        from common.go2w.dynamic_passage import PassageNavigator, PassageParameters
+        navigator=PassageNavigator(nav_map,item['steering'],PassageParameters(**plan.get('passage',{})))
+    elif item.get('navigator') == 'continuation':
         from common.go2w.dynamic_continuation import ContinuationNavigator, ContinuationParameters
         navigator = ContinuationNavigator(nav_map,item['steering'],ContinuationParameters(**plan['continuation']))
     else:
@@ -85,8 +98,11 @@ def navigate(job):
              'confirmation_only','terminal_mode','terminal_integral','pi_integral','goal_distance_m',
              'final_heading_error','near_clearance','backup_available','recovery','reserve_reused')
     keys += ('course_used','course_updates','backup_path')
+    keys += ('object_status','object_clearance','object_rejections','object_tail_passed','passage_tail_clear_s')
     log = {key: [] for key in keys}
     sensor_log, obstacle_log, history = [], [], {}
+    planner_audit=[]
+    imu_log=[]
     video_qpos, video_time, video_mocap = [], [], []
     command = np.zeros(2); dwell = 0.; reported = False
     for step in range(round(plan['deadline_s']/DT)):
@@ -96,7 +112,11 @@ def navigate(job):
         localized = localization.update(pose, true_gyro, step)
         packets = cues.sample(pose, step, course.landmarks, course.visible(pose[:2], centers))
         detections = detector.sample(pose, centers, course.actors, course.obstacles, step)
-        gyro = true_gyro+.006+rng.normal(0., .008)
+        gyro_noise=.006+rng.normal(0.,.008)
+        gyro = planar_gyro.sample(base,gyro_noise) if planar_gyro is not None else true_gyro+gyro_noise
+        if planar_gyro is not None:
+            imu_log.append([step,planar_gyro.last['roll'],planar_gyro.last['pitch'],
+                            *planar_gyro.last['body_gyro'],gyro])
         tick = time.perf_counter()
         estimate = estimator.update(gyro, packets, step,
             position=localized['pose'][:2] if localized is not None else None,
@@ -104,6 +124,10 @@ def navigate(job):
         motion.update(estimator, gyro, localized['pose'][:2] if localized is not None else None, command, step)
         observed = np.r_[localized['pose'][:2] if localized is not None else [0., 0.], estimator.heading]
         history[step] = (observed.copy(), float(estimator.covariance[0, 0])); history.pop(step-100, None)
+        if bias_observer is not None:
+            bias_observer.update(estimator,gyro,packets,history,step)
+            observed[2]=estimator.heading
+            history[step]=(observed.copy(),float(estimator.covariance[0,0]))
         tracks.update(detections, history)
         for frame in detections:
             for detection in frame['detections']:
@@ -120,6 +144,8 @@ def navigate(job):
         forward = np.array([np.cos(estimator.heading), np.sin(estimator.heading)])
         measured = np.array([localization.velocity_world@forward, yaw_rate])
         desired = navigator.command(observed, measured, estimator.covariance[0, 0], tracks, step)
+        if item.get('navigator')=='passage' and step%navigator.p.replan_steps==0 and not navigator.terminal:
+            planner_audit.append(dict(step=step,time_s=t,**navigator.diagnostics))
         settled = completion.update(observed, localization.velocity_world, yaw_rate,
                                     estimator.covariance[0, 0], course.goal, navigator.terminal)
         command = pi.update(desired, measured)
@@ -166,12 +192,18 @@ def navigate(job):
         backup=getattr(navigator,'reserve_path',navigator.path)
         values.update(course_used=motion.last['course_used'],course_updates=motion.accepted,
             backup_path=backup[np.linspace(0,len(backup)-1,51).astype(int)].copy())
+        object_status=getattr(navigator,'object_status',{})
+        values.update(object_status=[track_lookup.get(o['name'],{}).get('status','unseen') for o in course.actors],
+            object_clearance=[object_status.get(o['name'],{}).get('selected_clearance_m',np.nan) if not navigator.terminal else np.nan for o in course.actors],
+            object_rejections=[object_status.get(o['name'],{}).get('rejected_candidates',0) if not navigator.terminal else 0 for o in course.actors],
+            object_tail_passed=[object_status.get(o['name'],{}).get('tail_passed_s') or np.nan for o in course.actors],
+            passage_tail_clear_s=navigator.last.get('tail_clear_s',np.nan) if not navigator.terminal else np.nan)
         for key in keys: log[key].append(values[key])
         if truth['height_m'] < .22 or truth['tilt_rad'] > .7: break
         if settled: reported=True; break
     a = {key:np.asarray(value) for key,value in log.items()}
     source = folder/f'{label}_{spec["name"]}_s{seed}.npz'
-    np.savez_compressed(source,**a,sensor_replay=np.asarray(sensor_log),obstacle_replay=np.asarray(obstacle_log),
+    np.savez_compressed(source,**a,sensor_replay=np.asarray(sensor_log),obstacle_replay=np.asarray(obstacle_log),imu_replay=np.asarray(imu_log),
         video_qpos=np.asarray(video_qpos),video_time=np.asarray(video_time),video_mocap=np.asarray(video_mocap),
         **estimator.snapshot())
     arrived = np.flatnonzero(a['true_dwell_s'] >= .6-1e-9)
@@ -195,6 +227,21 @@ def navigate(job):
         estimator_budget=estimator.budget(),planner_budget=navigator.budget(),track_budget=tracks.budget(),motion_budget=motion.budget(),
         video_frames=len(video_qpos),gradient_updates=0)
     row['penalized_time_s'] = row['elapsed_s'] if row['completed'] else plan['deadline_s']
+    if planner_audit:
+        audit_path=source.with_name(source.stem+'_planner.json')
+        save_json(audit_path,planner_audit)
+        row.update(planner_diagnostics=str(audit_path),object_passage_times=getattr(navigator,'passage_times',{}))
+    row['gyro_interface']=dict(tilt_compensated=planar_gyro is not None,
+        tilt_std_rad=planar_gyro.tilt_std if planar_gyro is not None else None,
+        absolute_imu_yaw_supplied=False,hardware_validated=False)
+    row['bearing_rate_bias']=bias_observer.budget() if bias_observer is not None else None
+    rear=a['pose'][:,0]-FOOTPRINT[0]*abs(np.cos(a['pose'][:,2]))-FOOTPRINT[1]*abs(np.sin(a['pose'][:,2]))
+    row['true_object_passages']={}
+    for j,obj in enumerate(course.actors):
+        passed=rear>a['actor_centers'][:,j,0]+obj['half_size'][0]
+        first=np.flatnonzero(passed)
+        row['true_object_passages'][obj['name']]=dict(first_tail_clear_s=float(a['time'][first[0]]+DT) if len(first) else None,
+            reentries=int((np.diff(passed.astype(int))<0).sum()))
     save_json(source.with_suffix('.json'),row)
     print(label,spec['name'],seed,'safe',row['safe_completed'],'collision',row['collision'],
           'time',row['elapsed_s'],'wait',round(row['wait_seconds'],2),'switches',row['decision_switches'],flush=True)

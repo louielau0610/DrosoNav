@@ -22,6 +22,12 @@
 
 ## 可塑感觉映射
 
+最新动态交互诊断保留原 PFL 和可塑关联规则。新增可选工程约束 [bearing_rate_bias.py](bearing_rate_bias.py)：`BearingRateBias.update`（18 行）在位置保持于 1.5 cm 范围、窗口至少 2 s 时，拟合“陀螺积分＋地标相对方位”的斜率，以消去实际机体转动、估计陀螺偏置。它不假定位置静止时角速度为零，也不提供绝对航向。观测误差项使用当前任务地标距离至少 3 m 的条件；更近的未知地标不能直接套用该噪声参数。
+
+`RegisteredHeading.correct_gyro_bias`（registered_mapping.py 310 行）按偏置观测校正联合状态和交叉协方差，映射参考随之运输；`make_registered` 当前入口为 350 行。新增接口不改变原默认更新或关联学习。含该约束的开发仍发生错误完成声明，当前新批次设置 `bearing_rate_bias=False`，不能把它作为已经校准的置信度修复。原运动方向约束不变；重放显示评审失败中没有足够长的合格平稳前进窗口，不能通过随意放宽命令阈值声称补上绝对航向信息。
+
+独立的机体角速度转换位于 [common/go2w/planar_gyro.py](../common/go2w/planar_gyro.py)，它是显式新增的带噪声横滚／俯仰接口，不是感觉映射或神经学习增量。实现、末段误差覆盖与仍未通过的闭环结果见[完整通行交互诊断](../channel_competition/README.md#完整通行交互诊断与候选实现)。下面原联合估计及其历史结果继续保留。
+
 最新 [registered_mapping.py](registered_mapping.py) 是机器人化的联合估计版本：`RegisteredParameters`（22 行）定义共同先验与调用规则，`CircularAssociation`（42 行）提供普通圆周均值、受限抑制关联和精确圆形向量替代，`RegisteredHeading`（88 行）联合维护航向／偏置／参考方位／逆深度及交叉协方差。`update(gyro, packets, step, position, velocity)`（205 行）使用相同测得的 XY、陀螺和身份方位包；几何预测使用采集位置，创新和学习目标在当前帧校正前计算。新情境初始化不是额外绝对航向观测，旧情境可随参考校准一起运输。每身份最多两情境；内容存储与调用分开。`make_registered`（336 行）生成共享前端的关联后端及新的差值选择版本。
 
 新增 [cross_cue_mapping.py](cross_cue_mapping.py)：`CrossCueHeading._contrast`（28 行）通过两个线索创新量之差，消去共同航向和同时间运输项，保留映射状态间协方差；`_choose`（36 行）选择支持参考的线索，`_after_observations`（82 行）在参考校正后才允许隔离线索形成新映射。`anchor_rule='familiar'` 用接受过的观测时长构成对数经验先验，普通版只用创新似然。该先验是 [Basnak 等 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12321575/) 熟悉线索参与重映射现象的工程抽象，不是其完整突触规则，也不是 MaleCNS 权重；以同样先验作普通概率选择时计算等价。

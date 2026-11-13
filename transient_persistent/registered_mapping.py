@@ -307,6 +307,20 @@ class RegisteredHeading:
             candidates.append(float(wrap(phase+angle)))
         return min(candidates, key=lambda a: abs(wrap(a-self.heading))), 1.
 
+    def correct_gyro_bias(self, bias, variance):
+        """Joint update from a timestamped, zero-translation bearing-rate constraint."""
+        prior=self.covariance
+        gain=prior[:,1]/(prior[1,1]+variance)
+        correction=gain*(bias-self.x[1])
+        self.x+=correction;self.x[0]=wrap(self.x[0])
+        for bank in self.memories.values():
+            for entry in bank:
+                index=entry['index'];entry['association'].shift_reference(correction[index])
+                self.x[index]=entry['association'].angle()
+        a=np.eye(len(self.x));a[:,1]-=gain
+        self.covariance=a@prior@a.T+variance*np.outer(gain,gain)
+        self.heading=float(self.x[0])
+
     def depth_estimates(self):
         return [float(self.x[bank[0]['index']+1]) for bank in self.memories.values()]
 

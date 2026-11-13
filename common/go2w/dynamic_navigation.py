@@ -27,6 +27,11 @@ class DynamicCourse:
             t = max(0., time-self.spec.get('phase', 0.))
             centers[0, 1] = -1.9*np.cos(np.pi*max(0., t-1.5)/6.)
             centers[1, 1] = 2.3*np.clip((t-18.)/4., 0., 1.)
+            if self.spec.get('second_motion')=='persistent':centers[1,1]=0.
+            elif self.spec.get('second_motion')=='independent':
+                # Environment-only test schedule; none of these parameters
+                # are present in the navigation map or detector packets.
+                centers[1,1]=1.5*np.sin(.6*(time-self.spec.get('second_phase',0.)))
         centers[:, 1] *= self.spec.get('mirror', 1)
         return centers
 
@@ -98,7 +103,7 @@ class LocalNavigator:
         self.plans = self.switches = self.no_feasible = 0
         self.mode = 0
 
-    def margins(self, poses, forecasts, sample, heading_variance, uncertainty=True):
+    def margins(self, poses, forecasts, sample, heading_variance, uncertainty=True, include_map=True):
         f = np.column_stack([np.cos(poses[:, 2]), np.sin(poses[:, 2])])
         lateral = np.c_[-f[:, 1], f[:, 0]]
         inflation = np.linalg.norm(FOOTPRINT)*np.sin(min(.5, 2*np.sqrt(heading_variance)))
@@ -107,7 +112,8 @@ class LocalNavigator:
         clearance = np.minimum.reduce([poses[:, 0]-extent[:, 0]-lx,
             hx-poses[:, 0]-extent[:, 0], poses[:, 1]-extent[:, 1]-ly,
             hy-poses[:, 1]-extent[:, 1]])
-        for wall in self.course.obstacles:
+        if not include_map:clearance=np.full(len(poses),np.inf)
+        for wall in self.course.obstacles if include_map else []:
             # Separating-axis gaps are a conservative distance bound for the
             # oriented task footprint and an axis-aligned mapped wall.
             offset = np.asarray(wall['center'])-poses[:, :2]
@@ -117,6 +123,21 @@ class LocalNavigator:
                 abs(np.sum(offset*lateral, axis=1))-FOOTPRINT[1]-abs(lateral)@half]
             clearance = np.minimum(clearance, np.c_[world_gap, local_gap].max(axis=1))
         for track in forecasts:
+            if 'segments' in track and uncertainty:
+                endpoints=track['segments'][sample]
+                a=(endpoints[0]-poses[:,:2]);b=(endpoints[1]-poses[:,:2])
+                # Separating-axis lower bound for a finite capsule and body.
+                normal=np.array([-track['axis'][1],track['axis'][0]])
+                gaps=[]
+                for axis,half in ((f,np.full(len(poses),FOOTPRINT[0])),
+                                  (lateral,np.full(len(poses),FOOTPRINT[1])),
+                                  (np.tile(normal,(len(poses),1)),
+                                   FOOTPRINT[0]*abs(f@normal)+FOOTPRINT[1]*abs(lateral@normal))):
+                    low=np.minimum((a*axis).sum(1),(b*axis).sum(1))
+                    high=np.maximum((a*axis).sum(1),(b*axis).sum(1))
+                    gaps.append(np.maximum(low,-high)-half)
+                clearance=np.minimum(clearance,np.max(gaps,axis=0)-track['radius'][sample])
+                continue
             offset = track['centers'][sample]-poses[:, :2]
             local = np.c_[np.sum(offset*f, axis=1), np.sum(offset*lateral, axis=1)]
             distance = np.linalg.norm(np.maximum(abs(local)-FOOTPRINT, 0.), axis=1)
@@ -197,7 +218,11 @@ class LocalNavigator:
             dy = np.maximum(abs(y-wall['center'][1])-wall['half_size'][1], 0.)
             blocked |= np.hypot(dx,dy) < radius
         for track in tracks.forecasts(step,[0.]):
-            blocked |= np.hypot(x-track['centers'][0,0],y-track['centers'][0,1]) < radius+track['radius'][0]
+            if 'segments' in track:
+                a,b=track['segments'][0];delta=b-a
+                t=np.clip(((x-a[0])*delta[0]+(y-a[1])*delta[1])/max(1e-9,delta@delta),0.,1.)
+                blocked |= np.hypot(x-a[0]-t*delta[0],y-a[1]-t*delta[1]) < radius+track['radius'][0]
+            else:blocked |= np.hypot(x-track['centers'][0,0],y-track['centers'][0,1]) < radius+track['radius'][0]
         distances = np.full(x.shape, np.inf)
         gx, gy = int(round((self.course.goal[0]-lx)/resolution)), int(round((self.course.goal[1]-ly)/resolution))
         if blocked[gy,gx]:

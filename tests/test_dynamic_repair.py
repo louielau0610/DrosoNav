@@ -67,10 +67,13 @@ class DynamicRepairTests(unittest.TestCase):
         safe=nav.stopping_place(np.array([[3.,2.,0.],[3.,-.8,0.]]),[(track,np.array([0.,1.]))])
         np.testing.assert_array_equal(safe,[True,False])
 
-    def test_lost_track_expires_and_reacquisition_resets_motion_uncertainty(self):
+    def test_lost_motion_expires_but_object_occupancy_remains(self):
         tracks=ObstacleTracks()
         tracks.tracks['lost']=dict(x=np.array([0.,2.,0.,0.,1.,1.]),p=np.eye(6),step=0,radius=.3)
-        self.assertEqual(tracks.forecasts(200,[0.,1.2]),[])
+        lost=tracks.forecasts(200,[0.,1.2])[0]
+        self.assertEqual(lost['status'],'occluded')
+        np.testing.assert_array_equal(lost['centers'],[[0.,2.],[0.,2.]])
+        self.assertGreater(lost['radius'][1],lost['radius'][0])
         frame=dict(step=200,detections=[dict(identity='lost',relative=np.array([0.,2.]),radius=.3)])
         tracks.update([frame],{200:(np.zeros(3),0.)})
         np.testing.assert_array_equal(tracks.tracks['lost']['x'][2:],np.zeros(4))

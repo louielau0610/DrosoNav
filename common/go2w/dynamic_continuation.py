@@ -39,6 +39,8 @@ class ContinuationNavigator(LocalNavigator):
         self.reserve_path = np.zeros((1, 3))
         self.reserve_commands = None
         self.reserve_step = 0
+        self.audit = False
+        self.diagnostics = {}
 
     def crossing_axes(self, tracks, step=0):
         """Remember an observed motion axis, including through a reversal."""
@@ -212,6 +214,10 @@ class ContinuationNavigator(LocalNavigator):
             minimum=np.minimum(minimum,self.margins(poses,forecasts,k,variance))
             paths.append(poses.copy())
         safe=(minimum>=p.margin_m)&(abs(v)<.04)&(abs(w)<.08)&self.stopping_place(poses,axes,step)
+        if self.audit:
+            self.diagnostics['backup'] = dict(paths=np.asarray(paths), safe=safe.copy(),
+                stopped=(abs(v)<.04)&(abs(w)<.08),
+                stopping_place=self.stopping_place(poses,axes,step))
         scores=np.where(safe,minimum,-np.inf).reshape(n,3)
         choice=np.argmax(scores,axis=1)
         best=np.arange(n)*3+choice
@@ -321,6 +327,11 @@ class ContinuationNavigator(LocalNavigator):
         cost+=.15*np.maximum(0.,(departure-step)*DT)
         cost+=p.waiting_cost*waiting+p.proximity_cost*future_risk
         feasible=(near >= p.margin_m)&np.isfinite(cost)&backup_safe
+        if self.audit:
+            self.diagnostics.update(paths=np.asarray(paths), forecasts=forecasts, times=times,
+                routes=routes.copy(), speeds=speeds.copy(), departure=departure.copy(),
+                near=near.copy(), cost=cost.copy(), feasible=feasible.copy(),
+                backup_safe=backup_safe.copy(), backup_kind=backup_kind.copy())
         self.recovery=False
         if feasible.any():
             selected=int(np.argmin(np.where(feasible,cost,np.inf)))
@@ -333,6 +344,7 @@ class ContinuationNavigator(LocalNavigator):
             selected=int(np.argmax(np.where(backup_safe,backup_clear,-np.inf))) if backup_safe.any() else int(np.argmax(near))
             self.no_feasible+=1;self.certified=False;self.recovery=True
         self.recovery_command=first_command[selected].copy()
+        if self.audit:self.diagnostics['selected']=selected
         self.reserve_path=np.vstack([pose,backup_paths[:,selected]])
         reused=False
         if self.recovery and self.reserve_commands is not None:
