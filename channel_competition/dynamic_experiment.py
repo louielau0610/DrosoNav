@@ -66,13 +66,18 @@ def navigate(job):
     motion, completion, pi = MotionHeading(), ObservedCompletion(), LocalModule('pi')
     # This map object contains no actor schedule or environment methods.
     nav_map = SimpleNamespace(goal=course.goal.copy(), limits=list(course.limits), obstacles=course.obstacles)
-    navigator = LocalNavigator(nav_map, item['steering'], PlannerParameters(**plan['planner']))
+    if item.get('navigator') == 'continuation':
+        from common.go2w.dynamic_continuation import ContinuationNavigator, ContinuationParameters
+        navigator = ContinuationNavigator(nav_map,item['steering'],ContinuationParameters(**plan['continuation']))
+    else:
+        navigator = LocalNavigator(nav_map, item['steering'], PlannerParameters(**plan['planner']))
     rng = np.random.default_rng(seed+390031)
     keys = ('time', 'pose', 'true_twist', 'heading', 'measured', 'command', 'desired', 'clearance',
             'tilt', 'height', 'true_dwell_s', 'latency_ms', 'heading_error', 'speed_error',
             'heading_variance', 'observed_dwell_s', 'heading_bound_rad', 'visible', 'mode',
             'goal_heading', 'goal_error', 'expression', 'pfl', 'actor_centers', 'target',
-            'predicted_clearance', 'feasible_candidates', 'planned_path', 'track_centers', 'track_age')
+            'predicted_clearance', 'feasible_candidates', 'planned_path', 'track_centers', 'track_age',
+            'brake_clearance', 'route_changes', 'route_phase', 'departure_remaining')
     log = {key: [] for key in keys}
     sensor_log, obstacle_log, history = [], [], {}
     video_qpos, video_time, video_mocap = [], [], []
@@ -138,7 +143,10 @@ def navigate(job):
             predicted_clearance=navigator.last['predicted_clearance'],feasible_candidates=navigator.last['feasible'],
             planned_path=navigator.path.copy(),
             track_centers=[track_lookup[o['name']]['centers'][0] if o['name'] in track_lookup else [np.nan,np.nan] for o in course.actors],
-            track_age=[(step-tracks.tracks[o['name']]['step'])*DT if o['name'] in tracks.tracks else np.nan for o in course.actors])
+            track_age=[(step-tracks.tracks[o['name']]['step'])*DT if o['name'] in tracks.tracks else np.nan for o in course.actors],
+            brake_clearance=navigator.last.get('brake_clearance',np.nan),
+            route_changes=navigator.last.get('route_changes',0),route_phase=navigator.last.get('phase',0),
+            departure_remaining=max(0.,(navigator.last.get('departure_step',step)-step)*DT))
         for key in keys: log[key].append(values[key])
         if truth['height_m'] < .22 or truth['tilt_rad'] > .7: break
         if settled: reported=True; break
@@ -151,6 +159,7 @@ def navigate(job):
     wait = (a['mode']==0)&(np.linalg.norm(a['pose'][:,:2]-course.goal[:2],axis=1)>.5)
     bouts = np.flatnonzero(np.diff(np.r_[False,wait].astype(int))==1)
     row = dict(method=label,task=spec['name'],spec=spec,seed=seed,platform='Go2-W',source=str(source),
+        navigator=item.get('navigator','sampled'),
         **episode_metrics(a,course,world,reported,(step+1)*DT),physically_arrived=bool(len(arrived)),
         first_true_arrival_s=float(a['time'][arrived[0]]+DT) if len(arrived) else None,
         wait_seconds=float(wait.sum()*DT),wait_bouts=len(bouts),decision_switches=navigator.switches,

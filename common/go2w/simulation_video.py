@@ -93,6 +93,11 @@ def render(source, output):
                 texts[0] = (texts[0][0]+' | '+scope,texts[0][1])
                 texts[1] = (f't = {t:.2f} s   {mode}   Orange: predicted local path   Blue/red: visible/occluded landmarks',texts[1][1])
                 texts[2] = (texts[2][0]+f'   Visible cues {int(a["visible"][index].sum())}/2   Goal error {a["goal_error"][index]:+.2f}',texts[2][1])
+                details=f'Feasible candidates {int(a["feasible_candidates"][index])}'
+                if row.get('navigator')=='continuation':
+                    phase=('HOLD / ALIGN','BYPASS','REJOIN')[int(a['route_phase'][index])]
+                    details+=f'   {phase}   Route replacements {int(a["route_changes"][index])}   Brake clearance {a["brake_clearance"][index]:.2f} m'
+                texts[4]=(details,texts[4][1])
             for text, point in texts:
                 cv2.putText(frame, text, point, cv2.FONT_HERSHEY_SIMPLEX, .60, (235, 240, 245), 1, cv2.LINE_AA)
             writer.append_data(frame)
@@ -101,6 +106,7 @@ def render(source, output):
         final = frame.copy()
         cv2.rectangle(final, (180, 180), (1100, 250), (22, 29, 38), -1)
         message = ('SAFE TRUE ARRIVAL' if row['safe_completed'] else
+                   'UNSAFE RUN - final recorded state' if row['collision'] or row['safety_violation'] else
                    'TIMEOUT: at goal, completion unconfirmed' if not row['reported_complete']
                    and a['true_dwell_s'][-1] >= .6 else 'TASK FAILED - retained in results')
         cv2.putText(final, message+' | final recorded state', (205, 224),

@@ -9,7 +9,7 @@
 | 目录 | 问题 | 当前安排 |
 | --- | --- | --- |
 | [active_disturbance](active_disturbance/README.md) | 主动动作与外扰混杂：允许预期运动，同时保留抗扰反馈 | 保留反馈平台；物理诊断确认小扰动下存在有效修正，作用随相位变化，复杂扰动权限仍待确认 |
-| [channel_competition](channel_competition/README.md) | 融合主方向二：感知与执行变化下的状态适应导航 | 已接入动态障碍、几何遮挡及局部决策；静态验证保持成功，动态安全可靠性仍需修正 |
+| [channel_competition](channel_competition/README.md) | 融合主方向二：感知与执行变化下的状态适应导航 | 已完成连续绕行／制动候选与同批新旧比较；新组合未提高安全到达，暂不替换默认规划 |
 | [transient_persistent](transient_persistent/README.md) | 原方向三，现为主方向二的状态算法组件 | 保留可塑映射与联合估计，新增 PFL 目标转向读出；尚无新生物计算优势 |
 
 [common](common/README.md) 保存方向一的腿式 S/P、方向二启用的 Go2-W，以及保留的纯腿式 Go2 实现、感觉/执行接口、连续任务组件和 S/P 实现；[tests](tests) 保存行为测试。每个方向的 README 是该方向唯一的规划、现状和实现入口。饱和反向属于基础对照。
@@ -27,6 +27,12 @@ python -m common.go2w.smoke
 现有 Windows 环境可将 `python` 替换为 `.venv-go2/Scripts/python.exe`。资源随仓库保存，无需下载历史实验或冻结模型。`smoke` 只检查资源加载与短时仿真，不代表研究实验或硬件验收。
 
 ## 当前进度与下一步
+
+2026-11-13 后续完成**等待位置、连续绕行／接入及制动后续轨迹**实现，保持 PFL 和估计前端不变。新增 **102 个物理回合：54 开发＋48 固定验证**。同批安全到达为普通旧／新 **10/12、10/12**，PFL 旧／新 **10/12、9/12**；静态均 6/6，动态分别为 4/6、4/6、4/6、3/6。新版在配对安全回合中更慢、计算开销更高，没有证明可靠性增量。
+
+**当前不将这套组合替换成默认规划器。** 保留独立的 `ContinuationNavigator` 和所有失败，下一步拆分路线保持、出发时机与远期预测，检查新运动出现时的退出能力。实际结果与复现入口见[绕行连续性](channel_competition/README.md#绕行连续性与停止后续轨迹)和 [continuation_results.json](channel_competition/continuation_results.json)。视频：[新 PFL 成功](channel_competition/results/dynamic_continuation_01/videos/new_pfl_dynamic_success.mp4)、[新规划失败](channel_competition/results/dynamic_continuation_01/videos/new_planner_dynamic_failure.mp4)、[同条件旧版对照](channel_competition/results/dynamic_continuation_01/videos/old_planner_same_case.mp4)。
+
+### 前轮动态局部导航（历史记录）
 
 2026-11-13 已把生物启发实现推进到**目标保持与 PFL2/PFL3 转向读出**，接入共用滚动时域规划、带延迟的障碍跟踪和实体遮挡。机器人现在可以等待、左右绕行、后退及恢复前进。新增 **90 个物理回合：52 开发＋36 固定验证＋1 旧路线回归＋1 验证案例录像复现**，没有新增低层训练。
 

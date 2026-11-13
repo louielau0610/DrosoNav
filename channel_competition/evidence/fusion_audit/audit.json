@@ -281,18 +281,43 @@
       "gradient_updates": 0,
       "offline_diagnostic_frames": 751,
       "angular_model_samples": 2163
+    },
+    "continuation_results": {
+      "source": "channel_competition/continuation_results.json",
+      "episodes": 102,
+      "simulated_seconds": 4671.939999998345,
+      "control_samples": 215543,
+      "episode_wall_seconds": 1889.2018893989734,
+      "fallen": 0,
+      "stage_episodes": {
+        "aligned_wait": 2,
+        "approach": 2,
+        "conditional_departure": 8,
+        "cross_condition": 16,
+        "executable_wait": 16,
+        "forecast": 2,
+        "motion_evidence": 2,
+        "passing_margin": 2,
+        "pilot": 1,
+        "recovery": 2,
+        "stopping_places": 1,
+        "validate": 48
+      },
+      "new_calibration_episodes": 0,
+      "gradient_updates": 0,
+      "offline_diagnostic_frames": 9251
     }
   },
   "retained_direction2_3_total": {
-    "episodes": 1668,
-    "simulated_seconds": 50393.4800000052,
-    "episode_wall_seconds": 10728.652445298736,
+    "episodes": 1770,
+    "simulated_seconds": 55065.42000000354,
+    "episode_wall_seconds": 12617.85433469771,
     "fallen": 7
   },
   "fusion_total": {
-    "episodes": 1228,
-    "simulated_seconds": 34618.68000000275,
-    "control_samples": 1513598,
+    "episodes": 1330,
+    "simulated_seconds": 39290.6200000011,
+    "control_samples": 1729141,
     "fallen": 7
   },
   "this_audit": {
@@ -948,6 +973,322 @@
         }
       }
     },
+    "dynamic_continuation": {
+      "ordinary_old": {
+        "estimator": {
+          "backend": "ordinary",
+          "active_means": 6,
+          "covariance_scalars": 36,
+          "learned_mapping_scalars": 2,
+          "effective_mapping_degrees_per_context": 1,
+          "memory_banks": 2,
+          "allocated_numeric_array_bytes": 368,
+          "parameters": {
+            "units": 32,
+            "bearing_std": 0.015,
+            "position_std": 0.004,
+            "gyro_std": 0.008,
+            "heading_walk": 2e-05,
+            "bias_walk": 1e-07,
+            "mapping_walk": 0.0002,
+            "inverse_depth_std": 0.03,
+            "initial_heading_std": 0.08,
+            "expression_gate": 0.12,
+            "confirmation_seconds": 0.4,
+            "maximum_contexts": 2,
+            "geometry": true,
+            "estimate_bias": true,
+            "selective": true,
+            "learn": true,
+            "readout": true
+          },
+          "scope": "Owned state/map arrays; excludes shared bounded histories, Python objects and scalar metadata. Plastic first moment also stores concentration; 32 weights are not 32 free degrees."
+        },
+        "planner": {
+          "parameters": {
+            "horizon_s": 1.2,
+            "prediction_step_s": 0.12,
+            "replan_steps": 5,
+            "lookahead_m": 1.8,
+            "cruise_mps": 0.6,
+            "response_s": 0.28,
+            "margin_m": 0.12,
+            "lateral_cost": 0.03,
+            "switch_cost": 0.12,
+            "route_grid_m": 0.2,
+            "uncertainty_cost": 0.8
+          },
+          "candidates": 25,
+          "prediction_steps": 10,
+          "steering": {
+            "method": "ordinary",
+            "parameters": {
+              "units": 12,
+              "heading_gain": 2.0,
+              "yaw_limit": 0.95,
+              "pfl2_weight": 4.0,
+              "indirect_weight": 12.0
+            },
+            "waypoint_scalars": 2,
+            "pfl_units": 0,
+            "goal_units": 0,
+            "descending_units": 0,
+            "normalization_grid": null,
+            "gradient_updates": 0
+          },
+          "plans": 203
+        },
+        "tracks": {
+          "model": "constant acceleration",
+          "tracks": 2,
+          "means": 12,
+          "covariance_scalars": 72,
+          "updates": 562
+        }
+      },
+      "bio_old": {
+        "estimator": {
+          "backend": "plastic",
+          "active_means": 6,
+          "covariance_scalars": 36,
+          "learned_mapping_scalars": 64,
+          "effective_mapping_degrees_per_context": 2,
+          "memory_banks": 2,
+          "allocated_numeric_array_bytes": 2416,
+          "parameters": {
+            "units": 32,
+            "bearing_std": 0.015,
+            "position_std": 0.004,
+            "gyro_std": 0.008,
+            "heading_walk": 2e-05,
+            "bias_walk": 1e-07,
+            "mapping_walk": 0.0002,
+            "inverse_depth_std": 0.03,
+            "initial_heading_std": 0.08,
+            "expression_gate": 0.12,
+            "confirmation_seconds": 0.4,
+            "maximum_contexts": 2,
+            "geometry": true,
+            "estimate_bias": true,
+            "selective": true,
+            "learn": true,
+            "readout": true
+          },
+          "scope": "Owned state/map arrays; excludes shared bounded histories, Python objects and scalar metadata. Plastic first moment also stores concentration; 32 weights are not 32 free degrees."
+        },
+        "planner": {
+          "parameters": {
+            "horizon_s": 1.2,
+            "prediction_step_s": 0.12,
+            "replan_steps": 5,
+            "lookahead_m": 1.8,
+            "cruise_mps": 0.6,
+            "response_s": 0.28,
+            "margin_m": 0.12,
+            "lateral_cost": 0.03,
+            "switch_cost": 0.12,
+            "route_grid_m": 0.2,
+            "uncertainty_cost": 0.8
+          },
+          "candidates": 25,
+          "prediction_steps": 10,
+          "steering": {
+            "method": "pfl",
+            "parameters": {
+              "units": 12,
+              "heading_gain": 2.0,
+              "yaw_limit": 0.95,
+              "pfl2_weight": 4.0,
+              "indirect_weight": 12.0
+            },
+            "waypoint_scalars": 2,
+            "pfl_units": 36,
+            "goal_units": 12,
+            "descending_units": 4,
+            "normalization_grid": [
+              128,
+              64
+            ],
+            "gradient_updates": 0
+          },
+          "plans": 202
+        },
+        "tracks": {
+          "model": "constant acceleration",
+          "tracks": 2,
+          "means": 12,
+          "covariance_scalars": 72,
+          "updates": 735
+        }
+      },
+      "ordinary_new": {
+        "estimator": {
+          "backend": "ordinary",
+          "active_means": 6,
+          "covariance_scalars": 36,
+          "learned_mapping_scalars": 2,
+          "effective_mapping_degrees_per_context": 1,
+          "memory_banks": 2,
+          "allocated_numeric_array_bytes": 368,
+          "parameters": {
+            "units": 32,
+            "bearing_std": 0.015,
+            "position_std": 0.004,
+            "gyro_std": 0.008,
+            "heading_walk": 2e-05,
+            "bias_walk": 1e-07,
+            "mapping_walk": 0.0002,
+            "inverse_depth_std": 0.03,
+            "initial_heading_std": 0.08,
+            "expression_gate": 0.12,
+            "confirmation_seconds": 0.4,
+            "maximum_contexts": 2,
+            "geometry": true,
+            "estimate_bias": true,
+            "selective": true,
+            "learn": true,
+            "readout": true
+          },
+          "scope": "Owned state/map arrays; excludes shared bounded histories, Python objects and scalar metadata. Plastic first moment also stores concentration; 32 weights are not 32 free degrees."
+        },
+        "planner": {
+          "parameters": {
+            "horizon_s": 4.8,
+            "prediction_step_s": 0.12,
+            "replan_steps": 5,
+            "lookahead_m": 1.8,
+            "cruise_mps": 0.6,
+            "response_s": 0.28,
+            "margin_m": 0.12,
+            "lateral_cost": 0.03,
+            "switch_cost": 0.12,
+            "route_grid_m": 0.2,
+            "uncertainty_cost": 0.8,
+            "stopping_s": 1.2,
+            "pursuit_m": 0.8,
+            "route_retention_m": 0.25,
+            "turn_speed_power": 2.0,
+            "comfort_clearance_m": 0.6,
+            "proximity_cost": 2.0
+          },
+          "candidates": 11,
+          "peak_candidates": 40,
+          "prediction_steps": 50,
+          "route_scalars": 10,
+          "departure_scalars": 1,
+          "motion_axis_history_samples": 42,
+          "steering": {
+            "method": "ordinary",
+            "parameters": {
+              "units": 12,
+              "heading_gain": 2.0,
+              "yaw_limit": 0.95,
+              "pfl2_weight": 4.0,
+              "indirect_weight": 12.0
+            },
+            "waypoint_scalars": 2,
+            "pfl_units": 0,
+            "goal_units": 0,
+            "descending_units": 0,
+            "normalization_grid": null,
+            "gradient_updates": 0
+          },
+          "plans": 295
+        },
+        "tracks": {
+          "model": "constant acceleration",
+          "tracks": 2,
+          "means": 12,
+          "covariance_scalars": 72,
+          "updates": 745
+        }
+      },
+      "bio_new": {
+        "estimator": {
+          "backend": "plastic",
+          "active_means": 6,
+          "covariance_scalars": 36,
+          "learned_mapping_scalars": 64,
+          "effective_mapping_degrees_per_context": 2,
+          "memory_banks": 2,
+          "allocated_numeric_array_bytes": 2416,
+          "parameters": {
+            "units": 32,
+            "bearing_std": 0.015,
+            "position_std": 0.004,
+            "gyro_std": 0.008,
+            "heading_walk": 2e-05,
+            "bias_walk": 1e-07,
+            "mapping_walk": 0.0002,
+            "inverse_depth_std": 0.03,
+            "initial_heading_std": 0.08,
+            "expression_gate": 0.12,
+            "confirmation_seconds": 0.4,
+            "maximum_contexts": 2,
+            "geometry": true,
+            "estimate_bias": true,
+            "selective": true,
+            "learn": true,
+            "readout": true
+          },
+          "scope": "Owned state/map arrays; excludes shared bounded histories, Python objects and scalar metadata. Plastic first moment also stores concentration; 32 weights are not 32 free degrees."
+        },
+        "planner": {
+          "parameters": {
+            "horizon_s": 4.8,
+            "prediction_step_s": 0.12,
+            "replan_steps": 5,
+            "lookahead_m": 1.8,
+            "cruise_mps": 0.6,
+            "response_s": 0.28,
+            "margin_m": 0.12,
+            "lateral_cost": 0.03,
+            "switch_cost": 0.12,
+            "route_grid_m": 0.2,
+            "uncertainty_cost": 0.8,
+            "stopping_s": 1.2,
+            "pursuit_m": 0.8,
+            "route_retention_m": 0.25,
+            "turn_speed_power": 2.0,
+            "comfort_clearance_m": 0.6,
+            "proximity_cost": 2.0
+          },
+          "candidates": 11,
+          "peak_candidates": 40,
+          "prediction_steps": 50,
+          "route_scalars": 10,
+          "departure_scalars": 1,
+          "motion_axis_history_samples": 42,
+          "steering": {
+            "method": "pfl",
+            "parameters": {
+              "units": 12,
+              "heading_gain": 2.0,
+              "yaw_limit": 0.95,
+              "pfl2_weight": 4.0,
+              "indirect_weight": 12.0
+            },
+            "waypoint_scalars": 2,
+            "pfl_units": 36,
+            "goal_units": 12,
+            "descending_units": 4,
+            "normalization_grid": [
+              128,
+              64
+            ],
+            "gradient_updates": 0
+          },
+          "plans": 295
+        },
+        "tracks": {
+          "model": "constant acceleration",
+          "tracks": 2,
+          "means": 12,
+          "covariance_scalars": 72,
+          "updates": 757
+        }
+      }
+    },
     "information_value_five_groups": "Same adaptive heading estimator, tracker, PI and frozen policy; truth assistance changes information, not learned model capacity. No new neural candidate.",
     "adaptive": {
       "active_state_scalars": 2,
@@ -1163,7 +1504,7 @@
       "These anatomical data are not wired into the existing cosine ring or the navigation controllers."
     ]
   },
-  "cost_updated_utc": "2026-11-13T01:44:52.606008+00:00",
+  "cost_updated_utc": "2026-11-13T03:02:20.392559+00:00",
   "monetary_cost": {
     "amount": null,
     "currency": null,
