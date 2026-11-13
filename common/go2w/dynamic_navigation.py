@@ -1,5 +1,6 @@
 """Shared sampled receding-horizon navigation and its physical task geometry."""
 from dataclasses import asdict, dataclass
+from copy import deepcopy
 import heapq
 import numpy as np
 from common.go2w.navigation import DT, TerminalPathTracker, wrap
@@ -99,19 +100,90 @@ class LocalNavigator:
 
     def margins(self, poses, forecasts, sample, heading_variance, uncertainty=True):
         f = np.column_stack([np.cos(poses[:, 2]), np.sin(poses[:, 2])])
-        disks = poses[:, None, :2]+np.array([-.30, 0., .30])[None, :, None]*f[:, None, :]
-        radius = .37+.47*np.sin(min(.5, 2*np.sqrt(heading_variance)))
+        lateral = np.c_[-f[:, 1], f[:, 0]]
+        inflation = np.linalg.norm(FOOTPRINT)*np.sin(min(.5, 2*np.sqrt(heading_variance)))
+        extent = FOOTPRINT[0]*abs(f)+FOOTPRINT[1]*abs(lateral)
         lx, hx, ly, hy = self.course.limits
-        clearance = np.minimum.reduce([disks[:, :, 0].min(axis=1)-lx-radius,
-            hx-disks[:, :, 0].max(axis=1)-radius, disks[:, :, 1].min(axis=1)-ly-radius,
-            hy-disks[:, :, 1].max(axis=1)-radius])
+        clearance = np.minimum.reduce([poses[:, 0]-extent[:, 0]-lx,
+            hx-poses[:, 0]-extent[:, 0], poses[:, 1]-extent[:, 1]-ly,
+            hy-poses[:, 1]-extent[:, 1]])
         for wall in self.course.obstacles:
-            delta = np.maximum(abs(disks-np.array(wall['center']))-np.array(wall['half_size']), 0.)
-            clearance = np.minimum(clearance, np.linalg.norm(delta, axis=2).min(axis=1)-radius)
+            # Separating-axis gaps are a conservative distance bound for the
+            # oriented task footprint and an axis-aligned mapped wall.
+            offset = np.asarray(wall['center'])-poses[:, :2]
+            half = np.asarray(wall['half_size'])
+            world_gap = abs(offset)-extent-half
+            local_gap = np.c_[abs(np.sum(offset*f, axis=1))-FOOTPRINT[0]-abs(f)@half,
+                abs(np.sum(offset*lateral, axis=1))-FOOTPRINT[1]-abs(lateral)@half]
+            clearance = np.minimum(clearance, np.c_[world_gap, local_gap].max(axis=1))
         for track in forecasts:
-            distance = np.linalg.norm(disks-track['centers'][sample], axis=2).min(axis=1)
-            clearance = np.minimum(clearance, distance-radius-(track['radius'][sample] if uncertainty else track['physical_radius']))
-        return clearance
+            offset = track['centers'][sample]-poses[:, :2]
+            local = np.c_[np.sum(offset*f, axis=1), np.sum(offset*lateral, axis=1)]
+            distance = np.linalg.norm(np.maximum(abs(local)-FOOTPRINT, 0.), axis=1)
+            clearance = np.minimum(clearance, distance-(track['radius'][sample] if uncertainty else track['physical_radius']))
+        return clearance-inflation
+
+    def terminal_ready(self, pose, twist):
+        delta = self.course.goal[:2]-pose[:2]
+        distance = np.linalg.norm(delta)
+        h = wrap(self.course.goal[2]-pose[2])
+        lateral = -np.sin(self.course.goal[2])*delta[0]+np.cos(self.course.goal[2])*delta[1]
+        aligned=(abs(lateral)<.06 and abs(h)<.25 and abs(twist[0])<.22 and abs(twist[1])<.25)
+        ex=np.cos(pose[2])*delta[0]+np.sin(pose[2])*delta[1]
+        ey=-np.sin(pose[2])*delta[0]+np.cos(pose[2])*delta[1]
+        rolling=(ex>max(.15,3.5*abs(ey)) and abs(h)<.35 and 0.<=twist[0]<=.22 and abs(twist[1])<.25)
+        # A stopped robot with residual lateral error still needs a route to
+        # completion. Let the checked terminal maneuver recover that posture.
+        stopped=abs(twist[0])<.06 and abs(twist[1])<.12
+        return bool(distance<.35 and (aligned or rolling or stopped))
+
+    def terminal_command(self, pose, twist, variance, tracks, step):
+        """Preview the actual docking state machine, including its braking tail.
+
+        A blocked maneuver returns to obstacle planning; docking is not latched
+        solely by distance. The preview and controller have independent state.
+        """
+        preview = deepcopy(self.tracker)
+        predicted, velocity = np.asarray(pose).copy(), np.asarray(twist).copy()
+        braking, brake_velocity = predicted.copy(), velocity.copy()
+        poses = [predicted.copy()]
+        brake_poses = [braking.copy()]
+        duration = 1.2
+        times = np.arange(1, round(duration/DT)+1)*DT
+        forecasts = tracks.forecasts(step, times)
+        clearance = np.inf
+        brake_clearance = np.inf
+        for k, _ in enumerate(times):
+            desired = preview.command(predicted, self.course.goal, np.zeros(2), velocity)
+            brake_desired = desired if k*DT < self.p.replan_steps*DT else np.zeros(2)
+            brake_velocity += (1-np.exp(-DT/self.p.response_s))*(brake_desired-brake_velocity)
+            braking[2] = wrap(braking[2]+DT*brake_velocity[1])
+            braking[:2] += DT*brake_velocity[0]*np.array([np.cos(braking[2]),np.sin(braking[2])])
+            brake_clearance = min(brake_clearance,self.margins(braking[None],forecasts,k,variance)[0])
+            brake_poses.append(braking.copy())
+            velocity += (1-np.exp(-DT/self.p.response_s))*(desired-velocity)
+            predicted[2] = wrap(predicted[2]+DT*velocity[1])
+            predicted[:2] += DT*velocity[0]*np.array([np.cos(predicted[2]), np.sin(predicted[2])])
+            clearance = min(clearance, self.margins(predicted[None], forecasts, k, variance)[0])
+            poses.append(predicted.copy())
+        if min(clearance,brake_clearance) < self.p.margin_m:
+            self.terminal = False
+            self.tracker.goal = None
+            self.last = {}
+            return None
+        self.terminal = True
+        self.mode = 4
+        command = self.tracker.command(pose, self.course.goal, np.zeros(2), twist)
+        self.path = np.asarray(poses)
+        self.reserve_path = np.asarray(brake_poses)
+        self.target = self.course.goal[:2].copy()
+        self.steering.last = dict(goal_heading=float(self.course.goal[2]),
+            goal_error=float(wrap(self.course.goal[2]-pose[2])), expression=False,
+            populations=np.zeros((3, self.steering.p.units)))
+        self.last.update(mode=4, planned_speed_mps=float(command[0]),
+            predicted_clearance=float(clearance), near_clearance=float(clearance), feasible=1, phase=0,
+            brake_clearance=float(brake_clearance),backup_available=True,recovery=False,reserve_reused=False)
+        return command
 
     def route_field(self, tracks, step):
         resolution = self.p.route_grid_m
@@ -128,6 +200,14 @@ class LocalNavigator:
             blocked |= np.hypot(x-track['centers'][0,0],y-track['centers'][0,1]) < radius+track['radius'][0]
         distances = np.full(x.shape, np.inf)
         gx, gy = int(round((self.course.goal[0]-lx)/resolution)), int(round((self.course.goal[1]-ly)/resolution))
+        if blocked[gy,gx]:
+            # A valid continuous goal can round into the inflated parking wall.
+            # Connect it to the nearest free neighbouring cell; do not change
+            # the route field when the original goal cell is already free.
+            goal_distance=np.hypot(x-self.course.goal[0],y-self.course.goal[1])
+            neighbours=np.argwhere((goal_distance<=np.sqrt(2)*resolution)&~blocked)
+            if not len(neighbours):return distances,np.array([lx,ly]),resolution
+            gy,gx=neighbours[np.argmin(goal_distance[neighbours[:,0],neighbours[:,1]])]
         distances[gy,gx] = 0.; queue = [(0.,gy,gx)]
         neighbours = [(i,j,np.hypot(i,j)*resolution) for i in (-1,0,1) for j in (-1,0,1) if i or j]
         while queue:
@@ -206,12 +286,9 @@ class LocalNavigator:
             no_feasible=self.no_feasible, switches=self.switches)
 
     def command(self, pose, twist, variance, tracks, step):
-        self.terminal |= np.linalg.norm(pose[:2]-self.course.goal[:2]) < .35
-        if self.terminal:
-            self.mode = 4
-            command = self.tracker.command(pose, self.course.goal, np.zeros(2), twist)
-            self.last.update(mode=4, planned_speed_mps=float(command[0]))
-            return command
+        if self.terminal or self.terminal_ready(pose, twist):
+            command = self.terminal_command(pose, twist, variance, tracks, step)
+            if command is not None: return command
         if step % self.p.replan_steps == 0 or not self.last:
             self.plan(pose, twist, variance, tracks, step)
         turn = self.steering.command(pose, self.target, self.speed != 0)

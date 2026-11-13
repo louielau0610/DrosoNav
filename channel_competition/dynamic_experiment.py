@@ -17,11 +17,11 @@ from common.experiment import save_json
 from common.go2w.base import Go2WBase
 from common.go2w.navigation import DT, Localization, SensorConfig, LocalModule, sensor_reading, wrap
 from common.go2w.landmark_sensing import LandmarkBearings
-from common.go2w.completion import ObservedCompletion
+from common.go2w.completion import ObservedCompletion, CompletionParameters
 from common.go2w.dynamic_sensing import ObstacleDetections, ObstacleTracks
 from common.go2w.dynamic_navigation import DynamicCourse, MovingWorld, LocalNavigator, PlannerParameters
 from transient_persistent.registered_mapping import RegisteredParameters, RegisteredHeading
-from transient_persistent.motion_heading import MotionHeading
+from transient_persistent.motion_heading import MotionHeading, CourseParameters
 from transient_persistent.goal_steering import GoalSteering, SteeringParameters
 from channel_competition.fusion_experiment import episode_metrics
 from channel_competition.mapping_experiment import mapping_summary
@@ -60,10 +60,11 @@ def navigate(job):
     world = MovingWorld(base, course)
     localization, cues = Localization(SensorConfig(), seed), LandmarkBearings(seed)
     detector = ObstacleDetections(seed)
-    tracks = ObstacleTracks(jerk_std=plan['track_jerk_std'])
+    tracks = ObstacleTracks(jerk_std=plan['track_jerk_std'],maximum_age_s=plan.get('track_maximum_age_s',1.2))
     settings = dict(plan['estimator'], maximum_contexts=item['contexts'])
     estimator = RegisteredHeading(item['backend'], RegisteredParameters(**settings))
-    motion, completion, pi = MotionHeading(), ObservedCompletion(), LocalModule('pi')
+    motion = MotionHeading(CourseParameters(**plan.get('motion_heading',{})))
+    completion, pi = ObservedCompletion(CompletionParameters(**plan.get('completion',{}))), LocalModule('pi')
     # This map object contains no actor schedule or environment methods.
     nav_map = SimpleNamespace(goal=course.goal.copy(), limits=list(course.limits), obstacles=course.obstacles)
     if item.get('navigator') == 'continuation':
@@ -71,6 +72,8 @@ def navigate(job):
         navigator = ContinuationNavigator(nav_map,item['steering'],ContinuationParameters(**plan['continuation']))
     else:
         navigator = LocalNavigator(nav_map, item['steering'], PlannerParameters(**plan['planner']))
+    navigator.tracker.completion = completion.p
+    navigator.tracker.terminal_parameters.update(plan.get('terminal',{}))
     rng = np.random.default_rng(seed+390031)
     keys = ('time', 'pose', 'true_twist', 'heading', 'measured', 'command', 'desired', 'clearance',
             'tilt', 'height', 'true_dwell_s', 'latency_ms', 'heading_error', 'speed_error',
@@ -78,6 +81,10 @@ def navigate(job):
             'goal_heading', 'goal_error', 'expression', 'pfl', 'actor_centers', 'target',
             'predicted_clearance', 'feasible_candidates', 'planned_path', 'track_centers', 'track_age',
             'brake_clearance', 'route_changes', 'route_phase', 'departure_remaining')
+    keys += ('observed_pose','completion_blocked','completion_distance_m','completion_speed_mps',
+             'confirmation_only','terminal_mode','terminal_integral','pi_integral','goal_distance_m',
+             'final_heading_error','near_clearance','backup_available','recovery','reserve_reused')
+    keys += ('course_used','course_updates','backup_path')
     log = {key: [] for key in keys}
     sensor_log, obstacle_log, history = [], [], {}
     video_qpos, video_time, video_mocap = [], [], []
@@ -141,12 +148,24 @@ def navigate(job):
             expression=steering.get('expression',False),pfl=steering.get('populations',np.zeros((3,12))),
             actor_centers=course.centers((step+1)*DT),target=navigator.target.copy(),
             predicted_clearance=navigator.last['predicted_clearance'],feasible_candidates=navigator.last['feasible'],
-            planned_path=navigator.path.copy(),
+            planned_path=navigator.path[np.linspace(0,len(navigator.path)-1,51).astype(int)].copy(),
             track_centers=[track_lookup[o['name']]['centers'][0] if o['name'] in track_lookup else [np.nan,np.nan] for o in course.actors],
             track_age=[(step-tracks.tracks[o['name']]['step'])*DT if o['name'] in tracks.tracks else np.nan for o in course.actors],
             brake_clearance=navigator.last.get('brake_clearance',np.nan),
             route_changes=navigator.last.get('route_changes',0),route_phase=navigator.last.get('phase',0),
-            departure_remaining=max(0.,(navigator.last.get('departure_step',step)-step)*DT))
+            departure_remaining=max(0.,(navigator.last.get('departure_step',step)-step)*DT),
+            observed_pose=observed.copy(),
+            terminal_mode=navigator.tracker.mode if navigator.terminal else 'navigation',
+            terminal_integral=[navigator.tracker.pose_integral,navigator.tracker.yaw_integral],
+            pi_integral=pi.integral.copy(),goal_distance_m=float(np.linalg.norm(observed[:2]-course.goal[:2])),
+            final_heading_error=float(wrap(course.goal[2]-observed[2])),
+            near_clearance=navigator.last.get('near_clearance',navigator.last['predicted_clearance']),
+            backup_available=navigator.last.get('backup_available',False),
+            recovery=navigator.last.get('recovery',False) if not navigator.terminal else False,
+            reserve_reused=navigator.last.get('reserve_reused',False) if not navigator.terminal else False)
+        backup=getattr(navigator,'reserve_path',navigator.path)
+        values.update(course_used=motion.last['course_used'],course_updates=motion.accepted,
+            backup_path=backup[np.linspace(0,len(backup)-1,51).astype(int)].copy())
         for key in keys: log[key].append(values[key])
         if truth['height_m'] < .22 or truth['tilt_rad'] > .7: break
         if settled: reported=True; break
@@ -158,15 +177,22 @@ def navigate(job):
     arrived = np.flatnonzero(a['true_dwell_s'] >= .6-1e-9)
     wait = (a['mode']==0)&(np.linalg.norm(a['pose'][:,:2]-course.goal[:2],axis=1)>.5)
     bouts = np.flatnonzero(np.diff(np.r_[False,wait].astype(int))==1)
+    region=np.flatnonzero(np.linalg.norm(a['pose'][:,:2]-course.goal[:2],axis=1)<.35)
     row = dict(method=label,task=spec['name'],spec=spec,seed=seed,platform='Go2-W',source=str(source),
         navigator=item.get('navigator','sampled'),
         **episode_metrics(a,course,world,reported,(step+1)*DT),physically_arrived=bool(len(arrived)),
         first_true_arrival_s=float(a['time'][arrived[0]]+DT) if len(arrived) else None,
+        first_goal_region_s=float(a['time'][region[0]]+DT) if len(region) else None,
+        confirmation_delay_s=float((step+1)*DT-a['time'][arrived[0]]-DT) if reported and len(arrived) else None,
+        terminal_mode_seconds={str(mode):float((a['terminal_mode']==mode).sum()*DT) for mode in np.unique(a['terminal_mode']) if mode!='navigation'},
+        confirmation_only_s=float(((a['mode']==4)&a['confirmation_only']).sum()*DT),
+        completion_block_seconds={name:float(((a['mode']==4)&((a['completion_blocked']&bit)!=0)).sum()*DT)
+            for bit,name in ((2,'position'),(4,'heading'),(8,'heading_confidence'),(16,'speed'),(32,'yaw_rate'),(64,'dwell'))},
         wait_seconds=float(wait.sum()*DT),wait_bouts=len(bouts),decision_switches=navigator.switches,
             mode_seconds={name:float((a['mode']==mode).sum()*DT) for mode,name in enumerate(('wait','advance','left_detour','right_detour','dock','retreat'))},
         no_feasible_plans=navigator.no_feasible,landmark_hidden_fraction=float((~a['visible']).mean()),
         simulated_seconds=float(base.data.time),wall_seconds=time.perf_counter()-started,
-        estimator_budget=estimator.budget(),planner_budget=navigator.budget(),track_budget=tracks.budget(),
+        estimator_budget=estimator.budget(),planner_budget=navigator.budget(),track_budget=tracks.budget(),motion_budget=motion.budget(),
         video_frames=len(video_qpos),gradient_updates=0)
     row['penalized_time_s'] = row['elapsed_s'] if row['completed'] else plan['deadline_s']
     save_json(source.with_suffix('.json'),row)

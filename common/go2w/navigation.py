@@ -150,24 +150,23 @@ class TerminalPathTracker(PathTracker):
 
     A body-center pivot is not assumed. A local cubic rolling path first puts
     the robot behind its goal; it then approaches along the final heading.
-    This controller assumes free local maneuvering space, not obstacle planning.
+    The caller must check the rolling trajectory against local obstacles.
     Moving reference tracking and all LocalModule equations stay unchanged.
     """
-    terminal_parameters = dict(position_tolerance_m=.05, heading_tolerance_rad=.10,
-                               speed_tolerance_mps=.04, yaw_rate_tolerance_rps=.08,
-                               settle_duration_s=.4, approach_distance_m=.70,
-                               minimum_approach_distance_m=.35, lateral_approach_ratio=3.5,
+    terminal_parameters = dict(settle_duration_s=.4, approach_distance_m=.70,
+                               minimum_approach_distance_m=.18, lateral_approach_ratio=3.5,
                                reverse_speed_mps=.20, forward_speed_mps=.22,
                                path_lateral_gain=8., path_heading_gain=2.,
                                path_along_gain=1.2, turn_rate_rps=.45,
-                               waypoint_tolerance_m=.075, hold_enter_m=.050,
-                               hold_replan_m=.055, hold_position_gain=1.5,
+                               waypoint_tolerance_m=.075, hold_position_gain=1.5,
                                hold_integral_gain=.8, integral_limit=.14,
                                hold_filter_s=.12, hold_yaw_integral_gain=.5,
                                yaw_integral_limit=.20, hold_speed_limit_mps=.12)
 
-    def __init__(self, parameters=None):
+    def __init__(self, parameters=None, completion_parameters=None):
         super().__init__(parameters)
+        from common.go2w.completion import CompletionParameters
+        self.completion = completion_parameters or CompletionParameters()
         self.terminal_parameters = dict(type(self).terminal_parameters)
         self.goal = None
         self.mode = "track"
@@ -190,9 +189,10 @@ class TerminalPathTracker(PathTracker):
         along = float(goal_forward @ goal_delta)
         approach = max(p["minimum_approach_distance_m"],
                        min(p["approach_distance_m"], p["lateral_approach_ratio"]*abs(lateral)),
-                       -along+.25)
+                       np.sqrt(6*abs(lateral)*p["reverse_speed_mps"]/p["turn_rate_rps"]),
+                       -along+.15)
         self.approach_point = self.goal[:2]-approach*goal_forward
-        tangent = max(.22, np.linalg.norm(self.approach_point-pose[:2])/3)
+        tangent = max(.04, np.linalg.norm(self.approach_point-pose[:2])/3)
         controls = np.array([pose[:2], pose[:2]-tangent*forward,
                              self.approach_point+tangent*goal_forward, self.approach_point])
         t = np.linspace(0., 1., 151)[:, None]
@@ -215,7 +215,7 @@ class TerminalPathTracker(PathTracker):
         forward = np.array([np.cos(pose[2]), np.sin(pose[2])])
         goal_forward = np.array([np.cos(self.goal[2]), np.sin(self.goal[2])])
         distance = np.linalg.norm(self.goal[:2]-pose[:2])
-        tangent = max(.12, distance/3)
+        tangent = max(.04, distance/3)
         controls = np.array([pose[:2], pose[:2]+tangent*forward,
                              self.goal[:2]-tangent*goal_forward, self.goal[:2]])
         t = np.linspace(0., 1., 151)[:, None]
@@ -230,6 +230,20 @@ class TerminalPathTracker(PathTracker):
         self.progress = 0
         self.pose_integral = 0.
         self.mode = "forward_arrival"
+
+    def _choose_approach(self, pose, ex, ey, heading_error):
+        # An already aligned final leg can be followed directly. A lateral
+        # residual needs rolling room; pure along/heading errors do not.
+        lateral_limit = .75*self.completion.position_control_m
+        if abs(ey) < lateral_limit:
+            self.mode = "hold"
+            self.path = None
+            self.hold_error = np.array([ex, heading_error])
+            self.pose_integral = self.yaw_integral = 0.
+        elif ex > max(.15, 3.5*abs(ey)) and abs(heading_error) < .35:
+            self._plan_forward(pose)
+        else:
+            self._plan_reverse(pose)
 
     def command(self, observed_pose, target_pose, target_twist, observed_twist=None):
         if np.linalg.norm(target_twist) > 1e-8:
@@ -255,6 +269,9 @@ class TerminalPathTracker(PathTracker):
             self.mode = "brake"
             self.pose_integral = self.good_duration = self.brake_duration = 0.
             self.yaw_integral = 0.
+            if (ex > max(.15, 3.5*abs(ey)) and abs(heading_error) < .35
+                    and 0. <= measured[0] <= p['forward_speed_mps'] and abs(measured[1]) < .25):
+                self._plan_forward(pose)
         if self.mode == "brake":
             self.brake_duration = self.brake_duration+DT if abs(measured[0]) < .06 and abs(measured[1]) < .12 else 0.
             self.pose_integral = float(np.clip(self.pose_integral-DT*p["hold_integral_gain"]*measured[0],
@@ -262,11 +279,7 @@ class TerminalPathTracker(PathTracker):
             v = np.clip(-measured[0]+self.pose_integral, -.20, .20)
             w = p["path_heading_gain"]*np.sin(heading_error)
             if self.brake_duration >= .20:
-                if (abs(ey) < .025 or distance < .04) and abs(heading_error) < .12:
-                    self.mode = "hold"
-                    self.hold_error = np.array([ex, heading_error])
-                else:
-                    self._plan_reverse(pose)
+                self._choose_approach(pose, ex, ey, heading_error)
         if self.mode in ("reverse_approach", "forward_arrival"):
             # Monotone projection is restricted to a local path neighborhood.
             end = min(len(self.path), self.progress+35)
@@ -280,6 +293,7 @@ class TerminalPathTracker(PathTracker):
             remaining = self.arc[-1]-self.arc[nearest]
             reverse = self.mode == "reverse_approach"
             speed = min(p["reverse_speed_mps"] if reverse else p["forward_speed_mps"], max(.04, remaining))
+            speed = min(speed, p["turn_rate_rps"]/max(abs(point[3]), 1e-6))
             v_ref = -speed if reverse else speed
             base_v = v_ref*np.cos(h)+p["path_along_gain"]*along
             proposal = self.pose_integral+DT*p["hold_integral_gain"]*along
@@ -289,13 +303,20 @@ class TerminalPathTracker(PathTracker):
             v = base_v+self.pose_integral
             w = point[3]*abs(measured[0])+p["path_lateral_gain"]*v_ref*lateral+p["path_heading_gain"]*np.sin(h)
             endpoint_distance = float(np.linalg.norm(self.path[-1, :2]-pose[:2]))
-            if reverse and endpoint_distance < p["waypoint_tolerance_m"] and abs(wrap(self.goal[2]-yaw)) < .25:
+            endpoint_along=float(np.array([np.cos(self.goal[2]),np.sin(self.goal[2])])@(self.path[-1,:2]-pose[:2]))
+            # This is an approach waypoint, not the task goal. Once sufficient
+            # reverse progress and heading are achieved, the forward cubic
+            # absorbs lateral residuals; holding at its end cannot remove them.
+            if reverse and (endpoint_distance < p["waypoint_tolerance_m"] or
+                    (remaining < p["waypoint_tolerance_m"] and abs(endpoint_along) < p["waypoint_tolerance_m"])) and abs(wrap(self.goal[2]-yaw)) < .25:
                 self._plan_forward(pose)
-            elif not reverse and distance < p["hold_enter_m"]:
+            elif not reverse and distance < self.completion.position_control_m and abs(ey) < .75*self.completion.position_control_m:
                 self.mode = "hold"
                 self.pose_integral = 0.
                 self.hold_error = np.array([ex, heading_error])
                 self.yaw_integral = 0.
+            elif not reverse and remaining < self.completion.position_control_m and abs(ey) >= self.completion.position_control_m:
+                self._choose_approach(pose, ex, ey, heading_error)
         elif self.mode == "hold":
             self.hold_error += (1-np.exp(-DT/p["hold_filter_s"]))*(np.array([ex, heading_error])-self.hold_error)
             self.pose_integral = float(np.clip(self.pose_integral+DT*p["hold_integral_gain"]*self.hold_error[0],
@@ -305,14 +326,15 @@ class TerminalPathTracker(PathTracker):
             v = np.clip(p["hold_position_gain"]*self.hold_error[0]+self.pose_integral,
                         -p["hold_speed_limit_mps"], p["hold_speed_limit_mps"])
             w = p["path_heading_gain"]*np.sin(self.hold_error[1])+self.yaw_integral
-            if abs(ey) > p["hold_replan_m"] or (distance > .10 and abs(heading_error) > .25):
-                self._plan_reverse(pose)
-        good = (distance < p["position_tolerance_m"] and abs(heading_error) < p["heading_tolerance_rad"]
-                and abs(measured[0]) < p["speed_tolerance_mps"] and abs(measured[1]) < p["yaw_rate_tolerance_rps"])
+            if abs(ey) >= self.completion.position_control_m:
+                self._choose_approach(pose, ex, ey, heading_error)
+        good = (distance < self.completion.position_acceptance_m and abs(heading_error) < self.completion.heading_limit_rad
+                and abs(measured[0]) < self.completion.speed_limit_mps and abs(measured[1]) < self.completion.yaw_rate_limit_rps)
         self.good_duration = self.good_duration+DT if good else 0.
         self.settled = self.good_duration >= p["settle_duration_s"]-1e-12
         self.last = dict(mode=self.mode, distance_m=distance, along_error_m=ex, lateral_error_m=ey,
-                         heading_error_rad=heading_error, pose_integral=self.pose_integral, settled=self.settled)
+                         heading_error_rad=heading_error, pose_integral=self.pose_integral,
+                         yaw_integral=self.yaw_integral, settled=self.settled)
         return np.clip([v, np.clip(w, -p["turn_rate_rps"], p["turn_rate_rps"])], COMMAND_LOW, COMMAND_HIGH)
 
 

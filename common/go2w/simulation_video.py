@@ -65,7 +65,9 @@ def render(source, output):
                 for first, second in zip(route[:-1], route[1:]):
                     line(renderer.scene, first, second, [.3, .9, .7, 1.])
                 if dynamic:
-                    planned = a['planned_path'][index]
+                    # Historical recordings did not capture terminal paths.
+                    # Suppress that stale cache rather than inventing a replay.
+                    planned = a['planned_path'][index] if 'terminal_mode' in a or a['mode'][index]!=4 else []
                     for first, second in zip(planned[:-1], planned[1:]):
                         line(renderer.scene, np.r_[first[:2],.025], np.r_[second[:2],.025], [1.,.65,.15,1.],3.)
                     for j, point in enumerate(path.landmarks.values()):
@@ -74,12 +76,24 @@ def render(source, output):
                 goal = np.r_[path.goal[:2], .02]
                 line(renderer.scene, goal-[.08, 0., 0.], goal+[.08, 0., 0.], [.9, .9, .2, 1.], 5.)
                 line(renderer.scene, goal-[0., .08, 0.], goal+[0., .08, 0.], [.9, .9, .2, 1.], 5.)
+                circle=np.c_[goal[0]+.05*np.cos(np.linspace(0.,2*np.pi,33)),
+                    goal[1]+.05*np.sin(np.linspace(0.,2*np.pi,33)),np.full(33,.035)]
+                for first,second in zip(circle[:-1],circle[1:]):
+                    line(renderer.scene,first,second,[.3,1.,.3,1.],2.)
+                direction=np.array([np.cos(path.goal[2]),np.sin(path.goal[2]),0.])
+                tip=goal+.4*direction
+                normal=np.array([-direction[1],direction[0],0.])
+                line(renderer.scene,goal,tip,[.9,.9,.2,1.],3.)
+                for sign in (-1,1):line(renderer.scene,tip,tip-.10*direction+sign*.05*normal,[.9,.9,.2,1.],3.)
+                center=np.r_[qpos[:2],.5]
+                line(renderer.scene,center-[.035,0.,0.],center+[.035,0.,0.],[1.,1.,1.,1.],4.)
+                line(renderer.scene,center-[0.,.035,0.],center+[0.,.035,0.],[1.,1.,1.,1.],4.)
                 panels.append(renderer.render().copy())
             frame = np.vstack([np.zeros((64, 1280, 3), dtype=np.uint8),
-                               np.hstack(panels), np.zeros((96, 1280, 3), dtype=np.uint8)])
+                               np.hstack(panels), np.zeros((224, 1280, 3), dtype=np.uint8)])
             texts = [(f'MuJoCo Go2-W | {row["method"]} | {row["task"]} | seed {row["seed"]}', (18, 27)),
                 (f't = {t:.2f} s    Actual recorded joint states    Left: route / Right: robot', (18, 53)),
-                (f'Heading error {a["heading_error"][index]:+.3f} rad   Clearance {a["clearance"][index]:.3f} m', (18, 575)),
+                (f'Heading ESTIMATION error {a["heading_error"][index]:+.3f} rad   Clearance {a["clearance"][index]:.3f} m', (18, 575)),
                 (f'True goal dwell {a["true_dwell_s"][index]:.2f} / 0.60 s   Observed dwell {a["observed_dwell_s"][index]:.2f} s', (18, 604)),
                 ('Offline evaluation overlays; no evaluation truth was passed to the controller.', (18, 632))]
             if 'cue_offsets' in a:
@@ -92,12 +106,23 @@ def render(source, output):
                 scope = 'fixed validation' if source.parent.name=='validate' else 'video reproduction' if source.parent.name=='video_reproduction' else 'development'
                 texts[0] = (texts[0][0]+' | '+scope,texts[0][1])
                 texts[1] = (f't = {t:.2f} s   {mode}   Orange: predicted local path   Blue/red: visible/occluded landmarks',texts[1][1])
-                texts[2] = (texts[2][0]+f'   Visible cues {int(a["visible"][index].sum())}/2   Goal error {a["goal_error"][index]:+.2f}',texts[2][1])
+                texts[2] = (texts[2][0]+f'   Visible cues {int(a["visible"][index].sum())}/2',texts[2][1])
                 details=f'Feasible candidates {int(a["feasible_candidates"][index])}'
-                if row.get('navigator')=='continuation':
+                if row.get('navigator')=='continuation' and a['mode'][index]!=4:
                     phase=('HOLD / ALIGN','BYPASS','REJOIN')[int(a['route_phase'][index])]
                     details+=f'   {phase}   Route replacements {int(a["route_changes"][index])}   Brake clearance {a["brake_clearance"][index]:.2f} m'
+                elif a['mode'][index]==4 and 'terminal_mode' in a:
+                    details=f'Terminal maneuver checked   Brake clearance {a["brake_clearance"][index]:.2f} m'
                 texts[4]=(details,texts[4][1])
+                if 'terminal_mode' in a:
+                    blockers=[name for bit,name in ((1,'navigation'),(2,'position'),(4,'heading'),(8,'heading confidence'),
+                        (16,'speed'),(32,'yaw rate'),(64,'dwell')) if int(a['completion_blocked'][index])&bit]
+                    texts += [(f'Active: {a["terminal_mode"][index]}   Distance {a["goal_distance_m"][index]:.3f} m   Final heading error {a["final_heading_error"][index]:+.3f} rad',(18,660)),
+                        ('Completion blocked by: '+(', '.join(blockers) or 'none')+f'   Heading bound {a["heading_bound_rad"][index]:.3f} / 0.100 rad',(18,688)),
+                        (f'Yaw rate desired / actual: {a["desired"][index,1]:+.3f} / {a["true_twist"][index,1]:+.3f} rad/s   Direction error {a["goal_error"][index]:+.3f} rad',(18,716)),
+                        ('Green circle: 5 cm true goal tolerance   Yellow arrow: final heading   White cross: body reference',(18,744))]
+                elif a['mode'][index]==4:
+                    texts.append(('Historical log: terminal path and completion blockers were not recorded.',(18,660)))
             for text, point in texts:
                 cv2.putText(frame, text, point, cv2.FONT_HERSHEY_SIMPLEX, .60, (235, 240, 245), 1, cv2.LINE_AA)
             writer.append_data(frame)
@@ -106,12 +131,13 @@ def render(source, output):
         final = frame.copy()
         cv2.rectangle(final, (180, 180), (1100, 250), (22, 29, 38), -1)
         message = ('SAFE TRUE ARRIVAL' if row['safe_completed'] else
-                   'UNSAFE RUN - final recorded state' if row['collision'] or row['safety_violation'] else
+                   'UNSAFE RUN' if row['collision'] or row['safety_violation'] else
                    'TIMEOUT: at goal, completion unconfirmed' if not row['reported_complete']
                    and a['true_dwell_s'][-1] >= .6 else 'TASK FAILED - retained in results')
         cv2.putText(final, message+' | final recorded state', (205, 224),
                     cv2.FONT_HERSHEY_SIMPLEX, .8, (240, 230, 180), 2, cv2.LINE_AA)
         for _ in range(25): writer.append_data(final)
+        imageio.imwrite(output.with_name(output.stem+'_final.png'),final)
     finally:
         writer.close(); renderer.close(); a.close()
     metadata = dict(source=str(source.resolve()), video=str(output.resolve()), fps=25,

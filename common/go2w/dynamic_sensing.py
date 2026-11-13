@@ -51,8 +51,9 @@ class ObstacleTracks:
     Transform only with the saved estimated pose at acquisition. Future motion
     uses estimated acceleration and jerk covariance, never an event trajectory.
     """
-    def __init__(self, jerk_std=.35, measurement_std=.025):
+    def __init__(self, jerk_std=.35, measurement_std=.025, maximum_age_s=1.2):
         self.jerk_std, self.measurement_std = jerk_std, measurement_std
+        self.maximum_age_s = maximum_age_s
         self.tracks = {}
         self.updates = 0
 
@@ -77,7 +78,7 @@ class ObstacleTracks:
                 # noise on every frame; doing that destroys velocity evidence.
                 noise = np.eye(2)*(self.measurement_std**2+.004**2)
                 identity = detection['identity']
-                if identity not in self.tracks:
+                if identity not in self.tracks or (stamp-self.tracks[identity]['step'])*DT > self.maximum_age_s:
                     covariance = np.zeros((6, 6)); covariance[:2, :2] = noise
                     covariance[2:4, 2:4] = np.eye(2)*.3**2
                     covariance[4:, 4:] = np.eye(2)*.6**2
@@ -95,6 +96,9 @@ class ObstacleTracks:
     def forecasts(self, step, times):
         result = []
         for identity, track in self.tracks.items():
+            # A lost track is not a calibrated prediction of the entire map.
+            # Expire its motion estimate; a new detection initializes it again.
+            if (step-track['step'])*DT > self.maximum_age_s:continue
             states, radii = [], []
             for t in times:
                 state, covariance = self.predict(track, (step-track['step'])*DT+float(t))
@@ -106,4 +110,4 @@ class ObstacleTracks:
 
     def budget(self):
         return dict(model='constant acceleration', tracks=len(self.tracks), means=6*len(self.tracks),
-                    covariance_scalars=36*len(self.tracks), updates=self.updates)
+                    covariance_scalars=36*len(self.tracks), updates=self.updates,maximum_age_s=self.maximum_age_s)

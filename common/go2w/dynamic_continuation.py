@@ -15,6 +15,8 @@ class ContinuationParameters(PlannerParameters):
     turn_speed_power: float = 2.
     comfort_clearance_m: float = .6
     proximity_cost: float = 2.
+    trusted_s: float = 1.2
+    waiting_cost: float = 1.
 
 
 class ContinuationNavigator(LocalNavigator):
@@ -33,8 +35,12 @@ class ContinuationNavigator(LocalNavigator):
         self.phase = 0
         self.certified = False
         self.motion_axes = {}
+        self.recovery = False
+        self.reserve_path = np.zeros((1, 3))
+        self.reserve_commands = None
+        self.reserve_step = 0
 
-    def crossing_axes(self, tracks):
+    def crossing_axes(self, tracks, step=0):
         """Remember an observed motion axis, including through a reversal."""
         for identity,track in tracks.tracks.items():
             item=self.motion_axes.setdefault(identity,dict(step=-1,history=[],axis=None,last_motion=-1))
@@ -49,17 +55,24 @@ class ContinuationNavigator(LocalNavigator):
                 item['axis']=displacement/length
                 item['last_motion']=track['step']
         return [(tracks.tracks[name],item['axis']) for name,item in self.motion_axes.items()
-                if item['axis'] is not None and tracks.tracks[name]['step']-item['last_motion']<=150]
+                if item['axis'] is not None and tracks.tracks[name]['step']-item['last_motion']<=150
+                and (step-tracks.tracks[name]['step'])*DT<=tracks.maximum_age_s]
 
-    def stopping_place(self, poses, axes):
-        """A stationary robot must be outside an observed transverse sweep."""
+    def stopping_place(self, poses, axes, step=0):
+        """Exclude the finite reachable sweep over the next trusted interval."""
         clear=np.ones(len(poses),dtype=bool)
         direction=np.c_[np.cos(poses[:,2]),np.sin(poses[:,2])]
         for track,axis in axes:
             normal=np.array([-axis[1],axis[0]])
             lateral=np.c_[-direction[:,1],direction[:,0]]
             width=FOOTPRINT[0]*abs(direction@normal)+FOOTPRINT[1]*abs(lateral@normal)+track['radius']+self.p.margin_m
-            clear &= abs((poses[:,:2]-track['x'][:2])@normal)>width
+            age=max(0.,(step-track['step'])*DT)
+            times=np.linspace(age,age+self.p.trusted_s,12)
+            travel=times*(track['x'][2:4]@axis)+.5*times**2*(track['x'][4:]@axis)
+            length=FOOTPRINT[0]*abs(direction@axis)+FOOTPRINT[1]*abs(lateral@axis)+track['radius']+self.p.margin_m
+            delta=poses[:,:2]-track['x'][:2]
+            along=delta@axis
+            clear &= (abs(delta@normal)>width)|(along<travel.min()-length)|(along>travel.max()+length)
         return clear
 
     def forecasts(self, tracks, step, times):
@@ -99,21 +112,27 @@ class ContinuationNavigator(LocalNavigator):
         segment = np.argmin(np.linalg.norm(nearest-poses[:,None,:2],axis=2),axis=1)
         rows = np.arange(len(poses)); prefix = np.c_[np.zeros(len(poses)),np.cumsum(length,axis=1)]
         progress = prefix[rows,segment]+projection[rows,segment]*length[rows,segment]
-        ahead = np.minimum(prefix[:,-1],progress+self.p.pursuit_m)
+        lookahead=np.minimum(self.p.pursuit_m,np.maximum(.18,.5*np.linalg.norm(poses[:,:2]-self.course.goal[:2],axis=1)))
+        ahead = np.minimum(prefix[:,-1],progress+lookahead)
         index = np.minimum((ahead[:,None] >= prefix[:,1:]).sum(axis=1),length.shape[1]-1)
         fraction = (ahead-prefix[rows,index])/np.maximum(length[rows,index],1e-9)
         return start[rows,index]+fraction[:,None]*delta[rows,index], progress, prefix[:,-1]
 
     def desired(self, poses, routes, speeds, waiting):
         target, progress, total = self.pursuit(poses,routes)
-        reached=total-progress<.12
+        endpoint_distance=np.linalg.norm(routes[:,-1]-poses[:,:2],axis=1)
+        reached=endpoint_distance<.05
         target[reached]=poses[reached,:2]+np.array([1.,0.])
         delta = target-poses[:,:2]
         angle = np.arctan2(delta[:,1],delta[:,0])
         angle=wrap(angle+np.where(speeds<0,np.pi,0.))
+        goal_delta=self.course.goal[:2]-poses[:,:2]
+        goal_distance=np.linalg.norm(goal_delta,axis=1)
         angle[reached]=0.
         error = wrap(angle-poses[:,2])
-        velocity = np.sign(speeds)*np.minimum(abs(speeds),total-progress)*np.maximum(0.,np.cos(error))**self.p.turn_speed_power
+        remaining=np.maximum(total-progress,endpoint_distance)
+        limit=np.minimum(abs(speeds),np.maximum(.08,.6*goal_distance))
+        velocity = np.sign(speeds)*np.minimum(limit,remaining)*np.maximum(0.,np.cos(error))**self.p.turn_speed_power
         holding=waiting|reached|(speeds==0)
         anchor=np.where(reached[:,None],routes[:,-1],routes[:,0])
         forward=np.c_[np.cos(poses[:,2]),np.sin(poses[:,2])]
@@ -122,9 +141,11 @@ class ContinuationNavigator(LocalNavigator):
         return velocity,turn,poses[:,:2]+np.c_[np.cos(angle),np.sin(angle)]
 
     def candidates(self, pose, tracks, step):
-        goal = self.course.goal[:2]-np.array([.20,0.])
+        goal = self.course.goal[:2]
         observed = tracks.forecasts(step,[0.])
-        ahead = [o for o in observed if pose[0]-.4 < o['centers'][0,0] < goal[0]-.8]
+        rear=pose[0]-FOOTPRINT[0]*abs(np.cos(pose[2]))-FOOTPRINT[1]*abs(np.sin(pose[2]))
+        ahead = [o for o in observed if rear-self.p.margin_m-o['physical_radius'] < o['centers'][0,0] < goal[0]-.8
+                 and abs(o['centers'][0,1]) < 1.2+o['physical_radius']]
         blocker = min(ahead,key=lambda o:o['centers'][0,0]) if ahead else None
         routes, speeds, departure = [], [], []
         moving=any(item['axis'] is not None and tracks.tracks[name]['step']-item['last_motion']<=150
@@ -134,12 +155,16 @@ class ContinuationNavigator(LocalNavigator):
                 x = blocker['centers'][0,0]
                 entry = max(pose[0]+.4,x-1.2)
                 last_x=max(o['centers'][0,0] for o in ahead)
-                exit_x = min(goal[0]-.2,max(entry+.4,last_x+1.0))
-                join = min(goal[0],exit_x+1.4)
+                exit_x = min(goal[0]-.9,max(entry+.4,last_x+FOOTPRINT[0]+max(o['physical_radius'] for o in ahead)+self.p.margin_m))
+                join = min(goal[0]-.7,exit_x+1.4)
                 points = [pose[:2],[entry,offset],[exit_x,offset],[join,0.],goal]
             else:
-                points = [pose[:2],pose[:2]+.25*(goal-pose[:2]),
-                          pose[:2]+.5*(goal-pose[:2]),pose[:2]+.75*(goal-pose[:2]),goal]
+                if pose[0]<goal[0]-.9:
+                    points=[pose[:2],[max(pose[0]+.3,goal[0]-1.2),pose[1]*.5],
+                            [goal[0]-.7,0.],[goal[0]-.35,0.],goal]
+                else:
+                    points = [pose[:2],pose[:2]+.25*(goal-pose[:2]),
+                              pose[:2]+.5*(goal-pose[:2]),pose[:2]+.75*(goal-pose[:2]),goal]
             for speed in (.3,self.p.cruise_mps):
                 for delay in ((0.,.8,1.6) if moving else (0.,)):
                     routes.append(points);speeds.append(speed);departure.append(step+round(delay/DT))
@@ -150,6 +175,13 @@ class ContinuationNavigator(LocalNavigator):
                 end=np.array([blocker['centers'][0,0]-1.4,y])
                 points=pose[:2]+np.linspace(0.,1.,5)[:,None]*(end-pose[:2])
                 routes.append(points);speeds.append(self.p.cruise_mps);departure.append(step)
+        # A forward merge competes every time. The swept-footprint check decides
+        # whether the tail has really cleared, rather than a sticky detour mode.
+        join_x=min(goal[0]-.7,max(pose[0]+.8,pose[0]+1.5*abs(pose[1])))
+        if join_x>pose[0]+.2:
+            join=np.array([join_x,0.])
+            routes.append([pose[:2],.5*(pose[:2]+join),join,.5*(join+goal),goal])
+            speeds.append(self.p.cruise_mps);departure.append(step)
         for lateral in (-.35,0.,.35):
             end=pose[:2]+[-.8,lateral]
             routes.append(pose[:2]+np.linspace(0.,1.,5)[:,None]*(end-pose[:2]))
@@ -160,9 +192,72 @@ class ContinuationNavigator(LocalNavigator):
         speeds += [self.speed,0.];departure += [self.depart_step,step]
         return np.asarray(routes),np.asarray(speeds),np.asarray(departure)
 
+    def continuations(self, first_pose, first_v, first_w, first_clear, forecasts, variance, axes, step):
+        """After one control commitment, check brake and two short rolling exits.
+
+        Each exit ends in braking, and must finish below the physical stop speed.
+        Only past detections and the response model are used in this certificate.
+        """
+        p=self.p;n=len(first_v)
+        poses=np.repeat(first_pose,3,axis=0);v=np.repeat(first_v,3);w=np.repeat(first_w,3)
+        minimum=np.repeat(first_clear,3)
+        paths=[poses.copy()]
+        dt=p.prediction_step_s;blend=1-np.exp(-dt/p.response_s)
+        escape=np.tile([0.,-.25,.30],n)
+        for k in range(1,round(p.trusted_s/dt)):
+            dv=escape if (k+1)*dt<=p.trusted_s/2 else np.zeros(3*n)
+            v+=blend*(dv-v);w+=blend*(-w)
+            poses[:,2]=wrap(poses[:,2]+w*dt)
+            poses[:,:2]+=v[:,None]*dt*np.c_[np.cos(poses[:,2]),np.sin(poses[:,2])]
+            minimum=np.minimum(minimum,self.margins(poses,forecasts,k,variance))
+            paths.append(poses.copy())
+        safe=(minimum>=p.margin_m)&(abs(v)<.04)&(abs(w)<.08)&self.stopping_place(poses,axes,step)
+        scores=np.where(safe,minimum,-np.inf).reshape(n,3)
+        choice=np.argmax(scores,axis=1)
+        best=np.arange(n)*3+choice
+        return safe.reshape(n,3).any(axis=1),minimum[best],np.asarray(paths)[:,best],choice
+
+    def remaining_reserve(self, pose, twist, forecasts, variance, axes, step):
+        dt=self.p.prediction_step_s
+        age=int(np.ceil((step-self.reserve_step)*DT/dt))
+        indices=np.minimum(age+np.arange(len(self.reserve_commands)),len(self.reserve_commands)-1)
+        commands=self.reserve_commands[indices]
+        predicted=pose.copy();velocity=twist.copy();path=[predicted.copy()];clear=np.inf
+        for k,desired in enumerate(commands):
+            velocity+=(1-np.exp(-dt/self.p.response_s))*(desired-velocity)
+            predicted[2]=wrap(predicted[2]+dt*velocity[1])
+            predicted[:2]+=dt*velocity[0]*np.array([np.cos(predicted[2]),np.sin(predicted[2])])
+            clear=min(clear,self.margins(predicted[None],forecasts,k,variance)[0])
+            path.append(predicted.copy())
+        safe=(clear>=self.p.margin_m and abs(velocity[0])<.04 and abs(velocity[1])<.08
+              and self.stopping_place(predicted[None],axes,step)[0])
+        return safe,float(clear),np.asarray(path),commands
+
+    def emergency(self, pose, twist, forecasts, variance):
+        """When confidence rejects every route, do not chase a distant escape.
+
+        Compare immediate braking and straight rolling retreats with a stop
+        suffix. This is explicitly uncertified when inflated bounds fail.
+        """
+        p=self.p;dt=p.prediction_step_s
+        actions=np.array([[0.,0.],[-.25,0.],[.30,0.]])
+        poses=np.tile(pose,(3,1));velocity=np.tile(twist,(3,1));paths=[poses.copy()]
+        nominal=np.full(3,np.inf);bounded=np.full(3,np.inf)
+        for k in range(round(p.trusted_s/dt)):
+            desired=actions if (k+1)*dt<=p.trusted_s/2 else np.zeros((3,2))
+            velocity+=(1-np.exp(-dt/p.response_s))*(desired-velocity)
+            poses[:,2]=wrap(poses[:,2]+dt*velocity[:,1])
+            poses[:,:2]+=dt*velocity[:,0,None]*np.c_[np.cos(poses[:,2]),np.sin(poses[:,2])]
+            nominal=np.minimum(nominal,self.margins(poses,forecasts,k,variance,uncertainty=False))
+            bounded=np.minimum(bounded,self.margins(poses,forecasts,k,variance))
+            paths.append(poses.copy())
+        safe=bounded>=p.margin_m
+        selected=int(np.argmax(np.where(safe,nominal,-np.inf))) if safe.any() else int(np.argmax(nominal))
+        return actions[selected],np.asarray(paths)[:,selected],float(bounded[selected]),bool(safe[selected])
+
     def plan(self, pose, twist, variance, tracks, step):
         p = self.p
-        axes=self.crossing_axes(tracks)
+        axes=self.crossing_axes(tracks,step)
         routes,speeds,departure = self.candidates(pose,tracks,step)
         n = len(speeds);retained=n-2
         self.max_candidates=max(self.max_candidates,n)
@@ -173,9 +268,11 @@ class ContinuationNavigator(LocalNavigator):
         forecasts=self.forecasts(tracks,step,times)
         nominal=np.full(n,np.inf);uncertain=np.full(n,np.inf);braking=np.full(n,np.inf)
         paths=[poses.copy()];distance=np.zeros(n);turning=np.zeros(n);proximity=np.zeros(n)
+        near=np.full(n,np.inf);future_risk=np.zeros(n);waiting=np.zeros(n)
+        progress_time=np.zeros(n)
         for k,t in enumerate(times):
             if k < travel_steps:
-                dv,dw,_=self.desired(poses,routes,speeds,step+t/DT < departure)
+                dv,dw,_=self.desired(poses,routes,speeds,step+(t-p.prediction_step_s)/DT < departure)
             else:
                 dv,dw=np.zeros(n),np.zeros(n)
             blend=1-np.exp(-p.prediction_step_s/p.response_s)
@@ -184,6 +281,19 @@ class ContinuationNavigator(LocalNavigator):
             poses[:,:2]+=v[:,None]*p.prediction_step_s*np.c_[np.cos(poses[:,2]),np.sin(poses[:,2])]
             clear=self.margins(poses,forecasts,k,variance,uncertainty=False)
             nominal=np.minimum(nominal,clear)
+            if t<=p.trusted_s+1e-9:
+                bounded=self.margins(poses,forecasts,k,variance)
+                near=np.minimum(near,bounded)
+                if k==0:
+                    backup_safe,backup_clear,backup_paths,backup_kind=self.continuations(
+                        poses,v,w,bounded,forecasts,variance,axes,step)
+                    first_command=np.c_[dv,dw]
+            else:
+                future_risk+=np.maximum(0.,p.margin_m-clear)**2*p.prediction_step_s*np.exp(-(t-p.trusted_s)/p.trusted_s)
+            if k<travel_steps:
+                far=np.linalg.norm(poses[:,:2]-self.course.goal[:2],axis=1)>.35
+                waiting+=((abs(v)<.04)&far)*p.prediction_step_s
+                progress_time+=np.linalg.norm(poses[:,:2]-self.course.goal[:2],axis=1)*p.prediction_step_s/max(.6,np.linalg.norm(pose[:2]-self.course.goal[:2]))
             forward=np.c_[np.cos(poses[:,2]),np.sin(poses[:,2])]
             lateral=np.c_[-forward[:,1],forward[:,0]]
             for forecast in forecasts:
@@ -204,20 +314,45 @@ class ContinuationNavigator(LocalNavigator):
                 cell=grid+[di,dj]
                 cell[:,0]=np.clip(cell[:,0],0,field.shape[1]-1);cell[:,1]=np.clip(cell[:,1],0,field.shape[0]-1)
                 cost=np.minimum(cost,field[cell[:,1],cell[:,0]]+np.linalg.norm(poses[:,:2]-origin-resolution*cell,axis=1))
-        cost+=.12*distance+p.lateral_cost*poses[:,1]**2+.02*turning
+        cost/=p.cruise_mps
+        cost+=.12*distance+p.lateral_cost*poses[:,1]**2+.02*turning+progress_time
         cost+=p.proximity_cost*proximity
         cost+=p.uncertainty_cost*np.maximum(0.,p.margin_m-uncertain)**2
         cost+=.15*np.maximum(0.,(departure-step)*DT)
-        feasible=(nominal >= p.margin_m)&np.isfinite(cost)&self.stopping_place(poses,axes)
+        cost+=p.waiting_cost*waiting+p.proximity_cost*future_risk
+        feasible=(near >= p.margin_m)&np.isfinite(cost)&backup_safe
+        self.recovery=False
         if feasible.any():
             selected=int(np.argmin(np.where(feasible,cost,np.inf)))
-            if self.certified and feasible[retained] and cost[retained] <= cost[selected]+p.route_retention_m:
+            if self.certified and speeds[retained]>0 and departure[retained]<=step and feasible[retained] and cost[retained] <= cost[selected]+p.route_retention_m:
                 selected=retained
             self.certified=True
         else:
-            # Keep an explicit recovery choice when the full constraints fail.
-            # This is logged as infeasible, including when escape beats stopping.
-            selected=int(np.argmax(nominal));self.no_feasible+=1;self.certified=False
+            # Prefer a checked short continuation over a long predicted route.
+            # If even these are unavailable, report an uncertified emergency.
+            selected=int(np.argmax(np.where(backup_safe,backup_clear,-np.inf))) if backup_safe.any() else int(np.argmax(near))
+            self.no_feasible+=1;self.certified=False;self.recovery=True
+        self.recovery_command=first_command[selected].copy()
+        self.reserve_path=np.vstack([pose,backup_paths[:,selected]])
+        reused=False
+        if self.recovery and self.reserve_commands is not None:
+            safe,reserve_clear,reserve_path,commands=self.remaining_reserve(pose,twist,forecasts,variance,axes,step)
+            if safe:
+                reused=True
+                self.recovery_command=commands[0].copy()
+                self.reserve_path=reserve_path
+                backup_safe[selected]=True;backup_clear[selected]=reserve_clear
+        if not reused:
+            count=round(p.trusted_s/p.prediction_step_s)
+            self.reserve_commands=np.zeros((count,2))
+            self.reserve_commands[0]=first_command[selected]
+            self.reserve_commands[1:count//2,0]=(0.,-.25,.30)[backup_kind[selected]]
+            self.reserve_step=step
+        if self.recovery and not reused and not backup_safe[selected]:
+            action,emergency_path,emergency_clear,emergency_safe=self.emergency(pose,twist,forecasts,variance)
+            self.recovery_command=action;self.reserve_path=emergency_path
+            self.reserve_commands[:count//2]=action
+            backup_clear[selected]=emergency_clear;backup_safe[selected]=emergency_safe
         if selected != retained and speeds[selected] != 0:
             self.route_changes+=1
         self.route=routes[selected].copy();self.speed=float(speeds[selected]);self.depart_step=int(departure[selected])
@@ -229,24 +364,30 @@ class ContinuationNavigator(LocalNavigator):
         holding=self.speed==0 or step<self.depart_step or np.linalg.norm(pose[:2]-self.route[-1])<.12
         self.phase=0 if holding else 2 if progress[0]>=exit_distance else 1
         self.mode=0 if holding else 5 if self.speed<0 else 1 if abs(self.target[1])<.2 else 2 if self.target[1]>0 else 3
+        if self.recovery:
+            self.mode=0 if abs(self.recovery_command[0])<.01 else 5 if self.recovery_command[0]<0 else 1
         self.switches+=int(self.plans>0 and self.mode!=old_mode);self.plans+=1
-        self.path=np.asarray(paths)[:,selected]
+        self.path=self.reserve_path.copy() if self.recovery else np.asarray(paths)[:,selected]
         self.last=dict(mode=self.mode,feasible=int(feasible.sum()),predicted_clearance=float(uncertain[selected]),
-            nominal_clearance=float(nominal[selected]),brake_clearance=float(braking[selected]),
+            nominal_clearance=float(nominal[selected]),brake_clearance=float(backup_clear[selected]),
             candidate_count=n,plans=self.plans,no_feasible=self.no_feasible,switches=self.switches,
-            route_changes=self.route_changes,phase=self.phase,departure_step=self.depart_step)
+            route_changes=self.route_changes,phase=self.phase,departure_step=self.depart_step,
+            recovery=self.recovery,backup_kind=int(backup_kind[selected]),backup_available=bool(backup_safe[selected]),
+            near_clearance=float(near[selected]),future_risk=float(future_risk[selected]),reserve_reused=reused)
         return dict(endpoint=poses,nominal=nominal,cost=cost,stopping_place=self.stopping_place(poses,axes),
                     routes=routes,speeds=speeds,departure=departure,axes=axes)
 
     def command(self, pose, twist, variance, tracks, step):
-        self.terminal |= np.linalg.norm(pose[:2]-self.course.goal[:2]) < .35
-        if self.terminal:
-            self.mode=4
-            command=self.tracker.command(pose,self.course.goal,np.zeros(2),twist)
-            self.last.update(mode=4,planned_speed_mps=float(command[0]))
-            return command
+        if self.terminal or self.terminal_ready(pose,twist):
+            command=self.terminal_command(pose,twist,variance,tracks,step)
+            if command is not None:return command
         if step%self.p.replan_steps==0 or not self.last:
             self.plan(pose,twist,variance,tracks,step)
+        if self.recovery:
+            self.steering.last=dict(goal_heading=float(pose[2]),goal_error=0.,expression=False,
+                populations=np.zeros((3,self.steering.p.units)))
+            self.last['planned_speed_mps']=float(self.recovery_command[0])
+            return self.recovery_command.copy()
         velocity,_,target=self.desired(pose[None],self.route[None],np.array([self.speed]),np.array([step < self.depart_step]))
         self.target=target[0]
         turn=self.steering.command(pose,self.target,True)

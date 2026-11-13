@@ -13,6 +13,7 @@ from common.go2w.navigation import DT, wrap
 @dataclass
 class CourseParameters:
     window_s: float = .8
+    maximum_window_s: float = 1.6
     minimum_distance_m: float = .20
     minimum_command_mps: float = .15
     maximum_turn_rps: float = .22
@@ -38,16 +39,21 @@ class MotionHeading:
                             np.asarray(previous_command).copy()))
         if (step-self.window[0][0])*DT < self.p.window_s-1e-10:
             return self.last
-        samples, self.window = self.window, [self.window[-1]]
+        samples = self.window
+        elapsed = (samples[-1][0]-samples[0][0])*DT
         displacement = samples[-1][1]-samples[0][1]
         distance = np.linalg.norm(displacement)
         rates = np.array([s[2] for s in samples])
         commands = np.array([s[3] for s in samples[1:]])
-        eligible = (distance >= self.p.minimum_distance_m
-            and commands[:, 0].min() >= self.p.minimum_command_mps
+        motion_eligible = (commands[:, 0].min() >= self.p.minimum_command_mps
             and np.abs(commands[:, 1]).max() <= self.p.maximum_command_turn_rps
             and np.abs(rates).max() <= self.p.maximum_turn_rps)
-        if not eligible:
+        # Slow forward approaches need more than .8 s to travel 20 cm. Keep
+        # the same displacement/noise contract and extend only a valid segment.
+        if motion_eligible and distance < self.p.minimum_distance_m and elapsed < self.p.maximum_window_s:
+            return self.last
+        self.window = [self.window[-1]]
+        if not motion_eligible or distance < self.p.minimum_distance_m:
             return self.last
         bias = estimator.x[1]
         integral = np.r_[0., np.cumsum((rates[:-1]-bias)*DT)]
@@ -63,13 +69,13 @@ class MotionHeading:
             return self.last
         variance = self.p.slip_std_rad**2+2*self.p.position_std_m**2/distance**2
         # Transported heading depends on the same unknown gyro bias.
-        estimator.correct_heading(course, variance, self.p.window_s/2)
+        estimator.correct_heading(course, variance, elapsed/2)
         self.accepted += 1
         self.last['course_used'] = True
         return self.last
 
     def budget(self):
         return dict(parameters=asdict(self.p), accepted=self.accepted, rejected=self.rejected,
-                    maximum_window_samples=round(self.p.window_s/DT)+1,
+                    maximum_window_samples=round(self.p.maximum_window_s/DT)+1,
                     stored_numeric_values=len(self.window)*6,
                     scope='Timestamp, XY, gyro and two previous command components; Python overhead excluded.')

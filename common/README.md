@@ -6,19 +6,23 @@
 
 ## 动态导航共享组件
 
-新增 [dynamic_continuation.py](go2w/dynamic_continuation.py) 的 `ContinuationParameters`（10 行）与 `ContinuationNavigator`（20 行），供方向二的绕行连续性实验显式选择；旧 `LocalNavigator` 保留。新规划器保存五点世界坐标路线，在预测中执行绕行、退出及前方接入；`pursuit`（92 行）沿弧长选取 0.8 m 前视点，`desired`（107 行）统一预测与实际的速度／转向计算，支持后退及等待位置保持。等待时允许原地朝向路线，使用同一个普通或 PFL 读出。
+2026-11-13 评审修复统一在[方向二记录](../channel_competition/README.md#评审后行为链条修复)。这些是普通和生物启发方法共享的控制、规划与观测接口修复；PFL 与映射后端未改动，真实到达及观测完成标准保留。
 
-`crossing_axes`（37 行）只从过去两秒估计位置及相干位移判断运动方向；方向内容保留，三秒无相干运动后停止用它排除等待位置。`stopping_place`（54 行）用矩形足迹的方向支撑范围检查是否停在观测运动的横穿带内。`forecasts`（65 行）保留短时滤波预测，0.6–1.2 s 后逐渐转向两秒历史的二次拟合及一秒衰减加速度；新出现的相干位移可释放静止预测。所有状态来源于已有延迟检测，没有增加环境事件输入。
+[completion.py](go2w/completion.py#L8) 的 `CompletionParameters` 统一位置门槛：真实位置限值 5 cm，`position_acceptance_m`（19 行）给出观测接受范围 4.2 cm，`position_control_m`（23 行）将控制目标收进 3.4 cm。`ObservedCompletion.update`（35 行）保持原航向置信界、速度及连续 1 s 判定，另记录阻塞位：1 导航阶段、2 位置、4 朝向、8 航向置信度、16 平移速度、32 转速、64 连续保持时间；`confirmation_only` 区分仅剩确认与仍需动作。置信界不是经过校准的安全概率；本轮固定验证有两次观测声明未通过真实朝向要求，详见方向二结果。
 
-`candidates`（124 行）生成立即可执行的绕行、等待位置、后退、保留路线和停车策略；仅在已有运动证据时加入延迟出发候选。`plan`（163 行）预测 4.8 s 行驶并接 1.2 s 制动／停留，同时检查预测净空及末端等待位置；只有保留路线仍可行且代价接近最优时才继续采用。可移动物体另有 0.6 m 净空偏好，停车墙仍按原硬净空处理。全部候选不满足条件时记录无解，并比较退出与停留的预测最小净空。`command`（241 行）执行首次动作，在原 0.35 m 接管范围内交回终点控制器；规划接入点距终点 0.20 m，与路径 0.12 m 容差协调。`budget`（256 行）报告峰值候选数、50 步预测、路线及运动历史容量。实验判断统一见[绕行连续性](../channel_competition/README.md#绕行连续性与停止后续轨迹)。
+[navigation.py](go2w/navigation.py#L148) 的 `TerminalPathTracker` 与声明器共用上述参数。`_plan_reverse`（183 行）按横向残差和转速／速度计算必要接近长度；`_plan_forward`（211 行）的末端切向与目标朝向一致，短曲线切向随距离缩放；`_choose_approach`（234 行）选择保持、直接前进或倒车。`command`（248 行）允许已对齐、低速前进的姿态直接接入曲线；保持横向进入门槛为 2.55 cm，达到 3.4 cm 横向残差后必须继续修正。倒车接近点按前后进度和朝向交接，剩余横向误差交给前进曲线，不把中间路点误当作精确停车目标。曲率限制名义速度，转速仍限于 0.45 rad/s。公共 PI `LocalModule`（352 行）保留原公式，实验同时记录两层积分，没有盲目清零。
 
-方向二新增 [dynamic_navigation.py](go2w/dynamic_navigation.py) 与 [dynamic_sensing.py](go2w/dynamic_sensing.py)。`DynamicCourse`（11 行）定义目标、停车边界、两个实体移动障碍及地标；`MovingWorld`（48 行）逐物理步更新 mocap 物体并只统计机器人—障碍接触。`scene_xml`（base.py 21 行）仅在障碍声明 `moving=True` 时创建 mocap body。旧静态路线新增一个回归回合，18.08 s 安全完成。
+[dynamic_navigation.py](go2w/dynamic_navigation.py#L84) 的 `LocalNavigator` 继续提供原短时域规划。共享 `margins`（101 行）使用原任务矩形足迹及航向余量：对静态矩形用分离轴距离下界，对跟踪物体用圆到定向矩形距离，保留 0.12 m 规划余量。`terminal_ready`（126 行）同时检查位置、朝向和速度；正常前进交接与停稳后的姿态恢复分开。`terminal_command`（140 行）以独立控制器副本预览当前停靠状态机和一次控制承诺后的制动轨迹；净空不通过就回到局部规划，接管不再永久锁定。`route_field`（188 行）在连续目标取整到禁行格时连接最近自由邻格，修复 8.5 m 场景整图不可达；原目标格可用时行为不变。`plan`（225 行）、`command`（288 行）和 `budget`（301 行）承担候选比较、动作输出与开销记录。
 
-`intersects`（dynamic_sensing.py 7 行）计算几何遮挡；`ObstacleDetections.sample`（27 行）提供 10 Hz、80 ms 延迟、0.025 m 噪声、5 m 范围的机身坐标检测。包包含采集步、身份、相对位置和物体半径，没有环境轨迹。`ObstacleTracks`（48 行）的 `update`（66 行）用采集时的估计位姿变换观测，维护每个物体的位置／速度／加速度和 6×6 协方差；`predict`（59 行）与 `forecasts`（95 行）用当前加速度及白噪声 jerk 协方差预测。轨迹滤波条件于共同估计参考系，不将共同航向偏差每拍重复作为独立检测白噪声。遮挡时状态继续传播，运动记忆与地标映射分开。
+[dynamic_continuation.py](go2w/dynamic_continuation.py#L22) 的 `ContinuationNavigator` 保存五点世界坐标路线和绝对出发时刻。`pursuit`（105 行）沿弧长前视，接近目标时缩短前视；`desired`（121 行）用于预测与实际执行，末段按距离减速。`candidates`（143 行）保留绕行、等待位置、后退和已有路线，加入前方接回候选及目标后方对齐点；已脱离障碍的判断考虑机器人尾部与物体半径。等待／延迟路线不获得保持优先权，风险解除后可立即重新比较出发。
 
-`LocalNavigator`（dynamic_navigation.py 83 行）接收只含目标、边界和静态墙的地图视图，以及估计位姿和障碍跟踪器。`route_field`（116 行）生成 0.2 m 网格绕障距离，`plan`（145 行）每 0.1 s 比较 25 个目标／速度候选，预测 1.2 s；`command`（208 行）每 0.02 s 输出动作。候选覆盖直行、左右绕行、减速、三个方向的后退和等待。预测实体净空做可行性过滤，扩展协方差作为代价；无可行候选时选预测最小净空最大的动作并计数。独立验证表明，此处仍可能无法脱离碰撞，下一步需要处理更早的可行性保持。各估计方法共用该实现，参数和失败见[方向二](../channel_competition/README.md#动态局部导航与目标转向读出)。
+`crossing_axes`（43 行）从过去位置估计运动方向；`stopping_place`（61 行）检查有限时间内可达的运动段及足迹投影，不再使用无限条带。`forecasts`（78 行）保留历史拟合与衰减加速度。`plan`（258 行）每 0.1 s 比较候选：近期 1.2 s 及备用动作检查净空，4.8 s 行驶＋1.2 s 制动的远期预测用于路线、风险和效率代价；加入累计等待与到目标的时间代价。`continuations`（195 行）在一次动作承诺后比较制动和两种短距离滚动退出，并检查停下时的速度与位置；`remaining_reserve`（220 行）用新观测复核并执行已有备用动作，不能每次把制动重新推迟。`emergency`（236 行）在全部路线不可行时比较立即制动及直行退出，未通过扩展净空的动作明确记为未认证恢复，不冒称安全保证。`command`（380 行）执行动作，`budget`（397 行）记录容量和预测开销。
 
-公共视频 `simulation_video.render`（29 行）支持同步重放 `video_qpos` 与 `video_mocap`；橙色为当时预测轨迹，蓝／红地标射线表示可见／遮挡，叠字区分等待、绕行、后退、靠泊及记录阶段。视频直接来自保存的物理状态。
+[dynamic_sensing.py](go2w/dynamic_sensing.py#L48) 的 `ObstacleTracks.update`（67 行）保持采集时刻的坐标变换与位置／速度／加速度滤波。`forecasts`（96 行）只使用最后检测后 1.2 s 内的运动预测，重新检测过期目标时重建运动状态。有效期与近期规划时域匹配，避免丢失目标后把恒加速度及协方差无限外推到全场；这不提供长期遮挡区域的安全保证。检测仍为原 10 Hz、80 ms 延迟、5 m 范围接口，不读取事件计划或物体未来位置。
+
+`DynamicCourse`（dynamic_navigation.py 12 行）、`MovingWorld`（49 行）保留实体运动、遮挡及评价真值。`dynamic_experiment.navigate`（../channel_competition/dynamic_experiment.py 54 行）保存实际生效路径、备用路径、最终位置／朝向误差、停靠子状态、完成阻塞和积分；进入目标区域、真实精确停稳和宣布完成分别报告。`simulation_video.render`（go2w/simulation_video.py 29 行）只重放 qpos／mocap，显示目标误差圆、最终朝向、机体参考点及当前路径；历史录像没有终端路径时隐藏缓存线并明确说明。地标红蓝射线始终表示遮挡／可见，航向估计误差与目标朝向误差分开标注。
+
+针对性验收：`python -m unittest tests.test_dynamic_repair tests.test_navigation tests.test_navigation_reliability tests.test_fusion -v`，最终 30 项通过。完整退出／投影不确定性两种后续变体在物理回归中退化，已撤回；当前保留短备用动作及其失败边界。物理回归、固定验证与录像统一由 `python -m channel_competition.repair_experiment` 管理；整体动态安全验收未通过，具体结果与边界见方向二 README。
 
 ## 当前平台分工
 
@@ -64,7 +68,7 @@
 | [obstacle_navigation.py](go2w/obstacle_navigation.py) | `Detour`（12 行）：实体绕障地图、参考路线和包络净空；`capability_at`（36 行）：当前轮增益到实测响应的诊断查表；`CapabilityNavigator`（47 行）：曲率／制动约束速度规划，复用终点跟踪 |
 | [sensory_interface.py](go2w/sensory_interface.py) | `Proprioception`、因果历史与特征；`HeadingCues`（91 行）提供两路有时间戳的模拟地标航向 |
 | [landmark_sensing.py](go2w/landmark_sensing.py) | `LandmarkBearings`（13 行）：身份／相对方位观测；`BearingHistory`（40 行）：因果陀螺时间运输，不提供已经解算的航向 |
-| [completion.py](go2w/completion.py) | `CompletionParameters`（8 行）、`ObservedCompletion.update`（26 行）：位置／航向余量、完整平面速度及连续停车判断 |
+| [completion.py](go2w/completion.py) | `CompletionParameters`（8 行）、`ObservedCompletion.update`（35 行）：位置／航向余量、完整平面速度及连续停车判断 |
 | [simulation_video.py](go2w/simulation_video.py) | `render`（29 行）：离线重放完整 qpos，双视角 H.264 视频与评价叠字；不重新执行策略 |
 | [target_adapter.py](go2w/target_adapter.py) | `BoundedTargetAdapter`：腿/轮目标增量与变化率限制 |
 | [geometry.py](go2w/geometry.py) | 轮顺序及机身/轮通道工程投影 |

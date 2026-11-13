@@ -9,7 +9,7 @@
 | 目录 | 问题 | 当前安排 |
 | --- | --- | --- |
 | [active_disturbance](active_disturbance/README.md) | 主动动作与外扰混杂：允许预期运动，同时保留抗扰反馈 | 保留反馈平台；物理诊断确认小扰动下存在有效修正，作用随相位变化，复杂扰动权限仍待确认 |
-| [channel_competition](channel_competition/README.md) | 融合主方向二：感知与执行变化下的状态适应导航 | 已完成连续绕行／制动候选与同批新旧比较；新组合未提高安全到达，暂不替换默认规划 |
+| [channel_competition](channel_competition/README.md) | 融合主方向二：感知与执行变化下的状态适应导航 | 已修复停靠／完成判定空档、终端显示及目标网格；动态安全验收仍未通过，保留失败与被拒绝的退出改法 |
 | [transient_persistent](transient_persistent/README.md) | 原方向三，现为主方向二的状态算法组件 | 保留可塑映射与联合估计，新增 PFL 目标转向读出；尚无新生物计算优势 |
 
 [common](common/README.md) 保存方向一的腿式 S/P、方向二启用的 Go2-W，以及保留的纯腿式 Go2 实现、感觉/执行接口、连续任务组件和 S/P 实现；[tests](tests) 保存行为测试。每个方向的 README 是该方向唯一的规划、现状和实现入口。饱和反向属于基础对照。
@@ -27,6 +27,12 @@ python -m common.go2w.smoke
 现有 Windows 环境可将 `python` 替换为 `.venv-go2/Scripts/python.exe`。资源随仓库保存，无需下载历史实验或冻结模型。`smoke` 只检查资源加载与短时仿真，不代表研究实验或硬件验收。
 
 ## 当前进度与下一步
+
+2026-11-13 根据评审定位并修复终端保持死区、停靠交接与环境检查、缓存显示、过期障碍预测及目标网格取整缺陷。最终 **30 项针对性测试通过**，六个选定开发案例安全完成；随后首次固定验证仅 **8/24 安全完成**，有八次接触、八次全程等待超时，以及两次未满足真实朝向要求的完成声明。后续退出改法因回归退化被撤回，仅保留明确修复与目标网格补丁；该补丁的两个已见静态案例分别在 21.48／21.08 s 安全完成。
+
+本轮共 **90 个物理回合（66 开发／回归＋24 固定验证）**，真实到达和安全标准未放宽。**动态持续退出与航向置信度仍未解决，不宣称全部问题修好或获得生物性能优势。** 完整问题定位、代码入口、实验边界及全部失败见[评审后修复](channel_competition/README.md#评审后行为链条修复)和 [repair_results.json](channel_competition/repair_results.json)。录像：[普通评审案例修复](channel_competition/results/dynamic_repair_03/videos/review_ordinary_repaired.mp4)、[组合方法评审案例修复](channel_competition/results/dynamic_repair_03/videos/review_combined_repaired.mp4)、[固定验证接触失败](channel_competition/results/dynamic_repair_02/videos/frozen_dynamic_collision.mp4)。
+
+### 前轮连续绕行（历史记录）
 
 2026-11-13 后续完成**等待位置、连续绕行／接入及制动后续轨迹**实现，保持 PFL 和估计前端不变。新增 **102 个物理回合：54 开发＋48 固定验证**。同批安全到达为普通旧／新 **10/12、10/12**，PFL 旧／新 **10/12、9/12**；静态均 6/6，动态分别为 4/6、4/6、4/6、3/6。新版在配对安全回合中更慢、计算开销更高，没有证明可靠性增量。
 
