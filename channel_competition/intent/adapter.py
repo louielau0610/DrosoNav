@@ -12,6 +12,7 @@ import numpy as np
 import torch
 from common.go2w.navigation import DT
 from .models import UNITS, RateMemory, GRUMemory, OrdinaryMemory
+from .decision import summarize_channels, OpportunityEvidence, rank_checked
 
 
 @dataclass
@@ -110,16 +111,25 @@ class IntentSelector:
         self.state = None
         self.records = []
         self.last = {}
+        # Old aggregation/ranking is available only as an explicitly named
+        # reproduction control. Existing model names now use the repaired API.
+        self.revised = name not in ('current', 'cost_only_legacy') and not name.startswith('legacy_interface_')
+        model_name = name.removeprefix('legacy_interface_')
+        self.opportunity = OpportunityEvidence()
         torch.set_num_threads(1)
-        if name == "current":
+        if name in ("current", "cost_only_legacy", "cost_only"):
             self.model = None
-        elif name in ("ordinary", "legacy", "ordinary_task"):
-            source = "ordinary" if name == "ordinary_task" else name
+        elif model_name in ("ordinary", "legacy", "ordinary_task"):
+            source = "ordinary" if model_name == "ordinary_task" else model_name
             params = json.loads((self.folder/f"{source}_training.json").read_text(encoding="utf-8"))["selected"]
-            self.model = OrdinaryMemory(params, legacy=name == "legacy", task_evidence=name == "ordinary_task")
+            self.model = OrdinaryMemory(params, legacy=model_name == "legacy", task_evidence=model_name == "ordinary_task")
         else:
-            self.model = GRUMemory(geometry_context=name == 'gru_geometry') if name in ('gru', 'gru_geometry') else RateMemory(name)
-            source = "split" if name == "task_gate" else name
+            if name.startswith('decision_'):
+                from .opportunity_model import OpportunityPolicy
+                self.model = OpportunityPolicy(name.removeprefix('decision_'))
+            else:
+                self.model = GRUMemory(geometry_context=model_name == 'gru_geometry') if model_name in ('gru', 'gru_geometry') else RateMemory('split' if model_name == 'fixed_split' else model_name)
+            source = "split" if model_name in ("task_gate", "fixed_split") else model_name
             self.model.load_state_dict(torch.load(self.folder/f"{source}.pt", weights_only=True, map_location="cpu"))
             self.model.eval()
             self.state = self.model.initial(1)
@@ -132,7 +142,8 @@ class IntentSelector:
 
     def choose(self, *, pose, twist, variance, tracks, step, routes, speeds, departure,
                cost, feasible, near, near_nominal, backup_safe, default, margin,
-               rejection_details):
+               rejection_details, preference_budget=.25, trusted_s=1.2,
+               retain_default=False):
         started = time.perf_counter()
         identity, distance = self.association.associate(routes, speeds)
         count = len(self.association.routes)
@@ -144,6 +155,9 @@ class IntentSelector:
         ages = {str(k): (step-v["step"])*DT for k, v in tracks.tracks.items()}
         freshness = np.exp(-max(ages.values(), default=0.)/.8)
         reference_quality = np.exp(-np.sqrt(variance)/.15)
+        wait = np.maximum(0., (departure-step)*DT)
+        summaries = summarize_channels(identity, cost, feasible, near_nominal, near,
+            backup_safe, wait, speeds, margin, count)
         finite = cost[np.isfinite(cost)]
         minimum = float(finite.min()) if len(finite) else 0.
         for slot in range(count):
@@ -155,9 +169,20 @@ class IntentSelector:
             best = indices[np.argmin(cost[indices])]
             status = int(candidate_checks[indices].max())
             utility = float(np.clip(1-(cost[best]-minimum)/3., -1., 1.))
+            if self.revised:
+                row = summaries[slot]
+                best = row['witness'] if row['witness'] is not None else best
+                # Unavailable geometry has its own nominal-cost feature. It
+                # must not masquerade as a cheap executable realization.
+                utility = -1. if row['witness'] is None else float(np.clip(
+                    1-(cost[best]-row['public_best_cost'])/3., -1., 1.))
             confidence = freshness*reference_quality
-            if status == 0:
+            if status == 0 and not self.revised:
                 confidence *= .3
+            elif status == 0:
+                # No reliable new passage content: retain history. Expression
+                # has separate causal opportunity evidence and no such gate.
+                confidence = 0.
             # Deviation is distance to the matched world route, not yaw rate.
             poly = self.association.routes[slot]
             delta = np.diff(poly, axis=0)
@@ -169,21 +194,24 @@ class IntentSelector:
                               np.clip(near_nominal[best], -1., 1.), 1-confidence]
         dt = (step-self.last_step)*DT if self.last_step is not None else .1
         self.last_step = step
+        opportunity = self.opportunity.update(summaries, freshness*reference_quality,
+                                               dt, trusted_s)
         observation = IntentObservation(step*DT, dt, pose.copy(), float(variance),
             twist.copy(), self.previous_command.copy(), self.goal.copy(), features,
             distance, identity, candidate_checks, ages)
         valid = np.arange(UNITS) < count
         if self.model is None:
-            score = features[None, :, 0].copy()
+            score = np.zeros((1, UNITS), dtype=np.float32)
             internal = {}
         elif isinstance(self.model, OrdinaryMemory):
             score, internal = self.model.step(features[None], dt)
         else:
             with torch.no_grad():
+                extra = dict(opportunity=torch.as_tensor(opportunity[None])) if self.name.startswith('decision_') else {}
                 score, self.state, internal = self.model.step(
                     torch.as_tensor(features[None]), self.state,
                     torch.as_tensor(distance[None], dtype=torch.float32), dt,
-                    torch.as_tensor(valid[None], dtype=torch.float32))
+                    torch.as_tensor(valid[None], dtype=torch.float32), **extra)
                 score = score.numpy()
                 internal = {k: v.numpy() for k, v in internal.items()}
         score[:, ~valid] = -1e4
@@ -211,7 +239,24 @@ class IntentSelector:
         selected = default
         override = "none"
         eligible = feasible&(identity >= 0)
-        if self.model is None:
+        priority = np.zeros(UNITS, dtype=np.float32)
+        if self.revised:
+            if self.model is not None:
+                probability = np.exp(score[0]-score[0, valid].max()) if valid.any() else np.zeros(UNITS)
+                probability[~valid] = 0.
+                probability /= max(float(probability.sum()), 1e-9)
+                # Old weights + repaired interface are a distinct control.
+                gate = internal.get('opportunity_probability', np.ones((1, UNITS)))[0]
+                priority = probability*gate
+            else:
+                memory = -1
+            selected = rank_checked(cost, feasible, identity, default, priority,
+                                    preference_budget, retain_default)
+            if not feasible.any():
+                override = 'all_unavailable_common_recovery'
+            elif memory >= 0 and not np.any((identity == memory)&feasible):
+                override = 'memory_preserved_action_unavailable'
+        elif self.name == "current":
             memory = int(identity[default])
             if not feasible.any():
                 override = "all_unavailable_common_recovery"
@@ -233,6 +278,14 @@ class IntentSelector:
                          changed_candidate=bool(selected != default), feasible_count=int(feasible.sum()),
                          identities=identity.tolist(), checks=candidate_checks.tolist(),
                          score=score[0].tolist(), features=features.tolist(),
+                         candidate_cost=[float(v) if np.isfinite(v) else None for v in cost],
+                         candidate_speed=speeds.tolist(),
+                         candidate_wait_s=np.maximum(0., (departure-step)*DT).tolist(),
+                         candidate_near=near.tolist(), candidate_nominal=near_nominal.tolist(),
+                         candidate_backup=backup_safe.tolist(),
+                         channel_summary=summaries, opportunity_features=opportunity.tolist(),
+                         priority=priority.tolist(), preference_budget=preference_budget if self.revised else None,
+                         retained_route_handoff=bool(retain_default),
                          tracks_age_s=ages, latency_ms=elapsed,
                          internal={k: np.asarray(v)[0].tolist() for k, v in internal.items()},
                          intervention_applied=self.intervened,

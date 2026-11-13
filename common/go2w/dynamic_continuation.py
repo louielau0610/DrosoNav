@@ -364,7 +364,10 @@ class ContinuationNavigator(LocalNavigator):
                 routes=routes, speeds=speeds, departure=departure, cost=cost,
                 feasible=feasible, near=near, near_nominal=near_nominal,
                 backup_safe=backup_safe, default=selected, margin=p.margin_m,
-                rejection_details=rejection_details)
+                rejection_details=rejection_details, preference_budget=p.route_retention_m,
+                trusted_s=p.trusted_s,
+                retain_default=bool(selected == retained and speeds[retained] > 0
+                                    and departure[retained] <= step and feasible[retained]))
         self.recovery_command=first_command[selected].copy()
         if self.audit:self.diagnostics['selected']=selected
         self.reserve_path=np.vstack([pose,backup_paths[:,selected]])

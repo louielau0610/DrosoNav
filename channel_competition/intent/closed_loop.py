@@ -37,7 +37,7 @@ def summarize(rows):
                             latency=dict(mean_ms=float(ms.mean()), p95_ms=float(np.quantile(ms, .95)),
                                          worst_ms=float(ms.max()), over_20ms=int((ms > 20).sum()),
                                          over_100ms=int((ms > 100).sum())),
-                            coverage="20-second development window; unfinished endpoints are censored"))
+                            coverage="development window; unfinished endpoints are censored"))
     by_name = {r['method']: r for r in rows}
     causal = None
     intervention_name = 'split_memory_swap' if 'split_memory_swap' in by_name else 'split_swap'
@@ -68,21 +68,26 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--models', default='channel_competition/results/intent_memory_01')
     parser.add_argument('--output', default='channel_competition/results/intent_memory_01/closed_loop')
+    parser.add_argument('--methods', default='current,ordinary,split,split_swap')
+    parser.add_argument('--seconds', type=float, default=20.)
+    parser.add_argument('--seed', type=int, default=21301)
+    parser.add_argument('--phase', type=float, default=0.)
     args = parser.parse_args()
     output = Path(args.output); output.mkdir(parents=True, exist_ok=False)
     plan = json.loads(Path('channel_competition/repair_results.json').read_text(encoding='utf-8'))['protocol']
-    plan.update(deadline_s=20., intent_model_folder=str(Path(args.models).resolve()))
+    plan.update(deadline_s=args.seconds, intent_model_folder=str(Path(args.models).resolve()))
     # Known reviewed condition. No new navigation validation seeds or tuning.
-    spec = dict(name='first_crossing_window', dynamic=True, occlusion=True, length=8., phase=0., mirror=1)
+    spec = dict(name='first_crossing_window', dynamic=True, occlusion=True, length=8., phase=args.phase, mirror=1)
     base = dict(backend='ordinary', contexts=2, steering='pfl', navigator='continuation')
-    methods = dict(current=dict(base, intent='current'), ordinary=dict(base, intent='ordinary'),
-                   split=dict(base, intent='split'), split_swap=dict(base, intent='split', intent_intervention='swap'))
-    write_json(output/'protocol.json', dict(plan=plan, spec=spec, seed=21301, methods=methods,
+    methods = {name: dict(base, intent=name) for name in args.methods.split(',')}
+    if 'split_swap' in methods:
+        methods['split_swap'] = dict(base, intent='split', intent_intervention='swap')
+    write_json(output/'protocol.json', dict(plan=plan, spec=spec, seed=args.seed, methods=methods,
                purpose='state-to-action causal integration; known development world',
                complete_navigation_acceptance=False, train_during_rollout=False))
     rows = []
     for label, item in methods.items():
-        rows.append(navigate((output, label, item, spec, 21301, plan, True)))
+        rows.append(navigate((output, label, item, spec, args.seed, plan, True)))
         write_json(output/'episodes.json', rows)
     write_json(output/'summary.json', summarize(rows))
 

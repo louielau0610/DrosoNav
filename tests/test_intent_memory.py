@@ -4,9 +4,56 @@ import numpy as np
 import torch
 from channel_competition.intent.adapter import GeometryIdentity
 from channel_competition.intent.models import RateMemory, select_checked
+from channel_competition.intent.decision import summarize_channels, OpportunityEvidence, rank_checked
 
 
 class IntentInterfaceTests(unittest.TestCase):
+    def test_summary_does_not_combine_unsafe_cost_with_safe_status(self):
+        identity = np.array([0, 0, 1])
+        cost = np.array([0., 6., 2.])
+        feasible = np.array([False, True, True])
+        near = np.array([-.1, .4, .8])
+        rows = summarize_channels(identity, cost, feasible, near, near,
+            feasible, np.array([0., .8, 0.]), np.ones(3), .1, 2)
+        self.assertEqual(rows[0]['nominal_cost'], 0.)
+        self.assertEqual(rows[0]['executable_cost'], 6.)
+        self.assertEqual(rows[0]['witness'], 1)
+        self.assertEqual(rows[0]['witness_bounded_clearance'], .4)
+        self.assertEqual(rows[0]['witness_wait_s'], .8)
+        self.assertIsNone(rows[0]['immediate_candidate'])
+        self.assertEqual(rows[1]['immediate_candidate'], 2)
+
+    def test_all_actions_compete_and_cost_penalty_never_saturates(self):
+        cost = np.array([100., 1.2, 1.])
+        ids = np.array([0, 1, -1])  # independent preparation remains eligible
+        feasible = np.ones(3, dtype=bool)
+        self.assertEqual(rank_checked(cost, feasible, ids, 2, np.array([1., 0.]), .25), 2)
+        # Common retained route costs .2 more: zero memory keeps that decision.
+        self.assertEqual(rank_checked(cost, feasible, ids, 1, np.zeros(2), .25), 1)
+        # A checked near-cost alternative may still receive a bounded preference.
+        self.assertEqual(rank_checked(cost, feasible, ids, 2, np.array([0., 1.]), .25), 1)
+        self.assertEqual(rank_checked(cost, feasible, ids, 2, np.array([0., 1.]), .25,
+                                      retain_default=True), 2)
+        feasible[1] = False
+        self.assertEqual(rank_checked(cost, feasible, ids, 2, np.array([0., 1.]), .25), 2)
+        self.assertEqual(rank_checked(cost, np.zeros(3, bool), ids, 0, np.ones(2), .25), 0)
+
+    def test_opportunity_pressure_requires_observed_alternative_and_active_slot(self):
+        identity = np.array([0, 1])
+        near = np.ones(2)
+        rows = summarize_channels(identity, np.zeros(2), np.ones(2, bool), near, near,
+            np.ones(2, bool), np.array([.8, 0.]), np.ones(2), .1, 2)
+        trace = OpportunityEvidence()
+        for _ in range(20):
+            features = trace.update(rows, .1, .1)
+        self.assertGreater(features[0, 6], .8)  # not suppressed by low cue confidence
+        self.assertEqual(features[1, 6], 0.)
+        self.assertEqual(trace.pressure[2], 0.)  # unallocated slots had no history
+        rows[1]['immediate_count'] = 0
+        before = trace.pressure[0]
+        trace.update(rows, 0., .1)
+        self.assertLess(trace.pressure[0], before)  # global missingness is not contrary evidence
+
     def test_candidate_permutation_and_reference_transport(self):
         routes = np.array([[[0, 0], [2, y], [5, y], [7, 0], [8, 0]] for y in (-1.8, 0, 1.8)], dtype=float)
         association = GeometryIdentity([8, 0])

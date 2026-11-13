@@ -8,7 +8,11 @@
 
 `ContinuationNavigator.plan` 新增可选 `intent_selector` 排序接口（[dynamic_continuation.py](go2w/dynamic_continuation.py)，348 行），调用点保留原候选与可行性检查；默认值为 `None`，原方法选择不变。检查全无解时继续使用公共恢复，不能由神经分数绕过。新增近期名义净空和逐障碍拒绝时刻用于区分冲突/未知。实验接入与保存分别位于 `channel_competition/dynamic_experiment.py:88`、`:238`；网络、共享身份修正及未通过的物理窗口集中见[通行意图设计](../channel_competition/intent/DESIGN.md)。
 
+2026-11-14 接口补传 `retain_default`（公共规划器已选择继续执行的可行路线）、原有偏好预算与可信时域。修正版选择器必须尊重这个执行交接；重新选路时全部可行动作共同竞争，零记忆时与原选择严格一致，不再排除独立准备/后退/等待。记忆折扣至多为原 `route_retention_m` 的数值 0.25，单位是公共混合代价，并非实际秒数或严格米数。公共预测、风险门槛、PFL、停靠和身体策略未更改。相关回归覆盖摘要证据同源、全动作竞争、代价不饱和及路线交接；新训练读出与冻结验收失败属于方向二实验，不改变默认 `intent_selector=None`。
+
 [simulation_video.py](go2w/simulation_video.py) 的 `render`（30 行）可通过 `--window` 把有限交互窗口标为“窗口结束、任务未完成”；旧完整回合的标签逻辑保留。缺失的逐物体诊断显示 unrecorded，不推断其属于停靠或拒绝次数为零。录像仍只渲染既有状态，不重跑控制策略。
+
+2026-11-14 录像范围标签读取同目录预先保存协议的 `independent` 字段，保留旧 `validate` 目录兼容；不再把新命名的独立验收目录误标为开发实验。这是离线标签修复，不重跑物理或改变控制。
 
 最新实现和未通过的验收统一在[完整通行交互诊断](../channel_competition/README.md#完整通行交互诊断与候选实现)。新增计算是普通和生物启发方法共享的工程候选，PFL 与可塑关联规则不变，真实到达及观测完成标准保留。`LocalNavigator` 和 `ContinuationNavigator` 继续保留，`PassageNavigator` 通过实验协议显式选择，没有升级为默认方案。
 

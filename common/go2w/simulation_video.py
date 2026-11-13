@@ -31,6 +31,8 @@ def render(source, output, window=False):
     source, output = Path(source), Path(output)
     if output.exists(): raise FileExistsError(output)
     row = json.loads(source.with_suffix('.json').read_text(encoding='utf8'))
+    protocol_path = source.parent/'protocol.json'
+    protocol = json.loads(protocol_path.read_text(encoding='utf8')) if protocol_path.exists() else {}
     a = np.load(source)
     if len(a['video_qpos']) == 0: raise ValueError('Episode has no recorded joint configurations')
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -103,7 +105,7 @@ def render(source, output, window=False):
                 texts[3] = (texts[3][0]+f'   Read memory IDs [{contexts[0]}, {contexts[1]}]', texts[3][1])
             if dynamic:
                 mode = ('WAIT','ADVANCE','LEFT DETOUR','RIGHT DETOUR','DOCK','RETREAT')[int(a['mode'][index])]
-                scope = 'fixed validation' if source.parent.name=='validate' else 'video reproduction' if source.parent.name=='video_reproduction' else 'development'
+                scope = 'fixed validation' if protocol.get('independent', False) or source.parent.name=='validate' else 'video reproduction' if source.parent.name=='video_reproduction' else 'development'
                 texts[0] = (texts[0][0]+' | '+scope,texts[0][1])
                 texts[1] = (f't = {t:.2f} s   {mode}   Orange: predicted local path   Blue/red: visible/occluded landmarks',texts[1][1])
                 texts[2] = (texts[2][0]+f'   Visible cues {int(a["visible"][index].sum())}/2',texts[2][1])

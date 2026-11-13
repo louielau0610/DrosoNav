@@ -14,7 +14,7 @@
 
 [common](common/README.md) 保存方向一的腿式 S/P、方向二启用的 Go2-W，以及保留的纯腿式 Go2 实现、感觉/执行接口、连续任务组件和 S/P 实现；[tests](tests) 保存行为测试。每个方向的 README 是该方向唯一的规划、现状和实现入口。饱和反向属于基础对照。
 
-最新网络设计和最小验证集中于[可撤销通行意图设计](channel_competition/intent/DESIGN.md)，对应 `channel_competition/results/intent_memory_01/`。本原型已经实际改变导航选择，但未改善所测窗口的连续通过效率，没有替换当前公共导航。
+最新网络设计和验证集中于[可撤销通行意图设计](channel_competition/intent/DESIGN.md)。2026-11-14 的 `intent_decision_02` 修复通道证据混用、动作竞争及路线交接：评审窗口的等待由 7.9 s 恢复至 0.4 s，并通过两个障碍，但轨迹等同公共规划器，属于接口收益。20 项针对性测试通过；两项新条件共六回合，公共方法和双群体均 2/2 安全完成，单群体 1/2，保留一次接触失败。新训练未建立导航增量，没有替换公共导航；旧 `intent_memory_01` 证据保留。
 
 ## 使用
 
