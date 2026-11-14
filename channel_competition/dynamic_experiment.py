@@ -58,6 +58,7 @@ def navigate(job):
     course = DynamicCourse(spec)
     base = Go2WBase(obstacles=course.obstacles+course.actors)
     base.set_friction(.8); base.prepare(seed)
+    initialization_seconds=float(base.data.time)
     world = MovingWorld(base, course)
     localization, cues = Localization(SensorConfig(), seed), LandmarkBearings(seed)
     detector = ObstacleDetections(seed)
@@ -111,7 +112,33 @@ def navigate(job):
     imu_log=[]
     video_qpos, video_time, video_mocap = [], [], []
     command = np.zeros(2); dwell = 0.; reported = False
-    for step in range(round(plan['deadline_s']/DT)):
+    diagnostic_frames = []
+    start_step = 0
+    if plan.get('resume_checkpoint'):
+        from common.go2w.checkpoint import restore
+        start_step, state = restore(plan['resume_checkpoint'], base)
+        course, world, localization, cues, detector = (state[k] for k in ('course','world','localization','cues','detector'))
+        planar_gyro, tracks, estimator, motion, bias_observer = (state[k] for k in ('planar_gyro','tracks','estimator','motion','bias_observer'))
+        completion, pi, navigator, intent_selector, rng, history = (state[k] for k in ('completion','pi','navigator','intent_selector','rng','history'))
+        command, dwell, reported, log = (state[k] for k in ('command','dwell','reported','log'))
+        sensor_log, obstacle_log, planner_audit, imu_log = (state[k] for k in ('sensor_log','obstacle_log','planner_audit','imu_log'))
+        video_qpos, video_time, video_mocap, diagnostic_frames = (state[k] for k in ('video_qpos','video_time','video_mocap','diagnostic_frames'))
+    navigator.branch_override = plan.get('branch_override')
+    if item.get('navigator')=='continuation':
+        navigator.p.reserve_clock=plan['continuation'].get('reserve_clock','legacy')
+        navigator.p.recovery_curves=plan['continuation'].get('recovery_curves',False)
+        navigator.p.prediction_model=plan['continuation'].get('prediction_model','history')
+        navigator.p.recovery_origin=plan['continuation'].get('recovery_origin',False)
+        navigator.p.absolute_reserve=plan['continuation'].get('absolute_reserve',False)
+    if plan.get('branch_future'):
+        course.spec=dict(course.spec,future_variant=plan['branch_future'])
+    if not video:video_qpos,video_time,video_mocap=[],[],[]
+    interaction_outcome=None
+    for step in range(start_step, round(plan['deadline_s']/DT)):
+        if step in plan.get('checkpoint_steps', []):
+            from common.go2w.checkpoint import capture
+            capture(folder/f'{label}_step{step}.pkl.gz', base, locals(), step)
+        navigator.audit = any(lo <= step*DT <= hi for lo,hi in plan.get('audit_windows', []))
         t = step*DT
         pose, true_gyro = sensor_reading(base)
         centers = course.centers(t)
@@ -152,6 +179,16 @@ def navigate(job):
         if intent_selector is not None:
             intent_selector.previous_command = command.copy()
         desired = navigator.command(observed, measured, estimator.covariance[0, 0], tracks, step)
+        if navigator.audit and step%navigator.p.replan_steps == 0 and not navigator.terminal:
+            from copy import deepcopy
+            diagnostic_frames.append(dict(step=step, time_s=t, pose=pose.copy(), observed=observed.copy(),
+                measured=measured.copy(), variance=float(estimator.covariance[0,0]),
+                desired=desired.copy(), last=deepcopy(navigator.last),
+                reserve_step=getattr(navigator,'reserve_step',None),
+                reserve_commands=deepcopy(getattr(navigator,'reserve_commands',None)),
+                tracked_state=deepcopy(tracks.tracks),motion_axes=deepcopy(getattr(navigator,'motion_axes',{})),
+                executing_path=navigator.path.copy(),
+                **deepcopy(navigator.diagnostics)))
         if item.get('navigator')=='passage' and step%navigator.p.replan_steps==0 and not navigator.terminal:
             planner_audit.append(dict(step=step,time_s=t,**navigator.diagnostics))
         settled = completion.update(observed, localization.velocity_world, yaw_rate,
@@ -207,6 +244,16 @@ def navigate(job):
             object_tail_passed=[object_status.get(o['name'],{}).get('tail_passed_s') or np.nan for o in course.actors],
             passage_tail_clear_s=navigator.last.get('tail_clear_s',np.nan) if not navigator.terminal else np.nan)
         for key in keys: log[key].append(values[key])
+        if plan.get('interaction_branch'):
+            begin_s=plan['interaction_branch']['start_step']*DT
+            contacts=[e for e in world.contact_events if e['physics_time_s']>=begin_s-1e-9]
+            rear=actual[0]-FOOTPRINT[0]*abs(np.cos(actual[2]))-FOOTPRINT[1]*abs(np.sin(actual[2]))
+            clear_tail=all(rear>c[0]+obj['half_size'][0]+.12
+                for c,obj in zip(course.centers((step+1)*DT),course.actors))
+            if contacts:
+                interaction_outcome=dict(status='contact',time_s=contacts[0]['physics_time_s'],contact=contacts[0]);break
+            if clear_tail and navigator.last.get('feasible',0)>0:
+                interaction_outcome=dict(status='complete',time_s=(step+1)*DT);break
         if truth['height_m'] < .22 or truth['tilt_rad'] > .7: break
         if settled: reported=True; break
     a = {key:np.asarray(value) for key,value in log.items()}
@@ -235,6 +282,28 @@ def navigate(job):
         estimator_budget=estimator.budget(),planner_budget=navigator.budget(),track_budget=tracks.budget(),motion_budget=motion.budget(),
         video_frames=len(video_qpos),gradient_updates=0)
     row['penalized_time_s'] = row['elapsed_s'] if row['completed'] else plan['deadline_s']
+    row['contact_events'] = world.contact_events
+    row['contact_pair_seconds'] = [{'pair':[base.model.geom(g).name for g in pair],
+        'seconds':count*base.model.opt.timestep} for pair,count in world.pair_steps.items()]
+    row['resumed_from'] = plan.get('resume_checkpoint')
+    row['executed_task_seconds']=(step+1-start_step)*DT
+    row['initialization_seconds']=initialization_seconds
+    row['recording_interval_s']=[float(video_time[0]),float(video_time[-1])] if video_time else None
+    row['branch_future'] = plan.get('branch_future')
+    if plan.get('interaction_branch'):
+        row['interaction_outcome']=interaction_outcome or dict(status='censored',time_s=(step+1)*DT)
+        row['interaction_outcome']['duration_s']=row['interaction_outcome']['time_s']-plan['interaction_branch']['start_step']*DT
+        branch=a['time']>=plan['interaction_branch']['start_step']*DT-1e-9
+        minimum=float(a['clearance'][branch].min())
+        row['interaction_outcome']['minimum_footprint_clearance_m']=minimum
+        if row['interaction_outcome']['status']!='contact' and (minimum<.05 or (a['tilt'][branch]>.35).any()):
+            row['interaction_outcome']['status']='safety_violation'
+        row['scope']='interaction branch; not a complete navigation acceptance episode'
+    if diagnostic_frames:
+        from common.go2w.checkpoint import save_trace
+        trace_path=source.with_name(source.stem+'_diagnostic.pkl.gz')
+        save_trace(trace_path,diagnostic_frames)
+        row['diagnostic_trace']=str(trace_path)
     if intent_selector is not None:
         intent_path = source.with_name(source.stem+'_intent.json')
         intent_selector.save(intent_path)

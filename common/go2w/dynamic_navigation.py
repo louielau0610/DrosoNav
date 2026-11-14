@@ -22,6 +22,12 @@ class DynamicCourse:
         self.landmarks = dict(tag17=np.array([length, 3.]), tag42=np.array([length, -3.]))
 
     def centers(self, time):
+        variant=self.spec.get('future_variant')
+        if variant and time>variant['onset_s']:
+            elapsed=time-variant['onset_s']
+            # Environment-only alternative future. Position and velocity are
+            # continuous at branching; the policy never receives this parameter.
+            time+= (variant['rate']-1.)*(elapsed-(1.-np.exp(-elapsed)))
         centers = np.array([obj['center'] for obj in self.actors])
         if self.spec.get('dynamic', False):
             t = max(0., time-self.spec.get('phase', 0.))
@@ -59,14 +65,26 @@ class MovingWorld:
         self.obstacle_ids = {base.model.geom(o['name']).id for o in course.obstacles+course.actors}
         self.robot_ids = set(range(base.model.ngeom))-self.obstacle_ids-{base.floor_id}
         self.collided, self.contact_steps = False, 0
+        self.contact_events, self.active_pairs, self.pair_steps = [], set(), {}
         self.place(base, 0.)
 
     def place(self, base, time):
         base.data.mocap_pos[self.mocap, :2] = self.course.centers(time)
 
     def __call__(self, base):
-        contact = any(c.dist <= 0. and ((int(c.geom1) in self.obstacle_ids and int(c.geom2) in self.robot_ids)
-                      or (int(c.geom2) in self.obstacle_ids and int(c.geom1) in self.robot_ids)) for c in base.data.contact)
+        pairs = {tuple(sorted((int(c.geom1), int(c.geom2)))) for c in base.data.contact
+                 if c.dist <= 0. and ((int(c.geom1) in self.obstacle_ids and int(c.geom2) in self.robot_ids)
+                      or (int(c.geom2) in self.obstacle_ids and int(c.geom1) in self.robot_ids))}
+        for pair in pairs:
+            self.pair_steps[pair] = self.pair_steps.get(pair, 0)+1
+            if pair not in self.active_pairs:
+                self.contact_events.append(dict(physics_time_s=float(base.data.time-self.origin),
+                    geometry_time_s=float(base.data.time-self.origin-base.model.opt.timestep),
+                    geom_ids=list(pair),
+                    bodies=[base.model.body(base.model.geom_bodyid[g]).name for g in pair],
+                    pair=[base.model.geom(g).name for g in pair]))
+        self.active_pairs = pairs
+        contact = bool(pairs)
         self.collided |= contact; self.contact_steps += int(contact)
         self.place(base, base.data.time-self.origin)
 

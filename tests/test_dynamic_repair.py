@@ -59,13 +59,52 @@ class DynamicRepairTests(unittest.TestCase):
 
     def navigator(self):
         course=DynamicCourse({})
-        return ContinuationNavigator(SimpleNamespace(goal=course.goal,limits=course.limits,obstacles=course.obstacles))
+        nav=ContinuationNavigator(SimpleNamespace(goal=course.goal,limits=course.limits,obstacles=course.obstacles))
+        nav.p.reserve_clock='arrival';nav.p.recovery_curves=True;nav.p.recovery_origin=True
+        return nav
 
     def test_stopping_sweep_has_a_finite_reachable_extent(self):
         nav=self.navigator()
         track=dict(x=np.array([3.,-1.,0.,.2,0.,0.]),step=0,radius=.3)
-        safe=nav.stopping_place(np.array([[3.,2.,0.],[3.,-.8,0.]]),[(track,np.array([0.,1.]))])
+        safe=nav.legacy_stopping_place(np.array([[3.,2.,0.],[3.,-.8,0.]]),[(track,np.array([0.,1.]))])
         np.testing.assert_array_equal(safe,[True,False])
+
+    def test_future_stop_checks_occupancy_after_arrival(self):
+        nav=self.navigator();tracks=ObstacleTracks(jerk_std=0.)
+        track=dict(x=np.array([0.,0.,0.,1.,0.,0.]),p=np.zeros((6,6)),step=0,radius=np.hypot(.23,.30))
+        tracks.tracks['crossing']=track
+        poses=np.array([[0.,2.3,0.]])
+        self.assertTrue(nav.legacy_stopping_place(poses,[(track,np.array([0.,1.]))],0)[0])
+        proof=nav.stopping_place(poses,tracks,0,arrival_s=1.2,hold_s=1.2)
+        self.assertFalse(proof['safe'][0])
+        self.assertAlmostEqual(proof['valid_until_s'],2.4)
+        self.assertGreaterEqual(proof['first_conflict_time_s'][0],1.2)
+
+    def test_reserve_uses_remaining_segment_and_absolute_end(self):
+        nav=self.navigator();tracks=ObstacleTracks()
+        nav.reserve_commands=np.zeros((10,2));nav.reserve_commands[:5,0]=-.25
+        nav.reserve_step=100
+        safe,clear,path,commands=nav.remaining_reserve(np.array([2.,0.,0.]),np.zeros(2),[],0.,[],105,tracks)
+        self.assertTrue(safe)
+        self.assertEqual(len(commands),10)  # .02 s left in segment zero, not ceil to segment one.
+        expected=-.25*(1-np.exp(-.02/nav.p.response_s))*.02
+        self.assertAlmostEqual(path[1,0]-path[0,0],expected)
+        safe,_,_,_=nav.remaining_reserve(np.array([2.,0.,0.]),np.zeros(2),[],0.,[],160,tracks)
+        self.assertFalse(safe)
+        self.assertEqual(nav.reserve_rejection,'expired')
+
+    def test_recovery_does_not_reward_retreat_for_omitting_its_start(self):
+        nav=self.navigator();tracks=ObstacleTracks(jerk_std=0.)
+        tracks.tracks['stationary']=dict(x=np.array([3.,0.,0.,0.,0.,0.]),p=np.eye(6),step=0,radius=.3)
+        nav.crossing_axes(tracks,0);pose=np.array([1.,0.,0.]);twist=np.zeros(2)
+        forecasts=nav.forecasts(tracks,0,np.arange(1,11)*.12)
+        nav.p.recovery_origin=False
+        old=nav.emergency(pose,twist,forecasts,0.,tracks,0)
+        nav.p.recovery_origin=True
+        fixed=nav.emergency(pose,twist,forecasts,0.,tracks,0)
+        self.assertLess(old[0][0],0.)
+        np.testing.assert_array_equal(fixed[0],np.zeros(2))
+        self.assertFalse(fixed[3])  # Current positive clearance is not certification.
 
     def test_lost_motion_expires_but_object_occupancy_remains(self):
         tracks=ObstacleTracks()

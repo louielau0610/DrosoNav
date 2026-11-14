@@ -124,7 +124,10 @@ class IntentSelector:
             params = json.loads((self.folder/f"{source}_training.json").read_text(encoding="utf-8"))["selected"]
             self.model = OrdinaryMemory(params, legacy=model_name == "legacy", task_evidence=model_name == "ordinary_task")
         else:
-            if name.startswith('decision_'):
+            if name.startswith('action_'):
+                from .action_value import ActionValue
+                self.model=ActionValue(name.removeprefix('action_'))
+            elif name.startswith('decision_'):
                 from .opportunity_model import OpportunityPolicy
                 self.model = OpportunityPolicy(name.removeprefix('decision_'))
             else:
@@ -143,7 +146,7 @@ class IntentSelector:
     def choose(self, *, pose, twist, variance, tracks, step, routes, speeds, departure,
                cost, feasible, near, near_nominal, backup_safe, default, margin,
                rejection_details, preference_budget=.25, trusted_s=1.2,
-               retain_default=False):
+               retain_default=False, action_context=None):
         started = time.perf_counter()
         identity, distance = self.association.associate(routes, speeds)
         count = len(self.association.routes)
@@ -200,6 +203,12 @@ class IntentSelector:
             twist.copy(), self.previous_command.copy(), self.goal.copy(), features,
             distance, identity, candidate_checks, ages)
         valid = np.arange(UNITS) < count
+        action_features=None
+        if action_context is not None:
+            from .action_value import candidate_features
+            action_features=candidate_features(pose,twist,variance,tracks,step,routes,speeds,
+                departure,cost,feasible,near,near_nominal,backup_safe,
+                identity=identity,**action_context)
         if self.model is None:
             score = np.zeros((1, UNITS), dtype=np.float32)
             internal = {}
@@ -272,6 +281,16 @@ class IntentSelector:
             override = "all_unavailable_common_recovery"
         else:
             override = "unrepresented_common_candidate"
+        action_prediction=None
+        if self.name.startswith('action_'):
+            from .action_value import with_history,rank_actions
+            inputs=with_history(action_features,identity,internal)
+            with torch.no_grad():
+                probability,seconds=self.model.read(torch.as_tensor(inputs))
+            probability,seconds=probability.numpy(),seconds.numpy()
+            selected=rank_actions(cost,feasible,default,probability,seconds,preference_budget,retain_default)
+            action_prediction=dict(completion_probability=probability.tolist(),completion_seconds=seconds.tolist(),
+                input_features=inputs.tolist(),value=(probability/(1.+seconds/10.)).tolist())
         elapsed = (time.perf_counter()-started)*1000
         self.last = dict(time_s=observation.timestamp_s, dt_s=dt, memory=memory,
                          selected=int(selected), default=int(default), override=override,
@@ -286,6 +305,8 @@ class IntentSelector:
                          channel_summary=summaries, opportunity_features=opportunity.tolist(),
                          priority=priority.tolist(), preference_budget=preference_budget if self.revised else None,
                          retained_route_handoff=bool(retain_default),
+                         action_features=action_features.tolist() if action_features is not None else None,
+                         action_prediction=action_prediction,
                          tracks_age_s=ages, latency_ms=elapsed,
                          internal={k: np.asarray(v)[0].tolist() for k, v in internal.items()},
                          intervention_applied=self.intervened,

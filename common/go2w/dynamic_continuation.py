@@ -17,6 +17,13 @@ class ContinuationParameters(PlannerParameters):
     proximity_cost: float = 2.
     trusted_s: float = 1.2
     waiting_cost: float = 1.
+    # The corrected experimental contract is opt-in until its physical
+    # regression is resolved. Keep existing accepted experiment defaults.
+    reserve_clock: str = 'legacy'
+    recovery_curves: bool = False
+    prediction_model: str = 'history'
+    recovery_origin: bool = False
+    absolute_reserve: bool = False
 
 
 class ContinuationNavigator(LocalNavigator):
@@ -61,7 +68,7 @@ class ContinuationNavigator(LocalNavigator):
                 if item['axis'] is not None and tracks.tracks[name]['step']-item['last_motion']<=150
                 and (step-tracks.tracks[name]['step'])*DT<=tracks.maximum_age_s]
 
-    def stopping_place(self, poses, axes, step=0):
+    def legacy_stopping_place(self, poses, axes, step=0):
         """Exclude the finite reachable sweep over the next trusted interval."""
         clear=np.ones(len(poses),dtype=bool)
         direction=np.c_[np.cos(poses[:,2]),np.sin(poses[:,2])]
@@ -78,8 +85,30 @@ class ContinuationNavigator(LocalNavigator):
             clear &= (abs(delta@normal)>width)|(along<travel.min()-length)|(along>travel.max()+length)
         return clear
 
+    def stopping_place(self, poses, tracks, step, *, arrival_s, hold_s, variance=0.):
+        """Finite occupancy certificate on [arrival, arrival + hold], from now.
+
+        Uses exactly the path predictor and uncertainty interface. A successful
+        check expires at the returned absolute time; it is not an indefinite
+        safe haven. Receding-horizon use must recheck before that expiry.
+        """
+        self.crossing_axes(tracks,step)
+        times=np.linspace(arrival_s,arrival_s+hold_s,
+            int(np.ceil(hold_s/self.p.prediction_step_s))+1)
+        forecasts=self.forecasts(tracks,step,times)
+        minimum=np.full(len(poses),np.inf)
+        first_conflict=np.full(len(poses),np.nan)
+        for k,t in enumerate(times):
+            clear=self.margins(poses,forecasts,k,variance)
+            first_conflict[(clear<self.p.margin_m)&np.isnan(first_conflict)]=step*DT+t
+            minimum=np.minimum(minimum,clear)
+        return dict(safe=minimum>=self.p.margin_m,clearance=minimum,
+            arrival_time_s=step*DT+arrival_s,valid_until_s=step*DT+arrival_s+hold_s,
+            first_conflict_time_s=first_conflict)
+
     def forecasts(self, tracks, step, times):
         """Use the measured history to regularize long-horizon acceleration."""
+        if self.p.prediction_model=='damped':return tracks.damped_forecasts(step,times)
         result=tracks.forecasts(step,times)
         for forecast in result:
             track=tracks.tracks[forecast['identity']]
@@ -195,7 +224,7 @@ class ContinuationNavigator(LocalNavigator):
         speeds += [self.speed,0.];departure += [self.depart_step,step]
         return np.asarray(routes),np.asarray(speeds),np.asarray(departure)
 
-    def continuations(self, first_pose, first_v, first_w, first_clear, forecasts, variance, axes, step):
+    def continuations(self, first_pose, first_v, first_w, first_clear, forecasts, variance, axes, step, tracks=None):
         """After one control commitment, check brake and two short rolling exits.
 
         Each exit ends in braking, and must finish below the physical stop speed.
@@ -214,18 +243,53 @@ class ContinuationNavigator(LocalNavigator):
             poses[:,:2]+=v[:,None]*dt*np.c_[np.cos(poses[:,2]),np.sin(poses[:,2])]
             minimum=np.minimum(minimum,self.margins(poses,forecasts,k,variance))
             paths.append(poses.copy())
-        safe=(minimum>=p.margin_m)&(abs(v)<.04)&(abs(w)<.08)&self.stopping_place(poses,axes,step)
+        stopping=self.legacy_stopping_place(poses,axes,step)
+        if p.reserve_clock != 'legacy':
+            proof=self.stopping_place(poses,tracks,step,arrival_s=p.trusted_s,hold_s=p.stopping_s,variance=variance)
+            stopping=proof['safe']
+            minimum=np.minimum(minimum,proof['clearance'])
+            if self.audit:self.diagnostics['hold_certificate']=proof
+        safe=(minimum>=p.margin_m)&(abs(v)<.04)&(abs(w)<.08)&stopping
         if self.audit:
             self.diagnostics['backup'] = dict(paths=np.asarray(paths), safe=safe.copy(),
                 stopped=(abs(v)<.04)&(abs(w)<.08),
-                stopping_place=self.stopping_place(poses,axes,step))
+                stopping_place=stopping)
         scores=np.where(safe,minimum,-np.inf).reshape(n,3)
         choice=np.argmax(scores,axis=1)
         best=np.arange(n)*3+choice
         return safe.reshape(n,3).any(axis=1),minimum[best],np.asarray(paths)[:,best],choice
 
-    def remaining_reserve(self, pose, twist, forecasts, variance, axes, step):
+    def remaining_reserve(self, pose, twist, forecasts, variance, axes, step, tracks=None):
         dt=self.p.prediction_step_s
+        if self.p.reserve_clock != 'legacy' or self.p.absolute_reserve:
+            elapsed=(step-self.reserve_step)*DT
+            ends=np.arange(1,len(self.reserve_commands)+1)*dt
+            active=ends>elapsed+1e-9
+            if not active.any():
+                self.reserve_rejection='expired'
+                return False,-np.inf,pose[None].copy(),np.zeros((1,2))
+            commands=self.reserve_commands[active]
+            times=ends[active]-elapsed
+            durations=np.diff(np.r_[0.,times])
+            forecasts=self.forecasts(tracks,step,times)
+            predicted=pose.copy();velocity=twist.copy();path=[predicted.copy()];clear=np.inf
+            for k,(desired,duration) in enumerate(zip(commands,durations)):
+                velocity+=(1-np.exp(-duration/self.p.response_s))*(desired-velocity)
+                predicted[2]=wrap(predicted[2]+duration*velocity[1])
+                predicted[:2]+=duration*velocity[0]*np.array([np.cos(predicted[2]),np.sin(predicted[2])])
+                clear=min(clear,self.margins(predicted[None],forecasts,k,variance)[0])
+                path.append(predicted.copy())
+            if self.p.reserve_clock=='legacy':
+                hold=dict(safe=self.legacy_stopping_place(predicted[None],axes,step),clearance=np.array([np.inf]))
+            else:
+                hold=self.stopping_place(predicted[None],tracks,step,arrival_s=times[-1],
+                    hold_s=self.p.stopping_s,variance=variance)
+            stopped=abs(velocity[0])<.04 and abs(velocity[1])<.08
+            safe=bool(clear>=self.p.margin_m and stopped and hold['safe'][0])
+            self.reserve_rejection=('none' if safe else 'path' if clear<self.p.margin_m
+                                    else 'not_stopped' if not stopped else
+                                    'legacy_parking_window' if self.p.reserve_clock=='legacy' else 'arrival_hold')
+            return safe,float(min(clear,hold['clearance'][0])),np.asarray(path),commands
         age=int(np.ceil((step-self.reserve_step)*DT/dt))
         indices=np.minimum(age+np.arange(len(self.reserve_commands)),len(self.reserve_commands)-1)
         commands=self.reserve_commands[indices]
@@ -237,10 +301,10 @@ class ContinuationNavigator(LocalNavigator):
             clear=min(clear,self.margins(predicted[None],forecasts,k,variance)[0])
             path.append(predicted.copy())
         safe=(clear>=self.p.margin_m and abs(velocity[0])<.04 and abs(velocity[1])<.08
-              and self.stopping_place(predicted[None],axes,step)[0])
+              and self.legacy_stopping_place(predicted[None],axes,step)[0])
         return safe,float(clear),np.asarray(path),commands
 
-    def emergency(self, pose, twist, forecasts, variance):
+    def emergency(self, pose, twist, forecasts, variance, tracks=None, step=0, curve_actions=None):
         """When confidence rejects every route, do not chase a distant escape.
 
         Compare immediate braking and straight rolling retreats with a stop
@@ -248,10 +312,23 @@ class ContinuationNavigator(LocalNavigator):
         """
         p=self.p;dt=p.prediction_step_s
         actions=np.array([[0.,0.],[-.25,0.],[.30,0.]])
-        poses=np.tile(pose,(3,1));velocity=np.tile(twist,(3,1));paths=[poses.copy()]
-        nominal=np.full(3,np.inf);bounded=np.full(3,np.inf)
+        if p.reserve_clock!='legacy' and p.recovery_curves and curve_actions is not None:
+            # Reuse dynamically predicted turns already in the public route
+            # set. The old fallback silently discarded these curved retreats.
+            actions=np.unique(np.round(curve_actions,8),axis=0)
+            actions=np.vstack([[[0.,0.],[-.25,0.],[.30,0.]],actions[abs(actions[:,1])>.02]])
+        count=len(actions)
+        poses=np.tile(pose,(count,1));velocity=np.tile(twist,(count,1));paths=[poses.copy()]
+        nominal=np.full(count,np.inf);bounded=np.full(count,np.inf)
+        if p.recovery_origin:
+            # Every competing rollout starts NOW. Omitting this common point
+            # rewards retreat merely for gaining clearance in the first .12 s,
+            # even when stopping and retreat have identical subsequent minima.
+            initial=self.forecasts(tracks,step,np.array([0.]))
+            nominal=self.margins(poses,initial,0,variance,uncertainty=False)
+            bounded=self.margins(poses,initial,0,variance)
         for k in range(round(p.trusted_s/dt)):
-            desired=actions if (k+1)*dt<=p.trusted_s/2 else np.zeros((3,2))
+            desired=actions if (k+1)*dt<=p.trusted_s/2 else np.zeros((count,2))
             velocity+=(1-np.exp(-dt/p.response_s))*(desired-velocity)
             poses[:,2]=wrap(poses[:,2]+dt*velocity[:,1])
             poses[:,:2]+=dt*velocity[:,0,None]*np.c_[np.cos(poses[:,2]),np.sin(poses[:,2])]
@@ -259,11 +336,20 @@ class ContinuationNavigator(LocalNavigator):
             bounded=np.minimum(bounded,self.margins(poses,forecasts,k,variance))
             paths.append(poses.copy())
         safe=bounded>=p.margin_m
+        if p.reserve_clock != 'legacy':
+            proof=self.stopping_place(poses,tracks,step,arrival_s=p.trusted_s,hold_s=p.stopping_s,variance=variance)
+            safe &= (abs(velocity[:,0])<.04)&(abs(velocity[:,1])<.08)&proof['safe']
+        if self.audit:self.diagnostics['emergency']=dict(actions=actions.copy(),paths=np.asarray(paths),
+            nominal=nominal.copy(),bounded=bounded.copy(),safe=safe.copy())
         selected=int(np.argmax(np.where(safe,nominal,-np.inf))) if safe.any() else int(np.argmax(nominal))
+        override=getattr(self,'branch_override',None)
+        if override is not None and step==override['step'] and 'recovery_action' in override:
+            selected=int(override['recovery_action'])
         return actions[selected],np.asarray(paths)[:,selected],float(bounded[selected]),bool(safe[selected])
 
     def plan(self, pose, twist, variance, tracks, step):
         p = self.p
+        if self.audit:self.diagnostics={}
         axes=self.crossing_axes(tracks,step)
         routes,speeds,departure = self.candidates(pose,tracks,step)
         n = len(speeds);retained=n-2
@@ -276,12 +362,13 @@ class ContinuationNavigator(LocalNavigator):
         nominal=np.full(n,np.inf);uncertain=np.full(n,np.inf);braking=np.full(n,np.inf)
         paths=[poses.copy()];distance=np.zeros(n);turning=np.zeros(n);proximity=np.zeros(n)
         near=np.full(n,np.inf);near_nominal=np.full(n,np.inf);future_risk=np.zeros(n);waiting=np.zeros(n)
-        progress_time=np.zeros(n)
+        progress_time=np.zeros(n); planned_commands=[]
         for k,t in enumerate(times):
             if k < travel_steps:
                 dv,dw,_=self.desired(poses,routes,speeds,step+(t-p.prediction_step_s)/DT < departure)
             else:
                 dv,dw=np.zeros(n),np.zeros(n)
+            if self.audit:planned_commands.append(np.c_[dv,dw])
             blend=1-np.exp(-p.prediction_step_s/p.response_s)
             v+=blend*(dv-v);w+=blend*(dw-w)
             poses[:,2]=wrap(poses[:,2]+w*p.prediction_step_s)
@@ -294,7 +381,7 @@ class ContinuationNavigator(LocalNavigator):
                 near_nominal=np.minimum(near_nominal,clear)
                 if k==0:
                     backup_safe,backup_clear,backup_paths,backup_kind=self.continuations(
-                        poses,v,w,bounded,forecasts,variance,axes,step)
+                        poses,v,w,bounded,forecasts,variance,axes,step,tracks)
                     first_command=np.c_[dv,dw]
             else:
                 future_risk+=np.maximum(0.,p.margin_m-clear)**2*p.prediction_step_s*np.exp(-(t-p.trusted_s)/p.trusted_s)
@@ -333,7 +420,10 @@ class ContinuationNavigator(LocalNavigator):
             self.diagnostics.update(paths=np.asarray(paths), forecasts=forecasts, times=times,
                 routes=routes.copy(), speeds=speeds.copy(), departure=departure.copy(),
                 near=near.copy(), cost=cost.copy(), feasible=feasible.copy(),
-                backup_safe=backup_safe.copy(), backup_kind=backup_kind.copy())
+                backup_safe=backup_safe.copy(), backup_kind=backup_kind.copy(),
+                near_nominal=near_nominal.copy(), backup_clear=backup_clear.copy(),
+                planned_commands=np.asarray(planned_commands))
+        was_recovery=self.recovery
         self.recovery=False
         if feasible.any():
             selected=int(np.argmin(np.where(feasible,cost,np.inf)))
@@ -366,14 +456,22 @@ class ContinuationNavigator(LocalNavigator):
                 backup_safe=backup_safe, default=selected, margin=p.margin_m,
                 rejection_details=rejection_details, preference_budget=p.route_retention_m,
                 trusted_s=p.trusted_s,
+                action_context=dict(backup_clear=backup_clear,paths=np.asarray(paths),times=times,forecasts=forecasts),
                 retain_default=bool(selected == retained and speeds[retained] > 0
                                     and departure[retained] <= step and feasible[retained]))
+        override = getattr(self, 'branch_override', None)
+        if override is not None and step == override['step'] and 'candidate' in override:
+            requested = int(override['candidate'])
+            if not feasible[requested]:
+                raise ValueError('Branch action must belong to the shared feasible set')
+            if self.audit:self.diagnostics['unmodified_selected']=selected
+            selected=requested
         self.recovery_command=first_command[selected].copy()
         if self.audit:self.diagnostics['selected']=selected
         self.reserve_path=np.vstack([pose,backup_paths[:,selected]])
         reused=False
         if self.recovery and self.reserve_commands is not None:
-            safe,reserve_clear,reserve_path,commands=self.remaining_reserve(pose,twist,forecasts,variance,axes,step)
+            safe,reserve_clear,reserve_path,commands=self.remaining_reserve(pose,twist,forecasts,variance,axes,step,tracks)
             if safe:
                 reused=True
                 self.recovery_command=commands[0].copy()
@@ -386,7 +484,8 @@ class ContinuationNavigator(LocalNavigator):
             self.reserve_commands[1:count//2,0]=(0.,-.25,.30)[backup_kind[selected]]
             self.reserve_step=step
         if self.recovery and not reused and not backup_safe[selected]:
-            action,emergency_path,emergency_clear,emergency_safe=self.emergency(pose,twist,forecasts,variance)
+            action,emergency_path,emergency_clear,emergency_safe=self.emergency(
+                pose,twist,forecasts,variance,tracks,step,first_command[speeds<0])
             self.recovery_command=action;self.reserve_path=emergency_path
             self.reserve_commands[:count//2]=action
             backup_clear[selected]=emergency_clear;backup_safe[selected]=emergency_safe
@@ -411,7 +510,17 @@ class ContinuationNavigator(LocalNavigator):
             route_changes=self.route_changes,phase=self.phase,departure_step=self.depart_step,
             recovery=self.recovery,backup_kind=int(backup_kind[selected]),backup_available=bool(backup_safe[selected]),
             near_clearance=float(near[selected]),future_risk=float(future_risk[selected]),reserve_reused=reused)
-        return dict(endpoint=poses,nominal=nominal,cost=cost,stopping_place=self.stopping_place(poses,axes),
+        self.last.update(reserve_origin_s=self.reserve_step*DT,
+            reserve_end_s=self.reserve_step*DT+len(self.reserve_commands)*p.prediction_step_s,
+            hold_valid_until_s=self.reserve_step*DT+p.trusted_s+p.stopping_s
+                if backup_safe[selected] and p.reserve_clock!='legacy' else None,
+            recovery_trigger='all_routes_unavailable' if self.recovery and not was_recovery else None,
+            recovery_end='feasible_route' if was_recovery and not self.recovery else None,
+            recovery_target=self.reserve_path[-1].tolist(),
+            reserve_replacement=getattr(self,'reserve_rejection','new') if self.recovery and not reused else None,
+            recovery_certification=('arrival_hold_checked' if p.reserve_clock!='legacy' else 'prefix_only')
+                if backup_safe[selected] else 'uncertified')
+        return dict(endpoint=poses,nominal=nominal,cost=cost,
                     routes=routes,speeds=speeds,departure=departure,axes=axes)
 
     def command(self, pose, twist, variance, tracks, step):
@@ -421,6 +530,9 @@ class ContinuationNavigator(LocalNavigator):
         if step%self.p.replan_steps==0 or not self.last:
             self.plan(pose,twist,variance,tracks,step)
         if self.recovery:
+            if self.p.reserve_clock != 'legacy' or self.p.absolute_reserve:
+                index=int(np.floor(((step-self.reserve_step)*DT+1e-9)/self.p.prediction_step_s))
+                self.recovery_command=(self.reserve_commands[index].copy() if index<len(self.reserve_commands) else np.zeros(2))
             self.steering.last=dict(goal_heading=float(pose[2]),goal_error=0.,expression=False,
                 populations=np.zeros((3,self.steering.p.units)))
             self.last['planned_speed_mps']=float(self.recovery_command[0])

@@ -121,6 +121,33 @@ class ObstacleTracks:
                                physical_radius=track['radius'],status='tracked',age_s=age))
         return result
 
+    def damped_forecasts(self, step, times):
+        """One-second acceleration decay with the matching covariance law.
+
+        The decay time is the existing mean regularizer's time constant. Both
+        mean and covariance now propagate the SAME tracked state; fitted-history
+        means no longer borrow uncertainty from a different acceleration model.
+        Lost tracks retain their declared bounded-speed occupancy disks.
+        """
+        result=self.forecasts(step,times)
+        nodes,weights=np.polynomial.legendre.leggauss(8)
+        for forecast in result:
+            if forecast['status']=='occluded':continue
+            track=self.tracks[forecast['identity']]
+            t=np.asarray(times)+(step-track['step'])*DT;decay=np.exp(-t)
+            scalar=np.tile(np.eye(3),(len(t),1,1))
+            scalar[:,0,1]=t;scalar[:,0,2]=t-1.+decay
+            scalar[:,1,2]=1.-decay;scalar[:,2,2]=decay
+            f=np.kron(scalar,np.eye(2))
+            u=.5*t[:,None]*(nodes+1.);d=np.exp(-u)
+            impulse=np.stack([u-1.+d,1.-d,d],-1)
+            q=.5*t[:,None,None]*np.einsum('tni,n,tnj->tij',impulse,weights,impulse)
+            covariance=f@track['p']@f.transpose(0,2,1)+self.jerk_std**2*np.kron(q,np.eye(2))
+            centers=np.einsum('tij,j->ti',f,track['x'])[:,:2]
+            radii=track['radius']+2*np.sqrt(np.linalg.eigvalsh(covariance[:,:2,:2])[:,-1])
+            forecast.update(centers=centers,radius=radii,model='damped_acceleration')
+        return result
+
     def budget(self):
         return dict(model='constant acceleration', tracks=len(self.tracks), means=6*len(self.tracks),
                     covariance_scalars=36*len(self.tracks), updates=self.updates,maximum_age_s=self.maximum_age_s,
