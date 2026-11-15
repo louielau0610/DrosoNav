@@ -173,7 +173,9 @@ class BioNavigator:
             age = max(0., (step-track['step'])*.02)
             x,cov = (track['x'],track['p']) if self.model.p.raw_tracks else tracks.predict(track,age)
             observed.append((np.linalg.norm(x[:2]-pose[:2]), identity, x, age, cov, track['radius']))
-        for j, (_, _, x, age, cov, radius) in enumerate(sorted(observed, key=lambda q:q[0])[:len(objects)]):
+        selected = sorted(observed, key=lambda q:q[0])[:len(objects)]
+        self.slot_identities = [item[1] for item in selected]
+        for j, (_, _, x, age, cov, radius) in enumerate(selected):
             objects[j] = [*x[:4], radius, age, np.sqrt(max(0., np.linalg.eigvalsh(cov[:2,:2])[-1])), 1.]
         def tensor(x):return torch.as_tensor(np.asarray(x), dtype=torch.float32)[None]
         return encode_observation(tensor(pose), tensor(twist), tensor(self.course.goal),
@@ -189,6 +191,7 @@ class BioNavigator:
             self.last_step = step
             self.updates += 1
             self.trace.append(dict(time_s=step*.02, observation=ego[0].tolist(), objects=objects[0].tolist(),
+                object_identities=list(self.slot_identities),
                 command=self.previous.tolist(), **{k:v[0].tolist() for k,v in neural.items()}))
         # Diagnostics never feed back into the command or neural state.
         old_mode = self.mode

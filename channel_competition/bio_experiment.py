@@ -9,6 +9,7 @@ import shutil
 from common.experiment import save_json
 from channel_competition.bio_simulation import navigate, protocol
 from channel_competition.evaluation import motion_metrics
+from channel_competition.exploration import exploration_cases, exploration_summary
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CHECKPOINT = Path(__file__).with_name('models')/'navigation.pt'
@@ -41,15 +42,21 @@ def snapshot(folder):
 
 
 def execute(folder, checkpoint=DEFAULT_CHECKPOINT, case_set='reviewed', workers=2, limit=None,
-            deadline=60., intervention=None):
+            deadline=60., intervention=None, cases_file=None):
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=False)
     model = folder/'controller.pt'; shutil.copy2(checkpoint, model)
     plan = protocol()
     plan.update(deadline_s=deadline, bio_checkpoint=str(model.resolve()))
-    selected = [cases(False)[0], cases(True)[1]] if case_set=='reviewed' else cases(case_set=='prior-validation')
+    selected = (exploration_cases() if case_set=='exploration' else
+                [cases(False)[0], cases(True)[1]] if case_set=='reviewed' else cases(case_set=='prior-validation'))
+    if cases_file is not None:
+        selected = json.loads(Path(cases_file).read_text(encoding='utf-8'))
+        case_set = 'custom-development'
     if limit: selected = selected[:limit]
     save_json(folder/'protocol.json', dict(independent=False,
-        sample_role='Previously viewed conditions; reproduction, not new independent validation.',
+        sample_role=('New editable development tasks; capability exploration, not independent validation.'
+                     if case_set in ('exploration', 'custom-development') else
+                     'Previously viewed conditions with current sensory interfaces; reproduction.'),
         case_set=case_set, plan=plan, cases=selected,
         primary='Position below 5 cm and translation speed below 0.04 m/s once; no heading, yaw-rate, confidence or dwell requirement. Contact/clearance remain separate safety metrics.',
         stopping='End on observed point arrival, physical fall or deadline. First true arrival is evaluated separately; retain all failures.',
@@ -76,6 +83,8 @@ def execute(folder, checkpoint=DEFAULT_CHECKPOINT, case_set='reviewed', workers=
         physical_simulated_seconds=sum(r['simulated_seconds'] for r in rows),
         worker_wall_seconds=sum(r['wall_seconds'] for r in rows), gradient_updates=0, currency_cost=None)
     save_json(folder/'completion.json', summary)
+    if case_set in ('exploration', 'custom-development'):
+        save_json(folder/'exploration_summary.json', exploration_summary(rows))
     print(json.dumps(summary), flush=True)
     return rows
 
@@ -84,14 +93,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--checkpoint', type=Path, default=DEFAULT_CHECKPOINT)
-    parser.add_argument('--case-set', choices=('reviewed', 'development', 'prior-validation'), default='reviewed',
-                        help='All built-in cases have been viewed; these are reproduction sets.')
+    parser.add_argument('--case-set', choices=('reviewed', 'development', 'prior-validation', 'exploration'), default='reviewed',
+                        help='Legacy cases reproduce viewed tasks; exploration runs 24 development cases per family.')
     parser.add_argument('--workers', type=int, default=2)
+    parser.add_argument('--cases-file', type=Path,
+                        help='JSON list of {seed, spec} for editable development tasks; overrides case-set.')
     parser.add_argument('--limit', type=int)
     parser.add_argument('--deadline', type=float, default=60.)
     parser.add_argument('--intervention', choices=('no_gate', 'no_recurrence'))
     args = parser.parse_args()
-    execute(args.output, args.checkpoint, args.case_set, args.workers, args.limit, args.deadline, args.intervention)
+    execute(args.output, args.checkpoint, args.case_set, args.workers, args.limit, args.deadline,
+            args.intervention, args.cases_file)
 
 
 if __name__=='__main__': main()

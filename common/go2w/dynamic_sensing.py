@@ -26,15 +26,18 @@ class ObstacleDetections:
 
     def sample(self, pose, centers, objects, walls, step):
         if step % self.period == 0:
+            # Static and moving geometry share the same delayed sensory interface.
+            objects = list(objects)+list(walls)
+            centers = np.concatenate((np.asarray(centers).reshape(-1, 2),
+                np.array([w['center'] for w in walls], dtype=float).reshape(-1, 2)))
             c, s = np.cos(pose[2]), np.sin(pose[2])
             rotation = np.array([[c, s], [-s, c]])
             detections = []
             for j, obj in enumerate(objects):
                 delta = centers[j]-pose[:2]
                 relative = rotation@delta+self.rng.normal(0., self.noise, 2)
-                blocked = any(intersects(pose[:2], centers[j], w['center'], w['half_size']) for w in walls)
-                blocked |= any(k != j and intersects(pose[:2], centers[j], centers[k], o['half_size'])
-                               for k, o in enumerate(objects))
+                blocked = any(k != j and intersects(pose[:2], centers[j], centers[k], o['half_size'])
+                              for k, o in enumerate(objects))
                 if np.linalg.norm(delta) <= self.maximum_range and not blocked:
                     detections.append(dict(identity=obj['name'], relative=relative,
                                            radius=float(np.linalg.norm(obj['half_size']))))
@@ -56,6 +59,7 @@ class ObstacleTracks:
         self.maximum_age_s = maximum_age_s
         self.tracks = {}
         self.updates = 0
+        self.expired = 0
 
     def predict(self, track, dt):
         f = np.eye(6); f[:2, 2:4] = np.eye(2)*dt; f[:2, 4:] = np.eye(2)*dt**2/2
@@ -93,6 +97,15 @@ class ObstacleTracks:
                     track.update(x=x, p=a@p@a.T+gain@noise@gain.T, step=stamp)
                 self.updates += 1
 
+    def expire(self, step):
+        """Release stale slots by observation age, without declaring objects gone."""
+        stale = [identity for identity, track in self.tracks.items()
+                 if (step-track['step'])*DT > self.maximum_age_s]
+        for identity in stale:
+            del self.tracks[identity]
+        self.expired += len(stale)
+
     def budget(self):
         return dict(model='constant acceleration', tracks=len(self.tracks), means=6*len(self.tracks),
-                    covariance_scalars=36*len(self.tracks), updates=self.updates,maximum_age_s=self.maximum_age_s)
+                    covariance_scalars=36*len(self.tracks), updates=self.updates,
+                    maximum_age_s=self.maximum_age_s, expired_tracks=self.expired)

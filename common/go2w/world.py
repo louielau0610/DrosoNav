@@ -8,15 +8,29 @@ class DynamicCourse:
     def __init__(self, spec):
         self.spec = spec
         length = spec.get('length', 8.)
-        self.goal = np.array([length, 0., 0.])
-        self.limits = [-1., length+1.3, -2.8, 2.8]
-        self.obstacles = [dict(name='parking_cap', center=[length+.81, 0.], half_size=[.06, .9], yaw=0.)]
-        self.actors = [dict(name='crossing', center=[.38*length, -1.9], half_size=[.23, .30], yaw=0., moving=True),
-                       dict(name='occupying', center=[.67*length, 0.], half_size=[.28, .34], yaw=0., moving=True)]
-        self.landmarks = dict(tag17=np.array([length, 3.]), tag42=np.array([length, -3.]))
+        self.start = np.array(spec.get('start', [0., 0., 0.]))
+        self.goal = np.array(spec.get('goal', [length, 0., 0.]))
+        self.limits = spec.get('limits', [-1., length+1.3, -2.8, 2.8])
+        if 'objects' in spec:
+            objects = [dict({'yaw': 0.}, **o) for o in spec['objects']]
+            self.actors = [dict(o, moving=True) for o in objects if 'motion' in o]
+            self.obstacles = [dict(o, moving=False) for o in objects if 'motion' not in o]
+        else:
+            self.obstacles = [dict(name='parking_cap', center=[length+.81, 0.], half_size=[.06, .9], yaw=0.)]
+            self.actors = [dict(name='crossing', center=[.38*length, -1.9], half_size=[.23, .30], yaw=0., moving=True),
+                           dict(name='occupying', center=[.67*length, 0.], half_size=[.28, .34], yaw=0., moving=True)]
+        self.objects = self.actors+self.obstacles
+        self.landmarks = dict(tag17=self.goal[:2]+[0., 3.], tag42=self.goal[:2]+[0., -3.])
 
     def centers(self, time):
-        centers = np.array([obj['center'] for obj in self.actors])
+        centers = np.array([obj['center'] for obj in self.actors], dtype=float).reshape(-1, 2)
+        if 'objects' in self.spec:
+            for j, obj in enumerate(self.actors):
+                motion = obj['motion']
+                stamp = time % motion['times'][-1] if motion.get('repeat', False) else time
+                offsets = np.asarray(motion['offsets'])
+                centers[j] += [np.interp(stamp, motion['times'], offsets[:, k]) for k in range(2)]
+            return centers
         if self.spec.get('dynamic', False):
             t = max(0., time-self.spec.get('phase', 0.))
             centers[0, 1] = -1.9*np.cos(np.pi*max(0., t-1.5)/6.)
@@ -28,6 +42,10 @@ class DynamicCourse:
                 centers[1,1]=1.5*np.sin(.6*(time-self.spec.get('second_phase',0.)))
         centers[:, 1] *= self.spec.get('mirror', 1)
         return centers
+
+    def object_centers(self, time):
+        return np.concatenate((self.centers(time),
+            np.array([o['center'] for o in self.obstacles], dtype=float).reshape(-1, 2)))
 
     def visible(self, position, centers):
         if not self.spec.get('occlusion', False): return list(self.landmarks)
@@ -42,7 +60,7 @@ class DynamicCourse:
         walls += [rectangle(c, o['half_size'], 0.) for c, o in zip(centers, self.actors)]
         lx, hx, ly, hy = self.limits
         boundary = min(body[:, 0].min()-lx, hx-body[:, 0].max(), body[:, 1].min()-ly, hy-body[:, 1].max())
-        return min(boundary, *(polygon_clearance(body, wall) for wall in walls))
+        return min([boundary]+[polygon_clearance(body, wall) for wall in walls])
 
 
 class MovingWorld:

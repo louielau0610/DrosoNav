@@ -3,9 +3,35 @@ import unittest
 import numpy as np
 from common.go2w.heading import HeadingEstimator, HeadingParameters
 from common.go2w.landmark_sensing import LandmarkBearings
+from common.go2w.dynamic_sensing import ObstacleDetections, ObstacleTracks
 
 
 class PerceptionTests(unittest.TestCase):
+    def test_static_wall_is_detected_and_occludes_actor_with_same_delay(self):
+        sensor = ObstacleDetections(1, noise=0., period=1, delay=2)
+        actor = dict(name='moving', half_size=[.2, .2])
+        wall = dict(name='wall', center=[2., 0.], half_size=[.2, .4])
+        for step in range(2):
+            self.assertEqual(sensor.sample(np.zeros(3), [[4., 0.]], [actor], [wall], step), [])
+        frames = sensor.sample(np.zeros(3), [[4., 0.]], [actor], [wall], 2)
+        self.assertEqual(frames[0]['step'], 0)
+        self.assertEqual([d['identity'] for d in frames[0]['detections']], ['wall'])
+        np.testing.assert_allclose(frames[0]['detections'][0]['relative'], [2., 0.])
+
+    def test_lost_track_releases_slot_and_reappearance_reinitializes(self):
+        tracks = ObstacleTracks(maximum_age_s=1.2)
+        detection = dict(identity='object_3', relative=np.array([2., 0.]), radius=.3)
+        history = {0: (np.zeros(3), 0.), 62: (np.zeros(3), 0.)}
+        tracks.update([dict(step=0, detections=[detection])], history)
+        tracks.expire(60)
+        self.assertIn('object_3', tracks.tracks)
+        tracks.expire(61)
+        self.assertEqual(tracks.tracks, {})
+        tracks.update([dict(step=62, detections=[detection])], history)
+        self.assertEqual(tracks.tracks['object_3']['step'], 62)
+        self.assertEqual(tracks.expired, 1)
+        np.testing.assert_allclose(tracks.tracks['object_3']['x'][2:], 0.)
+
     def test_delayed_cue_uses_acquisition_pose(self):
         f = HeadingEstimator(HeadingParameters(estimate_bias=False))
         f._add('a', -np.pi/2, np.zeros(2), 0.)

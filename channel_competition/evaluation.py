@@ -27,7 +27,8 @@ def episode_metrics(a, course, contact, reported, elapsed, deadline):
 
 def motion_metrics(row):
     with np.load(row['source']) as a:
-        distance = np.linalg.norm(a['pose'][:, :2]-np.array([row['spec'].get('length', 8.), 0.]), axis=1)
+        goal = np.asarray(row['spec'].get('goal', [row['spec'].get('length', 8.), 0., 0.]))
+        distance = np.linalg.norm(a['pose'][:, :2]-goal[:2], axis=1)
         navigation = a['mode'] != 4
         def reversals(values):
             significant = values[abs(values) > .1]

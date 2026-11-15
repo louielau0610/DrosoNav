@@ -129,12 +129,13 @@ class Go2WBase:
         # ComputeOutput's diagnostic torque array is NOT the commanded torque.
         self.data.ctrl[self.aids] = self.last_raw_tau
 
-    def prepare(self, seed=0):
+    def prepare(self, seed=0, start_pose=None):
         rng = np.random.default_rng(seed)
         self.data.qpos[self.qadr] = self.base_config["default_dof_pos"]
         self.data.qpos[self.qadr[:12]] += rng.normal(0, 0.002, 12)
-        self.data.qpos[:3] = [0, 0, 0.45]
-        self.data.qpos[3:7] = [1, 0, 0, 0]
+        x, y, yaw = [0., 0., 0.] if start_pose is None else start_pose
+        self.data.qpos[:3] = [x, y, 0.45]
+        self.data.qpos[3:7] = [np.cos(yaw/2), 0., 0., np.sin(yaw/2)]
         self.target_q = np.array(self.base_config["default_dof_pos"])
         mujoco.mj_forward(self.model, self.data)
         # Acceptance starts from standing, not a lying-down/get-up benchmark.
