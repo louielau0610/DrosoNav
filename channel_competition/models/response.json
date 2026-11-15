@@ -1,0 +1,36 @@
+{
+  "lag": [
+    0.08685991704274108,
+    0.37042882931408433
+  ],
+  "gain": [
+    0.819879779586775,
+    0.9988156179905479
+  ],
+  "bias": [
+    0.059688986852925084,
+    -0.1345702134234429
+  ],
+  "residual_std": [
+    0.014909960770896076,
+    0.10152968809003994
+  ],
+  "coefficients": [
+    [
+      0.31623204411952816,
+      0.560607520955781,
+      0.040813416529000945
+    ],
+    [
+      0.7634120225113806,
+      0.23630776694442918,
+      -0.03183769462406422
+    ]
+  ],
+  "sources": [
+    "channel_competition\\results\\bio_direct_01\\development\\bio_direct_reviewed_success_case_s61501.npz",
+    "channel_competition\\results\\bio_direct_01\\development\\bio_direct_static_development_s61504.npz"
+  ],
+  "scope": "Offline development identification; true motion targets never become online controller inputs",
+  "randomization": "lag 0.8-1.2 times fitted; gain 0.9-1.1; bias plus/minus one fitted residual standard deviation"
+}

@@ -1,0 +1,42 @@
+{
+  "architecture": {
+    "units": 32,
+    "hidden": 64,
+    "step_s": 0.1,
+    "object_slots": 4,
+    "forward_limit_mps": 0.75,
+    "reverse_limit_mps": 0.25,
+    "turn_limit_rps": 1.1,
+    "multiscale_goal": true,
+    "raw_tracks": true,
+    "activation": "rectified"
+  },
+  "checkpoint": "navigation.pt",
+  "origin": "bio_direct_01/training_attractor; last scheduled update before physical evaluation",
+  "training": {
+    "seed": 71601,
+    "gradient_updates": 480,
+    "batch": 64,
+    "arrival_objective": "historical precision pose",
+    "loss_weights": {
+      "progress": 0.35,
+      "final": 2.0,
+      "precision": 1.0,
+      "collision": 100.0,
+      "peak_risk": 20.0,
+      "boundary": 30.0,
+      "heading": 3.0,
+      "final_heading": 2.0,
+      "settle": 0.4,
+      "smooth": 0.15
+    },
+    "proxy_transitions": 3072000,
+    "wall_seconds": 801.1344862999977
+  },
+  "current_evaluation": "Position below 0.05 m and translation speed below 0.04 m/s once; no heading/yaw-rate/dwell requirement.",
+  "cleanup_training_updates": 0,
+  "response_calibration": "response.json",
+  "new_training_default": "point_stop; no terminal heading or yaw-speed loss",
+  "external_body_pretraining_cost": null,
+  "currency_cost": null
+}

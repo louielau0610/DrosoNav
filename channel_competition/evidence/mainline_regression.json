@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-15",
+  "purpose": "Structural cleanup regression of the unchanged neural checkpoint; not independent validation.",
+  "checkpoint": "channel_competition/models/navigation.pt",
+  "arrival_definition": {
+    "position_error_below_m": 0.05,
+    "translation_speed_below_mps": 0.04,
+    "dwell_required": false,
+    "heading_required": false
+  },
+  "verification": {
+    "unit_tests_passed": 8,
+    "command": "python -m unittest discover -s tests -v",
+    "physical_episodes": 2,
+    "package": {
+      "wheel": "malecns_fusion_nav-0.5.0-py3-none-any.whl",
+      "python_files": 19,
+      "required_resources_present": true,
+      "obsolete_branches_present": false
+    }
+  },
+  "summary": {
+    "episodes": 2,
+    "expected": 2,
+    "safe_completed": 2,
+    "collisions": 0,
+    "physically_arrived": 2,
+    "safety_violations": 0,
+    "observed_completions": 2,
+    "neural_command_equality": true,
+    "public_planner_calls": 0,
+    "physical_simulated_seconds": 39.04000000000175,
+    "worker_wall_seconds": 8.044289299999946,
+    "gradient_updates": 0,
+    "currency_cost": null
+  },
+  "episodes": [
+    {
+      "task": "reviewed_success_case",
+      "seed": 61501,
+      "first_true_arrival_s": 15.68,
+      "observed_end_s": 16.0,
+      "safe_completed": true,
+      "collision": false,
+      "safety_violation": false,
+      "minimum_clearance_m": 0.07157548657339241,
+      "final_true_position_error_m": 0.05034883455123741,
+      "final_true_speed_mps": 0.02886705587179278,
+      "control_samples": 798,
+      "max_absolute_difference_from_before_cleanup": {
+        "time": 0.0,
+        "pose": 0.0,
+        "observed_pose": 0.0,
+        "command": 0.0,
+        "desired": 0.0,
+        "actor_centers": 0.0,
+        "heading": 0.0,
+        "clearance": 0.0,
+        "true_speed_mps": 0.0,
+        "true_arrival": 0.0,
+        "video_qpos": 0.0,
+        "video_mocap": 0.0
+      }
+    },
+    {
+      "task": "frozen_independent",
+      "seed": 71612,
+      "first_true_arrival_s": 15.72,
+      "observed_end_s": 16.04,
+      "safe_completed": true,
+      "collision": false,
+      "safety_violation": false,
+      "minimum_clearance_m": 0.13274510964656042,
+      "final_true_position_error_m": 0.04647763394154774,
+      "final_true_speed_mps": 0.021074784888256707,
+      "control_samples": 800,
+      "max_absolute_difference_from_before_cleanup": {
+        "time": 0.0,
+        "pose": 0.0,
+        "observed_pose": 0.0,
+        "command": 0.0,
+        "desired": 0.0,
+        "actor_centers": 0.0,
+        "heading": 0.0,
+        "clearance": 0.0,
+        "true_speed_mps": 0.0,
+        "true_arrival": 0.0,
+        "video_qpos": 0.0,
+        "video_mocap": 0.0
+      }
+    }
+  ],
+  "local_full_recordings": "channel_competition/results/neural_main_cleanup_01",
+  "comparison_recordings": "channel_competition/results/bio_point_arrival_01/reviewed_reproduction",
+  "archive": "Obsolete controller source/tests/docs removed. Historical data and unused platform assets retained locally under ignored results/pre_neural_archive.",
+  "research_status": "Both cases were previously viewed. Exact regression is an engineering result, not evidence of biological superiority.",
+  "new_cost": {
+    "gradient_updates": 0,
+    "physical_episodes": 2,
+    "simulated_seconds": 39.04000000000175,
+    "worker_wall_seconds": 8.044289299999946,
+    "currency_cost": null,
+    "render_wall_seconds": 18.739118600002257
+  }
+}

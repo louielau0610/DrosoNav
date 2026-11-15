@@ -1,7 +1,7 @@
 """Analytic delayed ego detections, geometric occlusion and causal motion tracks."""
 from collections import deque
 import numpy as np
-from common.go2w.navigation import DT
+from common.go2w.localization import DT
 
 
 def intersects(start, end, center, half_size):
@@ -46,17 +46,14 @@ class ObstacleDetections:
 
 
 class ObstacleTracks:
-    """Six-state position/velocity/acceleration filters; missing objects propagate.
+    """Six-state causal position/velocity/acceleration filters.
 
     Transform only with the saved estimated pose at acquisition. Future motion
-    uses estimated acceleration and jerk covariance, never an event trajectory.
+    estimation uses jerk covariance, never an event trajectory.
     """
-    def __init__(self, jerk_std=.35, measurement_std=.025, maximum_age_s=1.2, maximum_speed_mps=1.2,
-                 retain_occluded_occupancy=True):
+    def __init__(self, jerk_std=.35, measurement_std=.025, maximum_age_s=1.2):
         self.jerk_std, self.measurement_std = jerk_std, measurement_std
         self.maximum_age_s = maximum_age_s
-        self.maximum_speed_mps = maximum_speed_mps
-        self.retain_occluded_occupancy = retain_occluded_occupancy
         self.tracks = {}
         self.updates = 0
 
@@ -96,59 +93,6 @@ class ObstacleTracks:
                     track.update(x=x, p=a@p@a.T+gain@noise@gain.T, step=stamp)
                 self.updates += 1
 
-    def forecasts(self, step, times):
-        result = []
-        for identity, track in self.tracks.items():
-            age=(step-track['step'])*DT
-            if age > self.maximum_age_s:
-                if not self.retain_occluded_occupancy:
-                    # Historical comparison mode has the known occlusion gap.
-                    continue
-                # Motion confidence expires; physical existence does not. This
-                # reachable disk uses a declared speed bound, not stale acceleration.
-                elapsed=age+np.asarray(times,dtype=float)
-                result.append(dict(identity=identity,centers=np.tile(track['x'][:2],(len(times),1)),
-                    radius=track['radius']+2*np.sqrt(np.linalg.eigvalsh(track['p'][:2,:2])[-1])+
-                           self.maximum_speed_mps*elapsed,
-                    physical_radius=track['radius'],status='occluded',age_s=age))
-                continue
-            states, radii = [], []
-            for t in times:
-                state, covariance = self.predict(track, (step-track['step'])*DT+float(t))
-                states.append(state[:2])
-                radii.append(track['radius']+2*np.sqrt(np.linalg.eigvalsh(covariance[:2, :2])[-1]))
-            result.append(dict(identity=identity, centers=np.asarray(states), radius=np.asarray(radii),
-                               physical_radius=track['radius'],status='tracked',age_s=age))
-        return result
-
-    def damped_forecasts(self, step, times):
-        """One-second acceleration decay with the matching covariance law.
-
-        The decay time is the existing mean regularizer's time constant. Both
-        mean and covariance now propagate the SAME tracked state; fitted-history
-        means no longer borrow uncertainty from a different acceleration model.
-        Lost tracks retain their declared bounded-speed occupancy disks.
-        """
-        result=self.forecasts(step,times)
-        nodes,weights=np.polynomial.legendre.leggauss(8)
-        for forecast in result:
-            if forecast['status']=='occluded':continue
-            track=self.tracks[forecast['identity']]
-            t=np.asarray(times)+(step-track['step'])*DT;decay=np.exp(-t)
-            scalar=np.tile(np.eye(3),(len(t),1,1))
-            scalar[:,0,1]=t;scalar[:,0,2]=t-1.+decay
-            scalar[:,1,2]=1.-decay;scalar[:,2,2]=decay
-            f=np.kron(scalar,np.eye(2))
-            u=.5*t[:,None]*(nodes+1.);d=np.exp(-u)
-            impulse=np.stack([u-1.+d,1.-d,d],-1)
-            q=.5*t[:,None,None]*np.einsum('tni,n,tnj->tij',impulse,weights,impulse)
-            covariance=f@track['p']@f.transpose(0,2,1)+self.jerk_std**2*np.kron(q,np.eye(2))
-            centers=np.einsum('tij,j->ti',f,track['x'])[:,:2]
-            radii=track['radius']+2*np.sqrt(np.linalg.eigvalsh(covariance[:,:2,:2])[:,-1])
-            forecast.update(centers=centers,radius=radii,model='damped_acceleration')
-        return result
-
     def budget(self):
         return dict(model='constant acceleration', tracks=len(self.tracks), means=6*len(self.tracks),
-                    covariance_scalars=36*len(self.tracks), updates=self.updates,maximum_age_s=self.maximum_age_s,
-                    retain_occluded_occupancy=self.retain_occluded_occupancy,maximum_speed_mps=self.maximum_speed_mps)
+                    covariance_scalars=36*len(self.tracks), updates=self.updates,maximum_age_s=self.maximum_age_s)

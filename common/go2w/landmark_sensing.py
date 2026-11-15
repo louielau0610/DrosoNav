@@ -7,7 +7,7 @@ frame differs from a received frame containing no visible landmarks.
 from collections import deque
 import numpy as np
 
-from common.go2w.navigation import DT, wrap
+from common.go2w.localization import DT, wrap
 
 
 class LandmarkBearings:
