@@ -1,20 +1,88 @@
 # 果蝇机制启发的直接神经避障
 
-本目录是项目唯一导航主线。学习网络直接驱动机身速度和转向，拥有完整动作权限；训练、实验与评价不依赖旧公共规划器。用户已开放架构：最新 `fly_circuit_v1` 优先落实神经功能结构；默认 H/P 权重与此前空间候选保留作参考。
+本目录是项目唯一导航主线。学习网络直接驱动机身速度和转向，拥有完整动作权限；训练、实验与评价不依赖旧公共规划器。当前候选为 `fly_circuit_v3` 的持续意图学习，建立在已审计的 v2 回路上；默认 H/P 权重与此前空间候选保留作参考。最新结果在本节，交接入口为 [HANDOFF.md](../HANDOFF.md)。
+
+## 持续意图与学习通路探索
+
+2026-11-16 用户明确把关注点放到学习过程：10 Hz 独立动作噪声可能打断绕行，应该学习能够持续、又能被新危险更新的动作意图。本轮实现 `FlyIntentNetwork`，并完成两段小规模学习与物理探测。**意图续持和对应的学习概率已经实现；安全导航尚未学成，默认权重未替换。** 全部任务属于可修改的开发条件。
+
+新增状态是一个有符号意图 `z`，与原来的快活动、适应迹、持续活动一起保存。当前感觉驱动差、上一持续状态差、两侧绝对危险及前后危险共同决定可学习目标 `m` 和时间尺度 `tau`。`tau` 范围为 0.15–2 s，更新量 `alpha=1-exp(-dt/tau)`；这是机器人学习假设，不是生物拟合值。意图经有界投射进入快／持续群体，原感觉驱动继续直接影响这些群体。前进、后退、暂停与转向均由回路读出，意图不是外部路线或动作接管器。
+
+当前训练默认使用 **续持／重选**：采样更新事件 `b ~ Bernoulli(alpha)`；`b=0` 时完整保留上一意图，`b=1` 时从 `Normal(m, sigma_z)` 采样新意图。之后围绕网络运动读出采样较小的运动残差。PPO 使用 `log p(b) + b*log p(z_new) + log p(motor | z)`，重放保存的事件和意图；续持时没有新意图的概率项。32 步反传窗口保留意图状态，后续回报仍跨窗口。价值头读取本步选择前的因果状态并停止演员梯度，避免把新采样意图泄漏给价值基线。连续高斯意图仍可通过 `--intent-exploration gaussian` 使用，其条件方差和概率也被重放。
+
+确定性执行使用条件均值更新 `z=(1-alpha)*z_previous+alpha*m`，没有探索采样；意图状态仍参与实际动作。新建模型的初始时间尺度为 1.8 s，初始意图标准差为 `exp(-0.4)`，运动残差标准差为 `exp([-1.8,-2.3])`；这些是本轮试验选择，不能当成最优设置。总参数 **23,213**，部署动作链 **8,169**，动态标量 **193**。前三组状态初值仍为 0.5，第四组形状 `B×1`、初值零；`features` 宽度保持 `4*n+8`。检查点按架构加载，v2 不会被隐式迁移成 v3。
+
+```mermaid
+flowchart LR
+    X[因果观测与上一神经状态] --> I[意图目标与更新概率]
+    Z[上一持续意图] --> U[续持或重选]
+    I --> U
+    U --> N[双侧快与持续群体]
+    X --> N
+    N --> A[前后速度与转向]
+    X -.采样前且停止梯度.-> V[价值基线]
+    R[后续成功与失败回报] -.联合概率学习.-> I
+    R -.联合概率学习.-> N
+```
+
+相关噪声用于 PPO 探索有已有研究动机，见 [Colored Noise in PPO](https://arxiv.org/abs/2312.11091)；本轮的内部意图、续持事件及联合概率是项目设计，不能把该论文当作本项目有效性的证明。策略更新沿用 [PPO](https://arxiv.org/abs/1707.06347) 的裁剪目标。没有改变奖励、折扣 0.999、λ=1、安全失败终止或到达标准，也没有无障碍运动预热。
+
+`--phase fly` 均分八类任务：无障碍近目标、近目标后有障碍、普通短程、近对称单障碍、单道贴边障碍、完整交替双障碍、第二次遭遇的自由起点、动态横穿。任务标签和未来运动只用于环境及记录。中途起点已经越过的障碍另记，`newly_passed_barriers_mean` 只计新越过量；不能把中途起点当作完整连续绕障。
+
+### 本轮观察与负结果
+
+最初固定 64 个开发世界，连续高斯意图使单障碍／完整交替任务的转向同号时段从约 **0.20 s** 增至 **0.63／0.65 s**，仍没有安全到达。这里按有效时间除以相邻符号反转次数加回合数计算，没有转向死区；世界种子一致，但不同采样器会消耗不同随机数，不是相同观测快照干预。初始化时意图目标和状态为零，两种回路的确定性轨迹逐值相同。
+
+随后固定另 32 个近对称单障碍世界，分别改变初始时间尺度或意图投射增益，均不更新权重：
+
+| 探索方式 | 时间尺度／增益 | 安全越过障碍 | 安全到达 |
+| --- | --- | ---: | ---: |
+| 连续高斯 | 1 s／1 | 1/32 | 0/32 |
+| 连续高斯 | 1.8 s／1 | 2/32 | 0/32 |
+| 连续高斯 | 1 s／2 | 1/32 | 0/32 |
+| 续持／重选 | 1 s／1 | 1/32 | 0/32 |
+| 续持／重选 | 1.8 s／1 | 3/32 | 1/32 |
+| 续持／重选 | 1 s／2 | 5/32 | 0/32 |
+
+“安全越过”表示首次安全失败前机器人足迹完全越过障碍，之后仍可能失败。续持意图的同号时段达到约 **1.9–3.3 s**，实际转向同号时段仍只有约 **0.47–0.66 s**。意图保持不等于动作保持，更不等于完整导航。这些是未训练网络的采样经验，不能报告为学到的能力。
+
+两段训练均从新初始化开始，种子 89101、批量 64、384 步／回合、完整几何、零运动预热。第一段使用 1 s 连续高斯意图，共 24 次采样更新；第二段根据上述开发观察选择 1.8 s 续持／重选，共 16 次。两者改变了采样方式、初始时间尺度和更新量，不能比较为公平样本效率实验。
+
+| MuJoCo 固定六例 | 真实到达 | 安全完成 | 有接触 | 有安全违反 |
+| --- | ---: | ---: | ---: | ---: |
+| 初始化 | 1/6 | 0/6 | 4/6 | 5/6 |
+| 连续高斯意图训练后 | 0/6 | 0/6 | 4/6 | 5/6 |
+| 续持／重选训练后 | 2/6 | 0/6 | 4/6 | 6/6 |
+
+六例包含单障碍镜像、双障碍镜像、横穿和近目标有障碍，截止 40 s。续持版本有 3 次观测完成报告，其中仅 2 次存在真实到达；不能把第三次报告算作成功。三批均核对神经指令原值进入身体执行，规划器调用为零。两段预训练前检查点只差意图门的初始偏置，意图目标与初态均为零，因此共用一次确定性初始化物理参照。固定 64 任务的训练后代理中，单障碍、完整交替、横穿三类也均没有安全到达；训练器另保存的 128 任务探测使用不同世界，不能混为同一批。
+
+续持版本在这六个物理任务前 10 s 内的意图更新概率仍约 **0.053–0.055**，尚未显示显著的危险相关更新。轨迹出现绕行，但仍有足迹净空违反、接触和终点收敛失败。下一轮优先检查：成功的随机意图怎样成为确定性策略；坚持／重选事件的长期信用能否被价值基线区分；意图如何与提前减速和足够转向协同。条件均值可能平均掉左右两种有效选择，是待检验假设，不是已经证明的失败原因。暂不继续增加同类训练次数。
+
+证据与逐例记录见 [fly_intent_01.json](evidence/fly_intent_01.json)，场景见 [fly_intent_01_cases.json](evidence/fly_intent_01_cases.json)，本地三组[物理轨迹图](results/fly_intent_02/physical_comparison.png)。最后两份候选分别保存于 `results/fly_intent_01/controller.pt` 和 `results/fly_intent_02/controller.pt`，均未替换默认 H/P 参考。
+
+15 项不同的针对性检查通过，因新增续持采样及修改初始时间尺度共执行 18 次测试；包括联合密度、跨窗口重放、采样前价值基线、梯度隔离、续持／危险更新接口和旧架构兼容。测试中的 6 次内存 PPO 更新不计作训练成果。正式小试验合计 **40 次采样更新、360 次优化器更新、983,040 个代理转移**，其中 489,213 个有效；训练墙钟约 **6.01 min**。另有 368,640 个无参数更新的代理探测转移、18 个物理回合（含初始化共 694.22 s，工作进程墙钟合计 178.01 s）。没有新增身体策略训练、实机动作或视频渲染，货币费用未知。初始探测曾因恒零意图的相关系数未定义而中断 JSON 写入；已修复为 `null` 并从已保存数组恢复，没有重跑该批。
+
+```bash
+python -m channel_competition.spatial_training --architecture fly_circuit_v3 --intent-exploration renewal --output channel_competition/results/intent_candidate --warmup 0 --updates 16 --batch 64 --steps 384 --phase fly --device cuda --seed 89101
+python -m channel_competition.intention_probe --checkpoint channel_competition/results/intent_candidate/controller.pt --intent-exploration renewal --output channel_competition/results/intent_probe --batch 64 --steps 384
+python -m channel_competition.bio_experiment --checkpoint channel_competition/results/intent_candidate/controller.pt --cases-file channel_competition/evidence/fly_intent_01_cases.json --output channel_competition/results/intent_physics --workers 2 --deadline 40
+```
+
+以上输出目录须尚不存在。新建训练默认 v3、续持／重选、1.8 s 初始时间尺度、`fly` 任务混合及零预热；恢复检查点保留其架构和参数。原 1 s 高斯初始化探测由 `intention_probe` 显式保持，未随训练默认值改变。
 
 ## 新组合网络：结构先行
 
 2026-11-16 按用户纠正，将顺序改为**核心结构实现 → 少量功能／闭环探索 → 必要的学习通路调整**。此前 `spatial_turn_v1` 仍主要是通用卷积、快慢递归和共同运动头：障碍缺乏专门的速度抑制通路，快状态没有瞬态适应，目标比较也没有实现 PFL 移相与非线性汇合。上一轮实际重放发现“转向受障碍影响、前进几乎不变”，支持优先补齐速度与转向的结构组织；它不能证明仅改结构就能解决失败。
 
-新实现为 [fly_navigation.py](fly_navigation.py)，架构字段 `fly_circuit_v1`。功能组合如下：
+以下记录本轮学习之前的 [fly_navigation.py](fly_navigation.py) 核心审计，架构字段 `fly_circuit_v2`；当前 v3 复用其通路。初版 `fly_circuit_v1` 没有策略训练产物，审计后因状态语义与参数形状改变而升级版本，不自动将初版检查点当作新版加载。功能组合如下：
 
 | 部分 | 具体计算与作用 | 证据和设计边界 |
 | --- | --- | --- |
-| 目标比较 | 目标方向柱与 ±67.5°／180° 移相朝向相加，经非线性、群体求和形成双侧目标驱动和增益 | 借鉴 [PFL2／PFL3 论文模型与实验](https://www.nature.com/articles/s41586-024-07039-2)；目标幅度编码、距离尺度和机器人读出参数由本项目设计 |
+| 目标比较 | 目标方向柱与 ±67.5°／180° 移相朝向相加，经非线性、群体求和形成双侧目标驱动和增益；航向不确定度调节方向证据 | 借鉴 [PFL2／PFL3 论文模型与实验](https://www.nature.com/articles/s41586-024-07039-2)；目标幅度、不确定度调制与机器人读出参数由本项目设计 |
 | 运动减速证据 | 小物体角宽调谐、前外侧方位调谐、后向前运动选择性，汇入神经速度抑制 | 借鉴 [LPLC1 的运动选择性减速](https://pmc.ncbi.nlm.nih.gov/articles/PMC9177691/)；跟踪几何运动代理替代实际视网膜输入，不是视觉模型移植 |
 | 静态／接近支路 | 表面距离、径向接近／远离、观测年龄和不确定度产生另一组方向证据 | 机器人补充设计，处理静态墙与零运动情况；不把径向接近计算冒称完整 LPLC2 |
 | 瞬态与持续转向 | 快活动减适应迹形成瞬态输出；另一路递归状态保持转向，相反证据经可学习门加快旧状态更新 | 借鉴 [DNa02／DNa01 的不同转向动力学](https://cdn.elifesciences.org/articles/102230/elife-102230-v1.pdf)；适应方程、竞争和更新门是机器人假设 |
-| 汇合与动作 | 目标、障碍和实际／上一转向输入汇入双侧群体；群体差决定转向，障碍证据及转向需求抑制前进驱动 | 汇合位置、连接符号、目标分流抑制和速度协调可学习；不是已经证实的 LPLC1→PFL／DN 解剖通路 |
+| 汇合与动作 | 目标、左右绝对障碍证据和实际／上一转向输入汇入双侧群体；可学习行进意图产生前／后运动群体，各自接受方向危险抑制 | 汇合位置、连接符号、目标分流抑制和速度协调可学习；不是已经证实的 LPLC1→PFL／DN 解剖通路 |
 
 LPLC1 原研究主要支持减速，不能据此宣称它负责左右绕行。DNa01／DNa02 原研究中转向滤波器的双相／单相性质，也不等于本代码的适应状态已经在果蝇中被直接验证。当前没有重建完整 VNC，实际身体控制仍由冻结 Go2-W 策略承担。上述三个文献机制与新增机器人连接假设必须分别表述。
 
@@ -24,7 +92,7 @@ flowchart LR
     S[因果表面与运动观测] --> E[方向运动证据与表面证据]
     P --> D[双侧感觉与目标汇合]
     E --> D
-    E --> V[神经速度抑制与前进驱动]
+    E --> V[前后运动群体与方向抑制]
     P --> V
     B[实际与上一运动] --> D
     D --> F[快活动减适应迹]
@@ -38,11 +106,34 @@ flowchart LR
 
 输入仍是 64 个方向柱，原六个字段不变，另增几何视网膜角速度（rad/s）与物体投影角宽（rad）；神经证据计算用估计角速度补偿自身旋转。当前近似忽略自身横移及物体旋转，完整矩形尺寸仍来自模拟检测，不能视作真实视觉或 MID360 接口。新增量没有使用未来轨迹、真值碰撞标签、路线或动作建议。
 
-每侧有 32 个快活动、32 个适应迹和 32 个持续状态，共 **192 个动态标量**。连接强度、空间权重、增益、门控、时间尺度和身体反馈均可训练；连接符号与左右共享是结构先验。当前初始化数值、快 0.08–0.20 s／适应 0.25–0.65 s／持续 0.45–1.50 s 的可学习时间常数范围是机器人设计值，没有拟合生物数据。网络共 **13,054 个训练参数，动作链使用 6,651 个参数**；价值头和探索方差只用于训练。输出仍是前进／后退与转向，动作范围和执行周期不变。参数少不构成性能或学习效率优势证据。
+每侧有 32 个快活动、32 个适应迹和 32 个持续状态，共 **192 个动态标量**。群体率为 `0.5 + 0.5*tanh(input)`，三组状态中性初值均为 0.5；瞬态仍为快活动减适应迹，递归围绕中性率计算。空间投影仅存储有效半场，连接强度、增益、门控和时间尺度可训练。新增 `decision_bias` 为零初始化的可学习双侧偏置；零偏置时保留镜像关系，训练出偏置后要同时反射该内部偏置才有相同的镜像关系，不能继续声称任意已训练策略严格左右等变。
 
-本轮只改学习器接入：采样保存三组状态，按架构加载新检查点，源码快照包含新模块。奖励、长期回报、PPO 更新方法和训练分布均未修改。`spatial_training` 新建训练默认选择 `fly_circuit_v1`；复现旧候选须显式指定 `--architecture spatial_turn_v1`，`--resume` 则以检查点内架构为准。旧权重不能直接当作新结构权重，默认 `models/navigation.pt` 未替换。
+快 0.08–0.20 s／适应 0.25–0.65 s／持续 0.45–1.50 s 的时间常数范围是机器人设计值，没有拟合生物数据。网络共 **22,884 个训练参数，动作链使用 7,905 个参数**；价值头和探索方差只用于训练。价值头分别读取每侧状态与因果特征，经过共享非线性后再汇合，避免先对互补群体取均值丢掉转向信息；其输入仍停止梯度。共享 `BioParameters` 中的 `activation`／`hidden` 是历史字段，不控制这份新回路的群体率或价值头宽度。
 
-**当前验证是初始化网络的功能检查。** 固定位置、速度、目标与上一指令，只改变合成障碍刺激，得到下列结果；数字均为神经指令或状态，不是机器人实测轨迹：
+行进意图由目标前后分量和可学习状态读出组成，距离驱动幅度连续趋近零；前后群体分别受障碍证据抑制。抑制本身不能制造相反方向的意图。转向也随连续任务驱动幅度调整，因此零位置误差、零实际平移速度是运动指令的零点，包括有障碍或残留记忆的情况；没有终点范围判定、动作覆盖或新到达条件。输出范围和执行周期不变。
+
+该次审计后的学习器保存三组状态，按架构加载检查点，源码快照包含新模块。当时只修改价值头因果输入的保留方式，尚未改变奖励、长期回报、PPO 更新方法和训练分布；当时新建训练默认 v2，现已由本页上方的 v3 学习入口替代。复现旧候选须显式指定架构和任务阶段，`--resume` 以检查点内架构为准。不能使用旧空间候选权重作为新版继续训练；默认 `models/navigation.pt` 未替换。
+
+### 结构审计与修复
+
+本轮受控审计发现并修正以下问题。证据见 [fly_circuit_audit_01.json](evidence/fly_circuit_audit_01.json)，所有数值属于未训练网络的合成输入检查。
+
+| 已复现的问题 | 修正 | 验证结果 |
+| --- | --- | --- |
+| 在目标、实际零速度且侧前方有障碍时，仍输出 −0.0528 m/s、−0.1665 rad/s | 分开运动意图与抑制，两种运动指令受连续任务驱动调节 | 相同目标条件输出为零，加入残留状态也成立 |
+| 单一危险量直接相减，增加后方墙反而加大倒退 | 前后运动群体分别接受方向危险抑制 | 固定倒退意图下，后方抑制使速度潜变量由 −0.8 收缩至 −0.0398 |
+| 静态跟踪从新鲜变为 1 s 旧、位置标准差从 0.03 升至 0.4 m 后，前进由 0.344 升到 0.383 m/s | 运动证据可随置信度减弱，已跟踪表面证据单独保留，并接受不确定度输入 | 同一组新旧观测，新版前进由 0.402 降至 0.397 m/s；两版之间的速度绝对值不是性能比较 |
+| 平衡转向输入在硬整流零点没有梯度，严格左右共享也不能学出偏侧选择 | 平滑中性率与零初始化可学习决策偏置 | 对平衡输入的转向梯度从零恢复；偏置可产生选择，但尚未学习实际绕行策略 |
+| 左右危险先相减，门控丢掉同时拥挤的绝对量；空间权重有一半永久被屏蔽 | 独立兴奋／抑制投影，绝对证据进入门控，只存有效半场参数 | 1,024 个空间权重在探测中均有梯度；门控可以响应相等的两侧危险 |
+| 航向标准差被编码但未用于新核；中性互补状态先取均值会丢掉价值信息 | 航向置信度进入目标比较与前后投影；价值头在两侧非线性之后汇合 | 目标驱动对航向不确定度有响应，价值损失仍不改变策略编码与递归 |
+
+**审计没有解决任务学习。** 正对称墙体的这组未训练探测仍输出约 0.275 m/s 前进、零转向；零初始化偏置仍无预选绕行侧。当前只恢复了表达和学习选择的能力，未证明停障、连续绕障、动态恢复或物理稳定性。
+
+38 项不同的针对性检查通过，其中新回路 12 项。第一批执行 37 项，随后补航向输入并只复查新回路 12 项。两次新回路接口检查共执行 2 次不保存参数的内存 PPO 更新、256 个采样代理转移和 256 个可微代理转移；没有策略训练产物、MuJoCo 回合或实机动作。
+
+### 初版组合网络的历史检查
+
+以下结果对应审计前 `fly_circuit_v1`，保留用于追溯，不能作为当前版本的响应数值。固定位置、速度、目标与上一指令，只改变合成障碍刺激；数字均为神经指令或状态，不是机器人实测轨迹：
 
 | 受控条件 | 实测结果 | 能支持的结论 |
 | --- | --- | --- |
@@ -51,13 +142,13 @@ flowchart LR
 | 同侧恒定驱动 4.5 s 后撤去 | 持续输入末尾瞬态约 0.000045、持续状态约 0.863；撤去后瞬态转负，持续状态逐步衰减 | 已实现适应与持续分工，区别于两个普通低通状态 |
 | 同角宽、同径向速度，角运动方向相反 | 后向前的运动证据约 0.294，反方向为 0 | 实现了所声明的方向选择性，未验证真实视觉泛化 |
 
-证据与输入记录见 [fly_circuit_01.json](evidence/fly_circuit_01.json)；本地图见 [受控通路响应](results/fly_circuit_structure_01/circuit_probes.png)。33 项针对性测试覆盖新通路、旧架构、检查点、递归重放、可训练性、价值梯度隔离与原到达定义。新网络测试执行两次，每次包含一次不保存参数的内存 PPO 更新，仅检查接口，合计 256 个采样代理转移；没有新策略训练产物、MuJoCo 回合、实机或默认权重变更。
+初版证据与输入记录见 [fly_circuit_01.json](evidence/fly_circuit_01.json)；本地历史图见 [初版受控通路响应](results/fly_circuit_structure_01/circuit_probes.png)。初版当时通过 33 项检查，包含两次不保存参数的新回路接口更新；与本轮审计成本分开记录。
 
 ```bash
 python -m unittest tests.test_fly_navigation tests.test_spatial_navigation tests.test_bio_navigation tests.test_point_arrival -v
 ```
 
-接下来围绕这份结构开展小规模闭环探索：先看单个侧前方障碍能否形成实际减速与绕行，再看左右交替障碍下的状态转换，最后看横穿障碍的减速与恢复。需要学习时先复用既有学习器，以少量更新观察这些通路是否被保留和利用，再针对实际缺口调整学习通路。当前完全对称的障碍／目标没有预设绕行侧，局部停滞、目标与障碍驱动相抵以及延迟下摆动仍须在闭环中检查，不能由上述刺激结果宣布解决。
+该次审计提出的持续探索与任务覆盖工作已经在本页上方开展；最新学习结果和未解决问题以“持续意图与学习通路探索”为准。
 
 ## 候选 A：空间编码与长期回报
 
@@ -89,7 +180,7 @@ flowchart LR
 价值头读取停止梯度的群体活动，其损失不能绕过策略损失改动感觉编码和递归状态。PPO 每次小批次更新前检查近似 KL，超过 0.03 即停止该批后续更新；这不是动作限制，也不保证单步更新绝不超过阈值。可选 `--opening-curriculum` 只改变训练障碍半高，始终保持外端贴住地图边界，最后 20 次更新使用完整几何；不向策略提供开口中心、通过顺序或路线标签。原难度确定性代理探测和 MuJoCo 复测另列。
 
 ```bash
-python -m channel_competition.spatial_training --architecture spatial_turn_v1 --output channel_competition/results/spatial_candidate --warmup 60 --updates 80 --batch 128 --steps 384 --device cuda --seed 89101 --opening-curriculum
+python -m channel_competition.spatial_training --architecture spatial_turn_v1 --phase turning --output channel_competition/results/spatial_candidate --warmup 60 --updates 80 --batch 128 --steps 384 --device cuda --seed 89101 --opening-curriculum
 python -m channel_competition.bio_experiment --checkpoint channel_competition/results/spatial_candidate/controller.pt --cases-file channel_competition/evidence/spatial_turn_01_cases.json --output channel_competition/results/spatial_candidate_check --workers 4
 ```
 
@@ -155,10 +246,12 @@ flowchart LR
 
 | 文件 | 入口与职责 |
 | --- | --- |
-| [bio_navigation.py](bio_navigation.py) | `BioParameters`：19 行；`checkpoint_parameters`：33 行；`encode_observation`：49 行；`SplitNavigationNetwork`：106 行；`step`：152 行；`budget`：236 行；`model_from_checkpoint`：249 行；`BioNavigator`：266 行；`observation`：283 行；`command`：302 行。H/P 参考、三种检查点架构选择和共用直接动作适配器 |
-| [fly_navigation.py](fly_navigation.py) | `positive_parameter`：17 行；`GoalComparator`：22 行／`forward`：38 行；`MotionEvidence`：56 行／`forward`：77 行；`FlyNavigationNetwork`：97 行；`initial`：140 行；`features`：144 行；`dynamics`：169 行；`decode`：199 行；`policy`：205 行；`step`：211 行；`budget`：217 行。移相比较、运动／表面证据、瞬态—适应—持续状态、神经减速与直接读出 |
+| [bio_navigation.py](bio_navigation.py) | `BioParameters`：19 行；`checkpoint_parameters`：33 行；`encode_observation`：49 行；`SplitNavigationNetwork`：106 行；`step`：152 行；`budget`：236 行；`model_from_checkpoint`：249 行；`BioNavigator`：269 行；`observation`：286 行；`command`：305 行。H/P 参考、空间候选、fly v2／v3 检查点选择及共用直接动作适配器 |
+| [fly_navigation.py](fly_navigation.py) | `positive_parameter`：17 行；`GoalComparator`：22 行／`confidence`：39 行／`forward`：43 行；`MotionEvidence`：62 行／`forward`：84 行；`FlyNavigationNetwork`：107 行；`initial`：160 行；`features`：165 行；`dynamics`：197 行；`decode`：240 行；`policy`：246 行；`step`：252 行；`budget`：258 行。移相比较、运动／表面证据、瞬态—适应—持续状态、前后运动群体与直接读出 |
+| [fly_navigation.py](fly_navigation.py) 持续意图 | `FlyIntentNetwork`：269 行；构造：278 行；`initial`：298 行；`intention_distribution`：301 行；`dynamics`：314 行；`policy`：346 行；`budget`：352 行。四组状态、意图目标／更新门、高斯或续持采样、采样前价值头，继承同一动作读出与直接执行 |
 | [spatial_navigation.py](spatial_navigation.py) | `directional_field`：15 行；`SpatialTurnNetwork`：77 行；`initial`：101 行；`features`：104 行；`dynamics`：122 行；`decode`：142 行；`policy`：148 行；`step`：154 行；`budget`：160 行。共用方向编码及可选几何运动字段；保留旧空间候选 |
-| [spatial_training.py](spatial_training.py) | `NavigationProxy`：24 行；`observation`：43 行；`step`：63 行；`metrics`：99 行；`advantages`：118 行；`collect`：135 行；`ppo_update`：155 行；`training_world`：205 行；`train`：219 行；CLI：283 行。空间／新组合网络共用长期回报、代理、递归 PPO 与训练入口；新建默认使用 `fly_circuit_v1` |
+| [spatial_training.py](spatial_training.py) | `NavigationProxy`：28 行；`barriers_passed`：48 行；`observation`：55 行；`step`：75 行；`metrics`：109 行；`advantages`：130 行；`collect`：147 行；`ppo_update`：185 行；`training_world`：245 行；`intention_world`：260 行；`train`：314 行；CLI：385 行。联合意图／动作概率、递归 PPO、八类开发任务与新越障计数；新建默认 v3 续持探索 |
+| [intention_probe.py](intention_probe.py) | `behavior`：19 行；`probe`：49 行；`exploration_study`：95 行；CLI：127 行。记录意图／实际动作持续性及分任务结果，32 例初始化时间尺度／增益诊断，不更新参数 |
 | [bio_training.py](bio_training.py) | `sample_world`：25 行；`moving_objects`：148 行；`clearance`：156 行；`surface_visibility`：186 行；`safety_risk`：224 行；`rollout`：230 行；`fit_response`：368 行；`train`：408 行；CLI：487 行。交替开口训练、分子任务记录、表面遮挡、安全失败终止、分段反传与身体拟合 |
 | [bio_simulation.py](bio_simulation.py) | `protocol`：22 行；`navigate`：32 行。唯一物理运行链，多对象感知／跟踪记录，隔离神经控制和真值评价 |
 | [bio_experiment.py](bio_experiment.py) | `cases`：18 行；`snapshot`：34 行；`execute`：44 行；CLI：92 行。保存设置、源码与权重后并行运行；支持三类探索、连续换向任务和自定义任务 JSON |

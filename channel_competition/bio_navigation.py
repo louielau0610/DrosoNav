@@ -252,9 +252,12 @@ def model_from_checkpoint(payload):
     if architecture=='spatial_turn_v1':
         from channel_competition.spatial_navigation import SpatialTurnNetwork
         model=SpatialTurnNetwork(parameters)
-    elif architecture=='fly_circuit_v1':
+    elif architecture=='fly_circuit_v2':
         from channel_competition.fly_navigation import FlyNavigationNetwork
         model=FlyNavigationNetwork(parameters)
+    elif architecture=='fly_circuit_v3':
+        from channel_competition.fly_navigation import FlyIntentNetwork
+        model=FlyIntentNetwork(parameters)
     elif architecture=='split':
         model=SplitNavigationNetwork(parameters)
     else:
