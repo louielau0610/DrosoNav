@@ -2,13 +2,16 @@
 
 本目录提供 H/P 参考、空间候选与新果蝇组合网络共用的 Go2-W 实现。导航决策全部来自 [BioNavigator](../channel_competition/bio_navigation.py) 所加载的学习网络；本目录不包含人工路线规划、目标跟踪、公共避障控制、PI 导航反馈或人工终点接管。新增候选复用相同身体、因果感知、到达观察器和安全评价。
 
-`fly_circuit_v2` 的目标比较、运动证据、神经减速和瞬态／持续转向，以及 v3 的持续意图，均位于 `channel_competition/fly_navigation.py`。矩形表面上的几何角速度／角宽由导航编码器重算，只使用既有跟踪、边界和自身速度，没有新增传感真值。该近似未建模物体旋转和自身横移，也不是真实光流或 MID360 检测器；共同底座仍无实机控制调用。v3 经 `bio_navigation.py:249` 的检查点工厂及 `BioNavigator.command:305` 接入原 10 Hz／50 Hz 执行链，物理执行保留确定性意图状态，不使用训练探索噪声。身体策略、到达阈值和安全评价未改；本轮三个六例物理批次均为 0/6 安全完成，不能由意图持续性推断底座执行安全。
+`fly_circuit_v2` 的目标比较、运动证据、神经减速和瞬态／持续转向，v3 持续意图以及 v4 竞争候选，均位于 `channel_competition/fly_navigation.py`。矩形表面上的几何角速度／角宽只使用既有跟踪、边界和自身速度；未建模物体旋转和自身横移，也不是真实光流或 MID360 检测器。经 `bio_navigation.py:249` 的检查点工厂及 `BioNavigator.command:310` 接入原 10 Hz／50 Hz 执行链，默认执行保持确定性意图。最新 `--sampling-mode` 可显式诊断意图／运动探索，随机流与传感器分开；相同物理种子仍不保证可见性相关噪声逐值相同。身体策略、到达阈值和安全评价未改。
+
+零响应及低速响应检查位于 [response_probe.py](go2w/response_probe.py)，冻结身体策略，没有导航控制。此前零指令和弱倒退检查后，最新追加三段 `--speed-sweep`：正／反向曲线和不参与拟合的换向序列。`--fit-speed` 可复用保存的记录，在原八项特征后加 `tanh(command_forward/0.1)^2`，只重拟合前进方程。已保存 `channel_competition/models/response_low_speed_candidate.json`；换向序列递归前进速度误差从偏置候选的 0.0192 降至 0.00804 m/s，仍不能完全描述弱倒退或零指令的运动历史影响。曲线只覆盖 −0.25～+0.30 m/s 直行，未验证转向耦合和更高速度；默认标定未替换。真值仅用于离线标定和评价，未反馈到导航动作。成本与限制见 [本轮研究记录](../channel_competition/README.md#学习诊断与固定单障碍课程)。
 
 ## 模块与边界
 
 | 文件 | 入口与职责 |
 | --- | --- |
 | [experiment.py](experiment.py) | `save_json`：5 行。禁止非有限值的实验 JSON 序列化 |
+| [response_probe.py](go2w/response_probe.py) | `response_features`：11 行；`probe`：17 行；`fit_offset`：85 行；`fit_speed_response`：113 行；CLI：165 行。空场归零／正反向响应，离线偏置与不对称低速候选；不更新任何控制策略 |
 | [base.py](go2w/base.py) | `scene_xml`：21 行；`Go2WBase`：50 行；`prepare`：132 行；`step`：155 行；`measure`：173 行；`audit`：221 行。冻结身体策略、声明初始位姿、关节执行和独立真值测量 |
 | [localization.py](go2w/localization.py) | `wrap`：9 行；`SensorConfig`：14 行；`Localization`：23 行；`update`：37 行；`sensor_reading`：64 行。带延迟和噪声的声明式仿真定位 |
 | [landmark_sensing.py](go2w/landmark_sensing.py) | `LandmarkBearings`：13 行；`sample`：19 行；`BearingHistory`：40 行；`update`：54 行。仅输出地标身份和相对方位，并按采集时间运输 |
@@ -18,7 +21,7 @@
 | [geometry.py](go2w/geometry.py) | `rectangle`：7 行；`polygon_clearance`：12 行。0.47×0.32 m 半尺寸足迹与矩形距离／穿透评价 |
 | [world.py](go2w/world.py) | `DynamicCourse`：7 行；`centers`：25 行；`object_centers`：46 行；`visible`：50 行；`clearance`：57 行；`MovingWorld`：66 行；`place`：77 行；接触回调：80 行。多对象场景、环境专用运动日程、遮挡和真实接触 |
 | [completion.py](go2w/completion.py) | `PointArrivalParameters`：8 行；`PointArrival`：14 行；`reached`：25 行；`update`：29 行；`parameters`：38 行。位置与平移零速的一次到达 |
-| [simulation_video.py](go2w/simulation_video.py) | `line`：16 行；`render`：25 行；CLI：118 行。离线重放完整关节状态，绘制独立评价信息与场地边界 |
+| [simulation_video.py](go2w/simulation_video.py) | `line`：16 行；`render`：25 行；CLI：126 行。离线重放完整关节状态，按检查点记录显示架构，支持 `--label` 执行方式标题并标记首次安全违反 |
 
 ## 感知与身体执行
 
@@ -44,6 +47,6 @@ v5 神经候选在导航编码器内由这些跟踪尺寸／方向生成机器�
 
 接触回调在每个 1 ms 物理步记录实体接触；足迹净空与倾斜另外评价。到达真值、接触事件和录像叠字不反馈到神经决策。日志的控制输入时刻为 `time`，其对应真实状态采于该拍执行后，即 `time + 0.02 s`；录像使用明确的 `video_time`。新记录通过 `object_names` 对齐全部静态／动态对象的 `object_centers`、`track_centers`、`track_age` 与检测日志身份索引；`actor_centers` 仍只表示运动体。网络轨迹同时记录所选观测槽身份，用于离线诊断。
 
-录像显示神经动作、实际状态及位置／速度到达条件，地面蓝框表示评价所用的场地范围，帮助识别从障碍外端越界绕行。蓝框不创建实体墙，也不参与神经决策；不绘制虚构规划路线或终点朝向箭头。结束后追加 1 s 静帧；标题区分首次真实到达与观测结束。
+录像显示神经动作、实际状态及位置／速度到达条件，地面蓝框表示评价所用的场地范围，帮助识别从障碍外端越界绕行。蓝框不创建实体墙，也不参与神经决策；不绘制虚构规划路线或终点朝向箭头。架构名称从记录读取，避免将 fly 回路误标为历史 H/P。`--label` 可注明采样方式；首次净空／倾斜违反或实体接触之后持续标记不安全，不将后续运动当作安全完成。结束后追加 1 s 静帧；标题区分首次真实到达与观测结束。
 
 此前整理回归、能力探索及后续算法改进见 [网络 README](../channel_competition/README.md)。测试覆盖神经权限与梯度、对象顺序／新增对象响应、代理到达与安全失败、薄墙／长墙几何、感知时序、场景和点到达；反传窗口测试核对前向状态没有重置。维护时同步本表的实际入口行号；研究现状和训练决策统一写在网络 README。

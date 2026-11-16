@@ -1,0 +1,82 @@
+[
+  {
+    "seed": 90301,
+    "spec": {
+      "name": "intent_single_1",
+      "family": "static",
+      "pattern": "single",
+      "mirror": 1,
+      "length": 4.8,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        4.8,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        6.1,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "barrier_0",
+          "center": [
+            2.4,
+            0.04
+          ],
+          "half_size": [
+            0.22,
+            0.45
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 90301,
+    "spec": {
+      "name": "intent_single_-1",
+      "family": "static",
+      "pattern": "single",
+      "mirror": -1,
+      "length": 4.8,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        4.8,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        6.1,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "barrier_0",
+          "center": [
+            2.4,
+            -0.04
+          ],
+          "half_size": [
+            0.22,
+            0.45
+          ]
+        }
+      ]
+    }
+  }
+]

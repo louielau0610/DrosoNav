@@ -255,9 +255,9 @@ def model_from_checkpoint(payload):
     elif architecture=='fly_circuit_v2':
         from channel_competition.fly_navigation import FlyNavigationNetwork
         model=FlyNavigationNetwork(parameters)
-    elif architecture=='fly_circuit_v3':
-        from channel_competition.fly_navigation import FlyIntentNetwork
-        model=FlyIntentNetwork(parameters)
+    elif architecture in ('fly_circuit_v3','fly_circuit_v4'):
+        from channel_competition.fly_navigation import FlyIntentNetwork,FlyIntentCompetitionNetwork
+        model=(FlyIntentNetwork if architecture=='fly_circuit_v3' else FlyIntentCompetitionNetwork)(parameters)
     elif architecture=='split':
         model=SplitNavigationNetwork(parameters)
     else:
@@ -270,13 +270,18 @@ class BioNavigator:
     """Simulation adapter. All conditional labels below are reporting only."""
     direct_motor = True
 
-    def __init__(self, course, checkpoint, intervention=None):
+    def __init__(self, course, checkpoint, intervention=None, sampling_mode='deployment', sampling_seed=0):
         torch.set_num_threads(1)
         payload = torch.load(checkpoint, map_location='cpu', weights_only=True)
         self.model = model_from_checkpoint(payload).eval()
         self.training = payload.get('training', {})
         self.course, self.checkpoint, self.intervention = course, str(checkpoint), intervention
         self.state = self.model.initial(1)
+        self.sampling_mode=sampling_mode
+        self.intent_generator=torch.Generator().manual_seed(sampling_seed+100003)
+        self.motor_generator=torch.Generator().manual_seed(sampling_seed+200003)
+        if sampling_mode!='deployment' and self.model.architecture not in ('fly_circuit_v3','fly_circuit_v4'):
+            raise ValueError('Intention sampling diagnostics require a fly intention checkpoint')
         self.previous = np.zeros(2)
         self.last_step = None
         self.trace = []
@@ -306,7 +311,16 @@ class BioNavigator:
         if self.last_step is None or step-self.last_step >= self.update_steps:
             ego, objects = self.observation(pose, twist, variance, tracks, step)
             dt = self.model.p.step_s if self.last_step is None else (step-self.last_step)*.02
-            command, self.state, neural = self.model.step(ego, objects, self.state, dt, self.intervention)
+            if self.sampling_mode=='deployment':
+                command, self.state, neural = self.model.step(ego, objects, self.state, dt, self.intervention)
+            else:
+                sample_intent=self.sampling_mode in ('intent_only','joint')
+                mean,_,self.state,neural=self.model.policy(ego,objects,self.state,dt,with_value=False,
+                    sample_intent=sample_intent,renewal=sample_intent,generator=self.intent_generator)
+                residual=self.model.log_std.exp()*torch.randn(mean.shape,generator=self.motor_generator)
+                if self.sampling_mode=='intent_only':residual.zero_()
+                command=self.model.decode(mean+residual)
+                neural['motor_residual']=residual
             self.previous = command[0].numpy().copy()
             self.last_step = step
             self.updates += 1
@@ -323,4 +337,4 @@ class BioNavigator:
 
     def budget(self):
         return dict(**self.model.budget(), checkpoint=self.checkpoint, training=self.training, intervention=self.intervention,
-                    neural_updates=self.updates, public_planner_calls=0)
+                    neural_updates=self.updates, public_planner_calls=0,sampling_mode=self.sampling_mode)

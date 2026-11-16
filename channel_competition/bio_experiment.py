@@ -42,11 +42,11 @@ def snapshot(folder):
 
 
 def execute(folder, checkpoint=DEFAULT_CHECKPOINT, case_set='reviewed', workers=2, limit=None,
-            deadline=60., intervention=None, cases_file=None):
+            deadline=60., intervention=None, cases_file=None,sampling_mode='deployment'):
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=False)
     model = folder/'controller.pt'; shutil.copy2(checkpoint, model)
     plan = protocol()
-    plan.update(deadline_s=deadline, bio_checkpoint=str(model.resolve()))
+    plan.update(deadline_s=deadline, bio_checkpoint=str(model.resolve()),sampling_mode=sampling_mode)
     selected = (turning_cases() if case_set=='turning' else exploration_cases() if case_set=='exploration' else
                 [cases(False)[0], cases(True)[1]] if case_set=='reviewed' else cases(case_set=='prior-validation'))
     if cases_file is not None:
@@ -61,6 +61,7 @@ def execute(folder, checkpoint=DEFAULT_CHECKPOINT, case_set='reviewed', workers=
         primary='Position below 5 cm and translation speed below 0.04 m/s once; no heading, yaw-rate, confidence or dwell requirement. Contact/clearance remain separate safety metrics.',
         stopping='End on observed point arrival, physical fall or deadline. First true arrival is evaluated separately; retain all failures.',
         model_selection='Checkpoint copied before execution; no training or retuning during this batch.',
+        sampling='Deployment uses conditional means; explicit diagnostic modes sample intention and/or motor residual with generators separate from every sensor. Same seed does not imply identical observations or visibility-dependent sensory draws.',
         intervention=intervention,
         intervention_scope='Inherited-weight causal intervention, not a retrained alternative' if intervention else None,
         currency_cost=None))
@@ -101,9 +102,10 @@ def main():
     parser.add_argument('--limit', type=int)
     parser.add_argument('--deadline', type=float, default=60.)
     parser.add_argument('--intervention', choices=('no_gate', 'no_recurrence'))
+    parser.add_argument('--sampling-mode',choices=('deployment','intent_only','motor_only','joint'),default='deployment')
     args = parser.parse_args()
     execute(args.output, args.checkpoint, args.case_set, args.workers, args.limit, args.deadline,
-            args.intervention, args.cases_file)
+            args.intervention, args.cases_file,args.sampling_mode)
 
 
 if __name__=='__main__': main()

@@ -22,13 +22,18 @@ def line(scene, start, end, color, width=2.):
     scene.ngeom += 1
 
 
-def render(source, output):
+def render(source, output, label=None):
     start = time.perf_counter()
     source, output = Path(source), Path(output)
     row = json.loads(source.with_suffix('.json').read_text(encoding='utf-8'))
     a = np.load(source)
     if len(a['video_qpos']) == 0:
         raise ValueError('Episode has no recorded joint configurations')
+    architecture=row['neural_budget'].get('architecture','hDeltaK/PFG')
+    unsafe=np.flatnonzero((a['clearance']<.05)|(a['tilt']>.35))
+    event_times=[float(a['time'][unsafe[0]]+DT)] if len(unsafe) else []
+    contact_times=[event['physics_time_s'] for event in row['contact_events']]
+    first_unsafe=min(event_times+contact_times) if event_times or contact_times else None
     output.parent.mkdir(parents=True, exist_ok=True)
     course = DynamicCourse(row['spec'])
     parameters = row['arrival_criterion']['parameters']
@@ -79,11 +84,12 @@ def render(source, output):
             blockers = [name for bit, name in ((2, 'position'), (16, 'translation speed'))
                         if int(a['completion_blocked'][index])&bit]
             texts = [
-                (f'MuJoCo Go2-W | {row["method"]} | {row["task"]} | seed {row["seed"]}', 27),
-                (f't = {t:.2f} s   {modes[int(a["mode"][index])]}   Recorded physical states | Direct neural control', 53),
+                (f'MuJoCo Go2-W | {label or row["method"]} | {row["task"]} | seed {row["seed"]}', 27),
+                (f't = {t:.2f} s   {modes[int(a["mode"][index])]}   '+
+                    (f'SAFETY VIOLATED since {first_unsafe:.2f} s' if first_unsafe is not None and t>=first_unsafe else 'Before first safety violation'), 53),
                 (f'True position error {distance:.4f} m   True translation speed {a["true_speed_mps"][index]:.4f} m/s   Clearance {a["clearance"][index]:.3f} m', 575),
                 (f'Arrival: position < {radius:.2f} m and speed < {parameters["speed_limit_mps"]:.2f} m/s | No heading or dwell requirement', 604),
-                ('hDeltaK/PFG populations -> forward / yaw command | Public planner: NONE', 632),
+                (f'{architecture} -> forward / yaw command | Recorded physical states | Public planner: NONE', 632),
                 (f'Observed position {a["completion_distance_m"][index]:.4f} m   Observed speed {a["completion_speed_mps"][index]:.4f} m/s', 660),
                 ('Observed arrival blocked by: '+(', '.join(blockers) or 'none'), 688),
                 (f'Neural forward {a["command"][index,0]:+.3f} m/s   Neural yaw / actual yaw rate {a["command"][index,1]:+.3f} / {a["true_twist"][index,1]:+.3f} rad/s', 716),
@@ -109,7 +115,9 @@ def render(source, output):
         writer.close(); renderer.close(); a.close()
     metadata = dict(source=str(source.resolve()), video=str(output.resolve()), fps=25,
         frames=row['video_frames']+25, final_still_seconds=1., render_wall_seconds=time.perf_counter()-start,
-        physics_reexecuted=False, note='Recorded complete joint states; visualization never changes control.')
+        physics_reexecuted=False, architecture=architecture,execution_label=label,
+        first_safety_violation_s=first_unsafe,first_contact_s=min(contact_times) if contact_times else None,
+        note='Recorded complete joint states; visualization never changes control.')
     save_json(output.with_suffix('.json'), metadata)
     print(output.resolve(), flush=True)
     return metadata
@@ -119,8 +127,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--label',help='Execution mode shown in the video title')
     args = parser.parse_args()
-    render(args.source, args.output)
+    render(args.source, args.output, args.label)
 
 
 if __name__=='__main__': main()

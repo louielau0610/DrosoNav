@@ -16,13 +16,20 @@ from torch.nn import functional as F
 from common.experiment import save_json
 from common.go2w.geometry import FOOTPRINT
 from channel_competition.bio_navigation import encode_observation, model_from_checkpoint
-from channel_competition.bio_training import sample_world, moving_objects, surface_visibility, clearance, rollout, SUBTASKS
+from channel_competition.bio_training import sample_world, moving_objects, surface_visibility, clearance, rollout, SUBTASKS, body_response_features
 from channel_competition.spatial_navigation import SpatialTurnNetwork
-from channel_competition.fly_navigation import FlyNavigationNetwork,FlyIntentNetwork
+from channel_competition.fly_navigation import FlyNavigationNetwork,FlyIntentNetwork,FlyIntentCompetitionNetwork
 
 
 LEARNING_SUBTASKS=('near_goal','near_obstacle','ordinary','single_obstacle',
                    'single_barrier','turning_start','turning_middle','crossing')
+SINGLE_SUBTASKS=('arrival_far','arrival_near','single_positive','single_negative','rejoin_positive','rejoin_negative')
+
+
+def random_streams(seed,device='cpu'):
+    """Independent environment, intention and motor streams; never share state."""
+    return {name:torch.Generator(device=device).manual_seed(seed+offset)
+            for name,offset in (('environment',0),('intention',100003),('motor',200003))}
 
 
 class NavigationProxy:
@@ -60,13 +67,16 @@ class NavigationProxy:
         self.ages=torch.where(visible,age,self.ages+self.dt)
         self.memory=self.memory*(self.ages<=1.2)[...,None]
         observations=self.memory.clone();observations[:,:,5]=self.ages;observations[:,:,6]=.035
-        if self.noise:
-            observations[:,:,:4]+=self.normal(observations[:,:,:4])*self.pose.new_tensor([.025,.025,.07,.07])
+        object_noise=self.normal(observations[:,:,:4]) if self.noise else torch.zeros_like(observations[:,:,:4])
+        pose_noise=self.normal(self.pose) if self.noise else torch.zeros_like(self.pose)
+        velocity_noise=self.normal(self.velocity) if self.noise else torch.zeros_like(self.velocity)
+        self.sensor_innovations=torch.cat((object_noise.flatten(1),pose_noise,velocity_noise),-1)
+        observations[:,:,:4]+=object_noise*self.pose.new_tensor([.025,.025,.07,.07])
         sensed=self.pose.clone();sensed[:,:2]=.4*self.previous_xy+.6*self.pose[:,:2]
-        if self.noise:sensed+=self.normal(sensed)*self.pose.new_tensor([.002,.002,.012])
+        sensed+=pose_noise*self.pose.new_tensor([.002,.002,.012])
         self.measured_world+=(1.-torch.exp(self.pose.new_tensor(-self.dt/.12)))*((sensed[:,:2]-self.previous_sensed)/self.dt-self.measured_world)
         measured=torch.stack((self.measured_world[:,0]*sensed[:,2].cos()+self.measured_world[:,1]*sensed[:,2].sin(),self.velocity[:,1]),-1)
-        if self.noise:measured+=self.normal(measured)*.02
+        measured+=velocity_noise*.02
         self.observed_arrival=((sensed[:,:2]-w['goal'][:,:2]).norm(dim=-1)<.05)&(self.measured_world.norm(dim=-1)<.04)
         self.previous_xy=self.pose[:,:2].clone();self.previous_sensed=sensed[:,:2].clone()
         return encode_observation(sensed,measured,w['goal'],w['limits'],observations,self.previous,
@@ -74,9 +84,8 @@ class NavigationProxy:
 
     def step(self,command):
         active=~self.finished;w=self.world;dt=self.dt
-        features=torch.cat((self.velocity,self.lateral[:,None],command,
-            torch.tanh(command[:,:1]/.1),(command[:,0]*command[:,1])[:,None],torch.ones_like(self.lateral[:,None])),-1)
         if 'body_response' in w:
+            features=body_response_features(self.velocity,self.lateral,command,w['body_response'].shape[-1])
             response=(w['body_response']*features[:,None]).sum(-1)
             velocity,lateral=response[:,:2],response[:,2]
         else:
@@ -144,24 +153,35 @@ def advantages(rewards,values,done,valid,gamma=.999,lam=1.):
 
 
 @torch.no_grad()
-def collect(model,world,steps,generator,stochastic=True,noise=True,diagnostics=False,intent_exploration='gaussian'):
-    env=NavigationProxy(world,generator,model.p.step_s,noise)
+def collect(model,world,steps,generator,stochastic=True,noise=True,diagnostics=False,intent_exploration='gaussian',
+            streams=None,intent_stochastic=None,motor_stochastic=None):
+    """PPO samples both channels; individual overrides are diagnostic rollouts."""
+    # One root draw per collection keeps training streams fresh. Explicit
+    # streams let probes match innovations across different sampling choices.
+    if streams is None:
+        seed=int(torch.randint(0,2**31-1,(),device=world['pose'].device,generator=generator))
+        streams=random_streams(seed,world['pose'].device)
+    env=NavigationProxy(world,streams['environment'],model.p.step_s,noise)
     state=model.initial(env.batch,env.device)
     data={key:[] for key in ('ego','objects','latent','log_prob','value','reward','done','valid')}
     intention=isinstance(model,FlyIntentNetwork)
     if intention:data['intent']=[]
-    renewal=intention and stochastic and intent_exploration=='renewal'
+    intent_stochastic=stochastic if intent_stochastic is None else intent_stochastic
+    motor_stochastic=stochastic if motor_stochastic is None else motor_stochastic
+    renewal=intention and intent_stochastic and intent_exploration=='renewal'
     if renewal:data['refresh']=[]
     trace={}
     states=[[] for _ in state]
     for _ in range(steps):
         ego,objects=env.observation(model.p)
         for saved,current in zip(states,state):saved.append(current.clone())
-        options=dict(sample_intent=stochastic,generator=generator,renewal=renewal) if intention else {}
+        options=dict(sample_intent=intent_stochastic,generator=streams['intention'],renewal=renewal) if intention else {}
         mean,value,state,neural=model.policy(ego,objects,state,**options)
         distribution=torch.distributions.Normal(mean,model.log_std.exp())
-        latent=mean+model.log_std.exp()*env.normal(mean) if stochastic else mean
+        motor_noise=torch.randn(mean.shape,device=mean.device,generator=streams['motor'])
+        latent=mean+model.log_std.exp()*motor_noise if motor_stochastic else mean
         command=model.decode(latent)
+        pre_pose=env.pose.clone() if diagnostics else None
         reward,done,valid=env.step(command)
         log_prob=distribution.log_prob(latent).sum(-1)
         if intention:
@@ -171,9 +191,16 @@ def collect(model,world,steps,generator,stochastic=True,noise=True,diagnostics=F
         row=(ego,objects,latent,log_prob,value,reward,done,valid)
         for key,item in zip(('ego','objects','latent','log_prob','value','reward','done','valid'),row):data[key].append(item)
         if diagnostics:
-            values=dict(pose=env.pose.clone(),command=command,mean=mean,
+            values=dict(pose=env.pose.clone(),pre_pose=pre_pose,command=command,mean=mean,
+                sensor_innovations=env.sensor_innovations,motor_innovations=motor_noise,
+                clearance=clearance(env.pose,moving_objects(world,env.steps*env.dt),world['limits']).amin(-1),
+                failed=env.failed.clone(),passed=env.passed.clone(),true_arrival=env.true_arrival.clone(),
+                reported=env.reported.clone(),velocity=env.velocity.clone(),lateral=env.lateral.clone(),
                 **{k:neural[k] for k in ('travel_drive','locomotor_populations','directional_brake',
-                   'transient','sustained','release_gate','intent_target','intent_update') if k in neural})
+                   'fast','adaptation','transient','sustained','release_gate','intent_target','intent_update',
+                   'goal_projection','obstacle_projection','body_projection','intent_projection',
+                   'fast_input','slow_input','motor_inhibition','goal_alignment','goal_amplitude') if k in neural})
+            values.update({k:neural[k] for k in ('intent_goal_retention','effective_goal_projection') if k in neural})
             for key,value in values.items():trace.setdefault(key,[]).append(value)
     data={key:torch.stack(value) for key,value in data.items()}
     data['states']=tuple(torch.stack(s) for s in states)
@@ -243,6 +270,8 @@ def ppo_update(model,optimizer,data,generator,window=32,epochs=3,sequence_batch=
 
 
 def training_world(batch,device,generator,phase,calibration,difficulty=1.):
+    if phase in ('arrival_fixed','single_fixed'):
+        return single_obstacle_world(batch,device,generator,calibration,arrival_only=phase=='arrival_fixed')
     if phase=='fly':return intention_world(batch,device,generator,calibration,difficulty)
     world=sample_world(batch,device,generator,phase,calibration)
     if difficulty<1.:
@@ -254,6 +283,32 @@ def training_world(batch,device,generator,phase,calibration,difficulty=1.):
         actors[...,9]=torch.where(barriers,height,actors[...,9])
         actors[...,1]=torch.where(barriers,actors[...,1].sign()*(2.8-height),actors[...,1])
         actors[...,4]=actors[...,8:10].norm(dim=-1)
+    return world
+
+
+def single_obstacle_world(batch,device,generator,calibration,arrival_only=False):
+    """Fixed development geometry and its mirror; no route/action supervision.
+
+    Rejoin starts test approach/stop separately and never count as a bypass.
+    Body coefficient variation and sensing noise remain explicit in the proxy.
+    """
+    world=sample_world(batch,device,generator,'motor',calibration)
+    names=SINGLE_SUBTASKS[:2] if arrival_only else SINGLE_SUBTASKS
+    group=torch.arange(batch,device=device)*len(names)//batch
+    world['subtask']=group;world['subtask_names']=names
+    world['pose'].zero_();world['goal'][:]=world['pose'].new_tensor([4.8,0.,0.])
+    world['limits'][:]=world['pose'].new_tensor([-1.,6.1,-2.8,2.8])
+    world['actors'].zero_();world['amplitude'].zero_();world['track_age'].fill_(.16)
+    world['pose'][group==1,0]=4.25
+    obstacle=group>=2;side=torch.where(group%2==0,1.,-1.)
+    world['actors'][obstacle,0,0]=2.4
+    world['actors'][obstacle,0,1]=.04*side[obstacle]
+    world['actors'][obstacle,0,7]=1.
+    world['actors'][obstacle,0,8:10]=world['pose'].new_tensor([.22,.45])
+    world['actors'][:,:,4]=world['actors'][:,:,8:10].norm(dim=-1)
+    rejoin=group>=4
+    world['pose'][rejoin,0]=3.2;world['pose'][rejoin,1]=.85*side[rejoin]
+    world['barrier_count']=obstacle.long()
     return world
 
 
@@ -311,17 +366,19 @@ def intention_world(batch,device,generator,calibration,difficulty=1.):
     return world
 
 
-def train(folder,updates=60,batch=128,steps=384,warmup=0,seed=89101,device='cuda',resume=None,phase='fly',curriculum=False,architecture='fly_circuit_v3',intent_exploration='renewal'):
+def train(folder,updates=60,batch=128,steps=384,warmup=0,seed=89101,device='cuda',resume=None,phase='arrival_fixed',curriculum=False,architecture='fly_circuit_v3',intent_exploration='renewal',response_calibration=None):
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(2);torch.manual_seed(seed)
     generator=torch.Generator(device=device).manual_seed(seed+1)
-    calibration=json.loads(Path(__file__).with_name('models').joinpath('response.json').read_text(encoding='utf-8'))
-    network={'fly_circuit_v3':FlyIntentNetwork,'fly_circuit_v2':FlyNavigationNetwork,
+    calibration_path=Path(response_calibration) if response_calibration else Path(__file__).with_name('models')/'response.json'
+    calibration=json.loads(calibration_path.read_text(encoding='utf-8'))
+    network={'fly_circuit_v4':FlyIntentCompetitionNetwork,'fly_circuit_v3':FlyIntentNetwork,'fly_circuit_v2':FlyNavigationNetwork,
              'spatial_turn_v1':SpatialTurnNetwork}[architecture]
     model=(model_from_checkpoint(torch.load(resume,map_location='cpu',weights_only=True)) if resume else network()).to(device)
     optimizer=torch.optim.Adam(model.parameters(),lr=.0015 if warmup else 3e-4)
     protocol=dict(architecture=model.architecture,seed=seed,updates=updates,batch=batch,steps=steps,warmup=warmup,
         device=device,resume=str(resume) if resume else None,phase=phase,calibration=calibration,
+        response_calibration=str(calibration_path),
         opening_curriculum=curriculum,
         curriculum_schedule='Barrier half-height .6 + difficulty*(original-.6); difficulty .45 to 1 over updates-20; final 20 updates full geometry; near/ordinary tasks unchanged',
         recurrent_window=32,ppo_epochs=3,sequence_batch=256,discount=.999,gae_lambda=1.,
@@ -330,6 +387,7 @@ def train(folder,updates=60,batch=128,steps=384,warmup=0,seed=89101,device='cuda
         exploration=('Sample learned persistent intention, then small independent motor residual; PPO uses their joint log probability; critic sees pre-choice state'
                      if isinstance(model,FlyIntentNetwork) else 'Independent motor latent Gaussian every neural update'),
         intent_exploration=intent_exploration,
+        random_streams='World/minibatch root plus independent environment, intention and motor generators per collection; policy sampling cannot consume sensory innovations',
         renewal_likelihood='Bernoulli update event plus Gaussian new intention only on update; retained intention is unchanged. Deterministic execution uses the conditional mean.',
         intention=('Signed recurrent state, learned target and .15-2 s evidence-dependent time constant, new models initialized at 1.8 s; resumed models retain their saved parameters; initial stationary std exp(-.4), motor std exp([-1.8,-2.3]); deterministic deployment retains intention state'
                    if isinstance(model,FlyIntentNetwork) else None),
@@ -392,14 +450,15 @@ def main():
     parser.add_argument('--seed',type=int,default=89101)
     parser.add_argument('--device',choices=('cpu','cuda'),default='cuda')
     parser.add_argument('--resume',type=Path)
-    parser.add_argument('--architecture',choices=('fly_circuit_v3','fly_circuit_v2','spatial_turn_v1'),default='fly_circuit_v3',
+    parser.add_argument('--architecture',choices=('fly_circuit_v4','fly_circuit_v3','fly_circuit_v2','spatial_turn_v1'),default='fly_circuit_v3',
                         help='New run architecture; --resume instead uses the architecture saved in its checkpoint')
-    parser.add_argument('--phase',choices=('motor','avoid','full','turning','turning_pair','fly'),default='fly')
+    parser.add_argument('--phase',choices=('motor','avoid','full','turning','turning_pair','fly','arrival_fixed','single_fixed'),default='arrival_fixed')
     parser.add_argument('--opening-curriculum',action='store_true')
     parser.add_argument('--intent-exploration',choices=('renewal','gaussian'),default='renewal')
+    parser.add_argument('--response-calibration',type=Path,help='Optional declared proxy calibration; never changes the frozen body policy')
     args=parser.parse_args()
     if args.steps%32:parser.error('--steps must be a multiple of the 32-step recurrent window')
-    train(args.output,args.updates,args.batch,args.steps,args.warmup,args.seed,args.device,args.resume,args.phase,args.opening_curriculum,args.architecture,args.intent_exploration)
+    train(args.output,args.updates,args.batch,args.steps,args.warmup,args.seed,args.device,args.resume,args.phase,args.opening_curriculum,args.architecture,args.intent_exploration,args.response_calibration)
 
 
 if __name__=='__main__':main()

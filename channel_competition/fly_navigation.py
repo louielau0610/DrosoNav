@@ -175,6 +175,7 @@ class FlyNavigationNetwork(nn.Module):
         pool=F.softplus(torch.cat((self.raw_brake_pool.flip(-1),self.raw_brake_pool),-1))
         directional_brake=evidence@pool.T/pool.sum(-1)
         urgency=directional_brake.mean(-1)
+        goal_unshunted=goal
         goal=goal/(1.+F.softplus(self.raw_goal_shunt)*urgency[:,None])
         body=ego[:,[5,7]]
         body=torch.stack((body[:,0],body[:,1]-body[:,0]),-1)
@@ -191,7 +192,11 @@ class FlyNavigationNetwork(nn.Module):
         features=torch.cat((*drives,same,same.flip(1),common,body),-1)
         neural.update(directional_field=field,pfl_columns=goal_columns,pfl2_gain=pfl2,
                       goal_drive=goal,goal_confidence=confidence,avoidance_drive=avoidance,side_evidence=same,
-                      braking_drive=urgency,directional_brake=directional_brake)
+                      braking_drive=urgency,directional_brake=directional_brake,
+                      goal_unshunted=goal_unshunted,
+                      goal_projection=torch.stack([(F.softplus(self.raw_goal_drive[i])*goal[:,:,None]).mean(-1) for i in range(2)],1),
+                      obstacle_projection=torch.stack([(F.softplus(self.raw_avoid_excitation[i])*same.flip(1)-F.softplus(self.raw_avoid_inhibition[i])*same).mean(-1) for i in range(2)],1),
+                      body_projection=feedback.mean(-1))
         return features,neural
 
     def dynamics(self,features,state,dt=None,with_value=True):
@@ -234,7 +239,9 @@ class FlyNavigationNetwork(nn.Module):
         value=self.critic(value_input).mean(1).squeeze(-1) if with_value else None
         mean=torch.stack((speed,turn),-1)
         neural=dict(fast=fast,adaptation=adaptation,transient=transient,sustained=sustained,
-                    release_gate=release,motor_logits=mean,travel_drive=drive,locomotor_populations=locomotor)
+                    release_gate=release,motor_logits=mean,travel_drive=drive,locomotor_populations=locomotor,
+                    fast_input=fast_drive.mean(-1),slow_input=slow_drive.mean(-1),
+                    motor_inhibition=inhibition,goal_alignment=alignment,goal_amplitude=advance)
         return mean,value,(fast,adaptation,sustained),neural
 
     def decode(self,latent):
@@ -311,6 +318,14 @@ class FlyIntentNetwork(FlyNavigationNetwork):
         scale=self.intent_log_std.exp()*(1.-retention.square()).sqrt()
         return torch.distributions.Normal(mean,scale),target,1.-retention
 
+    def project_intent(self,features,intent):
+        n=self.p.units
+        bilateral=torch.stack((intent.tanh(),-intent.tanh()),1)
+        gains=F.softplus(self.raw_intent_gain)
+        driven=torch.cat((features[:,:,:n]+gains[0]*bilateral,
+                          features[:,:,n:2*n]+gains[1]*bilateral,features[:,:,2*n:4*n+8]),-1)
+        return driven,dict(intent_projection=gains[None,:,None]*bilateral.squeeze(-1)[:,None])
+
     def dynamics(self,features,state,dt=None,with_value=True,intent=None,sample_intent=False,generator=None,refresh=None,renewal=False):
         distribution,target,update=self.intention_distribution(features,state,dt)
         if renewal or refresh is not None:
@@ -331,15 +346,13 @@ class FlyIntentNetwork(FlyNavigationNetwork):
         if refresh is None:
             log_prob=distribution.log_prob(intent).sum(-1);entropy=distribution.entropy().sum(-1)
         n=self.p.units
-        bilateral=torch.stack((intent.tanh(),-intent.tanh()),1)
-        gains=F.softplus(self.raw_intent_gain)
-        driven=torch.cat((features[:,:,:n]+gains[0]*bilateral,
-                          features[:,:,n:2*n]+gains[1]*bilateral,features[:,:,2*n:]),-1)
+        driven,projection=self.project_intent(features,intent)
         mean,_,updated,neural=super().dynamics(driven,state[:3],dt,with_value=False)
-        value_input=torch.cat((*state[:3],features,state[3][:,None].expand(-1,2,-1)),-1).detach()
+        value_input=torch.cat((*state[:3],features[:,:,:4*n+8],state[3][:,None].expand(-1,2,-1)),-1).detach()
         value=self.critic(value_input).mean(1).squeeze(-1) if with_value else None
         neural.update(intent=intent,intent_mean=distribution.mean,intent_target=target,
-                      intent_update=update,intent_log_prob=log_prob,intent_entropy=entropy)
+                      intent_update=update,intent_log_prob=log_prob,intent_entropy=entropy,
+                      **projection)
         if refresh is not None:neural['intent_refresh']=refresh
         return mean,value,(*updated,intent),neural
 
@@ -355,3 +368,33 @@ class FlyIntentNetwork(FlyNavigationNetwork):
         result['dynamic_scalars']+=1
         result['learning']='Joint intention and motor PPO; learned persistent intention remains during deterministic execution'
         return result
+
+
+class FlyIntentCompetitionNetwork(FlyIntentNetwork):
+    """One candidate change: intention and sensed hazard shunt goal drive.
+
+    This continuous, trainable relation does not choose a bypass side or replace
+    the goal. It leaves all action decisions with the recurrent neural circuit.
+    """
+    architecture='fly_circuit_v4'
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        self.raw_intent_competition=positive_parameter(8.)
+
+    def features(self,ego,objects):
+        features,neural=super().features(ego,objects)
+        goal=neural['goal_drive'][:,:,None]
+        projections=[F.softplus(self.raw_goal_drive[i])*goal for i in range(2)]
+        return torch.cat((features,*projections),-1),neural
+
+    def project_intent(self,features,intent):
+        n=self.p.units
+        driven,neural=super().project_intent(features,intent)
+        hazard=features[:,0,4*n:4*n+2].mean(-1,keepdim=True)
+        retention=1./(1.+F.softplus(self.raw_intent_competition)*intent.tanh().square()*hazard)
+        goal=features[:,:,4*n+8:]
+        inputs=driven[:,:,:2*n]-(1.-retention[:,None])*goal
+        neural.update(intent_goal_retention=retention,
+            effective_goal_projection=torch.stack([g.mean(-1) for g in (goal*retention[:,None]).split(n,-1)],1))
+        return torch.cat((inputs,driven[:,:,2*n:]),-1),neural

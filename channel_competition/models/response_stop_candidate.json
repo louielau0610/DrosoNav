@@ -1,0 +1,103 @@
+{
+  "step_s": 0.1,
+  "features": [
+    "forward",
+    "yaw_rate",
+    "lateral",
+    "command_forward",
+    "command_yaw",
+    "tanh_forward_0.1",
+    "command_product",
+    "constant"
+  ],
+  "targets": [
+    "forward",
+    "yaw_rate",
+    "lateral"
+  ],
+  "randomization": "Each fitted coefficient multiplied by an independent uniform factor 0.95-1.05 per episode",
+  "body_response": [
+    [
+      0.4589656928296016,
+      0.0,
+      0.0,
+      0.4681537042532643,
+      0.0,
+      -0.007178068091519496,
+      0.0,
+      0.013764150919265734
+    ],
+    [
+      0.0,
+      -0.003219385621096099,
+      0.0,
+      0.019707023423945036,
+      0.8985443416965959,
+      0.0,
+      0.0,
+      -0.00040333195909832294
+    ],
+    [
+      0.0,
+      0.0,
+      0.5384302849297521,
+      0.0,
+      0.020500977776144756,
+      0.0,
+      0.016785023716896788,
+      -1.101236708172559e-06
+    ]
+  ],
+  "sources": [
+    "channel_competition\\results\\intent_body_response_01\\zero.npz",
+    "channel_competition\\results\\intent_body_response_01\\forward_stop.npz",
+    "channel_competition\\results\\intent_body_response_01\\turn_stop.npz"
+  ],
+  "samples": 60,
+  "scope": "Development offset-only correction from three empty-floor zero-command tails; original gains retained; not a full-range recalibration or independent validation",
+  "base_calibration": "channel_competition\\models\\response.json",
+  "fitting": "Mean measured next state minus original state response over last 2 seconds of each zero-command segment",
+  "fitted_zero_command_equilibrium": [
+    0.025440440165896396,
+    -0.0004020376448852401,
+    -2.385851307434583e-06
+  ],
+  "in_sample_response_checks": {
+    "zero": {
+      "before_rmse": [
+        0.00938734082030807,
+        0.07605982302589823,
+        0.0043906773300677005
+      ],
+      "after_rmse": [
+        0.003409599884778631,
+        0.0014499982350005714,
+        0.00035781451714642467
+      ]
+    },
+    "forward_stop": {
+      "before_rmse": [
+        0.009904298740558166,
+        0.07058616690848071,
+        0.004812853527291931
+      ],
+      "after_rmse": [
+        0.01069284779031644,
+        0.012664135355474487,
+        0.00257431110416834
+      ]
+    },
+    "turn_stop": {
+      "before_rmse": [
+        0.01967665770928188,
+        0.08063564200302337,
+        0.02208442751709381
+      ],
+      "after_rmse": [
+        0.017585390228318353,
+        0.07892458493074918,
+        0.021494106287146982
+      ]
+    }
+  }
+}

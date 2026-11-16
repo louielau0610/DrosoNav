@@ -4,8 +4,8 @@ import unittest
 import torch
 from channel_competition.bio_navigation import model_from_checkpoint
 from channel_competition.bio_training import clearance,moving_objects
-from channel_competition.fly_navigation import FlyIntentNetwork
-from channel_competition.spatial_training import NavigationProxy,collect,ppo_update,training_world,LEARNING_SUBTASKS
+from channel_competition.fly_navigation import FlyIntentNetwork,FlyIntentCompetitionNetwork
+from channel_competition.spatial_training import NavigationProxy,collect,ppo_update,training_world,LEARNING_SUBTASKS,random_streams
 
 
 class FlyLearningTests(unittest.TestCase):
@@ -129,6 +129,65 @@ class FlyLearningTests(unittest.TestCase):
         torch.testing.assert_close(a,b)
         self.assertTrue((next_state[3]>0.).all())
         for x,y in zip(next_state,other):torch.testing.assert_close(x,y)
+
+    def test_sampling_choices_cannot_consume_environment_or_motor_innovations(self):
+        world=training_world(6,'cpu',torch.Generator().manual_seed(63),'single_fixed',None)
+        traces=[]
+        for intention,motor in ((False,False),(True,False),(False,True),(True,True)):
+            data,_=collect(self.model,world,32,torch.Generator().manual_seed(64),diagnostics=True,
+                streams=random_streams(65),intent_exploration='renewal',
+                intent_stochastic=intention,motor_stochastic=motor)
+            traces.append(data)
+        for other in traces[1:]:
+            for key in ('sensor_innovations','motor_innovations'):
+                self.assertTrue(torch.equal(traces[0]['diagnostics'][key],other['diagnostics'][key]))
+        # Matching random draws does not assert equal closed-loop observations.
+        self.assertFalse(torch.equal(traces[0]['ego'],traces[-1]['ego']))
+        for data in (traces[0],traces[1]):
+            torch.testing.assert_close(data['latent'],data['diagnostics']['mean'])
+
+    def test_fixed_curriculum_mirrors_and_rejoin_are_separate(self):
+        world=training_world(12,'cpu',torch.Generator().manual_seed(66),'single_fixed',None)
+        self.assertEqual(len(world['subtask_names']),6)
+        self.assertGreater(float(clearance(world['pose'],moving_objects(world,0.),world['limits']).min()),.05)
+        for positive,negative in ((4,6),(8,10)):
+            reflection=world['pose'].new_tensor([1.,-1.,-1.])
+            torch.testing.assert_close(world['pose'][positive]*reflection,world['pose'][negative])
+            self.assertEqual(float(world['actors'][positive,0,1]),-float(world['actors'][negative,0,1]))
+        env=NavigationProxy(world,torch.Generator().manual_seed(67))
+        self.assertTrue(env.initially_past[world['subtask']>=4,0].all())
+        self.assertFalse(env.initially_past[world['subtask']<4].any())
+
+    def test_logged_drives_reconstruct_circuit_inputs(self):
+        world=training_world(6,'cpu',torch.Generator().manual_seed(68),'single_fixed',None)
+        ego,objects=NavigationProxy(world,torch.Generator().manual_seed(69)).observation(self.model.p)
+        _,_,_,neural=self.model.policy(ego,objects,self.model.initial(6),intent=torch.full((6,1),.7))
+        combined=neural['goal_projection']+neural['obstacle_projection']+neural['intent_projection']+neural['body_projection'][:,None]
+        torch.testing.assert_close(combined[:,0],neural['fast_input'])
+        torch.testing.assert_close(combined[:,1],neural['slow_input'])
+
+    def test_intent_competition_changes_only_goal_contribution(self):
+        model=FlyIntentCompetitionNetwork();model.load_state_dict(self.model.state_dict(),strict=False)
+        n=model.p.units;features=torch.zeros(2,2,6*n+8)
+        features[:,:,4*n:4*n+2]=.5;features[:,:,4*n+8:]=.3
+        intent=torch.tensor([[0.],[.8]])
+        base,_=self.model.project_intent(features,intent)
+        driven,neural=model.project_intent(features,intent)
+        torch.testing.assert_close(driven[0],base[0])
+        torch.testing.assert_close(driven[:,:,2*n:],base[:,:,2*n:])
+        self.assertLess(float(neural['intent_goal_retention'][1].detach()),1.)
+        clear=features.clone();clear[:,:,4*n:4*n+2]=0.
+        unchanged,_=model.project_intent(clear,intent)
+        original,_=self.model.project_intent(clear,intent)
+        torch.testing.assert_close(unchanged,original)
+        driven[:,:,:2*n].sum().backward()
+        self.assertGreater(float(model.raw_intent_competition.grad.abs()),0.)
+
+    def test_competition_checkpoint_and_joint_replay(self):
+        self.model=FlyIntentCompetitionNetwork()
+        self.test_joint_replay_crosses_window_and_updates_intention()
+        self.assertGreater(float(self.model.raw_intent_competition.grad.abs()),0.)
+        self.test_checkpoint_keeps_intention_during_deterministic_execution()
 
 
 if __name__=='__main__':unittest.main()

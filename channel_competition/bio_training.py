@@ -136,13 +136,21 @@ def sample_world(batch, device, generator, phase, calibration=None):
         track_age=uniform(.08,.24,(batch,4)), near=near, subtask=subtask)
     if calibration and 'body_response' in calibration:
         center=torch.tensor(calibration['body_response'],device=device)
-        result['body_response']=center[None]*uniform(.95,1.05,(batch,3,8))
+        result['body_response']=center[None]*uniform(.95,1.05,(batch,*center.shape))
     elif calibration:
         for key,lo,hi in (('lag',.8,1.2),('gain',.9,1.1)):
             center=torch.tensor(calibration[key],device=device)
             result[key]=center*uniform(lo,hi,(batch,2))
         result['bias']=torch.tensor(calibration['bias'],device=device)+uniform(-1.,1.,(batch,2))*torch.tensor(calibration['residual_std'],device=device)
     return result
+
+
+def body_response_features(velocity,lateral,command,feature_count=8):
+    """Legacy response basis, optionally with one even low-speed term."""
+    curved=torch.tanh(command[:,:1]/.1)
+    features=torch.cat((velocity,lateral[:,None],command,curved,
+        (command[:,0]*command[:,1])[:,None],torch.ones_like(lateral[:,None])),-1)
+    return torch.cat((features,curved.square()),-1) if feature_count==9 else features
 
 
 def moving_objects(world, t):
@@ -292,8 +300,7 @@ def rollout(model, world, steps, generator, noise=True, gradient_window=32):
             previous,torch.full((batch,),.03,device=device),model.p.multiscale_goal,model.p.circuit_version>=2,model.p.circuit_version)
         command,state,neural=model.step(ego,obj,state)
         if 'body_response' in world:
-            features=torch.cat((velocity,lateral_velocity[:,None],command,
-                torch.tanh(command[:,:1]/.1),(command[:,0]*command[:,1])[:,None],torch.ones(batch,1,device=device)),-1)
+            features=body_response_features(velocity,lateral_velocity,command,world['body_response'].shape[-1])
             response=(world['body_response']*features[:,None]).sum(-1)
             velocity=response[:,:2];lateral_velocity=response[:,2]
         else:

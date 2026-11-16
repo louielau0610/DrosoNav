@@ -47,7 +47,8 @@ def navigate(job):
     completion = PointArrival(PointArrivalParameters(**plan['completion']))
     # No environment object or actor motion schedule crosses this boundary.
     nav_map = SimpleNamespace(goal=course.goal.copy(), limits=list(course.limits))
-    navigator = BioNavigator(nav_map, plan['bio_checkpoint'], intervention)
+    navigator = BioNavigator(nav_map, plan['bio_checkpoint'], intervention,
+                             plan.get('sampling_mode','deployment'),seed)
     rng = np.random.default_rng(seed+390031)
     keys = ('time', 'pose', 'true_twist', 'heading', 'measured', 'command', 'desired', 'clearance',
         'tilt', 'height', 'latency_ms', 'heading_error', 'speed_error', 'heading_variance',
