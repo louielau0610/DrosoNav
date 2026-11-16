@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from channel_competition.bio_navigation import BioNavigator, BioParameters, SplitNavigationNetwork, encode_observation
 from channel_competition.bio_training import sample_world, rollout, clearance, surface_visibility, safety_risk, LOSS_WEIGHTS
-from common.go2w.dynamic_sensing import ObstacleTracks, surface_visible
+from common.go2.dynamic_sensing import ObstacleTracks, surface_visible
 
 
 class DirectNeuralTests(unittest.TestCase):

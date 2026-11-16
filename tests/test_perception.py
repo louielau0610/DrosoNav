@@ -1,9 +1,9 @@
 """Acquisition-time geometry and anchor uncertainty of the retained sensory filter."""
 import unittest
 import numpy as np
-from common.go2w.heading import HeadingEstimator, HeadingParameters
-from common.go2w.landmark_sensing import LandmarkBearings
-from common.go2w.dynamic_sensing import ObstacleDetections, ObstacleTracks
+from common.go2.heading import HeadingEstimator, HeadingParameters
+from common.go2.landmark_sensing import LandmarkBearings
+from common.go2.dynamic_sensing import ObstacleDetections, ObstacleTracks
 
 
 class PerceptionTests(unittest.TestCase):

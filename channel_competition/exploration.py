@@ -113,6 +113,117 @@ def exploration_cases():
     return cases
 
 
+def mixed_sequence_cases():
+    """24 editable tasks: four/five static walls plus two moving obstacles."""
+    cases=[]
+    for pattern_index,pattern in enumerate(('crossing_pair','opposing_pair','stop_restart','head_on_pair')):
+        for variant in range(6):
+            seed=94100+pattern_index*10+variant
+            rng=np.random.default_rng(seed)
+            side=1 if variant%2==0 else -1
+            count=5 if variant<4 else 4
+            length=2.8*(count+1)
+            objects=[dict(name=f'barrier_{j+1}',center=[2.8*(j+1),side*(-1)**j*1.35],
+                          half_size=[.22,1.45]) for j in range(count)]
+            speed=(.35,.55,.75)[variant//2]
+            for j,x in enumerate((4.2,9.8)):
+                direction=side*(-1 if pattern=='opposing_pair' and j else 1)
+                encounter=(8.,18.)[j]+float(rng.uniform(-1.,1.))
+                if pattern=='head_on_pair':
+                    duration=1.2/speed;delay=max(.2,encounter-duration/2.)
+                    times=[0.,delay,delay+duration,delay+2*duration]
+                    offsets=[[.6,0.],[.6,0.],[-.6,0.],[.6,0.]]
+                    center=[x,-side*(-1)**j*.3]
+                else:
+                    duration=3.4/speed;delay=max(.2,encounter-duration/2.)
+                    center=[x,direction*1.7]
+                    times=[0.,delay,delay+duration,delay+2*duration]
+                    offsets=[[0.,0.],[0.,0.],[0.,-direction*3.4],[0.,0.]]
+                    if pattern=='stop_restart':
+                        pause=1.5+.5*j
+                        times=[0.,delay,delay+duration/2.,delay+duration/2.+pause,
+                               delay+duration+pause,delay+2*duration+pause]
+                        offsets=[[0.,0.],[0.,0.],[0.,-direction*1.7],[0.,-direction*1.7],
+                                 [0.,-direction*3.4],[0.,0.]]
+                objects.append(dict(name=f'moving_{j+1}',center=center,half_size=[.22,.28],
+                    motion=dict(times=times,offsets=offsets,repeat=True)))
+            spec=dict(name=f'mixed_sequence_{pattern}_v{variant+1:02d}',family='mixed',pattern=pattern,
+                variant=variant+1,mirror=side,length=length,occlusion=True,
+                start=[0.,float(rng.uniform(-.12,.12)),float(rng.uniform(-.12,.12))],
+                goal=[length,float(rng.uniform(-.12,.12)),0.],limits=[-1.,length+1.3,-2.8,2.8],
+                objects=objects)
+            cases.append(dict(seed=seed,spec=spec))
+    return cases
+
+
+def separated_motion_cases():
+    """Four development probes separating motion response from static passages.
+
+    Reuse the first crossing/head-on motion schedules and sensor seeds. Each
+    pair has the same start, goal and bounds; only five later static walls differ.
+    Different visibility/trajectories need not produce identical sensor noise.
+    """
+    from copy import deepcopy
+    cases=[]
+    for source in mixed_sequence_cases():
+        original=source['spec']
+        if original['variant']!=1 or original['pattern'] not in ('crossing_pair','head_on_pair'):
+            continue
+        for static in (False,True):
+            spec=deepcopy(original)
+            spec['name']=f"separated_{original['pattern']}_{'mixed' if static else 'dynamic'}"
+            spec['family']='mixed' if static else 'dynamic'
+            spec['length']=27.2;spec['goal'][0]=27.2;spec['limits'][1]=28.5
+            spec['objects']=[o for o in spec['objects'] if 'motion' in o]
+            if static:
+                spec['objects'] += [dict(name=f'barrier_{j+1}',center=[13.2+2.8*j,(-1)**j*1.35],
+                                        half_size=[.22,1.45]) for j in range(5)]
+            cases.append(dict(seed=source['seed'],spec=spec))
+    return cases
+
+
+def progressive_motion_cases():
+    """Eight authored development cases, one change from the spaced crossing pair.
+
+    Each condition has a reflected counterpart. Keep the existing motion speed,
+    goal, body interface and five-wall count; vary spacing, motion or mover count.
+    """
+    from copy import deepcopy
+    base=separated_motion_cases()[1]
+    cases=[]
+    for change in ('near_static','opposing','pause','third_mover'):
+        for mirror in (1,-1):
+            case=deepcopy(base);spec=case['spec']
+            case['seed']=94100+(mirror<0)
+            spec.update(name=f"progressive_{change}_{'right' if mirror==1 else 'left'}",
+                        pattern=change,mirror=mirror)
+            if change=='near_static':
+                for obj in spec['objects']:
+                    if 'motion' not in obj:obj['center'][0]-=1.2
+            elif change=='opposing':
+                obj=spec['objects'][1]
+                obj['center'][1]*=-1
+                for offset in obj['motion']['offsets']:offset[1]*=-1
+            elif change=='pause':
+                motion=spec['objects'][0]['motion'];_,delay,end,returned=motion['times']
+                halfway=(delay+end)/2.
+                motion['times']=[0.,delay,halfway,halfway+1.5,end+1.5,returned+1.5]
+                motion['offsets']=[[0.,0.],[0.,0.],[0.,-1.7],[0.,-1.7],[0.,-3.4],[0.,0.]]
+            else:
+                duration=3.4/.35;delay=12.-duration/2.
+                spec['objects'].append(dict(name='moving_3',center=[7.,-1.7],half_size=[.22,.28],
+                    motion=dict(times=[0.,delay,delay+duration,delay+2*duration],
+                                offsets=[[0.,0.],[0.,0.],[0.,3.4],[0.,0.]],repeat=True)))
+            if mirror<0:
+                spec['start'][1]*=-1;spec['start'][2]*=-1;spec['goal'][1]*=-1
+                for obj in spec['objects']:
+                    obj['center'][1]*=-1
+                    if 'motion' in obj:
+                        for offset in obj['motion']['offsets']:offset[1]*=-1
+            cases.append(case)
+    return cases
+
+
 def turning_cases():
     """Paired development layouts: stretch Y, then force alternating passages.
 

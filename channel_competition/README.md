@@ -1,6 +1,296 @@
 # 果蝇机制启发的直接神经避障
 
-本目录是项目唯一导航主线。学习网络直接驱动机身速度和转向，拥有完整动作权限；训练、实验与评价不依赖旧公共规划器。当前持续意图候选为 `fly_circuit_v3`；新增 `fly_circuit_v4` 竞争试验尚未证明改进。默认 H/P 权重保留作参考。最新结果在下节，交接入口为 [HANDOFF.md](../HANDOFF.md)。
+本目录是项目唯一导航主线。学习网络直接驱动机身速度和转向，拥有完整动作权限；神经回合不依赖公共规划器。2026-11-16 起，全部身体／感知／训练标定／评价／录像接口统一为足式 Go2。当前研究候选仍为 v9 增益 24，导航参数未因底座迁移而更新；轮足历史进度已归档，不能将其成绩写成足式结果。
+
+## 足式Go2迁移与轮足阶段归档
+
+按用户要求，先保存当前轮足阶段，再迁移全部底座。归档为工作区 `archives/go2w_gain24_2026-11-16/snapshot.zip`，535 个文件、约 438 MB，包含当前代码／模型／证据和九个近期物理／视频目录。最近轮足八例的 8/8 障碍通过、5/8 真实到达，以及原紧凑场景撞墙的限制均保留在[归档索引](evidence/go2w_gain24_archive_01.json)。旧运行包另存于归档的 `wheel_runtime`，旧响应文件存于 `wheel_models`；历史结果原文件不改写。下面的历史轮足章节及其旧实验命令需使用冻结快照复现。
+
+当前唯一底座是 [common/go2](../common/README.md)，模型／策略／网格完整打包，不依赖历史目录。足式身体策略复用本地保留的 `rl_sar go2/robot_lab`：45 维本体观测、12 路腿关节动作、四足接触，无轮速控制。`BioNavigator`、人工基线、PPO、意图探测、混合课程、物理评价、净空审计与录像均改到足式接口。新记录明确 `platform=Go2` 并保存身体预算；旧轮足标定／训练起点／关节回放会被拒绝。工作区和仓库的 `AGENTS.md` 已写入后续统一足式的约定。
+
+新增三段足式空场响应，两个曲线拟合 1,120 个 0.1 s 样本，第三段只检查预测。前进请求范围 −0.25～0.9 m/s，转向请求范围 ±1.1 rad/s；当前 [response.json](models/response.json) 完全来自足式测量。未参与拟合序列的递归 RMSE 为前进 0.0649 m/s、转向 0.1468 rad/s、侧向 0.0498 m/s。小直行请求存在低速死区和历史影响，零请求仍可漂移；此代理未建模完整步态相位。0.9 m/s 直行请求末段前进实速约 0.840 m/s，不应把指令上限当作每个任务的实际速度。详见[身体接口与标定](../common/README.md#足式响应标定)。
+
+冻结同一 [motion_direction_candidate.pt](models/motion_direction_candidate.pt) 增益 24，在三个足式开发任务运行：
+
+| 场景 | 无接触／越界／过度倾斜通过 | 真实到达 | 结束时间／误差 | 行进均速 |
+| --- | --- | --- | --- | ---: |
+| 2 m 空场 | 无物体；无事件 | 完成 | 4.82 s／0.0237 m | 0.636 m/s |
+| 三动态＋五静态，正向 | 8/8 障碍 | 未完成 | 82.22 s／0.0472 m | 0.513 m/s |
+| 三动态＋五静态，镜像 | 8/8 障碍 | 未完成 | 85 s／0.1638 m | 0.504 m/s |
+
+正向例在观测宣布到达时结束，但此前没有满足真实位置／速度联合阈值，末拍实速为 0.0468 m/s；镜像例到时未到达。两个混合任务均触发保守包络提示，却没有实体接触，离线采样最小碰撞体距离分别为 0.1467／0.1391 m。不能把这些提示写成碰撞，也不能把障碍通过写成完整任务成功。当前低速响应和终点问题仍需后续学习处理，原紧凑轮足场景也没有在本轮宣称解决。
+
+[正向足式视频](results/go2_migration_videos_01/right.mp4)与[镜像足式视频](results/go2_migration_videos_01/left.mp4)均按 1 倍仿真时间回放；未完成结尾保留。场景见 [go2_migration_01_cases.json](evidence/go2_migration_01_cases.json)，完整测量、接口、成本与视频检查见 [go2_migration_01.json](evidence/go2_migration_01.json)。
+
+本轮 81 项测试通过；新增 1 次底座启动／直行、3 次响应测量和 3 次导航，共 7 个物理回合、339.54 s 仿真；另有 2 次离线净空审计和 2 段录像。身体响应拟合 1 次，导航／身体策略训练更新均为 0。默认历史 H/P 权重未替换，当前实验显式选择增益 24；所有导航权重均通过同一足式底座执行，仿真未调用实机。
+
+```bash
+python -m channel_competition.bio_experiment --checkpoint channel_competition/models/motion_direction_candidate.pt --cases-file channel_competition/evidence/go2_migration_01_cases.json --workers 3 --deadline 85 --output channel_competition/results/go2_migration_reproduce_01
+python -m common.go2.simulation_video channel_competition/results/go2_migration_reproduce_01/bio_direct_progressive_third_mover_right_s94100.npz --label "Legged Go2 | gain 24" --output channel_competition/results/go2_migration_reproduce_01/video.mp4
+```
+
+## 增益24的渐进场景加难
+
+2026-11-16 按用户对增益 24 的认可，保持 [motion_direction_candidate.pt](models/motion_direction_candidate.pt) 不变，增加场景复杂度。结构仍为 `fly_circuit_v9`，保持／重选意图且关闭运动残差；前进指令上限 0.9 m/s、移动障碍速度 0.35 m/s、身体策略和因果感知均沿用上一轮。没有改变网络、奖励或到达阈值，也没有新训练。
+
+先做三组单项变化及其镜像：五道静态墙均提前 1.2 m，使第二移动障碍与第一墙的纵向中心间距从 3.4 降至 2.2 m；只让第二移动障碍反向横穿；只让第一移动障碍在中线停留 1.5 s 再继续。六例均通过后，再从原分离布局增加第三个移动障碍：x=7 m，初始 y=−1.7 m，向相反方向横穿，12 s 到达中线，保留原来两物体的日程和五道墙。四组均有整体 Y／初始航向镜像，使用 94100／94101 种子；不同轨迹与可见性不保证相同感知噪声样本。场景生成入口为 [progressive_motion_cases](exploration.py#L185)，保存为[首批六例](evidence/progressive_motion_01_cases.json)和[第三运动体两例](evidence/progressive_motion_01_third_cases.json)。
+
+| 单项变化 | 无接触／越界／过度倾斜通过全部障碍 | 真实安全到达 | 行进段平均实速范围 |
+| --- | ---: | ---: | ---: |
+| 动静纵向中心间距缩至 2.2 m | 2/2 | 1/2 | 0.590–0.591 m/s |
+| 第二运动体反向横穿 | 2/2 | 1/2 | 0.598–0.601 m/s |
+| 第一运动体途中停留 1.5 s | 2/2 | 2/2 | 0.593–0.596 m/s |
+| 三运动体＋五静态墙 | 2/2 | 1/2 | 0.572–0.580 m/s |
+
+8/8 均通过所有障碍，5/8 满足真实位置误差 <5 cm 且平移速度 <0.04 m/s 的一次到达。三运动体镜像例在 65.94 s 观测确认结束；正向例在 50.34 s 越过最后一道墙，85 s 时距目标 0.1105 m，未完成。另两例未到达分别是缩距正向在 85 s 时误差 0.0862 m，以及反向横穿镜像在 55.64 s 被观测到达结束、但真实误差仍为 0.0508 m、此前也没有真实到达。终点问题与障碍通过分开，不将三例计为完整成功。实速统计取距目标超过 1 m 的物理记录；第三运动体在最近接近时确实处于运动中，两例均为 0.35 m/s。
+
+[四场景视频](results/progressive_motion_videos_01/comparison.mp4)展示每组正向完整回合，保留未到达结尾；[三动态＋五静态单场景视频](results/progressive_motion_videos_01/third_mover.mp4)提供较大的跟随画面。录像使用共同仿真时间、25 fps、1 倍速，结束画面明确保持。四个正向案例的离线采样最小实际碰撞体距离分别为 0.212、0.207、0.223、0.152 m；实际碰撞仍依据 1 kHz 接触记录判定，不把包络余量当作碰撞。新增视频 `--subtitle` 可明确标注不同场景，避免沿用“同场景”标题。
+
+本轮是已看开发任务的能力扩展，不是独立泛化验证；没有重跑或解决原紧凑混合布局。完整分项结果、场景、录像与成本保存在 [progressive_motion_01.json](evidence/progressive_motion_01.json)。新增 8 个 MuJoCo 回合，合计 539.60 s 物理仿真、207.11 s worker 墙钟；4 次离线几何审计、4 段单场景渲染和 1 次合成。新采样更新／优化器步骤／身体拟合均为 0，费用未知；默认权重未替换。
+
+```bash
+python -m channel_competition.bio_experiment --checkpoint channel_competition/models/motion_direction_candidate.pt --cases-file channel_competition/evidence/progressive_motion_01_cases.json --workers 3 --deadline 85 --output channel_competition/results/progressive_motion_reproduce_01
+python -m channel_competition.bio_experiment --checkpoint channel_competition/models/motion_direction_candidate.pt --cases-file channel_competition/evidence/progressive_motion_01_third_cases.json --workers 2 --deadline 85 --output channel_competition/results/progressive_motion_reproduce_02
+```
+
+## 动静间距与方向竞争诊断
+
+2026-11-16 按用户建议，先冻结上一轮 v6 权重，比较纯动态与拉开距离的混合布局。两组均保留原来的两个运动体、尺寸、0.35 m/s 速度与运动日程；五道静态墙改放在 x=13.2、16.0、18.8、21.6、24.4 m，目标 x=27.2 m。横穿运动体仍在 x=4.2、9.8 m，最近静态墙与第二运动体的纵向中心间距为 3.4 m。每个纯动态／混合配对的起点、目标、边界和种子相同；不同轨迹和可见性不保证感知随机数逐值相同。原紧凑任务保留，不能用新场景替代其失败要求。场景由 [separated_motion_cases](exploration.py#L159) 生成，参数保存在 [初始四例](evidence/separated_motion_01_cases.json)和[最终混合及镜像](evidence/separated_motion_01_followup_cases.json)。
+
+**间距不是原横穿失败的充分解释。** 原 v6 在纯动态和分离混合场景的首次实际接触为 7.604／7.568 s，此时还没有遇到静态墙。机器人向移动障碍正在横穿的一侧偏移，进入其行进带后减速，仍发生接触。两例迎面场景虽没有接触，但两运动体与机器人最近时仍未启动，不能算作主动迎面避让能力证据。
+
+另一个实测缺陷是运动选择过于敏感：真实运动体保持 0.35 m/s，6.74–7.24 s 的估计速度从约 0.424 降到 0.195 m/s，六次运动选择的输出从约 0.858 降到 0.073，前向预估制动从约 0.270 降到 0.022。46 个相同状态重放的原指令误差为零。仅把速度选择尺度从训练后的 0.2948 改成 0.18 m/s，三个横穿条件仍全部接触，静态保留案例正常完成。因此门控波动会削弱反应，但单独修它不能解释或解决绕行失败；最终候选恢复原训练尺度。
+
+本轮唯一新增神经连接是 [FlyMotionDirectionNetwork](fly_navigation.py#L709)，检查点架构名 `fly_circuit_v9`。运动预估方向群体保留每个对象速度的有符号分量，再按目标方向活动汇合，形成相对目标方向的横向运动输入。新增一个可学习连接强度，将相反方向投射到局部目标群体：初始化倾向从横穿运动体身后通过；物体运动反向时偏向相应反转，没有固定左／右规则。已有当前表面抑制、持续意图、目标、速度与转向仍在网络中竞争。没有规划器、候选轨迹枚举、动作否决、未来日程输入或身体策略改动。这是机器人计算假设，不是已确认的果蝇解剖连接。
+
+先试增益 8，再只把同一连接提高到 24。继承的 v6 参数、奖励、采样、感知和身体均未改，没有任何新增 PPO 更新，不能把结果称为训练收益。全部关键结果如下；碰撞取自 1 kHz 实体接触，5 cm 包络缓冲不作碰撞判断。
+
+| 开发条件 | 原 v6 | 新连接增益 8 | 新连接增益 24 |
+| --- | --- | --- | --- |
+| 两个动态横穿，无静态墙 | 7.604 s 接触 | 6.949 s 接触 | 无接触到达，44.50 s |
+| 两个动态横穿＋远处五道静态墙 | 7.568 s 接触 | 7.033 s 接触 | 无接触到达，54.42 s |
+| 原紧凑混合布局 | 10.515 s 接触第一个运动体 | 26.479 s 接触第二个运动体；此前越过三道静态墙 | 6.841 s 接触第一道静态墙 |
+| 分离混合布局的镜像 | 未测 | 未测 | 全部障碍无接触通过；85 s 截止，距目标 0.135 m |
+| 四静态墙保留案例 | 无接触完成 | 无接触通过，终点超时 | 无接触通过，终点超时 |
+
+较强候选在纯动态场景的行进均速为 0.669 m/s，两个分离混合案例为 0.597／0.594 m/s；两例均无越界和过度倾斜。正向混合视频的离线最小碰撞体间距为 0.228 m。这些是已看开发任务上的局部改善，不代表动态运动泛化，也没有证明紧凑多障碍能力。镜像与静态保留案例的终点超时单列为到达问题。
+
+**剩余失败定位到了动态方向驱动与当前静态几何的竞争。** 较弱连接在原紧凑场景避过第一个运动体，较强连接却把局部方向拉向尚未完全清出的第一道墙。对后者首碰前 14 个相同观测、神经状态和意图的单步重放，指令误差为零；5.94 s 暂时去掉新增连接，转向从 +0.833 变成 −0.507 rad/s，局部方向也反转。这个干预证实新增通路直接影响当时的方向竞争，不等于宣称关闭连接就能闭环完成任务。后续应让运动方向驱动受当前占据几何调制，并学习通过时机与速度协同；不继续统一加大运动增益或制动，也不把旧成功轨迹直接当作新的 PPO 样本。
+
+试验候选 [motion_direction_candidate.pt](models/motion_direction_candidate.pt) 保存增益 24；增益 8 的完整记录及权重副本保留在 `results/separated_motion_direction_01`。默认参考、静态巡航权重和上一轮 v6 权重未替换。新增通路支持检查点工厂、正常保持／重选部署和训练入口；记录新增 `anticipated_velocity_columns` 与 `local_motion_logits`，将有符号运动输入与最后动作区分。10 项针对性检查通过，包含镜像方向、梯度、静止输入兼容和权重装载，以及已有相关回归。
+
+[同场景完整视频](results/separated_motion_videos_01/comparison.mp4)按原 v6、增益 8、增益 24 三列比较；全部使用保存的 MuJoCo 关节／运动体状态、1 倍速和同一仿真时钟，失败与结束画面保留。原紧凑布局的失败没有被新视频替代，全部记录见 [separated_motion_diagnosis_01.json](evidence/separated_motion_diagnosis_01.json)。本轮新增 17 个物理回合，累计仿真 1,094.90 s，工作进程用时总和 895.99 s；无策略训练或身体重拟合。四次离线距离审计、四段渲染（含一个紧凑负结果）及两次合成（第二次纠正中文标签编码）的实际成本另存于该证据文件。
+
+复现最终分离布局及镜像：
+
+```powershell
+python -m channel_competition.bio_experiment --checkpoint channel_competition/models/motion_direction_candidate.pt --cases-file channel_competition/evidence/separated_motion_01_followup_cases.json --workers 2 --deadline 85 --output channel_competition/results/separated_motion_reproduction
+```
+
+## 动态信息通路定位与修复
+
+用户指出多个动态障碍发生碰撞，行为与静态绕行相似。对上一轮最终候选的横穿、反向横穿、迎面三个案例，各取首次实际接触前四秒的 40 个状态，固定观测位置、神经状态和意图，仅清零或反向运动体速度。120 个状态的指令重放最大误差约 0.00000212；两种速度干预下，局部目标方向的变化均严格为零。清零速度后，前进指令平均绝对变化分别只有 0.00211／0.00184／0.00110 m/s。删除整个运动体则明显改变方向和指令，说明这里不是对象完全没有进入网络。见 [同状态诊断](evidence/dynamic_response_diagnosis_01.json)。最初固定时钟 3–7 s 的探测已进一步改为首碰对齐，避免迎面物体约 7 s 才起动时，窗口落在运动前。这个探测定位信息通路，不单独证明闭环因果。
+
+源码中的主要断点是 v5 局部目标只缓存距离和命中标志，运动信息没有进入方向竞争。另一条运动通路主要响应向前内收的角运动；横穿示例接触前多数状态的该通路接近零。径向接近只增强距离衰减后的表面信号，再经方位平均制动，未形成足够提前的减速。当前不将这个缺口归因于意图条件均值、回报窗口长度或未探测到障碍。
+
+新增 `MotionAnticipation` 和 `FlyPredictiveNavigationNetwork`（`fly_circuit_v6`）：仅利用跟踪位置、速度、年龄、形状、不确定度及自身速度，在可学习时间跨度内投射运动体位置。空间群体进入局部目标竞争，考虑自身位移的接近群体进入原有前／后神经制动；时间跨度、感受野宽度、空间范围、运动选择尺度及两条输出增益均可训练。初始跨度为 2 s，宽度为 0.4 m。这是机器人神经计算假设，不是已验证的果蝇连接或外部规划器。网络不读取运动日程，不枚举动作，不设置固定绕行侧。
+
+首次小批次发现静态跟踪速度噪声也被放大：前 15 s 静态对象速度估计中位数约 0.087 m/s，90 分位约 0.173 m/s。因此运动选择采用平滑六次响应，初始速度尺度 0.3 m/s，可随训练调整；没有用真实动态／静态标签过滤对象。v5 数值行为保留，v6 延续保持／重选意图和制动前运动探索。训练器对新增通路使用 0.003 学习率，继承参数仍用 0.0003；奖励、身体策略、标定和到达标准未改。新记录分别保存预估方向群体、前后预估制动及运动可信度，避免只查看最后指令。
+
+四项针对性回归覆盖恒定方位的接近／远离区分、横穿速度对局部目标的影响和梯度、静止输入兼容及权重装载、目标驱动预估在停车时保留危险依据；此前局部目标四项检查也通过。物理结果仍需与接口检查分开判断。
+
+**本轮最终仍未解决动态碰撞。** 在同一批预先选定的四个混合重点案例中，原权重与新通路训练后均为 4/4 实际接触、0/4 无事件完成；两个静态保留案例均无接触通过，完成数从 1/2 变为 2/2，新候选静态行进均速约 0.601 m/s。首次接触时间如下，不能只展示变晚的案例：
+
+| 原开发案例 | 原权重首碰 | 新通路训练后首碰 |
+| --- | ---: | ---: |
+| 同向横穿 | 7.021 s | 10.515 s |
+| 反向横穿 | 7.299 s | 12.655 s |
+| 停后重启 | 7.376 s | 10.835 s |
+| 迎面运动 | 13.140 s | 8.392 s |
+
+新模型各自首碰前四秒的固定状态干预中，清零运动体速度已经改变局部方向，前进指令平均绝对变化为 0.125／0.098／0.130 m/s。它证明运动信息能够进入动作，不能证明反应正确；两个模型的实际轨迹不同，不把这些片段当成同状态的结构优劣比较。失败回放中出现减速后仍停入运动体扫过区域的情况。几个两案例探测分别减弱局部预估投射、增加预估制动、用单一预测表面代替整段未来占据（v7）、改用目标通路的未制动请求代替当前速度预测接近（v8），都仍为 2/2 接触；这些继承权重干预没有重新训练，不宣称完成了结构比较。
+
+针对训练只用于 v6：24 次采样更新、352 次优化器更新，1 次 KL 提前停止；768 个完整混合训练起点获得 7 次到达，384 个会遇起点仍为零。配对部署代理探测从 0/64 变为 1/64 完整混合到达，物理重点复测没有安全完成收益。没有据此继续追加相同训练或扩大整批物理检查。候选另存为 [motion_anticipation_candidate.pt](models/motion_anticipation_candidate.pt)，默认参考及原巡航模型均未替换。
+
+[同场景三阶段完整视频](results/dynamic_response_videos_01/comparison.mp4)为原权重、运动通路初始化、24 次训练后，66.96 s、25 fps、1920×1080、1 倍速；三组接触均保留。视频使用记录的关节／运动体状态和离线碰撞体距离，实际接触来自 1 kHz 日志，未把保守包络缓冲当成碰撞。完整协议、各试验全部回合、噪声统计与成本见 [dynamic_response_learning_01.json](evidence/dynamic_response_learning_01.json)。
+
+本轮新增 26 个物理回合，累计仿真 1,523.40 s，工作进程用时总和 901.48 s；训练名义转移 983,040，活跃转移 177,449，记录训练用时 1,092.60 s（含初始探测，不含末次探测）。另有 163,840 个无优化开发探测转移。两次新离线距离审计、两段新渲染和一次合成，渲染总用时 180.98 s；旧基线视频复用。没有身体训练、身体重拟合、默认替换或待续进程。下一步的实际能力目标应是让行时保留可通过空间、危险解除后恢复行进；本轮数据尚不支持仅靠加大制动或叠加预测危险即可解决。
+
+实现入口：[运动预估](fly_navigation.py#L540)、[v6 接入](fly_navigation.py#L601)、[v7 表面替代探测](fly_navigation.py#L633)、[v8 目标驱动预估探测](fly_navigation.py#L691)、[训练器](spatial_training.py#L433)。复现已保存候选可用：
+
+```powershell
+python -m channel_competition.bio_experiment --checkpoint channel_competition/models/motion_anticipation_candidate.pt --cases-file channel_competition/evidence/mixed_sequence_01_cases.json --workers 4 --deadline 64 --output channel_competition/results/motion_anticipation_reproduction
+```
+
+## 多静态与动态混合场景的针对训练
+
+2026-11-16 用户将当前优先级改为直接开展混合避障测试和针对训练。新增 [24 个混合开发任务及 4 个静态保留任务](evidence/mixed_sequence_01_cases.json)：每个混合任务含四／五道交替开口静态障碍和两个运动体，覆盖同向横穿、反向横穿、停后重启、迎面运动，每类六例；包含左右镜像、小幅初始姿态变化和 0.35／0.55／0.75 m/s 的运动体速度。沿用提速候选、同一冻结身体策略、感知配置和 64 s 截止时间，网络保留全部动作权限。
+
+训练前 24 个混合回合有 23 个实际接触，仅 1 个无接触／越界／过度倾斜地完成到达；四个静态保留回合仍全部无接触通过所有障碍、两个完成到达。23 个混合失败均先接触第一个运动体，首次接触在约 6.83–7.97 s。检查第一例横穿时，运动体在接触前三秒已进入跟踪，网络仍输出约 0.6 m/s；这个片段不支持单纯归因于漏检。保守包络余量与实际接触继续分列。
+
+本轮先只改变训练场景和起点分布。`MixedSequenceWorlds` 将同一显式几何及运动日程装入代理：每批 12.5% 到达、12.5% 静态保留、50% 完整混合回合、25% 接触前安全会遇。接触案例的完整回合抽样权重为其他混合案例的三倍，完整回合的环境相位偏移为 0–1 s。从物理记录中提取 66 个安全起点，只复用位姿、速度、上一指令与运动相位；神经状态重置，意图和动作重新采样，不复用旧 PPO 转移或平均左右绕行动作。网络结构、奖励、神经动作权限和身体模型均沿用原设置。
+
+分段日程在 `bio_training.moving_objects:156` 同时处理位置、区间速度、周期重复及非周期结束；`NavigationProxy` 的带速度重置同步初始化差分观测，避免第一拍人为速度尖峰。策略和价值网络只读取因果观测，不读取对象未来日程、任务名称或真值重置标签。三项新增针对性检查通过。
+
+首轮 24 次更新后，物理混合场景为 24/24 接触、0/24 无事件完成，静态保留为 0/4 接触、3/4 完成。训练期间完整混合及安全会遇组均未获得到达。随后冻结首轮权重，只将完整回合的环境起始相位扩到 0–8 s，64 个完整混合代理回合中获得 4 个到达、5 个通过全部静态障碍的样本；这个小探测只证明新分布提供了少量成功经验，并未改善原物理任务。基于此，第二轮从首轮权重继续 24 次更新，使用 `--mixed-phase-span 8`，安全会遇重置仍保持对应物理记录的相位。最终仍测试原始 24 个困难任务，不改物理测试的运动时机。
+
+两轮训练均已完成。第二轮 768 个完整混合训练回合中有 35 个成功，第一轮为 0/768；两轮各 384 个会遇重置均无成功。第二轮固定部署代理探测的完整混合完成数前后均为 3/64，未出现收益。两轮没有 KL 提前停止，最大 actor 梯度范数分别约 1.065／0.925，尚无训练数值崩溃证据。最终物理结果如下；“无事件”指无实际接触、地图越界和过度倾斜，并不使用旧 5 cm 包络缓冲作为碰撞判定。
+
+| 同一批开发任务 | 训练前 | 首轮后 | 第二轮后 |
+| --- | ---: | ---: | ---: |
+| 24 个混合任务实际接触 | 23 | 24 | 24 |
+| 混合任务无事件完整到达 | 1 | 0 | 0 |
+| 首次事件前通过全部静态障碍的混合任务 | 1 | 0 | 0 |
+| 混合任务地图越界／过度倾斜 | 1／9 | 1／12 | 0／11 |
+| 4 个静态保留任务无接触通过全部障碍 | 4 | 4 | 4 |
+| 静态保留任务无事件完整到达 | 2 | 3 | 3 |
+
+最终静态保留任务行进均速约 0.618 m/s；混合任务首次事件前均速约 0.602 m/s，这个短前缀速度不是安全完成效率。所有物理回合均核对身体接收的指令等于网络输出，人工规划器调用为零。本轮说明单纯增加混合场景和扩大运动相位采样尚不足，不能宣称动态避障已经学会。后续应围绕实际会遇中的提前减速、改向与其学习信号继续设计，不继续无目的追加相同 PPO 更新。
+
+[三阶段完整对比视频](results/mixed_sequence_videos_01/training_comparison.mp4)固定展示第一例“五静态＋双动态横穿”，三栏分别为训练前、首轮后和第二轮后，1 倍速、25 fps、1920×1080，结束后显式保持画面；没有挑选成功案例。三次首次实际接触分别为 7.074／7.191／7.021 s。碰撞体间距由保存关节状态离线查询，保守包络距另列；动态对象越过平面不等于安全绕行完成。候选保存为 [mixed_sequence_candidate.pt](models/mixed_sequence_candidate.pt)，未替换默认参考或原巡航模型。完整场景、各回合摘要、协议、起点与成本见 [mixed_sequence_learning_01.json](evidence/mixed_sequence_learning_01.json)。
+
+本轮新增 48 次采样／720 次优化器更新；名义训练转移 1,966,080，提前终止前实际活跃转移 323,861。记录的训练用时合计 1,199.59 s，含初始代理探测、不含末次探测。另有 491,520 个无优化的名义开发探测转移，包含一次结果序列化失败后的重复探测。新物理回合共 84 个，4,401.58 s 仿真、1,787.66 s 工作进程用时总和；三次离线距离审计、三段单阶段渲染和一次合成不新增物理回合。没有身体重拟合或身体策略训练，外部预训练与货币费用未知。
+
+```bash
+python -m channel_competition.bio_experiment --checkpoint channel_competition/models/local_goal_cruise_candidate.pt --cases-file channel_competition/evidence/mixed_sequence_01_cases.json --deadline 64 --workers 4 --output channel_competition/results/new_mixed_before
+python -m channel_competition.spatial_training --architecture fly_circuit_v5 --phase mixed_sequence --resume channel_competition/models/local_goal_cruise_candidate.pt --updates 24 --batch 64 --steps 640 --seed 94201 --device cuda --intent-exploration renewal --response-calibration channel_competition/models/response_low_speed_candidate.json --cases-file channel_competition/evidence/mixed_sequence_01_cases.json --focus-episodes channel_competition/results/new_mixed_before/episodes.json --output channel_competition/results/new_mixed_learning
+python -m channel_competition.bio_experiment --checkpoint channel_competition/results/new_mixed_learning/controller.pt --cases-file channel_competition/evidence/mixed_sequence_01_cases.json --deadline 64 --workers 4 --output channel_competition/results/new_mixed_after
+python -m channel_competition.spatial_training --architecture fly_circuit_v5 --phase mixed_sequence --resume channel_competition/results/new_mixed_learning/controller.pt --updates 24 --batch 64 --steps 640 --seed 94202 --device cuda --intent-exploration renewal --response-calibration channel_competition/models/response_low_speed_candidate.json --cases-file channel_competition/evidence/mixed_sequence_01_cases.json --focus-episodes channel_competition/results/new_mixed_before/episodes.json --mixed-phase-span 8 --output channel_competition/results/new_mixed_learning_phase2
+python -m channel_competition.bio_experiment --checkpoint channel_competition/results/new_mixed_learning_phase2/controller.pt --cases-file channel_competition/evidence/mixed_sequence_01_cases.json --deadline 64 --workers 4 --output channel_competition/results/new_mixed_after_phase2
+```
+
+以上任务均为已看、用于针对训练的开发任务。前后物理比较使用同一布局、运动日程和种子，但路径变化会改变可见性相关抽样，不能声称感知噪声逐值相同。训练代理仍沿用保守包络硬终止和已有低速身体标定，训练指标不冒充物理接触或泛化能力。
+
+## 当前网络审计
+
+2026-11-16 用户要求继续优化前先审计。对象为视频所用 `models/local_goal_cruise_candidate.pt`，不是默认 `navigation.pt`。本次只读代码及四个已看提速回合，并在保存的输入、前一神经状态和意图选择上重放 1,913 拍；指令最大差异为 0.00000212。另做局部目标通路的单拍干预和已有状态的训练净空重算，无新网络／身体训练、物理回合或控制代码改动。证据见 [current_network_audit_01.json](evidence/current_network_audit_01.json)。单拍干预只能说明当前通路作用，不能替代修改后的闭环结果。
+
+| 现有提速回合 | 全部越过障碍 | 到达结果 | 最终真实目标误差 |
+| --- | ---: | --- | ---: |
+| 四障碍 +1 | 21.52 s | 65 s 超时 | 0.1385 m |
+| 四障碍 −1 | 21.40 s | 29.12 s 观测确认，28.90 s 首次真实到达 | 0.0304 m |
+| 五障碍 +1 | 26.74 s | 32.20 s 观测确认，31.66 s 首次真实到达 | 0.0436 m |
+| 五障碍 −1 | 26.98 s | 65 s 超时 | 0.1347 m |
+
+四例均无实体接触、越界或过度倾斜；实际碰撞体采样最小间距为 0.117–0.155 m。因此当前明确失败集中在绕后到达，不能再把包络余量警告等同碰撞，也不能由四个固定镜像回合推断泛化能力。
+
+1. **局部目标的危险竞争没有考虑目标比边界更近。** `FlyLocalGoalNetwork.project_intent`（`fly_navigation.py:441`）在方向 logits 中使用目标单位方向、固定空间衰减和意图，目标距离只在方向选出后进入运动幅值。四障碍 +1 在观测目标距离 <0.3 m 的 398 拍中，局部方向相对同一观测下的原始目标方向平均偏 30.82°，最大 60.11°；最大偏转发生在 50.24 s，目标仅 0.1347 m，该拍目标加权危险项的 99.97% 来自地图边界。单拍仅移除局部目标分支的空间危险／意图作用、保留原避障和制动通路，近目标指令最大变化为 0.132 m/s、0.142 rad/s。说明该竞争仍实质影响终点动作；尚未证明移除该分支能闭环修好任务，不能据此删除正常边界感知。
+2. **终点纠正落入身体的弱倒退区。** 五障碍 −1 曾进入 5 cm 范围，但其中最低真实速度仍为 0.04564 m/s，没有满足现有一次到达定义；随后在约 13 cm 处停滞。最后 10 s 平均倒退指令为 −0.09124 m/s，实际纵向平均速度约 0.000009 m/s；当前标定在该平均指令下预测的稳态纵向速度约 −0.0200 m/s。此预测是固定平均指令的模型结果，并非物理反事实。`GoalComparator.forward`（`fly_navigation.py:43`）及 `FlyLocalGoalNetwork.motor_command`（492 行）又共同以目标距离衰减前进、转向与运动探索；5 cm 处幅值仅 0.113，零误差／零速度时输出零指令，而已有身体实验的零指令漂移约 0.0365–0.0416 m/s。当前网络平衡点和身体静止平衡没有对齐，需联合辨识，不能只调时间常数。
+3. **训练的硬终止定义尚未跟上净空纠正。** `NavigationProxy.step`（`spatial_training.py:96`）仍在保守 SAT 包络距 <0.05 m 时终止，并给 −8 惩罚。把已有五障碍 +1 的真实位姿代入这段几何，21.20 s 即触发该条件；最近已保存审计帧为 21.18 s，实际碰撞体间距 0.1553 m，整段无接触并最终到达。这个例子证明代理失败标签与最新物理口径不同，不代表任何包络余量都可忽略。下一步需分开标定实际碰撞／越界终止与保守余量代价。
+4. **训练与物理到达观测不是同一个滤波过程。** `NavigationProxy.observation`（`spatial_training.py:73`）只对 10 Hz 带延迟位置差分做一次 0.12 s 速度滤波；物理端 `Localization.update`（`common/go2/localization.py:37`）按 25 Hz 包做差分滤波及位置外推，`PointArrival.update`（`common/go2/completion.py:29`）又做一次 0.12 s 速度滤波。对已有五障碍 −1 记录，仅以物理定位的第一层速度作判定，会在 32.82 s 宣告；该拍记录真实速度仍为 0.05553 m/s，真实距离 0.04083 m，实际第二层滤波速度为 0.05358 m/s，故没有宣告。这是同一记录的滤波对照，不是说训练代理必然在同一时刻结束；应统一观测语义并保留真实到达核对。
+5. **当前提速参数尚未经过再学习，课程终点状态又偏窄。** 相对已训练权重，仅改了 `raw_advance`、`raw_turn`、`raw_turn_brake` 以及前进上限：正值前进增益 0.826→2.3，转向增益乘 2.2，转向制动除 2.2，上限 0.75→0.9 m/s。原身体标定主要拟合 −0.25～+0.30 m/s 直行；已有 0.9 m/s 指令的物理末段速度约 0.805 m/s，模型预测约 0.897 m/s，左右转向也有不同误差。`sample_world`（`bio_training.py:25`）的响应系数仅在 ±5% 内独立扰动，不能保证覆盖这些结构误差。`static_sequence_world`（`spatial_training.py:311`）的专门到达组固定从目标前方 0.55 m、零速度、同一朝向开始；四／五障碍几何也固定。下一轮应保留完整多障碍任务，同时补少量绕后带速度、侧向误差和越过目标后的纠正起点。
+
+旧诊断中已处理的三件事仍成立：v5 部署和采样均保持／重选意图，运动噪声在目标幅值和神经制动之前，回报跨越 32 步反传窗口。本轮未发现它们回退。上次 40 次采样更新均执行 45 次优化，没有 KL 提前停止，最大 actor 梯度范数不超过 0.533；现有记录不支持把停滞笼统归结为训练崩溃或“只有 3.2 s 记忆”。这也不是对整个训练器的正确性证明。
+
+上述是只读审计时的建议。用户随后将优先级改为多静态／动态混合场景的避障测试与针对训练，因此这些问题保留为已知限制，不再作为开展混合任务学习的前置条件。默认权重在审计时未替换。
+
+## 同场景人工基线对比
+
+最新视频按用户要求仅保留网络、APF 和在线 A*+DWA：[三方法对比，约 68 秒、1 倍速、1920×1080](results/comparison_videos_01/three_methods.mp4)。三列等宽，每列上方为全场视角、下方为跟随视角；沿用原始仿真记录、共同时间轴和结束标记。本次仅重新合成视频，没有新增训练、物理回合或修改结果。下述四方法实验保留为历史记录。
+
+2026-11-16 用户要求选 2–3 个人工基线，最后产出同一 MuJoCo 场景的对比视频。本轮选择 [APF 人工势场](https://cs.stanford.edu/groups/manips/publications/pdfs/Khatib_1986_IJRR.pdf)、[DWA 动态窗口](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)和 [MPPI 采样预测控制](https://arxiv.org/abs/1707.02342)。DWA／MPPI 最终使用仅基于已观测障碍的[在线 A*](https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/PublishedPapers/astar.pdf)引导，标明为 **A*+DWA／A*+MPPI**。这些是本项目对方法族的透明适配，不是原作者软件或充分调优的成熟导航栈。
+
+实现位于 `classical_navigation.py`：APF 使用目标吸引与矩形表面斥力生成速度／转向；DWA 在当前估计速度附近搜索 11×31 个速度组合，预测 2.4 s，并检查减速轨迹；MPPI 每次滚动预测 4 s，按指数成本权重更新控制序列，控制扰动每 0.4 s 一个结点，执行第一拍。两者复用已有低速身体响应模型，其较高速度和转向误差未重新标定。在线 A* 每 0.5 s 更新一次，网格 0.15 m，障碍来自当前最近八个跟踪对象，未知区域视为自由；路径使用包络外接圆加 0.04 m 余量，局部预测仍检查定向矩形。路线代价只存在于人工基线，网络运行时从不调用这些控制器。
+
+共同条件：原五障碍正镜像布局、种子 92205、初始姿态和目标相同，冻结 Go2-W 身体策略与 0.8 摩擦，使用同一配置的定位／航向／障碍跟踪，10 Hz 仿真决策、前进／后退／转向上限 0.9／0.25 m/s／1.1 rad/s，截止 65 s。网络固定为 `models/local_goal_cruise_candidate.pt`，不新增学习。相同种子不是相同观测：路径分歧后，可见性相关抽样也会变化。控制器只接收估计状态、目标、边界和跟踪，不接收物理对象真值或运动日程。
+
+先完成六个空场／单障碍接口开发回合：三种基线均完成空场；DWA／MPPI 越过单障碍，APF 停滞。初次五障碍比较中，单纯朝最终目标的 DWA／MPPI 在第二道障碍附近停滞，因此增加在线路径引导后重新运行二者，保留原结果。384 样本／两次迭代的 MPPI 以 29.46 s 完成，但本次 CPU 测量约 51.9% 更新超过 100 ms；再将样本数降至 192，其他参数保留，单独补跑并选入主视频。选择原因是计算预算，而非筛掉较强基线；384 样本版本的更快到达同样报告。
+
+| 主视频方法 | 尾部越过 | 全部越过用时 | 观测确认到达 | 25 Hz 最小碰撞体间距 | 更新时管线 P95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 本项目网络 | 5/5 | 26.74 s | 32.20 s | 0.117 m | 8.16 ms |
+| APF | 2/5 | — | 65 s 超时 | 0.514 m | 0.275 ms |
+| 在线 A*+DWA | 5/5 | 64.94 s | 65 s 超时 | 0.0450 m | 17.70 ms |
+| 在线 A*+MPPI，192 样本 | 5/5 | 22.22 s | 33.46 s | 0.296 m | 61.05 ms |
+
+四例均无实体接触、地图越界或过度倾斜。MPPI 192 样本版行进均速约 0.795 m/s，网络约 0.619 m/s；MPPI 更早通过障碍、之后用更长时间完成终点条件。其首次真实到达为 32.46 s，网络为 31.66 s；观察确认分别晚 1.00／0.54 s。主视频中的所有控制器在各自此次运行里均没有 >100 ms 的更新，MPPI 最大为 81.69 ms。计时包含更新拍的公共状态／跟踪与控制，批次并发数不同，仅是开发测量；仿真未把计算耗时注入为额外控制延迟，也未证明实机实时保证。
+
+[原四方法对比视频，约 68 秒、1 倍速、1920×1080](results/comparison_videos_01/four_methods_final.mp4)使用统一仿真时钟，先结束的画面标明时间并保持；实际碰撞体距离和保守包络距离分列，保留所有停滞和超时。另保留[384 样本版本对比视频](results/comparison_videos_01/four_methods.mp4)及[全部轻量证据](evidence/comparison_01.json)。网络此次动作、位姿和记录关节状态与上轮提速回合逐值相同，因此复用其已生成视频与几何审计；APF 复用首次比较记录。两个人工预测基线则使用对应的新物理记录。
+
+这是**一个已看、已用于网络开发且据此调整了基线实现的场景**，不能据此宣布总体优势。所有默认参数与改动、原本失败的纯局部版本、384 样本的更快结果均保留。成本为 13 个新物理回合、488.20 s 仿真／191.54 s 工作进程用时总和，无新增网络训练或身体拟合；4 项新基线检查及 6 项现有场景／评价检查通过。
+
+```bash
+python -m channel_competition.comparison_experiment --cases-file channel_competition/evidence/comparison_01_cases.json --parameters-file channel_competition/evidence/comparison_route_10hz_parameters.json --methods neural apf dwa mppi --deadline 65 --workers 4 --output channel_competition/results/new_comparison
+python -m common.go2.clearance_audit channel_competition/results/new_comparison/mppi_local_goal_5_positive_s92205.npz --output channel_competition/results/new_comparison/mppi_clearance
+python -m common.go2.simulation_video channel_competition/results/new_comparison/mppi_local_goal_5_positive_s92205.npz --clearance-audit channel_competition/results/new_comparison/mppi_clearance.npz --label "Online A-star + MPPI 192" --output channel_competition/results/new_comparison/mppi.mp4
+python -m common.go2.comparison_video --manifest channel_competition/results/comparison_videos_01/manifest_three_methods.json --font C:/Windows/Fonts/msyh.ttc --output channel_competition/results/comparison_videos_01/three_methods.mp4
+```
+
+合成清单包含三或四项 `label/source/video/audit`：后三字段分别是原始 NPZ、单方法渲染 MP4、离线几何距离 NPZ。三方法采用三列、上下双视角，四方法沿用 2×2 布局；新执行后可按同样格式建立清单。最后一条命令复用本机已存在的三段记录，其他系统需显式提供中文字体。渲染依赖增加已验证的 Pillow。
+
+## 净空复核与提速
+
+2026-11-16 用户指出视频无可见安全违反，且当前速度过慢，要求在安全范围内至少约 0.6 m/s。复核确认：旧 `clearance` 是半长／半宽 0.47／0.32 m 的保守矩形到物体或边界的距离，低于 0.05 m 即被统称“安全违反”。矩形角包含身体未占据的空间，这个缓冲指标不是实际碰撞体距离。原四障碍 −1 与五障碍 +1 第一次标红时，实际碰撞体间距分别为 0.168／0.179 m；全回合采样最小距离分别为 0.0348／0.0672 m，原四个主任务均无实体接触。前者后续确有较小物理余量，不能因首次标红过早就忽略后续近障。
+
+[clearance_audit.py:16](../common/go2/clearance_audit.py#L16) 从已保存的 25 Hz 关节状态恢复 MuJoCo，并对启用碰撞的机器人／障碍几何计算有符号三维距离，不重新执行控制。实际接触仍以 1 kHz 物理回调为准；25 Hz 距离最小值只是记录时刻的最小值。地图边界、矩形缓冲、倾斜和接触分开报告。`evaluation.py:7` 保留 `safe_completed`／`safety_violation` 的旧缓冲语义用于历史比较，同时新增 `clearance_margin_warning`、`footprint_boundary_violation`、`tilt_violation`、`collision_free_completed` 和 `physical_event_free_completed`；最后一项要求真实到达及观测确认，且无接触、越界或倾斜事件，不代表已保证某个碰撞体距离。旧结果 JSON 不重写，历史“安全通过”表应按当时的包络缓冲口径阅读。另修正 `DynamicCourse.clearance` 忽略障碍 yaw 的真实代码问题；本批障碍均为 yaw=0，因此不改变这批历史几何数值。
+
+原速度上限已是 0.75 m/s，实际行进均速仅 0.261–0.267 m/s，主要是网络输出幅度与制动配合所致。新增两段冻结身体空场响应：0.6／0.75／0.9 m/s 指令的末段实际前进速度约 0.549／0.676／0.805 m/s；0.6 配 ±0.5 rad/s 和 0.75 配 0.8 rad/s 的转向段最大倾斜 0.0652 rad。0.9 指令归零后约 0.3 s 降至 0.1 m/s 以下、该段平移约 0.098 m；零指令仍有慢漂移。这是少量开发响应检查，没有新拟合；原低速代理在高速度和左右转向上的偏差仍在，不能直接用于宣称高速学习已校准。
+
+保持局部目标、意图保持／重选、空间制动、身体策略和奖励不变，只做两档已有权重的神经运动增益试验。第一档正值前进增益 2.0、转向群体读出增益乘 2、转向制动增益除 2；第二档分别为 2.3、乘 2.2、除 2.2，两档前进解码上限均为 0.9 m/s。提高转向读出以配合前进，提高角度读出时同步调整转向制动的尺度；神经危险制动继续作用，未添加恒速覆盖或安全接管。原前进增益约 0.826。第一档四例均无接触通过，行进均速约 0.573–0.580 m/s；因尚低于所需巡航水平，执行第二档并保存为 [local_goal_cruise_candidate.pt](models/local_goal_cruise_candidate.pt)。这是继承权重后的参数调整，不是新的 PPO 训练或结构优势证据。
+
+第二档结果如下。行进速度统计包含转弯，限于真实目标距离 >1 m 的时段；接近目标时允许减速。所有四例都越过全部障碍，无接触、无地图越界、无过度倾斜；最小地图包络余量 >0.52 m，最大倾斜 <0.079 rad。
+
+| 已看任务 | 实际行进均速／中位数 | 全部越过用时，旧 → 新 | 25 Hz 最小碰撞体距离 | 到达确认 |
+| --- | ---: | ---: | ---: | --- |
+| 四障碍 +1 | 0.625／0.644 m/s | 49.72 → 21.52 s | 0.153 m | 未完成，65 s 时误差 0.138 m |
+| 四障碍 −1 | 0.618／0.637 m/s | 50.14 → 21.40 s | 0.124 m | 29.12 s 确认，首次真实到达 28.90 s |
+| 五障碍 +1 | 0.619／0.626 m/s | 61.52 → 26.74 s | 0.117 m | 32.20 s 确认，首次真实到达 31.66 s |
+| 五障碍 −1 | 0.617／0.637 m/s | 61.50 → 26.98 s | 0.155 m | 未完成，65 s 时误差 0.135 m |
+
+四例行进速度的 90% 分位为 0.681–0.692 m/s，峰值 0.721–0.748 m/s；未证明全场景最大安全速度。第二档旧包络规则仍会把五障碍 +1 的最小 0.0406 m 标记为缓冲不足，虽然该回合采样碰撞体间距始终至少约 0.117 m。这是需要分开指标的具体例子。两例到达未完成仍保留；不把通过所有障碍当成停止能力已经解决。
+
+正常速度视频：[五障碍 +1](results/cruise_videos_02/five_positive.mp4)、[五障碍 −1](results/cruise_videos_02/five_negative.mp4)、[四障碍 +1](results/cruise_videos_02/four_positive.mp4)、[四障碍 −1](results/cruise_videos_02/four_negative.mp4)。均为 1 倍速完整关节回放，叠字同时显示实际速度、碰撞体距离与保守包络距离。完整数据摘要、两档参数及全部结果见 [cruise_clearance_01.json](evidence/cruise_clearance_01.json)。
+
+```bash
+python -m common.go2.response_probe --cruise-speed --calibration channel_competition/models/response_low_speed_candidate.json --output channel_competition/results/new_cruise_body
+python -m channel_competition.bio_experiment --checkpoint channel_competition/models/local_goal_cruise_candidate.pt --cases-file channel_competition/evidence/local_goal_01_cases.json --limit 4 --workers 4 --deadline 65 --output channel_competition/results/new_cruise
+python -m common.go2.clearance_audit channel_competition/results/new_cruise/bio_direct_local_goal_5_positive_s92205.npz --output channel_competition/results/new_cruise/five_positive_clearance
+python -m common.go2.simulation_video channel_competition/results/new_cruise/bio_direct_local_goal_5_positive_s92205.npz --clearance-audit channel_competition/results/new_cruise/five_positive_clearance.npz --label "Neural cruise | 1x" --output channel_competition/results/new_cruise/five_positive.mp4
+```
+
+成本：2 个身体响应回合 47.00 s 仿真，8 个导航物理回合 437.04 s 仿真／141.51 s 工作进程用时总和；0 次新增优化、0 次身体拟合。另复用 4 个旧物理记录及 8 个新记录做离线几何审计，无新增物理回合。6 项针对性测试通过，其中 2 项新增测试分别检查障碍朝向和缓冲／接触区分；默认参考权重、默认标定和到达条件保留。两档试验使用原任务种子，路径改变仍会影响可见性相关感知采样，不能声称感知噪声逐值相同。
+
+## 四五障碍局部目标学习
+
+2026-11-16 用户将当天目标明确为至少四／五个静态障碍，并在只读定位后授权代码修复、一轮训练和视频。旧 v3 的已记录双障碍案例中，第一次安全违反之前，第二道障碍已在输入内：约 12 s 时目标投射左右差 +0.81、障碍 −0.76、意图 +0.14，仍输出约 +0.30 m/s，13.38 s 首次违反安全。它支持“目标过早回拉、持续转向偏置不足以表达局部绕行、速度未配合”的具体失败解释，不是所有任务的唯一归因。
+
+`FlyLocalGoalNetwork` 在原方向空间编码上增加可学习目标群体：目标方向提供激励，带可学习宽度的圆周空间池化提供表面抑制，保持／重选的意图调制相对目标的侧向活动。群体向量产生局部目标方向，再进入原 PFL 比较与快／慢回路。前进对齐和转向比较使用同一局部方向，原目标距离仍控制任务幅度。没有人工路点、动作候选筛除、固定选侧、路线监督或终点接管。这一连接组织是机器人研究假设，不是已证实的生物连接或性能优势。
+
+训练与部署都使用逐步 Bernoulli 保持／重选事件及重选时的高斯意图，危险可以经可学习连接改变更新概率；没有把概率用 0.5 阈值硬切换。v5 的 `deployment` 因而是有明确随机种子的意图策略，省略运动探索；旧架构的部署仍保留原条件均值语义。环境、意图、运动使用各自生成器。`intention_probe --sampling-modes conditional_mean intent_only joint` 可继续比较用户要求的三组；物理入口也支持 `--sampling-mode conditional_mean`，v5 的 `deployment` 与 `intent_only` 同义。一个 32 步接口探测已核对两者逐值一致、均值意图产生不同轨迹且三个环境扰动流一致，共 576 个代理转移、无优化器更新。
+
+v5 的运动高斯在神经制动之前采样，随后经过目标幅度、速度反馈、前／后运动群体及转向相关抑制。零目标和零速度时，任何运动噪声均不能产生指令；单向制动不能凭空制造反向驱动。这是指令性质，不能消除冻结身体策略自身的零指令漂移。PPO 保存实际执行的 pre-tanh 运动值，重放时反解制动变换并计入 Jacobian，因此制动参数仍在正确的动作概率内；熵项明确正则化上游探索分布。采样前价值头及跨 32 步梯度窗口的整回合回报保留，旧轨迹未作为新 PPO 样本复用。
+
+`static_sequence` 使用五个对象槽，固定间距 2.8 m；完整四／五障碍分别占批次 25%，基础近目标、单障碍、双障碍和序列中途自由起点各占 12.5%。完整序列的障碍半尺寸 (0.22, 1.45) m，中心 y 交替 ±1.35 m，边界 y=±2.8 m，需要多次换侧。单障碍为近对称小块，单列报告。中途起点不冒称完整通过；统计覆盖所有五个障碍，仅累计首次失败前的新通过。奖励、安全／到达标准和冻结身体策略不变，代理沿用上轮已有的可选低速标定，其弱倒退、历史和转向耦合误差仍未完全解决。
+
+已完成一轮设置：从新结构初始化，种子 92101，40 次采样更新，每批 96 个世界、每回合 1,280 个 0.1 s 步长；不使用开口难度渐变，全部采用最终几何。固定末次权重，部署探测不用于挑选模型。物理任务保存在 [local_goal_01_cases.json](evidence/local_goal_01_cases.json)，主项为四／五障碍及其镜像，另外单列单障碍镜像、近目标和绕后接近。
+
+实现入口：[局部目标、上游运动探索与动作密度](fly_navigation.py#L407)、[五障碍课程](spatial_training.py#L303)、[完整回合采样](spatial_training.py#L161)、[PPO 重放](spatial_training.py#L223)、[物理适配器](bio_navigation.py#L275)。[局部目标检查](../tests/test_local_goal_learning.py)与既有意图学习检查共 16 项通过；其中一个新统计测试首次遗漏了模拟器必须先观测再步进的调用顺序，修正测试后仅重跑该项。数值 Jacobian 对照、跨窗口重放、制动梯度和旧模型兼容均已检查。
+
+```bash
+python -m channel_competition.spatial_training --architecture fly_circuit_v5 --phase static_sequence --updates 40 --batch 96 --steps 1280 --seed 92101 --intent-exploration renewal --response-calibration channel_competition/models/response_low_speed_candidate.json --output channel_competition/results/local_goal_learning_01
+python -m channel_competition.bio_experiment --checkpoint channel_competition/models/local_goal_candidate.pt --cases-file channel_competition/evidence/local_goal_01_cases.json --deadline 128 --workers 4 --output channel_competition/results/local_goal_physics_01
+```
+
+初始化物理检查使用与训练开始前逐值相同的权重，只运行四／五障碍正镜像各一例。四障碍在 53.26 s 前安全越过全部障碍，最低净空 0.0532 m，但 128 s 时仍距目标 0.498 m，未完成到达；五障碍在 24.64 s、第二次换侧时首次违反净空要求，只有第一道可记为安全通过。两例均无实体接触，均未安全完成；不得把五障碍违反之后的越过计入安全成绩。四障碍终点片段中网络已发出约 −0.06 m/s 倒退指令，身体仍缓慢前移，与已有弱倒退误差一致。[初始化四障碍完整录像](results/local_goal_videos_01/before_training_four.mp4)明确标为训练前记录。
+
+训练后权重已保存为 [local_goal_candidate.pt](models/local_goal_candidate.pt)。末次部署代理探测中，四／五障碍各 32/32 安全越过全部障碍，但安全完成到达分别只有 16/32、22/32；整个 128 世界批次为 76/128 安全完成，5 例安全失败均来自单障碍，12 例观测宣告未获真实到达支持。初始代理探测仅 16 个世界，不能将两个批次的比例当作同条件配对提升。完整证据为 [local_goal_learning_01.json](evidence/local_goal_learning_01.json)。
+
+训练后 MuJoCo 主任务如下。“安全通过”只计首次违反之前；最低净空阈值仍为 0.05 m，终点条件仍为误差 <0.05 m 且平移速度 <0.04 m/s，满足一次。
+
+| 主任务 | 安全通过障碍 | 最低净空 | 最终目标误差 | 完整安全到达 |
+| --- | ---: | ---: | ---: | --- |
+| 四障碍，镜像 +1 | 4/4 | 0.0525 m | 0.0550 m | 否，观测提前宣告 |
+| 四障碍，镜像 −1 | 1/4 | 0.0141 m | 0.6015 m | 否，24.46 s 首次违反 |
+| 五障碍，镜像 +1 | 1/5 | 0.0117 m | 0.5074 m | 否，23.90 s 首次违反 |
+| 五障碍，镜像 −1 | 5/5 | 0.0542 m | 0.1646 m | 否，终点未达到 |
+
+全部 8 例物理结果为 **0/8 完整安全到达、0 次实体接触、4 例净空违反**。单障碍镜像均违反净空，其中一例随后真实到达但不计安全成功；近目标案例在真实误差 0.05027 m 时观测提前结束，仍判失败；自由绕后起点最终误差 0.294 m，也未完成。两例安全通过全部障碍的主任务，其最低净空仅比阈值多约 2.5 mm／4.2 mm，不能称为稳定能力。四障碍正镜像的终点误差相较初始化明显缩小，但初始化已能安全通过四障碍；本批不能证明绕行收益全部来自学习，也没有建立结构优势或泛化结论。
+
+本轮完成了对应的代码链路修复、学习与视频交付，**尚未修好全部闭环问题**。剩余问题是第二次换侧的实际净空余量、训练代理到身体响应的差距，以及严格到达／观测提前宣告。当前证据不支持再把这些统一归结为意图取均值，也不足以认定单一身体误差是全部原因。后续应先沿已保留的首次违反前通路检查转向／前进配合，并把终点问题独立处理；不通过放宽安全或到达标准、增加人工动作接管来得到成功。
+
+视频均重放真实记录的 MuJoCo 关节状态，未重跑或修改控制：[四画面对照，4 倍速](results/local_goal_videos_01/four_five_summary.mp4)。完整正常速度录像为[四障碍 +1](results/local_goal_videos_01/four_positive.mp4)、[四障碍 −1](results/local_goal_videos_01/four_negative.mp4)、[五障碍 +1](results/local_goal_videos_01/five_positive.mp4)、[五障碍 −1](results/local_goal_videos_01/five_negative.mp4)；失败镜像同样保留。另见[物理轨迹图](results/local_goal_videos_01/static_sequence_paths.png)和[训练采样曲线](results/local_goal_videos_01/learning_curve.png)。
+
+成本：本轮训练 3,840 个世界起点（完整四／五障碍各 960 个）、4,915,200 个名义代理转移／2,896,280 个有效转移、1,800 次优化器更新，训练墙钟 2,347.38 s。另有 16 世界初始化探测、128 世界末次部署探测、一个 256 转移接口试跑和 576 转移采样核对；测试中的 4 次一次性内存优化不产生候选权重。物理训练前 2 例、训练后 8 例，合计 1,035.72 s 仿真／378.97 s 工作进程用时总和；未增加身体策略训练、响应拟合或实机回合。视频为 5 段完整回放（含训练前四障碍）与 1 段合成；默认导航权重和默认标定未替换。
 
 ## 学习诊断与固定单障碍课程
 
@@ -12,7 +302,7 @@
 
 针对已观察到的弱倒退误差，补了三段冻结身体策略空场响应：正向指令曲线、反向指令曲线、未参与拟合的交替换向序列。每个指令保持 4 s。实测 −0.05 m/s 指令的末 2 s 前进速度约 +0.00013 m/s，−0.10 时约 −0.0198 m/s，正反向并不对称。
 
-只重拟合原公式，无法充分表达该不对称。可选 [response_low_speed_candidate.json](models/response_low_speed_candidate.json) 在原八项响应特征后增加 `tanh(command_forward/0.1)^2`，只重新拟合前进方程的五个系数，转向／横移方程保留偏置候选值；PPO 与可微预热共用同一特征实现。使用两段新曲线及五段已有直行记录，共 1,040 个 100 ms 样本。换向序列未参与两次最小二乘拟合，其前进速度递归预测 RMSE 为：偏置候选 **0.0192**、原公式重拟合 **0.0123**、新增对称平方项 **0.00804 m/s**。这里的平方项为偶函数，使正负指令不再必须围绕常数项严格反对称。
+只重拟合原公式，无法充分表达该不对称。可选 [response_low_speed_candidate.json](../../../archives/go2w_gain24_2026-11-16/wheel_models/response_low_speed_candidate.json) 在原八项响应特征后增加 `tanh(command_forward/0.1)^2`，只重新拟合前进方程的五个系数，转向／横移方程保留偏置候选值；PPO 与可微预热共用同一特征实现。使用两段新曲线及五段已有直行记录，共 1,040 个 100 ms 样本。换向序列未参与两次最小二乘拟合，其前进速度递归预测 RMSE 为：偏置候选 **0.0192**、原公式重拟合 **0.0123**、新增对称平方项 **0.00804 m/s**。这里的平方项为偶函数，使正负指令不再必须围绕常数项严格反对称。
 
 这仍是低速候选：−0.085 指令的实测速度约 −0.00837 m/s，新预测仍为 −0.0163；零指令响应也与先前运动有关，前进曲线归零后的实测约 0.0358，新模型约 0.0229 m/s。新数据只覆盖直行指令 −0.25～+0.30 m/s，没有验证转向耦合或更高前进速度，默认 `response.json` 未替换。见[响应图](results/intent_body_sweep_01/low_speed_response.png)与完整[追加证据](evidence/intent_learning_diagnosis_02.json)。
 
@@ -31,8 +321,8 @@
 必要校验仅两项：原八特征标定的 16 步、48 世界历史轨迹中，指令、位姿和环境扰动逐值不变；新九特征在 200 个实测状态上的 NumPy／PyTorch 响应一致，前进指令梯度有限且为正。第二项临时检查脚本首次混用了双／单精度，修正脚本后只补该项，没有重跑物理或历史轨迹。该算法阶段新增成本为 3 个身体响应回合、86.5 s 仿真／9.52 s 墙钟；三组代理 55,296 个转移／14.47 s，另有 768 个兼容性校验转移。没有新增 PPO 更新、身体策略训练或实机；随后的视频渲染另计于上段。
 
 ```bash
-python -m common.go2w.response_probe --speed-sweep --output channel_competition/results/new_speed_sweep --calibration channel_competition/models/response_stop_candidate.json
-python -m common.go2w.response_probe --output channel_competition/results/new_speed_sweep --calibration channel_competition/models/response_stop_candidate.json --fit-speed channel_competition/results/new_low_speed_fit.json --fit-sources channel_competition/results/intent_body_low_speed_01/reverse_small.npz channel_competition/results/intent_body_low_speed_01/reverse_larger.npz channel_competition/results/intent_body_low_speed_01/forward_small.npz channel_competition/results/intent_body_response_01/zero.npz channel_competition/results/intent_body_response_01/forward_stop.npz
+python -m common.go2.response_probe --speed-sweep --output channel_competition/results/new_speed_sweep --calibration channel_competition/models/response_stop_candidate.json
+python -m common.go2.response_probe --output channel_competition/results/new_speed_sweep --calibration channel_competition/models/response_stop_candidate.json --fit-speed channel_competition/results/new_low_speed_fit.json --fit-sources channel_competition/results/intent_body_low_speed_01/reverse_small.npz channel_competition/results/intent_body_low_speed_01/reverse_larger.npz channel_competition/results/intent_body_low_speed_01/forward_small.npz channel_competition/results/intent_body_response_01/zero.npz channel_competition/results/intent_body_response_01/forward_stop.npz
 python -m channel_competition.intention_probe --focused --checkpoint channel_competition/results/fly_intent_02/controller.pt --output channel_competition/results/new_three_mode_probe --response-calibration channel_competition/models/response_low_speed_candidate.json --seed 90501 --repeats 8 --steps 384
 ```
 
@@ -61,7 +351,7 @@ python -m channel_competition.intention_probe --focused --checkpoint channel_com
 
 先执行三例冻结身体策略的空场响应：持续零指令、0.3 m/s 前进后归零、0.3 m/s 加 0.5 rad/s 转向后归零。零指令末 2 s 的实际平均平移速度分别约 0.0193、0.0296、0.0274 m/s；它们低于现行 0.04 m/s 阈值，但不能称为绝对静止。原代理的零指令平衡为前进 0.0365 m/s、转向 −0.0767 rad/s、横移 −0.00952 m/s；实际归零后的转向接近零。
 
-[response_stop_candidate.json](models/response_stop_candidate.json) 只用这三段末 2 s、共 60 个 100 ms 响应样本重新拟合常数项，其余系数不变。它保留实际缓慢前移，得到约 0.0254 m/s 的零指令平衡，没有强制零指令等于零运动；默认 `response.json` 未覆盖。零指令偏转误差显著减小，但转向段前进／横移误差仍在，不能把这份候选称为完整重标定。仅这一代理修改，就使固定空场确定性安全完成从 0/16 变成 10/16，进一步说明此前的到达诊断受到代理影响。
+[response_stop_candidate.json](../../../archives/go2w_gain24_2026-11-16/wheel_models/response_stop_candidate.json) 只用这三段末 2 s、共 60 个 100 ms 响应样本重新拟合常数项，其余系数不变。它保留实际缓慢前移，得到约 0.0254 m/s 的零指令平衡，没有强制零指令等于零运动；默认 `response.json` 未覆盖。零指令偏转误差显著减小，但转向段前进／横移误差仍在，不能把这份候选称为完整重标定。仅这一代理修改，就使固定空场确定性安全完成从 0/16 变成 10/16，进一步说明此前的到达诊断受到代理影响。
 
 随后四个空场导航回合暴露了弱倒退问题：网络接近后越过目标，末段持续请求约 −0.075 m/s，却几乎不能倒退。因而补了三例有针对性的低速响应，各为 4 s 恒指令加 4 s 零指令。下表取恒指令末 2 s 平均前进速度，不能当作完整稳态曲线：
 
@@ -89,9 +379,9 @@ v4 的特征在 v3 的 `4*n+8` 字段后追加两组 n 维目标投射，供 PPO
 
 ```bash
 python -m channel_competition.intention_probe --focused --checkpoint channel_competition/results/fly_intent_02/controller.pt --output channel_competition/results/new_mode_probe --seed 90501 --repeats 8 --steps 384
-python -m common.go2w.response_probe --output channel_competition/results/new_body_probe
-python -m common.go2w.response_probe --output channel_competition/results/new_body_probe --fit-offset channel_competition/results/new_response_candidate.json
-python -m common.go2w.response_probe --low-speed --output channel_competition/results/new_low_speed_probe --calibration channel_competition/models/response_stop_candidate.json
+python -m common.go2.response_probe --output channel_competition/results/new_body_probe
+python -m common.go2.response_probe --output channel_competition/results/new_body_probe --fit-offset channel_competition/results/new_response_candidate.json
+python -m common.go2.response_probe --low-speed --output channel_competition/results/new_low_speed_probe --calibration channel_competition/models/response_stop_candidate.json
 python -m channel_competition.bio_experiment --checkpoint channel_competition/results/fly_intent_02/controller.pt --cases-file channel_competition/evidence/intent_modes_single_cases.json --sampling-mode intent_only --output channel_competition/results/new_physical_probe --deadline 40 --workers 2
 ```
 
@@ -343,18 +633,23 @@ flowchart LR
 
 | 文件 | 入口与职责 |
 | --- | --- |
-| [bio_navigation.py](bio_navigation.py) | `BioParameters`：19 行；`checkpoint_parameters`：33 行；`encode_observation`：49 行；`SplitNavigationNetwork`：106 行；`step`：152 行；`budget`：236 行；`model_from_checkpoint`：249 行；`BioNavigator`：269 行／构造：273 行／`observation`：291 行／`command`：310 行／`budget`：338 行。fly v2／v3／v4 选择及默认确定性、显式采样诊断适配器 |
-| [fly_navigation.py](fly_navigation.py) | `positive_parameter`：17 行；`GoalComparator`：22 行／`confidence`：39 行／`forward`：43 行；`MotionEvidence`：62 行／`forward`：84 行；`FlyNavigationNetwork`：107 行；`initial`：160 行；`features`：165 行；`dynamics`：202 行；`decode`：247 行；`policy`：253 行；`step`：259 行；`budget`：265 行。移相比较、分开的目标／障碍／反馈投射、快慢状态、前后运动群体与读出 |
-| [fly_navigation.py](fly_navigation.py) 持续意图与竞争 | `FlyIntentNetwork`：276 行／构造：285 行／`initial`：305 行／`intention_distribution`：308 行／`project_intent`：321 行／`dynamics`：329 行／`policy`：359 行／`budget`：365 行；`FlyIntentCompetitionNetwork`：373 行／构造：381 行／`features`：385 行／`project_intent`：391 行。v3 联合意图采样与选择前价值头；v4 只追加目标投射和一个竞争强度 |
-| [spatial_navigation.py](spatial_navigation.py) | `directional_field`：15 行；`SpatialTurnNetwork`：77 行；`initial`：101 行；`features`：104 行；`dynamics`：122 行；`decode`：142 行；`policy`：148 行；`step`：154 行；`budget`：160 行。共用方向编码及可选几何运动字段；保留旧空间候选 |
-| [spatial_training.py](spatial_training.py) | `random_streams`：29 行；`NavigationProxy`：35 行／`barriers_passed`：55 行／`observation`：62 行／`step`：85 行／`metrics`：118 行；`advantages`：139 行；`collect`：156 行；`ppo_update`：212 行；`training_world`：272 行；`single_obstacle_world`：289 行；`intention_world`：315 行；`train`：369 行；CLI：443 行。随机流分离、分通路日志、联合 PPO、固定到达／单障碍课程，支持八／九项身体响应特征 |
-| [intention_probe.py](intention_probe.py) | `behavior`：20 行；`probe`：50 行；`exploration_study`：96 行；`focused_metrics`：128 行；`focused_probe`：166 行；CLI：223 行。默认用户三组执行，显式可选 `motor_only`；固定任务与驱动对照、首次失败前汇总和环境随机扰动核对，不更新参数 |
-| [bio_training.py](bio_training.py) | `sample_world`：25 行；`body_response_features`：148 行；`moving_objects`：156 行；`clearance`：164 行；`surface_visibility`：194 行；`safety_risk`：232 行；`rollout`：238 行；`fit_response`：375 行；`train`：415 行；CLI：494 行。交替开口训练、分子任务记录、表面遮挡、安全失败终止、分段反传与身体拟合；与 PPO 共用响应特征 |
-| [bio_simulation.py](bio_simulation.py) | `protocol`：22 行；`navigate`：32 行。物理运行链按协议传递采样模式和独立策略种子，隔离神经控制和真值评价 |
-| [bio_experiment.py](bio_experiment.py) | `cases`：18 行；`snapshot`：34 行；`execute`：44 行；CLI：93 行。保存设置、源码与权重；自定义任务及显式 `--sampling-mode` 诊断 |
-| [response_probe.py](../common/go2w/response_probe.py) | `response_features`：11 行；`probe`：17 行；`fit_offset`：85 行；`fit_speed_response`：113 行；CLI：165 行。冻结身体空场响应、正反向曲线及离线偏置／不对称低速候选，不更新导航或身体策略 |
-| [exploration.py](exploration.py) | `exploration_cases`：5 行；`turning_cases`：116 行；`exploration_summary`：149 行。原有 72 个三类开发任务，另有 14 个长障碍／交替开口任务及描述性汇总 |
-| [evaluation.py](evaluation.py) | `episode_metrics`：6 行；`motion_metrics`：28 行。到达、安全、效率、低位移转向和通过前安全前缀诊断 |
+| [bio_navigation.py](bio_navigation.py) | `BioParameters`：1`?9 ?行；`checkpoint_parameters`：3`?3 ?行；`encode_observation`：4`?9 ?行；`SplitNavigationNetwork`：10`?6 ?行；`step`：15`?2 ?行；`budget`：23`?6 ?行；`model_from_checkpoint`：24`?9 ?行；`neural_motor_command`：27`?2 ?行；`BioNavigator`：277 行／构造：28`?1 ?行／`observation`：29`?9 ?行／`command`：31`?8 ?行／`budget`：347 行。检查点工厂、v5–v`?9 ?保持／重选部署及显式采样诊断 |
+| [fly_navigation.py](fly_navigation.py) | `positive_parameter`：1`?7 ?行；`GoalComparator`：2`?2 ?行／`confidence`：3`?9 ?行／`forward`：4`?3 ?行；`MotionEvidence`：6`?2 ?行／`forward`：8`?4 ?行；`FlyNavigationNetwork`：10`?7 ?行；`initial`：16`?0 ?行；`features`：16`?5 ?行；`dynamics`：20`?2 ?行；`decode`：25`?1 ?行；`policy`：25`?7 ?行；`step`：26`?3 ?行；`budget`：26`?9 ?行。目标／障碍／反馈投射、快慢状态、前后运动群体与读出 |
+| [fly_navigation.py](fly_navigation.py) 持续意图与竞争 | `FlyIntentNetwork`：280 行／构造：28`?9 ?行／`initial`：30`?9 ?行／`intention_distribution`：31`?2 ?行／`project_intent`：32`?5 ?行／`dynamics`：33`?3 ?行／`policy`：36`?3 ?行／`budget`：36`?9 ?行；`FlyIntentCompetitionNetwork`：377 行／构造：38`?5 ?行／`features`：38`?9 ?行／`project_intent`：395 行。v3 联合采样与选择前价值头；v`?4 ?目标投射竞争 |
+| [fly_navigation.py](fly_navigation.py) 持续局部目标 | `FlyLocalGoalNetwork`：407 行／构造：41`?9 ?行／`features`：43`?5 ?行／`project_intent`：44`?1 ?行／`local_surface`：48`?4 ?行／`motion_goal_logits`：48`?7 ?行／`dynamics`：49`?0 ?行／`policy`：49`?5 ?行／`motor_command`：50`?1 ?行／`motor_log_prob`：51`?1 ?行／`step`：52`?7 ?行／`budget`：53`?3 ?行。学习局部方向、统一速度／转向目标、制动前探索及动作变换密度 |
+| [fly_navigation.py](fly_navigation.py) 动态响应试验 | `MotionAnticipation`：54`?0 ?行；`FlyPredictiveNavigationNetwork`：60`?1 ?行／`features`：60`?9 ?行；`FlyForecastNavigationNetwork`：63`?3 ?行；`FlyIntendedMotionNetwork`：69`?1 ?行／`expected_speed`：70`?0 ?行；`FlyMotionDirectionNetwork`：70`?9 ?行／`features`：72`?4 ?行／`motion_goal_logits`：73`?3 ?行。因果运动预估、噪声选择、有符号速度到局部目标的竞争；紧凑混合任务仍失败 |
+| [spatial_navigation.py](spatial_navigation.py) | `directional_field`：1`?5 ?行；`SpatialTurnNetwork`：7`?7 ?行；`initial`：10`?1 ?行；`features`：10`?4 ?行；`dynamics`：12`?2 ?行；`decode`：14`?2 ?行；`policy`：14`?8 ?行；`step`：15`?4 ?行；`budget`：16`?0 ?行。共用方向编码及可选几何运动字段；保留旧空间候选 |
+| [spatial_training.py](spatial_training.py) | `random_streams`：3`?0 ?行；`NavigationProxy`：3`?6 ?行／`barriers_passed`：6`?5 ?行／`observation`：7`?3 ?行／`step`：9`?6 ?行／`metrics`：12`?9 ?行；`advantages`：15`?2 ?行；`collect`：16`?9 ?行；`ppo_update`：23`?2 ?行；`training_world`：29`?4 ?行；`static_sequence_world`：31`?2 ?行；`single_obstacle_world`：35`?3 ?行；`intention_world`：37`?9 ?行；`train`：434 行；CLI：52`?8 ?行。独立随机流、联合 PPO、运动预估诊断和分组学习率、静态／混合课程与带速度重置 |
+| [mixed_training.py](mixed_training.py) | `MixedSequenceWorlds`：1`?5 ?行；`sample`：6`?4 ?行；`description`：9`?3 ?行。显式混合场景、完整回合与安全会遇起点采样；环境运动相位不进入神经输入，全部 PPO 动作重新采样 |
+| [intention_probe.py](intention_probe.py) | `behavior`：2`?0 ?行；`probe`：5`?0 ?行；`exploration_study`：9`?6 ?行；`focused_metrics`：12`?8 ?行；`focused_probe`：167 行；CLI：22`?7 ?行。部署语义按检查点区分，显式 `conditional_mean`／`motor_only`；固定任务与驱动对照、首次失败前汇总和环境扰动核对，不更新参数 |
+| [bio_training.py](bio_training.py) | `sample_world`：2`?5 ?行；`body_response_features`：14`?8 ?行；`moving_objects`：15`?6 ?行；`clearance`：17`?9 ?行；`surface_visibility`：20`?9 ?行；`safety_risk`：24`?7 ?行；`rollout`：25`?3 ?行；`fit_response`：39`?0 ?行；`train`：433 行；CLI：50`?9 ?行。交替开口训练、分子任务记录、表面遮挡、安全失败终止、分段反传与身体拟合；与 PPO 共用响应特征，支持分段运动日程 |
+| [bio_simulation.py](bio_simulation.py) | `protocol`：2`?2 ?行；`navigate`：3`?2 ?行。物理运行链按协议传递采样模式和独立策略种子，隔离神经控制和真值评价 |
+| [classical_navigation.py](classical_navigation.py) | `BaselineParameters`：2`?7 ?行；`tracked_boxes`：5`?4 ?行；`rectangle_gaps`：6`?1 ?行；`observed_route`：8`?3 ?行；`ClassicalNavigator`：12`?7 ?行／`route_distance`：14`?3 ?行／`rollout`：16`?8 ?行／`apf`：18`?5 ?行／`dwa`：21`?3 ?行／`trajectory_cost`：24`?9 ?行／`mppi`：26`?7 ?行／`command`：28`?9 ?行／`budget`：31`?0 ?行。独立人工基线与可选观测 A*，从不接管网络回合 |
+| [comparison_experiment.py](comparison_experiment.py) | `execute`：17 行；CLI：6`?2 ?行。共同物理接口上的独立方法比较，冻结权重、参数、来源及全部结果 |
+| [bio_experiment.py](bio_experiment.py) | `cases`：1`?8 ?行；`snapshot`：3`?4 ?行；`execute`：44 行；CLI：9`?9 ?行。保存设置、源码与权重，分列历史缓冲指标及物理事件；自定义任务和 `--sampling-mode` 诊断 |
+| [response_probe.py](../common/go2/response_probe.py) | `response_features`：1`?1 ?行；`probe`：1`?7 ?行；`fit_offset`：9`?6 ?行；`fit_speed_response`：126 行；CLI：17`?6 ?行。冻结身体空场归零、正反向及巡航／转向响应，离线偏置／低速候选，不更新策略 |
+| [exploration.py](exploration.py) | `exploration_cases`：`?5 ?行；`mixed_sequence_cases`：11`?6 ?行；`separated_motion_cases`：15`?9 ?行；`progressive_motion_cases`：18`?5 ?行；`turning_cases`：22`?7 ?行；`exploration_summary`：260 行。原有 72 个三类任务、14 个交替开口任务、2`?4 ?个混合任务及四例动静分离诊断；新增八例单项加难与镜像，最多三动态加五静态 |
+| [evaluation.py](evaluation.py) | `episode_metrics`：`?7 ?行；`motion_metrics`：3`?8 ?行。分列接触、包络缓冲、地图边界与倾斜，保留历史严格指标；到达、效率、低位移转向和通过前前缀诊断 |
 
 `BioNavigator` 没有旧规划器兼容壳、人工终点状态、候选动作集合或 PI 积分。动作标签仅供日志使用，不反馈到神经状态。每个回合按所选网络保存 H/P 或方向柱、快／持续群体与门控，同时保存原始读出及实际指令，核对送入底层的指令与网络输出逐值相同。新增 `safe_prefix_object_passages` 要求越过物体平面前没有任何接触、净空或倾斜违反，防止把越界绕行计为安全过障；它不替代终点到达率。
 
@@ -368,7 +663,7 @@ flowchart LR
 
 训练代理按 0.1 s 演化；响应拟合包含前进、转向和侧向平移。位置采用 40 ms 延迟近似，速度由位置差分经 120 ms 滤波得到。代理首次观测到达或足迹净空低于 0.05 m 后终止样本；失败样本保留失败时目标距离及剩余时域的距离代价，不能穿过障碍继续获得进展。真实到达、误报和安全失败单列。矩形分离轴净空在代理中保守近似矩形间距离，物理评价继续使用实际多边形和接触，物理回合结束条件不变。默认每 32 个神经步截断反传链，前向神经／身体状态跨窗口保留；梯度异常在优化器更新前报错。代理通过率不能当作 MuJoCo 成功率。
 
-默认读取随仓库发布的 [response.json](models/response.json)，新版来自 72 回合探索、10 回合诊断及一次空场候选检查中的无接触片段，共 21,756 个响应样本。文件包含实际拟合系数，运行不读取来源目录：
+当前默认读取足式 [response.json](models/response.json)，来源与误差见顶部迁移记录，运行不读取其历史数据目录。此前 21,756 样本的轮足响应以及低速候选已移入归档；不能再作为当前默认身体模型：
 
 ```bash
 python -m channel_competition.bio_training --output channel_competition/results/train_01 --epochs 480 --batch 64

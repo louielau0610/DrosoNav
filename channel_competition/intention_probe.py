@@ -7,11 +7,12 @@ import argparse
 import json
 import math
 from pathlib import Path
+from common.go2.response import load_response
 import time
 import numpy as np
 import torch
 from common.experiment import save_json
-from common.go2w.geometry import FOOTPRINT
+from common.go2.geometry import FOOTPRINT
 from channel_competition.bio_navigation import model_from_checkpoint
 from channel_competition.fly_navigation import FlyNavigationNetwork,FlyIntentNetwork
 from channel_competition.spatial_training import collect,training_world,random_streams
@@ -50,7 +51,7 @@ def behavior(data,selected):
 def probe(folder,checkpoint=None,seed=90201,batch=128,steps=384,intent_exploration='gaussian'):
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(2)
-    calibration=json.loads(Path(__file__).with_name('models').joinpath('response.json').read_text(encoding='utf-8'))
+    calibration=load_response()
     variants=[('v2_stochastic',FlyNavigationNetwork,True),('v3_stochastic',FlyIntentNetwork,True),
               ('v2_deterministic',FlyNavigationNetwork,False),('v3_deterministic',FlyIntentNetwork,False)]
     if checkpoint:variants=[('trained_deterministic',None,False),('trained_stochastic',None,True)]
@@ -97,7 +98,7 @@ def exploration_study(folder,seed=90221,steps=384,intent_exploration='gaussian')
     """Two initialization contrasts on 32 matched near-symmetric obstacles."""
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(2)
-    calibration=json.loads(Path(__file__).with_name('models').joinpath('response.json').read_text(encoding='utf-8'))
+    calibration=load_response()
     source=training_world(256,'cpu',torch.Generator().manual_seed(seed),'fly',calibration)
     selected=source['subtask']==3
     world={k:v[selected].clone() if isinstance(v,torch.Tensor) else v for k,v in source.items()}
@@ -168,12 +169,14 @@ def focused_probe(folder,checkpoint,seed=90501,repeats=8,steps=384,pathway_study
     """Requested sampling modes on fixed arrival / bypass / rejoin tasks."""
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=False);torch.set_num_threads(2)
     calibration_path=Path(response_calibration) if response_calibration else Path(__file__).with_name('models')/'response.json'
-    calibration=json.loads(calibration_path.read_text(encoding='utf-8'))
+    calibration=load_response(calibration_path)
     world=training_world(6*repeats,'cpu',torch.Generator().manual_seed(seed),'single_fixed',calibration)
     # Hold the plant at its published fitted coefficients in this comparison.
     world['body_response'][:]=torch.tensor(calibration['body_response'])
     payload=torch.load(checkpoint,map_location='cpu',weights_only=True)
-    choices={'deployment':(False,False),'intent_only':(True,False),'motor_only':(False,True),'joint':(True,True)}
+    renewal_deployment=payload.get('architecture') in ('fly_circuit_v5','fly_circuit_v6','fly_circuit_v7','fly_circuit_v8','fly_circuit_v9')
+    choices={'deployment':(renewal_deployment,False),'conditional_mean':(False,False),
+             'intent_only':(True,False),'motor_only':(False,True),'joint':(True,True)}
     variants=tuple((name,*choices[name]) for name in sampling_modes)
     if pathway_study:variants=tuple((name,True,False) for name in ('goal_quarter','intent_double','advance_half'))
     records={};baseline_noise=None;matched=True;started=time.perf_counter()
@@ -181,8 +184,9 @@ def focused_probe(folder,checkpoint,seed=90501,repeats=8,steps=384,pathway_study
         model=model_from_checkpoint(payload).eval()
         if pathway_study:
             with torch.no_grad():
+                intent_gain=model.raw_local_choice if renewal_deployment else model.raw_intent_gain
                 parameter,factor={'goal_quarter':(model.raw_goal_drive,.25),
-                                  'intent_double':(model.raw_intent_gain,2.),
+                                  'intent_double':(intent_gain,2.),
                                   'advance_half':(model.raw_advance,.5)}[name]
                 parameter.copy_(torch.log(torch.expm1(torch.nn.functional.softplus(parameter)*factor)))
                 if name=='advance_half':model.travel_readout.weight.mul_(.5)
@@ -212,6 +216,7 @@ def focused_probe(folder,checkpoint,seed=90501,repeats=8,steps=384,pathway_study
         scope='Fixed development tasks and mirrors; free rejoin starts are not full bypass successes',
         pathway_study=pathway_study,
         sampling_modes=[name for name,_,_ in variants],
+        deployment_intent='hold/reselect' if renewal_deployment else 'conditional mean',
         intervention='If enabled: one inherited-weight gain modification at a time; intent only, same seed/shape as focused baseline. No retraining; no online intervention or route' if pathway_study else None,
         attribution='Pathway summaries strictly before first safety failure; nonlinear associations alone are not causal attribution',
         new_optimizer_steps=0,proxy_transitions=len(variants)*len(world['pose'])*steps,
@@ -229,7 +234,7 @@ def main():
     parser.add_argument('--steps',type=int,default=384)
     parser.add_argument('--exploration-study',action='store_true',help='Fixed 32-case initial intention duration/gain contrasts; no training')
     parser.add_argument('--focused',action='store_true',help='Three sampling modes, fixed single-obstacle curriculum, separated random streams')
-    parser.add_argument('--sampling-modes',nargs='+',choices=('deployment','intent_only','motor_only','joint'),
+    parser.add_argument('--sampling-modes',nargs='+',choices=('deployment','conditional_mean','intent_only','motor_only','joint'),
         default=('deployment','intent_only','joint'),help='Focused modes; motor_only is an optional additional control')
     parser.add_argument('--pathway-study',action='store_true',help='Three separate goal / intention / advance gain diagnostics; no learning')
     parser.add_argument('--repeats',type=int,default=8)

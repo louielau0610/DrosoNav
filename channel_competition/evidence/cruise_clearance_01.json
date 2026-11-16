@@ -1,0 +1,1412 @@
+{
+  "scope": "Viewed MuJoCo development tasks and two inherited-weight motor-gain adjustments; not new learning, generalization, hardware or a maximum-safe-speed guarantee.",
+  "evaluation_correction": {
+    "footprint_half_size_m": [
+      0.47,
+      0.32
+    ],
+    "legacy_margin_m": 0.05,
+    "distinction": "The conservative rectangle includes empty corners. Its 5 cm margin is an advisory buffer, not actual collider separation or contact. Legacy strict metrics are retained with explicit labels; contact is recorded at 1 kHz, collider gaps audited from 25 Hz joint states, map boundaries and tilt separate.",
+    "orientation_bug": "DynamicCourse.clearance previously ignored obstacle yaw; now matches declared yaw. All compared four/five-obstacle cases have yaw=0, so this fix does not change their results."
+  },
+  "base_checkpoint": "channel_competition/models/local_goal_candidate.pt",
+  "selected_checkpoint": "channel_competition/models/local_goal_cruise_candidate.pt",
+  "speed_metric": "True planar translation speed at 50 Hz while true goal distance exceeds 1 m; near-goal stop excluded, turns and initialization included.",
+  "body_response": {
+    "cruise_straight": {
+      "seed": 90601,
+      "schedule": [
+        [
+          4.0,
+          [
+            0.3,
+            0.0
+          ]
+        ],
+        [
+          4.0,
+          [
+            0.6,
+            0.0
+          ]
+        ],
+        [
+          4.0,
+          [
+            0.75,
+            0.0
+          ]
+        ],
+        [
+          4.0,
+          [
+            0.9,
+            0.0
+          ]
+        ],
+        [
+          4.0,
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "tail_mean_twist": [
+        0.03653901437389347,
+        -0.0007109336785091647,
+        -0.000143103568802469
+      ],
+      "driven_tail_mean_twist": [
+        0.2874875497522066,
+        -0.01504670799063489,
+        -0.0023806461053761676
+      ],
+      "driven_tail_mean_prediction": [
+        0.2944461997362267,
+        0.005491097109008402,
+        -2.3856046218732094e-06
+      ],
+      "tail_mean_speed_mps": 0.03654443130743846,
+      "tail_below_arrival_speed_fraction": 1.0,
+      "tail_mean_prediction": [
+        0.02285370925631394,
+        -0.00040203764488524,
+        -2.3858513074345834e-06
+      ],
+      "one_step_rmse": [
+        0.029094690520137148,
+        0.047960521371832876,
+        0.0031095778747762667
+      ],
+      "zero_interval_one_step_bias": [
+        -0.0017391307715691607,
+        0.0004928103780917031,
+        0.0001720206188461117
+      ],
+      "tail_translation_m": 0.07309534707888367,
+      "segments": [
+        {
+          "command": [
+            0.3,
+            0.0
+          ],
+          "start_step": 0,
+          "end_step": 40,
+          "measured_tail_twist": [
+            0.2874875497522066,
+            -0.01504670799063489,
+            -0.0023806461053761676
+          ],
+          "predicted_tail_twist": [
+            0.2944461997362267,
+            0.005491097109008402,
+            -2.3856046218732094e-06
+          ],
+          "max_tilt_rad": 0.01729972105532915,
+          "min_height_m": 0.37527061933358324
+        },
+        {
+          "command": [
+            0.6,
+            0.0
+          ],
+          "start_step": 40,
+          "end_step": 80,
+          "measured_tail_twist": [
+            0.5492497475299984,
+            -0.03849283587923501,
+            0.0005072253395503469
+          ],
+          "predicted_tail_twist": [
+            0.5957680195788216,
+            0.011384231862902048,
+            -2.3858513074345795e-06
+          ],
+          "max_tilt_rad": 0.014647779918219746,
+          "min_height_m": 0.3691753780129743
+        },
+        {
+          "command": [
+            0.75,
+            0.0
+          ],
+          "start_step": 80,
+          "end_step": 120,
+          "measured_tail_twist": [
+            0.6762376465876312,
+            -0.04525965579136358,
+            0.0010701828878440255
+          ],
+          "predicted_tail_twist": [
+            0.746448698634165,
+            0.014330799239848872,
+            -2.3858513074345834e-06
+          ],
+          "max_tilt_rad": 0.01388759592452075,
+          "min_height_m": 0.36754146425985146
+        },
+        {
+          "command": [
+            0.9,
+            0.0
+          ],
+          "start_step": 120,
+          "end_step": 160,
+          "measured_tail_twist": [
+            0.8050814553760224,
+            -0.05124518272720706,
+            0.0010046598999260935
+          ],
+          "predicted_tail_twist": [
+            0.8971293649096299,
+            0.01727736661679569,
+            -2.3858513074345834e-06
+          ],
+          "max_tilt_rad": 0.013459826101654896,
+          "min_height_m": 0.3671209877948102
+        },
+        {
+          "command": [
+            0.0,
+            0.0
+          ],
+          "start_step": 160,
+          "end_step": 200,
+          "measured_tail_twist": [
+            0.03653901437389347,
+            -0.0007109336785091647,
+            -0.000143103568802469
+          ],
+          "predicted_tail_twist": [
+            0.02285370925631394,
+            -0.00040203764488524,
+            -2.3858513074345834e-06
+          ],
+          "max_tilt_rad": 0.010734240752524656,
+          "min_height_m": 0.37039245669439586
+        }
+      ]
+    },
+    "cruise_turn_stop": {
+      "seed": 90602,
+      "schedule": [
+        [
+          4.0,
+          [
+            0.6,
+            0.0
+          ]
+        ],
+        [
+          4.0,
+          [
+            0.6,
+            0.5
+          ]
+        ],
+        [
+          4.0,
+          [
+            0.6,
+            -0.5
+          ]
+        ],
+        [
+          4.0,
+          [
+            0.75,
+            0.8
+          ]
+        ],
+        [
+          4.0,
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "tail_mean_twist": [
+        0.041589809321222616,
+        -0.004018444119989204,
+        0.0003904209495061869
+      ],
+      "driven_tail_mean_twist": [
+        0.5488980503516238,
+        -0.03773672838986045,
+        1.2657955809249884e-05
+      ],
+      "driven_tail_mean_prediction": [
+        0.5957678363234202,
+        0.011384231862902048,
+        -2.3856629997256358e-06
+      ],
+      "tail_mean_speed_mps": 0.041611820938119194,
+      "tail_below_arrival_speed_fraction": 0.15,
+      "tail_mean_prediction": [
+        0.02285360879873738,
+        -0.00040203764488524,
+        -2.3718232977653633e-06
+      ],
+      "one_step_rmse": [
+        0.040645424154959454,
+        0.09265772237029221,
+        0.026940071477718344
+      ],
+      "zero_interval_one_step_bias": [
+        -0.006217680316520537,
+        0.004275435413250549,
+        -0.0006436666484695883
+      ],
+      "tail_translation_m": 0.08319784408489624,
+      "segments": [
+        {
+          "command": [
+            0.6,
+            0.0
+          ],
+          "start_step": 0,
+          "end_step": 40,
+          "measured_tail_twist": [
+            0.5488980503516238,
+            -0.03773672838986045,
+            1.2657955809249884e-05
+          ],
+          "predicted_tail_twist": [
+            0.5957678363234202,
+            0.011384231862902048,
+            -2.3856629997256358e-06
+          ],
+          "max_tilt_rad": 0.028300087080099765,
+          "min_height_m": 0.36938661266101264
+        },
+        {
+          "command": [
+            0.6,
+            0.5
+          ],
+          "start_step": 40,
+          "end_step": 80,
+          "measured_tail_twist": [
+            0.5209971677318765,
+            0.40006101666692795,
+            0.031454906190585566
+          ],
+          "predicted_tail_twist": [
+            0.5957682204676438,
+            0.4592146638577467,
+            0.03311502147667632
+          ],
+          "max_tilt_rad": 0.04153322561635788,
+          "min_height_m": 0.3689947785652047
+        },
+        {
+          "command": [
+            0.6,
+            -0.5
+          ],
+          "start_step": 80,
+          "end_step": 120,
+          "measured_tail_twist": [
+            0.5343232016504404,
+            -0.5954273526321411,
+            -0.08891663079060455
+          ],
+          "predicted_tail_twist": [
+            0.5957682204676438,
+            -0.43644620013194235,
+            -0.0331197850788927
+          ],
+          "max_tilt_rad": 0.06517126076116252,
+          "min_height_m": 0.3670709330245413
+        },
+        {
+          "command": [
+            0.75,
+            0.8
+          ],
+          "start_step": 120,
+          "end_step": 160,
+          "measured_tail_twist": [
+            0.6395333730818504,
+            0.7023150497850057,
+            0.04362788656409894
+          ],
+          "predicted_tail_twist": [
+            0.746448698634165,
+            0.7308594904316,
+            0.05734926737234915
+          ],
+          "max_tilt_rad": 0.06015263471767028,
+          "min_height_m": 0.36918043916045623
+        },
+        {
+          "command": [
+            0.0,
+            0.0
+          ],
+          "start_step": 160,
+          "end_step": 200,
+          "measured_tail_twist": [
+            0.041589809321222616,
+            -0.004018444119989204,
+            0.0003904209495061869
+          ],
+          "predicted_tail_twist": [
+            0.02285360879873738,
+            -0.00040203764488524,
+            -2.3718232977653633e-06
+          ],
+          "max_tilt_rad": 0.04185507818483395,
+          "min_height_m": 0.3891893236028459
+        }
+      ]
+    }
+  },
+  "body_protocol": {
+    "calibration": "channel_competition\\models\\response_low_speed_candidate.json",
+    "step_s": 0.1,
+    "friction": 0.8,
+    "fitted_zero_command_equilibrium": [
+      0.022853126383378542,
+      -0.0004020376448852401,
+      -2.385851307434583e-06
+    ],
+    "fitted_zero_command_translation_speed_mps": 0.02285312650791919,
+    "physical_episodes": 2,
+    "physical_simulated_seconds": 47.000000000011475,
+    "wall_seconds": 5.666008800006239,
+    "new_optimizer_steps": 0,
+    "scope": "Empty-floor development response, frozen body policy; no navigation, threshold change or refit",
+    "speed_sweep": false,
+    "cruise_speed": true,
+    "held_out_sequence": null,
+    "currency_cost": null
+  },
+  "previous_navigation": [
+    {
+      "task": "local_goal_4_positive",
+      "seed": 92204,
+      "source": "channel_competition\\results\\local_goal_physics_01\\bio_direct_local_goal_4_positive_s92204.npz",
+      "elapsed_s": 64.06,
+      "completed": false,
+      "physically_arrived": false,
+      "first_true_arrival_s": null,
+      "reported_complete": true,
+      "collision": false,
+      "max_tilt_rad": 0.07683761096936953,
+      "final_position_error_m": 0.055018074941075364,
+      "final_translation_speed_mps": 0.020259240398228257,
+      "neural": {
+        "trace": "channel_competition\\results\\local_goal_physics_01\\bio_direct_local_goal_4_positive_s92204_neural.json",
+        "updates": 641,
+        "intervention": null,
+        "public_planner_calls": 0,
+        "motor_commands_equal_network": true,
+        "completion_observer": "Evaluation and episode termination only; never feeds motor commands"
+      },
+      "legacy_buffered_safe_completed": false,
+      "legacy_footprint_min_gap_m": 0.05252794469164734,
+      "legacy_buffer_or_tilt_event": false,
+      "footprint_boundary_min_gap_m": 0.5232519742623364,
+      "tail_passage_times_s": {
+        "barrier_1": 14.34,
+        "barrier_2": 25.92,
+        "barrier_3": 38.78,
+        "barrier_4": 49.720000000000006
+      },
+      "all_tail_passed": true,
+      "all_tail_passed_time_s": 49.720000000000006,
+      "travel_speed_mean_mps": 0.2669023576847285,
+      "travel_speed_median_mps": 0.27521359659235023,
+      "travel_speed_p90_mps": 0.31591232937481617,
+      "travel_speed_max_mps": 0.36107609508739513,
+      "travel_time_above_06_fraction": 0.0,
+      "collider_audit": {
+        "task": "local_goal_4_positive",
+        "source": "channel_competition\\results\\local_goal_physics_01\\bio_direct_local_goal_4_positive_s92204.npz",
+        "collision": false,
+        "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+        "footprint_half_size_m": [
+          0.47,
+          0.32
+        ],
+        "warning_margin_m": 0.05,
+        "sampled_min_collider_gap_m": 0.10035855708502775,
+        "sampled_min_collider_time_s": 37.86,
+        "closest_robot_body": "RL_wheel_link",
+        "closest_obstacle": "barrier_3",
+        "rectangle_min_obstacle_gap_m": 0.05264669741673479,
+        "rectangle_min_boundary_gap_m": 0.5232519742623364,
+        "first_old_safety_label": null,
+        "physical_episodes": 0,
+        "optimizer_steps": 0
+      }
+    },
+    {
+      "task": "local_goal_4_negative",
+      "seed": 92204,
+      "source": "channel_competition\\results\\local_goal_physics_01\\bio_direct_local_goal_4_negative_s92204.npz",
+      "elapsed_s": 128.0,
+      "completed": false,
+      "physically_arrived": false,
+      "first_true_arrival_s": null,
+      "reported_complete": false,
+      "collision": false,
+      "max_tilt_rad": 0.07604998656872707,
+      "final_position_error_m": 0.6015263698499703,
+      "final_translation_speed_mps": 0.014343961970143832,
+      "neural": {
+        "trace": "channel_competition\\results\\local_goal_physics_01\\bio_direct_local_goal_4_negative_s92204_neural.json",
+        "updates": 1280,
+        "intervention": null,
+        "public_planner_calls": 0,
+        "motor_commands_equal_network": true,
+        "completion_observer": "Evaluation and episode termination only; never feeds motor commands"
+      },
+      "legacy_buffered_safe_completed": false,
+      "legacy_footprint_min_gap_m": 0.014144959552987635,
+      "legacy_buffer_or_tilt_event": true,
+      "footprint_boundary_min_gap_m": 0.5232519742623364,
+      "tail_passage_times_s": {
+        "barrier_1": 13.98,
+        "barrier_2": 27.2,
+        "barrier_3": 38.440000000000005,
+        "barrier_4": 50.14000000000001
+      },
+      "all_tail_passed": true,
+      "all_tail_passed_time_s": 50.14000000000001,
+      "travel_speed_mean_mps": 0.2614572139967729,
+      "travel_speed_median_mps": 0.2694165042664253,
+      "travel_speed_p90_mps": 0.3064255508922996,
+      "travel_speed_max_mps": 0.32847581975701273,
+      "travel_time_above_06_fraction": 0.0,
+      "collider_audit": {
+        "task": "local_goal_4_negative",
+        "source": "channel_competition\\results\\local_goal_physics_01\\bio_direct_local_goal_4_negative_s92204.npz",
+        "collision": false,
+        "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+        "footprint_half_size_m": [
+          0.47,
+          0.32
+        ],
+        "warning_margin_m": 0.05,
+        "sampled_min_collider_gap_m": 0.03481760441755598,
+        "sampled_min_collider_time_s": 26.22,
+        "closest_robot_body": "RL_wheel_link",
+        "closest_obstacle": "barrier_2",
+        "rectangle_min_obstacle_gap_m": 0.014171566034246323,
+        "rectangle_min_boundary_gap_m": 0.5232519742623364,
+        "first_old_safety_label": {
+          "marked_time_s": 24.46,
+          "sampled_time_s": 24.46,
+          "collider_gap_m": 0.16815274504930633,
+          "rectangle_obstacle_gap_m": 0.04963629376064116,
+          "rectangle_boundary_gap_m": 1.8354792768028725
+        },
+        "physical_episodes": 0,
+        "optimizer_steps": 0
+      }
+    },
+    {
+      "task": "local_goal_5_positive",
+      "seed": 92205,
+      "source": "channel_competition\\results\\local_goal_physics_01\\bio_direct_local_goal_5_positive_s92205.npz",
+      "elapsed_s": 128.0,
+      "completed": false,
+      "physically_arrived": false,
+      "first_true_arrival_s": null,
+      "reported_complete": false,
+      "collision": false,
+      "max_tilt_rad": 0.07469645163696677,
+      "final_position_error_m": 0.5074130099188081,
+      "final_translation_speed_mps": 0.003446986757971656,
+      "neural": {
+        "trace": "channel_competition\\results\\local_goal_physics_01\\bio_direct_local_goal_5_positive_s92205_neural.json",
+        "updates": 1280,
+        "intervention": null,
+        "public_planner_calls": 0,
+        "motor_commands_equal_network": true,
+        "completion_observer": "Evaluation and episode termination only; never feeds motor commands"
+      },
+      "legacy_buffered_safe_completed": false,
+      "legacy_footprint_min_gap_m": 0.011658447315706684,
+      "legacy_buffer_or_tilt_event": true,
+      "footprint_boundary_min_gap_m": 0.5225990950294241,
+      "tail_passage_times_s": {
+        "barrier_1": 14.22,
+        "barrier_2": 25.88,
+        "barrier_3": 38.46,
+        "barrier_4": 50.14000000000001,
+        "barrier_5": 61.52
+      },
+      "all_tail_passed": true,
+      "all_tail_passed_time_s": 61.52,
+      "travel_speed_mean_mps": 0.2623466696855083,
+      "travel_speed_median_mps": 0.26650233150918196,
+      "travel_speed_p90_mps": 0.31381303808272115,
+      "travel_speed_max_mps": 0.36086379249837736,
+      "travel_time_above_06_fraction": 0.0,
+      "collider_audit": {
+        "task": "local_goal_5_positive",
+        "source": "channel_competition\\results\\local_goal_physics_01\\bio_direct_local_goal_5_positive_s92205.npz",
+        "collision": false,
+        "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+        "footprint_half_size_m": [
+          0.47,
+          0.32
+        ],
+        "warning_margin_m": 0.05,
+        "sampled_min_collider_gap_m": 0.0671713437534132,
+        "sampled_min_collider_time_s": 49.14,
+        "closest_robot_body": "RR_wheel_link",
+        "closest_obstacle": "barrier_4",
+        "rectangle_min_obstacle_gap_m": 0.011658447315706684,
+        "rectangle_min_boundary_gap_m": 0.5225990950294241,
+        "first_old_safety_label": {
+          "marked_time_s": 23.9,
+          "sampled_time_s": 23.900000000000002,
+          "collider_gap_m": 0.17922573268701186,
+          "rectangle_obstacle_gap_m": 0.04901952732864723,
+          "rectangle_boundary_gap_m": 1.8731596731637117
+        },
+        "physical_episodes": 0,
+        "optimizer_steps": 0
+      }
+    },
+    {
+      "task": "local_goal_5_negative",
+      "seed": 92205,
+      "source": "channel_competition\\results\\local_goal_physics_01\\bio_direct_local_goal_5_negative_s92205.npz",
+      "elapsed_s": 128.0,
+      "completed": false,
+      "physically_arrived": false,
+      "first_true_arrival_s": null,
+      "reported_complete": false,
+      "collision": false,
+      "max_tilt_rad": 0.07547385218571231,
+      "final_position_error_m": 0.16458444353650062,
+      "final_translation_speed_mps": 0.0031242431772333253,
+      "neural": {
+        "trace": "channel_competition\\results\\local_goal_physics_01\\bio_direct_local_goal_5_negative_s92205_neural.json",
+        "updates": 1280,
+        "intervention": null,
+        "public_planner_calls": 0,
+        "motor_commands_equal_network": true,
+        "completion_observer": "Evaluation and episode termination only; never feeds motor commands"
+      },
+      "legacy_buffered_safe_completed": false,
+      "legacy_footprint_min_gap_m": 0.0542002118203557,
+      "legacy_buffer_or_tilt_event": false,
+      "footprint_boundary_min_gap_m": 0.5225990950294241,
+      "tail_passage_times_s": {
+        "barrier_1": 13.68,
+        "barrier_2": 26.44,
+        "barrier_3": 37.7,
+        "barrier_4": 50.46,
+        "barrier_5": 61.50000000000001
+      },
+      "all_tail_passed": true,
+      "all_tail_passed_time_s": 61.50000000000001,
+      "travel_speed_mean_mps": 0.26583981987887384,
+      "travel_speed_median_mps": 0.2746129943313806,
+      "travel_speed_p90_mps": 0.3091344412540747,
+      "travel_speed_max_mps": 0.3333567606321325,
+      "travel_time_above_06_fraction": 0.0,
+      "collider_audit": {
+        "task": "local_goal_5_negative",
+        "source": "channel_competition\\results\\local_goal_physics_01\\bio_direct_local_goal_5_negative_s92205.npz",
+        "collision": false,
+        "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+        "footprint_half_size_m": [
+          0.47,
+          0.32
+        ],
+        "warning_margin_m": 0.05,
+        "sampled_min_collider_gap_m": 0.07933614780633123,
+        "sampled_min_collider_time_s": 25.580000000000002,
+        "closest_robot_body": "RL_wheel_link",
+        "closest_obstacle": "barrier_2",
+        "rectangle_min_obstacle_gap_m": 0.0542002118203557,
+        "rectangle_min_boundary_gap_m": 0.5225990950294241,
+        "first_old_safety_label": null,
+        "physical_episodes": 0,
+        "optimizer_steps": 0
+      }
+    }
+  ],
+  "first_motor_trial": {
+    "adjustment": {
+      "source": "channel_competition\\models\\local_goal_candidate.pt",
+      "scope": "Inherited-weight neural motor-gain trial, not new training",
+      "gains": {
+        "raw_advance": {
+          "before": 0.8262871503829956,
+          "after": 2.0
+        },
+        "raw_turn": {
+          "before": [
+            [
+              1.0044833421707153,
+              1.0046318769454956,
+              1.0043871402740479,
+              1.0047026872634888,
+              1.004417061805725,
+              1.004417896270752,
+              1.0046570301055908,
+              1.0045015811920166,
+              1.004528522491455,
+              1.004460096359253,
+              1.0045872926712036,
+              1.0045841932296753,
+              1.004478931427002,
+              1.0046086311340332,
+              1.0044620037078857,
+              1.0045342445373535,
+              1.004542589187622,
+              1.0045931339263916,
+              1.004589319229126,
+              1.0044246912002563,
+              1.004549503326416,
+              1.0046964883804321,
+              1.0044971704483032,
+              1.0045026540756226,
+              1.0045568943023682,
+              1.0045266151428223,
+              1.0045076608657837,
+              1.0045230388641357,
+              1.0046333074569702,
+              1.0046206712722778,
+              1.004553198814392,
+              1.004516839981079
+            ],
+            [
+              1.0027272701263428,
+              1.003419280052185,
+              1.0030299425125122,
+              1.0030196905136108,
+              1.003259301185608,
+              1.003222942352295,
+              1.003126859664917,
+              1.0030322074890137,
+              1.0033085346221924,
+              1.0030901432037354,
+              1.0028481483459473,
+              1.0034984350204468,
+              1.0031423568725586,
+              1.0031450986862183,
+              1.0032974481582642,
+              1.003342866897583,
+              1.0031964778900146,
+              1.0033953189849854,
+              1.003601312637329,
+              1.0032259225845337,
+              1.0033299922943115,
+              1.0031561851501465,
+              1.003355622291565,
+              1.0030581951141357,
+              1.003443717956543,
+              1.0035793781280518,
+              1.0033373832702637,
+              1.0031803846359253,
+              1.0033375024795532,
+              1.0028315782546997,
+              1.003036618232727,
+              1.0030279159545898
+            ]
+          ],
+          "after": [
+            [
+              2.0089666843414307,
+              2.009263753890991,
+              2.0087742805480957,
+              2.0094053745269775,
+              2.00883412361145,
+              2.008835792541504,
+              2.0093140602111816,
+              2.009003162384033,
+              2.00905704498291,
+              2.008920192718506,
+              2.0091745853424072,
+              2.0091683864593506,
+              2.008957862854004,
+              2.0092172622680664,
+              2.0089240074157715,
+              2.009068489074707,
+              2.009085178375244,
+              2.009186267852783,
+              2.009178638458252,
+              2.0088493824005127,
+              2.009099006652832,
+              2.0093929767608643,
+              2.0089943408966064,
+              2.009005308151245,
+              2.0091137886047363,
+              2.0090532302856445,
+              2.0090153217315674,
+              2.0090460777282715,
+              2.0092666149139404,
+              2.0092413425445557,
+              2.009106397628784,
+              2.009033679962158
+            ],
+            [
+              2.0054545402526855,
+              2.00683856010437,
+              2.0060598850250244,
+              2.0060393810272217,
+              2.006518602371216,
+              2.00644588470459,
+              2.006253719329834,
+              2.0060644149780273,
+              2.0066170692443848,
+              2.0061802864074707,
+              2.0056962966918945,
+              2.0069968700408936,
+              2.006284713745117,
+              2.0062901973724365,
+              2.0065948963165283,
+              2.006685733795166,
+              2.0063929557800293,
+              2.0067906379699707,
+              2.007202625274658,
+              2.0064518451690674,
+              2.006659984588623,
+              2.006312370300293,
+              2.00671124458313,
+              2.0061163902282715,
+              2.006887435913086,
+              2.0071587562561035,
+              2.0066747665405273,
+              2.0063607692718506,
+              2.0066750049591064,
+              2.0056631565093994,
+              2.006073236465454,
+              2.0060558319091797
+            ]
+          ]
+        },
+        "raw_turn_brake": {
+          "before": 2.000491142272949,
+          "after": 1.0002455711364746
+        }
+      },
+      "forward_limit_before_mps": 0.75,
+      "forward_limit_after_mps": 0.9,
+      "new_optimizer_steps": 0,
+      "body_policy_changed": false,
+      "reward_changed": false,
+      "intention_sampling_changed": false,
+      "spatial_routing_changed": false
+    },
+    "episodes": [
+      {
+        "task": "local_goal_4_positive",
+        "seed": 92204,
+        "source": "channel_competition\\results\\cruise_physics_01\\bio_direct_local_goal_4_positive_s92204.npz",
+        "elapsed_s": 28.52,
+        "completed": true,
+        "physically_arrived": true,
+        "first_true_arrival_s": 27.56,
+        "reported_complete": true,
+        "collision": false,
+        "max_tilt_rad": 0.06153835767401313,
+        "final_position_error_m": 0.011844366916137043,
+        "final_translation_speed_mps": 0.0344405514742544,
+        "neural": {
+          "trace": "channel_competition\\results\\cruise_physics_01\\bio_direct_local_goal_4_positive_s92204_neural.json",
+          "updates": 285,
+          "intervention": null,
+          "public_planner_calls": 0,
+          "motor_commands_equal_network": true,
+          "completion_observer": "Evaluation and episode termination only; never feeds motor commands"
+        },
+        "legacy_buffered_safe_completed": true,
+        "legacy_footprint_min_gap_m": 0.06439916239801335,
+        "legacy_buffer_or_tilt_event": false,
+        "footprint_boundary_min_gap_m": 0.5232844512982588,
+        "tail_passage_times_s": {
+          "barrier_1": 6.72,
+          "barrier_2": 12.12,
+          "barrier_3": 18.12,
+          "barrier_4": 23.08
+        },
+        "all_tail_passed": true,
+        "all_tail_passed_time_s": 23.08,
+        "travel_speed_mean_mps": 0.5804795794895629,
+        "travel_speed_median_mps": 0.5990122538739029,
+        "travel_speed_p90_mps": 0.6539865319173132,
+        "travel_speed_max_mps": 0.6976080821291154,
+        "travel_time_above_06_fraction": 0.49032258064516127,
+        "collider_audit": {
+          "task": "local_goal_4_positive",
+          "source": "channel_competition\\results\\cruise_physics_01\\bio_direct_local_goal_4_positive_s92204.npz",
+          "collision": false,
+          "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+          "footprint_half_size_m": [
+            0.47,
+            0.32
+          ],
+          "warning_margin_m": 0.05,
+          "sampled_min_collider_gap_m": 0.1387400500913674,
+          "sampled_min_collider_time_s": 11.66,
+          "closest_robot_body": "RR_wheel_link",
+          "closest_obstacle": "barrier_2",
+          "rectangle_min_obstacle_gap_m": 0.06439916239801335,
+          "rectangle_min_boundary_gap_m": 0.5232844512982588,
+          "first_old_safety_label": null,
+          "physical_episodes": 0,
+          "optimizer_steps": 0
+        }
+      },
+      {
+        "task": "local_goal_4_negative",
+        "seed": 92204,
+        "source": "channel_competition\\results\\cruise_physics_01\\bio_direct_local_goal_4_negative_s92204.npz",
+        "elapsed_s": 29.2,
+        "completed": true,
+        "physically_arrived": true,
+        "first_true_arrival_s": 28.96,
+        "reported_complete": true,
+        "collision": false,
+        "max_tilt_rad": 0.04722712757676713,
+        "final_position_error_m": 0.02297332377102889,
+        "final_translation_speed_mps": 0.00988522008695228,
+        "neural": {
+          "trace": "channel_competition\\results\\cruise_physics_01\\bio_direct_local_goal_4_negative_s92204_neural.json",
+          "updates": 292,
+          "intervention": null,
+          "public_planner_calls": 0,
+          "motor_commands_equal_network": true,
+          "completion_observer": "Evaluation and episode termination only; never feeds motor commands"
+        },
+        "legacy_buffered_safe_completed": false,
+        "legacy_footprint_min_gap_m": 0.042969908065786294,
+        "legacy_buffer_or_tilt_event": true,
+        "footprint_boundary_min_gap_m": 0.5232844512982588,
+        "tail_passage_times_s": {
+          "barrier_1": 6.42,
+          "barrier_2": 12.32,
+          "barrier_3": 17.72,
+          "barrier_4": 23.1
+        },
+        "all_tail_passed": true,
+        "all_tail_passed_time_s": 23.1,
+        "travel_speed_mean_mps": 0.5738099495161846,
+        "travel_speed_median_mps": 0.5901854566519741,
+        "travel_speed_p90_mps": 0.6404313689681841,
+        "travel_speed_max_mps": 0.695229365828965,
+        "travel_time_above_06_fraction": 0.4273162939297125,
+        "collider_audit": {
+          "task": "local_goal_4_negative",
+          "source": "channel_competition\\results\\cruise_physics_01\\bio_direct_local_goal_4_negative_s92204.npz",
+          "collision": false,
+          "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+          "footprint_half_size_m": [
+            0.47,
+            0.32
+          ],
+          "warning_margin_m": 0.05,
+          "sampled_min_collider_gap_m": 0.11599454842474807,
+          "sampled_min_collider_time_s": 17.3,
+          "closest_robot_body": "RR_wheel_link",
+          "closest_obstacle": "barrier_3",
+          "rectangle_min_obstacle_gap_m": 0.042969908065786294,
+          "rectangle_min_boundary_gap_m": 0.5232844512982588,
+          "first_old_safety_label": {
+            "marked_time_s": 17.02,
+            "sampled_time_s": 17.02,
+            "collider_gap_m": 0.15796681751535718,
+            "rectangle_obstacle_gap_m": 0.049543986017900006,
+            "rectangle_boundary_gap_m": 1.8873740346989738
+          },
+          "physical_episodes": 0,
+          "optimizer_steps": 0
+        }
+      },
+      {
+        "task": "local_goal_5_positive",
+        "seed": 92205,
+        "source": "channel_competition\\results\\cruise_physics_01\\bio_direct_local_goal_5_positive_s92205.npz",
+        "elapsed_s": 80.0,
+        "completed": false,
+        "physically_arrived": true,
+        "first_true_arrival_s": 34.620000000000005,
+        "reported_complete": false,
+        "collision": false,
+        "max_tilt_rad": 0.05073105114098143,
+        "final_position_error_m": 0.13001789422970958,
+        "final_translation_speed_mps": 0.004120513700875771,
+        "neural": {
+          "trace": "channel_competition\\results\\cruise_physics_01\\bio_direct_local_goal_5_positive_s92205_neural.json",
+          "updates": 800,
+          "intervention": null,
+          "public_planner_calls": 0,
+          "motor_commands_equal_network": true,
+          "completion_observer": "Evaluation and episode termination only; never feeds motor commands"
+        },
+        "legacy_buffered_safe_completed": false,
+        "legacy_footprint_min_gap_m": 0.0857536025286562,
+        "legacy_buffer_or_tilt_event": false,
+        "footprint_boundary_min_gap_m": 0.5226253731842613,
+        "tail_passage_times_s": {
+          "barrier_1": 6.5,
+          "barrier_2": 12.379999999999999,
+          "barrier_3": 18.26,
+          "barrier_4": 23.58,
+          "barrier_5": 28.96
+        },
+        "all_tail_passed": true,
+        "all_tail_passed_time_s": 28.96,
+        "travel_speed_mean_mps": 0.5733239192977865,
+        "travel_speed_median_mps": 0.5839761174050784,
+        "travel_speed_p90_mps": 0.6460829563874344,
+        "travel_speed_max_mps": 0.7094508311989115,
+        "travel_time_above_06_fraction": 0.4247557003257329,
+        "collider_audit": {
+          "task": "local_goal_5_positive",
+          "source": "channel_competition\\results\\cruise_physics_01\\bio_direct_local_goal_5_positive_s92205.npz",
+          "collision": false,
+          "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+          "footprint_half_size_m": [
+            0.47,
+            0.32
+          ],
+          "warning_margin_m": 0.05,
+          "sampled_min_collider_gap_m": 0.15497455136320346,
+          "sampled_min_collider_time_s": 23.22,
+          "closest_robot_body": "RR_wheel_link",
+          "closest_obstacle": "barrier_4",
+          "rectangle_min_obstacle_gap_m": 0.0857536025286562,
+          "rectangle_min_boundary_gap_m": 0.5226253731842613,
+          "first_old_safety_label": null,
+          "physical_episodes": 0,
+          "optimizer_steps": 0
+        }
+      },
+      {
+        "task": "local_goal_5_negative",
+        "seed": 92205,
+        "source": "channel_competition\\results\\cruise_physics_01\\bio_direct_local_goal_5_negative_s92205.npz",
+        "elapsed_s": 80.0,
+        "completed": false,
+        "physically_arrived": false,
+        "first_true_arrival_s": null,
+        "reported_complete": false,
+        "collision": false,
+        "max_tilt_rad": 0.09848765030777079,
+        "final_position_error_m": 0.07509202260899861,
+        "final_translation_speed_mps": 0.0015447176467342995,
+        "neural": {
+          "trace": "channel_competition\\results\\cruise_physics_01\\bio_direct_local_goal_5_negative_s92205_neural.json",
+          "updates": 800,
+          "intervention": null,
+          "public_planner_calls": 0,
+          "motor_commands_equal_network": true,
+          "completion_observer": "Evaluation and episode termination only; never feeds motor commands"
+        },
+        "legacy_buffered_safe_completed": false,
+        "legacy_footprint_min_gap_m": 0.04270259258954697,
+        "legacy_buffer_or_tilt_event": true,
+        "footprint_boundary_min_gap_m": 0.5226253731842613,
+        "tail_passage_times_s": {
+          "barrier_1": 6.56,
+          "barrier_2": 12.36,
+          "barrier_3": 17.94,
+          "barrier_4": 24.26,
+          "barrier_5": 29.080000000000002
+        },
+        "all_tail_passed": true,
+        "all_tail_passed_time_s": 29.080000000000002,
+        "travel_speed_mean_mps": 0.5729641028288386,
+        "travel_speed_median_mps": 0.5966188947589713,
+        "travel_speed_p90_mps": 0.6432688585736064,
+        "travel_speed_max_mps": 0.6821962136500322,
+        "travel_time_above_06_fraction": 0.4838082901554404,
+        "collider_audit": {
+          "task": "local_goal_5_negative",
+          "source": "channel_competition\\results\\cruise_physics_01\\bio_direct_local_goal_5_negative_s92205.npz",
+          "collision": false,
+          "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+          "footprint_half_size_m": [
+            0.47,
+            0.32
+          ],
+          "warning_margin_m": 0.05,
+          "sampled_min_collider_gap_m": 0.07479150384872973,
+          "sampled_min_collider_time_s": 23.82,
+          "closest_robot_body": "RL_wheel_link",
+          "closest_obstacle": "barrier_4",
+          "rectangle_min_obstacle_gap_m": 0.04270259258954697,
+          "rectangle_min_boundary_gap_m": 0.5226253731842613,
+          "first_old_safety_label": {
+            "marked_time_s": 24.22,
+            "sampled_time_s": 24.22,
+            "collider_gap_m": 0.16367614079414763,
+            "rectangle_obstacle_gap_m": 0.04818130540915379,
+            "rectangle_boundary_gap_m": 2.1196702865416555
+          },
+          "physical_episodes": 0,
+          "optimizer_steps": 0
+        }
+      }
+    ],
+    "costs": {
+      "episodes": 4,
+      "expected": 4,
+      "safe_completed": 1,
+      "collisions": 0,
+      "physically_arrived": 3,
+      "safety_violations": 2,
+      "observed_completions": 2,
+      "neural_command_equality": true,
+      "public_planner_calls": 0,
+      "physical_simulated_seconds": 231.72000000009984,
+      "worker_wall_seconds": 72.40957940000226,
+      "gradient_updates": 0,
+      "currency_cost": null
+    }
+  },
+  "selected_motor_trial": {
+    "adjustment": {
+      "source": "channel_competition/models/local_goal_candidate.pt",
+      "scope": "Inherited-weight neural motor gain adjustment after first cruise trial; not new training",
+      "raw_advance_positive": 2.3,
+      "turn_gain_multiplier": 2.2,
+      "turn_brake_divisor": 2.2,
+      "forward_limit_mps": 0.9,
+      "new_optimizer_steps": 0
+    },
+    "episodes": [
+      {
+        "task": "local_goal_4_positive",
+        "seed": 92204,
+        "source": "channel_competition\\results\\cruise_physics_02\\bio_direct_local_goal_4_positive_s92204.npz",
+        "elapsed_s": 65.0,
+        "completed": false,
+        "physically_arrived": false,
+        "first_true_arrival_s": null,
+        "reported_complete": false,
+        "collision": false,
+        "max_tilt_rad": 0.0785623399672704,
+        "final_position_error_m": 0.13846431889405847,
+        "final_translation_speed_mps": 0.12442365369417781,
+        "neural": {
+          "trace": "channel_competition\\results\\cruise_physics_02\\bio_direct_local_goal_4_positive_s92204_neural.json",
+          "updates": 650,
+          "intervention": null,
+          "public_planner_calls": 0,
+          "motor_commands_equal_network": true,
+          "completion_observer": "Evaluation and episode termination only; never feeds motor commands"
+        },
+        "legacy_buffered_safe_completed": false,
+        "legacy_footprint_min_gap_m": 0.0732629107010454,
+        "legacy_buffer_or_tilt_event": false,
+        "footprint_boundary_min_gap_m": 0.5232803266769361,
+        "tail_passage_times_s": {
+          "barrier_1": 6.3,
+          "barrier_2": 11.379999999999999,
+          "barrier_3": 16.86,
+          "barrier_4": 21.52
+        },
+        "all_tail_passed": true,
+        "all_tail_passed_time_s": 21.52,
+        "travel_speed_mean_mps": 0.6249630508418392,
+        "travel_speed_median_mps": 0.6442183670588156,
+        "travel_speed_p90_mps": 0.6922071225253418,
+        "travel_speed_max_mps": 0.7389866943156195,
+        "travel_time_above_06_fraction": 0.7348877374784111,
+        "collider_audit": {
+          "task": "local_goal_4_positive",
+          "source": "channel_competition\\results\\cruise_physics_02\\bio_direct_local_goal_4_positive_s92204.npz",
+          "collision": false,
+          "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+          "footprint_half_size_m": [
+            0.47,
+            0.32
+          ],
+          "warning_margin_m": 0.05,
+          "sampled_min_collider_gap_m": 0.15292295497003225,
+          "sampled_min_collider_time_s": 16.54,
+          "closest_robot_body": "RL_wheel_link",
+          "closest_obstacle": "barrier_3",
+          "rectangle_min_obstacle_gap_m": 0.07342100253856454,
+          "rectangle_min_boundary_gap_m": 0.5232803266769361,
+          "first_old_safety_label": null,
+          "physical_episodes": 0,
+          "optimizer_steps": 0
+        }
+      },
+      {
+        "task": "local_goal_4_negative",
+        "seed": 92204,
+        "source": "channel_competition\\results\\cruise_physics_02\\bio_direct_local_goal_4_negative_s92204.npz",
+        "elapsed_s": 29.12,
+        "completed": true,
+        "physically_arrived": true,
+        "first_true_arrival_s": 28.9,
+        "reported_complete": true,
+        "collision": false,
+        "max_tilt_rad": 0.06424407229740478,
+        "final_position_error_m": 0.030427619232974722,
+        "final_translation_speed_mps": 0.04561179655623472,
+        "neural": {
+          "trace": "channel_competition\\results\\cruise_physics_02\\bio_direct_local_goal_4_negative_s92204_neural.json",
+          "updates": 291,
+          "intervention": null,
+          "public_planner_calls": 0,
+          "motor_commands_equal_network": true,
+          "completion_observer": "Evaluation and episode termination only; never feeds motor commands"
+        },
+        "legacy_buffered_safe_completed": true,
+        "legacy_footprint_min_gap_m": 0.05303869735215562,
+        "legacy_buffer_or_tilt_event": false,
+        "footprint_boundary_min_gap_m": 0.5232803266769361,
+        "tail_passage_times_s": {
+          "barrier_1": 5.9799999999999995,
+          "barrier_2": 11.32,
+          "barrier_3": 16.58,
+          "barrier_4": 21.4
+        },
+        "all_tail_passed": true,
+        "all_tail_passed_time_s": 21.4,
+        "travel_speed_mean_mps": 0.6180468672177062,
+        "travel_speed_median_mps": 0.637450435034909,
+        "travel_speed_p90_mps": 0.6830204869511785,
+        "travel_speed_max_mps": 0.7475361720245335,
+        "travel_time_above_06_fraction": 0.6781708369283865,
+        "collider_audit": {
+          "task": "local_goal_4_negative",
+          "source": "channel_competition\\results\\cruise_physics_02\\bio_direct_local_goal_4_negative_s92204.npz",
+          "collision": false,
+          "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+          "footprint_half_size_m": [
+            0.47,
+            0.32
+          ],
+          "warning_margin_m": 0.05,
+          "sampled_min_collider_gap_m": 0.12429244464849652,
+          "sampled_min_collider_time_s": 16.22,
+          "closest_robot_body": "RR_wheel_link",
+          "closest_obstacle": "barrier_3",
+          "rectangle_min_obstacle_gap_m": 0.05303869735215562,
+          "rectangle_min_boundary_gap_m": 0.5232803266769361,
+          "first_old_safety_label": null,
+          "physical_episodes": 0,
+          "optimizer_steps": 0
+        }
+      },
+      {
+        "task": "local_goal_5_positive",
+        "seed": 92205,
+        "source": "channel_competition\\results\\cruise_physics_02\\bio_direct_local_goal_5_positive_s92205.npz",
+        "elapsed_s": 32.2,
+        "completed": true,
+        "physically_arrived": true,
+        "first_true_arrival_s": 31.66,
+        "reported_complete": true,
+        "collision": false,
+        "max_tilt_rad": 0.06764530572228294,
+        "final_position_error_m": 0.04364359203426575,
+        "final_translation_speed_mps": 0.04108961584871854,
+        "neural": {
+          "trace": "channel_competition\\results\\cruise_physics_02\\bio_direct_local_goal_5_positive_s92205_neural.json",
+          "updates": 322,
+          "intervention": null,
+          "public_planner_calls": 0,
+          "motor_commands_equal_network": true,
+          "completion_observer": "Evaluation and episode termination only; never feeds motor commands"
+        },
+        "legacy_buffered_safe_completed": false,
+        "legacy_footprint_min_gap_m": 0.04055922857606167,
+        "legacy_buffer_or_tilt_event": true,
+        "footprint_boundary_min_gap_m": 0.5226237464436689,
+        "tail_passage_times_s": {
+          "barrier_1": 6.1,
+          "barrier_2": 11.24,
+          "barrier_3": 16.62,
+          "barrier_4": 21.86,
+          "barrier_5": 26.74
+        },
+        "all_tail_passed": true,
+        "all_tail_passed_time_s": 26.74,
+        "travel_speed_mean_mps": 0.6189061906852298,
+        "travel_speed_median_mps": 0.6264527184969481,
+        "travel_speed_p90_mps": 0.6834830234130795,
+        "travel_speed_max_mps": 0.7382370954701253,
+        "travel_time_above_06_fraction": 0.6715893108298172,
+        "collider_audit": {
+          "task": "local_goal_5_positive",
+          "source": "channel_competition\\results\\cruise_physics_02\\bio_direct_local_goal_5_positive_s92205.npz",
+          "collision": false,
+          "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+          "footprint_half_size_m": [
+            0.47,
+            0.32
+          ],
+          "warning_margin_m": 0.05,
+          "sampled_min_collider_gap_m": 0.11668711579526173,
+          "sampled_min_collider_time_s": 21.46,
+          "closest_robot_body": "RR_wheel_link",
+          "closest_obstacle": "barrier_4",
+          "rectangle_min_obstacle_gap_m": 0.040695672049385886,
+          "rectangle_min_boundary_gap_m": 0.5226237464436689,
+          "first_old_safety_label": {
+            "marked_time_s": 21.2,
+            "sampled_time_s": 21.18,
+            "collider_gap_m": 0.15531639542546058,
+            "rectangle_obstacle_gap_m": 0.05263714572992391,
+            "rectangle_boundary_gap_m": 1.879227343056138
+          },
+          "physical_episodes": 0,
+          "optimizer_steps": 0
+        }
+      },
+      {
+        "task": "local_goal_5_negative",
+        "seed": 92205,
+        "source": "channel_competition\\results\\cruise_physics_02\\bio_direct_local_goal_5_negative_s92205.npz",
+        "elapsed_s": 65.0,
+        "completed": false,
+        "physically_arrived": false,
+        "first_true_arrival_s": null,
+        "reported_complete": false,
+        "collision": false,
+        "max_tilt_rad": 0.07043818131540702,
+        "final_position_error_m": 0.13470246741921219,
+        "final_translation_speed_mps": 0.00927438376684809,
+        "neural": {
+          "trace": "channel_competition\\results\\cruise_physics_02\\bio_direct_local_goal_5_negative_s92205_neural.json",
+          "updates": 650,
+          "intervention": null,
+          "public_planner_calls": 0,
+          "motor_commands_equal_network": true,
+          "completion_observer": "Evaluation and episode termination only; never feeds motor commands"
+        },
+        "legacy_buffered_safe_completed": false,
+        "legacy_footprint_min_gap_m": 0.08433855361985561,
+        "legacy_buffer_or_tilt_event": false,
+        "footprint_boundary_min_gap_m": 0.5226237464436689,
+        "tail_passage_times_s": {
+          "barrier_1": 6.14,
+          "barrier_2": 11.6,
+          "barrier_3": 16.72,
+          "barrier_4": 22.14,
+          "barrier_5": 26.98
+        },
+        "all_tail_passed": true,
+        "all_tail_passed_time_s": 26.98,
+        "travel_speed_mean_mps": 0.617234741323125,
+        "travel_speed_median_mps": 0.6370549860316475,
+        "travel_speed_p90_mps": 0.6811477648256562,
+        "travel_speed_max_mps": 0.7211017224674484,
+        "travel_time_above_06_fraction": 0.696078431372549,
+        "collider_audit": {
+          "task": "local_goal_5_negative",
+          "source": "channel_competition\\results\\cruise_physics_02\\bio_direct_local_goal_5_negative_s92205.npz",
+          "collision": false,
+          "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+          "footprint_half_size_m": [
+            0.47,
+            0.32
+          ],
+          "warning_margin_m": 0.05,
+          "sampled_min_collider_gap_m": 0.15548079429809178,
+          "sampled_min_collider_time_s": 16.38,
+          "closest_robot_body": "RR_wheel_link",
+          "closest_obstacle": "barrier_3",
+          "rectangle_min_obstacle_gap_m": 0.08453768954964538,
+          "rectangle_min_boundary_gap_m": 0.5226237464436689,
+          "first_old_safety_label": null,
+          "physical_episodes": 0,
+          "optimizer_steps": 0
+        }
+      }
+    ],
+    "costs": {
+      "episodes": 4,
+      "expected": 4,
+      "safe_completed": 1,
+      "collisions": 0,
+      "physically_arrived": 2,
+      "safety_violations": 1,
+      "observed_completions": 2,
+      "neural_command_equality": true,
+      "public_planner_calls": 0,
+      "physical_simulated_seconds": 205.3199999999482,
+      "worker_wall_seconds": 69.10143000003882,
+      "gradient_updates": 0,
+      "currency_cost": null
+    }
+  },
+  "selection": "Second adjustment chosen for >=0.6 m/s development cruising with all four/five obstacle sequences passed without contact, map crossing or excessive tilt. Both trials and unfinished arrivals retained.",
+  "sampling": "Same task seeds and independent intention stream; changed paths do not guarantee identical visibility-dependent perception noise. Renewal, motor-residual omission and architecture unchanged.",
+  "new_optimizer_steps": 0,
+  "new_body_policy_training": 0,
+  "tests_passed": 6,
+  "physical_episodes": 10,
+  "offline_old_episode_audits": 4,
+  "remaining": "Two of four selected runs did not satisfy arrival confirmation by 65 s. Higher speed and collision-free passage do not establish general reliability or reliable stopping.",
+  "artifacts": {
+    "directory": "channel_competition/results/cruise_videos_02",
+    "playback_speed": 1.0,
+    "videos": [
+      "four_positive.mp4",
+      "four_negative.mp4",
+      "five_positive.mp4",
+      "five_negative.mp4"
+    ],
+    "verified_media": [
+      {
+        "file": "channel_competition\\results\\cruise_videos_02\\five_negative.mp4",
+        "frames": 1649,
+        "fps": 25.0,
+        "duration_s": 65.96,
+        "width": 1280,
+        "height": 768,
+        "first_frame_decoded": true,
+        "last_frame_decoded": true,
+        "playback_speed": 1.0
+      },
+      {
+        "file": "channel_competition\\results\\cruise_videos_02\\five_positive.mp4",
+        "frames": 830,
+        "fps": 25.0,
+        "duration_s": 33.2,
+        "width": 1280,
+        "height": 768,
+        "first_frame_decoded": true,
+        "last_frame_decoded": true,
+        "playback_speed": 1.0
+      },
+      {
+        "file": "channel_competition\\results\\cruise_videos_02\\four_negative.mp4",
+        "frames": 753,
+        "fps": 25.0,
+        "duration_s": 30.12,
+        "width": 1280,
+        "height": 768,
+        "first_frame_decoded": true,
+        "last_frame_decoded": true,
+        "playback_speed": 1.0
+      },
+      {
+        "file": "channel_competition\\results\\cruise_videos_02\\four_positive.mp4",
+        "frames": 1649,
+        "fps": 25.0,
+        "duration_s": 65.96,
+        "width": 1280,
+        "height": 768,
+        "first_frame_decoded": true,
+        "last_frame_decoded": true,
+        "playback_speed": 1.0
+      }
+    ]
+  },
+  "tests_detail": {
+    "distinct_passed": 6,
+    "focused_reruns": 1,
+    "scope": "Geometry orientation, metric separation and existing exploration interface; no optimizer steps"
+  }
+}

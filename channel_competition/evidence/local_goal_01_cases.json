@@ -1,0 +1,462 @@
+[
+  {
+    "seed": 92204,
+    "spec": {
+      "name": "local_goal_4_positive",
+      "family": "static",
+      "pattern": "alternating_4",
+      "mirror": 1,
+      "length": 14.0,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        14.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        15.3,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "barrier_1",
+          "center": [
+            2.8,
+            1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        },
+        {
+          "name": "barrier_2",
+          "center": [
+            5.6,
+            -1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        },
+        {
+          "name": "barrier_3",
+          "center": [
+            8.399999999999999,
+            1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        },
+        {
+          "name": "barrier_4",
+          "center": [
+            11.2,
+            -1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 92204,
+    "spec": {
+      "name": "local_goal_4_negative",
+      "family": "static",
+      "pattern": "alternating_4",
+      "mirror": -1,
+      "length": 14.0,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        14.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        15.3,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "barrier_1",
+          "center": [
+            2.8,
+            -1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        },
+        {
+          "name": "barrier_2",
+          "center": [
+            5.6,
+            1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        },
+        {
+          "name": "barrier_3",
+          "center": [
+            8.399999999999999,
+            -1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        },
+        {
+          "name": "barrier_4",
+          "center": [
+            11.2,
+            1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 92205,
+    "spec": {
+      "name": "local_goal_5_positive",
+      "family": "static",
+      "pattern": "alternating_5",
+      "mirror": 1,
+      "length": 16.799999999999997,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        16.799999999999997,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        18.099999999999998,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "barrier_1",
+          "center": [
+            2.8,
+            1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        },
+        {
+          "name": "barrier_2",
+          "center": [
+            5.6,
+            -1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        },
+        {
+          "name": "barrier_3",
+          "center": [
+            8.399999999999999,
+            1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        },
+        {
+          "name": "barrier_4",
+          "center": [
+            11.2,
+            -1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        },
+        {
+          "name": "barrier_5",
+          "center": [
+            14.0,
+            1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 92205,
+    "spec": {
+      "name": "local_goal_5_negative",
+      "family": "static",
+      "pattern": "alternating_5",
+      "mirror": -1,
+      "length": 16.799999999999997,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        16.799999999999997,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        18.099999999999998,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "barrier_1",
+          "center": [
+            2.8,
+            -1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        },
+        {
+          "name": "barrier_2",
+          "center": [
+            5.6,
+            1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        },
+        {
+          "name": "barrier_3",
+          "center": [
+            8.399999999999999,
+            -1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        },
+        {
+          "name": "barrier_4",
+          "center": [
+            11.2,
+            1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        },
+        {
+          "name": "barrier_5",
+          "center": [
+            14.0,
+            -1.35
+          ],
+          "half_size": [
+            0.22,
+            1.45
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 92201,
+    "spec": {
+      "name": "local_goal_single_positive",
+      "family": "static",
+      "pattern": "single",
+      "mirror": 1,
+      "length": 5.6,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        5.6,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        6.9,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "barrier_1",
+          "center": [
+            2.8,
+            0.04
+          ],
+          "half_size": [
+            0.22,
+            0.45
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 92201,
+    "spec": {
+      "name": "local_goal_single_negative",
+      "family": "static",
+      "pattern": "single",
+      "mirror": -1,
+      "length": 5.6,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        5.6,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        6.9,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "barrier_1",
+          "center": [
+            2.8,
+            -0.04
+          ],
+          "half_size": [
+            0.22,
+            0.45
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 92210,
+    "spec": {
+      "name": "local_goal_near",
+      "family": "static",
+      "pattern": "near",
+      "length": 4.8,
+      "occlusion": true,
+      "start": [
+        4.25,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        4.8,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        6.1,
+        -2.8,
+        2.8
+      ],
+      "objects": []
+    }
+  },
+  {
+    "seed": 92210,
+    "spec": {
+      "name": "local_goal_rejoin",
+      "family": "static",
+      "pattern": "rejoin",
+      "length": 4.8,
+      "occlusion": true,
+      "start": [
+        3.2,
+        0.85,
+        0.0
+      ],
+      "goal": [
+        4.8,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        6.1,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "passed_barrier",
+          "center": [
+            2.4,
+            0.04
+          ],
+          "half_size": [
+            0.22,
+            0.45
+          ]
+        }
+      ]
+    }
+  }
+]

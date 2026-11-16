@@ -1,4 +1,4 @@
-"""Physical execution of the sole neural navigator; perception and evaluation are separate."""
+"""Shared physical execution; selected controllers receive only causal estimates."""
 from dataclasses import asdict
 from pathlib import Path
 import time
@@ -6,21 +6,21 @@ from types import SimpleNamespace
 import numpy as np
 
 from common.experiment import save_json
-from common.go2w.base import Go2WBase
-from common.go2w.localization import DT, Localization, SensorConfig, sensor_reading, wrap
-from common.go2w.landmark_sensing import LandmarkBearings
-from common.go2w.dynamic_sensing import ObstacleDetections, ObstacleTracks
-from common.go2w.heading import HeadingEstimator, HeadingParameters
-from common.go2w.motion_heading import MotionHeading, CourseParameters
-from common.go2w.completion import PointArrival, PointArrivalParameters
-from common.go2w.geometry import FOOTPRINT
-from common.go2w.world import DynamicCourse, MovingWorld
+from common.go2.base import Go2Base
+from common.go2.localization import DT, Localization, SensorConfig, sensor_reading, wrap
+from common.go2.landmark_sensing import LandmarkBearings
+from common.go2.dynamic_sensing import ObstacleDetections, ObstacleTracks
+from common.go2.heading import HeadingEstimator, HeadingParameters
+from common.go2.motion_heading import MotionHeading, CourseParameters
+from common.go2.completion import PointArrival, PointArrivalParameters
+from common.go2.geometry import FOOTPRINT
+from common.go2.world import DynamicCourse, MovingWorld
 from channel_competition.bio_navigation import BioNavigator
 from channel_competition.evaluation import episode_metrics
 
 
 def protocol():
-    return dict(platform='Go2-W', arrival_mode='point_stop', deadline_s=60.,
+    return dict(platform='Go2', locomotion='legged', arrival_mode='point_stop', deadline_s=60.,
         estimator=asdict(HeadingParameters(initial_heading_std=.08, mapping_walk=2e-4)),
         motion_heading=asdict(CourseParameters()), track_jerk_std=.35, track_maximum_age_s=1.2,
         completion=asdict(PointArrivalParameters()),
@@ -33,9 +33,10 @@ def navigate(job):
     folder, spec, seed, plan, intervention, video = job
     folder = Path(folder)
     started = time.perf_counter()
-    label = 'bio_direct' if intervention is None else 'bio_'+intervention
+    controller_kind=plan.get('controller','neural')
+    label = ('bio_direct' if intervention is None else 'bio_'+intervention) if controller_kind=='neural' else controller_kind
     course = DynamicCourse(spec)
-    base = Go2WBase(obstacles=course.obstacles+course.actors)
+    base = Go2Base(obstacles=course.obstacles+course.actors)
     base.set_friction(.8); base.prepare(seed, course.start)
     initialization_seconds = float(base.data.time)
     world = MovingWorld(base, course)
@@ -47,8 +48,13 @@ def navigate(job):
     completion = PointArrival(PointArrivalParameters(**plan['completion']))
     # No environment object or actor motion schedule crosses this boundary.
     nav_map = SimpleNamespace(goal=course.goal.copy(), limits=list(course.limits))
-    navigator = BioNavigator(nav_map, plan['bio_checkpoint'], intervention,
-                             plan.get('sampling_mode','deployment'),seed)
+    if controller_kind=='neural':
+        navigator = BioNavigator(nav_map, plan['bio_checkpoint'], intervention,
+                                 plan.get('sampling_mode','deployment'),seed)
+    else:
+        from channel_competition.classical_navigation import ClassicalNavigator
+        navigator=ClassicalNavigator(nav_map,controller_kind,seed,plan.get('baseline_parameters'),
+                                     plan.get('response_calibration'))
     rng = np.random.default_rng(seed+390031)
     keys = ('time', 'pose', 'true_twist', 'heading', 'measured', 'command', 'desired', 'clearance',
         'tilt', 'height', 'latency_ms', 'heading_error', 'speed_error', 'heading_variance',
@@ -140,12 +146,16 @@ def navigate(job):
     elapsed = (step+1)*DT
     arrived = np.flatnonzero(a['true_arrival'])
     first_arrival = float(a['time'][arrived[0]]+DT) if len(arrived) else None
-    neural_path = source.with_name(source.stem+'_neural.json')
-    save_json(neural_path, navigator.trace)
-    row = dict(method=label, navigator='bio_direct', task=spec['name'], spec=spec, seed=seed,
+    trace_path = source.with_name(source.stem+('_neural.json' if controller_kind=='neural' else '_controller.json'))
+    save_json(trace_path, navigator.trace)
+    control_record=dict(trace=str(trace_path),updates=len(navigator.trace),
+        commands_equal_controller=bool(np.array_equal(a['desired'],a['command'])),
+        completion_observer='Evaluation and episode termination only; never feeds motor commands')
+    controller_budget=navigator.budget()
+    row = dict(method=label, navigator=label, controller_kind=controller_kind, task=spec['name'], spec=spec, seed=seed,
         family=spec.get('family', 'legacy'), pattern=spec.get('pattern', 'legacy'),
         object_names=object_names, initial_pose_prior=course.start.tolist(),
-        platform='Go2-W', source=str(source), **episode_metrics(a, course, world, reported, elapsed, plan['deadline_s']),
+        platform='Go2', body_budget=base.audit(), source=str(source), **episode_metrics(a, course, world, reported, elapsed, plan['deadline_s']),
         physically_arrived=bool(len(arrived)), first_true_arrival_s=first_arrival,
         confirmation_delay_s=elapsed-first_arrival if reported and first_arrival is not None else None,
         arrival_criterion=dict(mode='point_stop', parameters=completion.parameters()),
@@ -153,15 +163,16 @@ def navigate(job):
         wall_seconds=time.perf_counter()-started, executed_task_seconds=elapsed,
         initialization_seconds=initialization_seconds,
         recording_interval_s=[float(video_time[0]), float(video_time[-1])] if video_time else None,
-        estimator_budget=estimator.budget(), neural_budget=navigator.budget(),
+        estimator_budget=estimator.budget(), controller_budget=controller_budget,controller=control_record,
         track_budget=tracks.budget(), motion_budget=motion.budget(),
         video_frames=len(video_qpos), gradient_updates=0, contact_events=world.contact_events,
         contact_pair_seconds=[dict(pair=[base.model.geom(g).name for g in pair],
             seconds=count*base.model.opt.timestep) for pair, count in world.pair_steps.items()],
-        neural=dict(trace=str(neural_path), updates=len(navigator.trace), intervention=intervention,
-            public_planner_calls=0, motor_commands_equal_network=bool(np.array_equal(a['desired'], a['command'])),
-            completion_observer='Evaluation and episode termination only; never feeds motor commands'),
         gyro_interface=dict(tilt_compensated=False, absolute_imu_yaw_supplied=False, hardware_validated=False))
+    if controller_kind=='neural':
+        row['neural_budget']=controller_budget
+        row['neural']=dict(control_record,intervention=intervention,public_planner_calls=0,
+                           motor_commands_equal_network=control_record['commands_equal_controller'])
     direction = course.goal[:2]-course.start[:2]
     direction /= np.linalg.norm(direction)
     relative_heading = a['pose'][:, 2]-np.arctan2(direction[1], direction[0])
@@ -174,5 +185,6 @@ def navigate(job):
             first_tail_clear_s=float(a['time'][first[0]]+DT) if len(first) else None,
             reentries=int((np.diff(passed.astype(int)) < 0).sum()))
     save_json(source.with_suffix('.json'), row)
-    print(label, spec['name'], seed, 'safe', row['safe_completed'], 'collision', row['collision'], 'time', elapsed, flush=True)
+    print(label, spec['name'], seed, 'physical_event_free_completed', row['physical_event_free_completed'],
+          'legacy_buffered_safe', row['safe_completed'], 'collision', row['collision'], 'time', elapsed, flush=True)
     return row

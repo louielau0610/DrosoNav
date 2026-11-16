@@ -1,0 +1,25 @@
+{
+  "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2",
+  "model": "official Menagerie Go2 MJCF, derived from Unitree URDF",
+  "license": "BSD-3-Clause",
+  "asset_files": [
+    "base_0.obj",
+    "base_1.obj",
+    "base_2.obj",
+    "base_3.obj",
+    "base_4.obj",
+    "hip_0.obj",
+    "hip_1.obj",
+    "thigh_0.obj",
+    "thigh_1.obj",
+    "thigh_mirror_0.obj",
+    "thigh_mirror_1.obj",
+    "calf_0.obj",
+    "calf_1.obj",
+    "calf_mirror_0.obj",
+    "calf_mirror_1.obj",
+    "foot.obj"
+  ],
+  "downloaded_bytes": 28409145,
+  "modified_physics": false
+}

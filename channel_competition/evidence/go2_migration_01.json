@@ -1,0 +1,1361 @@
+{
+  "platform": "Go2",
+  "locomotion": "legged",
+  "scope": "Platform migration and viewed development checks; no independent navigation generalization claim",
+  "archive": {
+    "platform": "Go2-W",
+    "selected_checkpoint": "channel_competition/models/motion_direction_candidate.pt",
+    "architecture": "fly_circuit_v9",
+    "motion_goal_gain": 24.0,
+    "scope": "Frozen current working tree plus selected physical records and videos before migration to legged Go2",
+    "source_root": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav",
+    "archive": "C:\\Users\\86138\\Desktop\\MaleCNS\\archives\\go2w_gain24_2026-11-16\\snapshot.zip",
+    "files": 535,
+    "uncompressed_bytes": 995590631,
+    "result_folders": [
+      "separated_motion_physics_01",
+      "separated_motion_gate_01",
+      "separated_motion_direction_01",
+      "separated_motion_direction_02",
+      "separated_motion_direction_03",
+      "separated_motion_videos_01",
+      "progressive_motion_physics_01",
+      "progressive_motion_physics_02",
+      "progressive_motion_videos_01"
+    ],
+    "latest_development_results": {
+      "episodes": 8,
+      "event_free_all_obstacles_passed": 8,
+      "physical_event_free_completed": 5,
+      "contacts": 0,
+      "boundaries": 0,
+      "tilts": 0,
+      "navigation_mean_speed_range_mps": [
+        0.5721662275632932,
+        0.6008840188965701
+      ]
+    },
+    "limitations": [
+      "Only five of eight latest tasks reached the true arrival condition",
+      "Original compact mixed layout still contacts a static wall",
+      "No legged-Go2 performance claim"
+    ],
+    "default_checkpoint": "channel_competition/models/navigation.pt",
+    "external_training_cost": null,
+    "archive_bytes": 438200752
+  },
+  "active_package": "common/go2",
+  "selected_checkpoint": "channel_competition/models/motion_direction_candidate.pt",
+  "navigation_architecture": "fly_circuit_v9",
+  "motion_goal_gain": 24.0,
+  "navigation_weights_changed": false,
+  "default_navigation_checkpoint_replaced": false,
+  "new_hardware_execution": false,
+  "cases": "channel_competition/evidence/go2_migration_01_cases.json",
+  "body_budget": {
+    "platform": "Go2",
+    "locomotion": "legged",
+    "policy_origin": "rl_sar go2/robot_lab",
+    "policy_parameters": 189324,
+    "policy_observations": 45,
+    "policy_actions": 12,
+    "joint_order": [
+      "FR_hip_joint",
+      "FR_thigh_joint",
+      "FR_calf_joint",
+      "FL_hip_joint",
+      "FL_thigh_joint",
+      "FL_calf_joint",
+      "RR_hip_joint",
+      "RR_thigh_joint",
+      "RR_calf_joint",
+      "RL_hip_joint",
+      "RL_thigh_joint",
+      "RL_calf_joint"
+    ],
+    "qpos_addresses": [
+      10,
+      11,
+      12,
+      7,
+      8,
+      9,
+      16,
+      17,
+      18,
+      13,
+      14,
+      15
+    ],
+    "velocity_addresses": [
+      9,
+      10,
+      11,
+      6,
+      7,
+      8,
+      15,
+      16,
+      17,
+      12,
+      13,
+      14
+    ],
+    "actuator_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "model_mass_kg": 15.206408,
+    "actuator_limits_nm": [
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -45.43,
+        45.43
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -45.43,
+        45.43
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -45.43,
+        45.43
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -45.43,
+        45.43
+      ]
+    ],
+    "policy_hz": 50,
+    "pd_hz": 200,
+    "physics_hz": 1000.0,
+    "foot_colliders": 4,
+    "body_linear_velocity_policy_input": false,
+    "initialization": "1.5 s fixed standing PD, 2 s zero-command pretrained policy",
+    "new_training_updates": 0,
+    "hardware_runs": 0,
+    "mujoco_version": "3.17.0",
+    "torch_version": "2.11.0+cu128",
+    "numpy_version": "2.4.6"
+  },
+  "body_sources": {
+    "retrieved_date": "2026-11-12",
+    "reference": "main; retained local snapshot, no automatic update",
+    "platform": "go2",
+    "policy_origin": "rl_sar go2/robot_lab, externally pretrained",
+    "external_training_cost": "unknown",
+    "files": [
+      {
+        "repository": "rl_sar",
+        "upstream_path": "policy/go2/base.yaml",
+        "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/policy/go2/base.yaml",
+        "local_path": "vendor/policy/base.yaml",
+        "bytes": 1381
+      },
+      {
+        "repository": "rl_sar",
+        "upstream_path": "policy/go2/robot_lab/config.yaml",
+        "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/policy/go2/robot_lab/config.yaml",
+        "local_path": "vendor/policy/config.yaml",
+        "bytes": 1881
+      },
+      {
+        "repository": "rl_sar",
+        "upstream_path": "policy/go2/robot_lab/policy.pt",
+        "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/policy/go2/robot_lab/policy.pt",
+        "local_path": "vendor/policy/policy.pt",
+        "bytes": 769376
+      },
+      {
+        "repository": "rl_sar",
+        "upstream_path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/LICENSE",
+        "local_path": "vendor/rl_sar_LICENSE",
+        "bytes": 11342
+      },
+      {
+        "repository": "rl_sar_zoo",
+        "upstream_path": "go2_description/mjcf/go2.xml",
+        "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2_description/mjcf/go2.xml",
+        "local_path": "vendor/model/go2.xml",
+        "bytes": 14881
+      }
+    ],
+    "mesh_assets": "vendor/model/assets",
+    "mesh_provenance": "vendor/mesh_provenance.json",
+    "mesh_license": "vendor/mesh_LICENSE",
+    "note": "Restored previously retained Go2 policy/model and Menagerie meshes into the active package; no archive path is required at runtime.",
+    "migration_date": "2026-11-16"
+  },
+  "calibration": {
+    "platform": "Go2",
+    "locomotion": "legged",
+    "body_policy": "rl_sar go2/robot_lab",
+    "body_response": [
+      [
+        0.5250526651455873,
+        0.0,
+        0.0,
+        0.4988734206018516,
+        0.0,
+        -0.05560684242216907,
+        0.0,
+        0.007212311874088551,
+        -0.0006697493117801545
+      ],
+      [
+        0.0,
+        0.20908882239274446,
+        0.0,
+        -0.02585722468483337,
+        0.7382793181029365,
+        0.0,
+        0.0,
+        0.041903229078348925,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.5676183894041733,
+        0.0,
+        0.02493356250470371,
+        0.0,
+        0.03933001559817388,
+        0.0023325597759201126,
+        0.0
+      ]
+    ],
+    "residual_std": [
+      0.047215038725354055,
+      0.12632754409399255,
+      0.03355772168014077
+    ],
+    "samples": 1120,
+    "step_s": 0.1,
+    "features": [
+      "forward",
+      "yaw_rate",
+      "lateral",
+      "command_forward",
+      "command_yaw",
+      "tanh_forward_0.1",
+      "command_product",
+      "constant",
+      "tanh_forward_0.1_squared"
+    ],
+    "targets": [
+      "forward",
+      "yaw_rate",
+      "lateral"
+    ],
+    "sources": [
+      "channel_competition\\results\\go2_body_calibration_01\\speed_curve.npz",
+      "channel_competition\\results\\go2_body_calibration_01\\turn_curve.npz"
+    ],
+    "withheld_fit_source": "channel_competition\\results\\go2_body_calibration_01\\holdout.npz",
+    "response_checks": {
+      "speed_curve": {
+        "one_step_rmse": [
+          0.03827134598784601,
+          0.09764200611694773,
+          0.021184889155133432
+        ],
+        "recursive_rmse": [
+          0.03919369382962293,
+          0.1030077035134763,
+          0.021771670213129122
+        ]
+      },
+      "turn_curve": {
+        "one_step_rmse": [
+          0.055780364504701564,
+          0.15287821566724755,
+          0.04367659665031036
+        ],
+        "recursive_rmse": [
+          0.05934233258058154,
+          0.15628179731387304,
+          0.05245667086799076
+        ]
+      },
+      "holdout": {
+        "one_step_rmse": [
+          0.05728941163369174,
+          0.1382389389013384,
+          0.03417914951385369
+        ],
+        "recursive_rmse": [
+          0.06492281689625061,
+          0.14681722200979558,
+          0.049766904743790585
+        ]
+      }
+    },
+    "fitted_zero_command_equilibrium": [
+      0.015185498148546021,
+      0.05298095445447972,
+      0.005394678494087247
+    ],
+    "randomization": "Each fitted coefficient multiplied by an independent uniform factor 0.95-1.05 per episode",
+    "scope": "Legged Go2 empty-floor development fit, -0.25 to 0.9 m/s and +/-1.1 rad/s commands; gait phase and contact transients remain approximate; not independent navigation validation",
+    "new_optimizer_steps": 0,
+    "body_policy_training": false
+  },
+  "calibration_protocol": {
+    "platform": "Go2",
+    "body_budget": {
+      "platform": "Go2",
+      "locomotion": "legged",
+      "policy_origin": "rl_sar go2/robot_lab",
+      "policy_parameters": 189324,
+      "policy_observations": 45,
+      "policy_actions": 12,
+      "joint_order": [
+        "FR_hip_joint",
+        "FR_thigh_joint",
+        "FR_calf_joint",
+        "FL_hip_joint",
+        "FL_thigh_joint",
+        "FL_calf_joint",
+        "RR_hip_joint",
+        "RR_thigh_joint",
+        "RR_calf_joint",
+        "RL_hip_joint",
+        "RL_thigh_joint",
+        "RL_calf_joint"
+      ],
+      "qpos_addresses": [
+        10,
+        11,
+        12,
+        7,
+        8,
+        9,
+        16,
+        17,
+        18,
+        13,
+        14,
+        15
+      ],
+      "velocity_addresses": [
+        9,
+        10,
+        11,
+        6,
+        7,
+        8,
+        15,
+        16,
+        17,
+        12,
+        13,
+        14
+      ],
+      "actuator_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "model_mass_kg": 15.206408,
+      "actuator_limits_nm": [
+        [
+          -23.7,
+          23.7
+        ],
+        [
+          -23.7,
+          23.7
+        ],
+        [
+          -45.43,
+          45.43
+        ],
+        [
+          -23.7,
+          23.7
+        ],
+        [
+          -23.7,
+          23.7
+        ],
+        [
+          -45.43,
+          45.43
+        ],
+        [
+          -23.7,
+          23.7
+        ],
+        [
+          -23.7,
+          23.7
+        ],
+        [
+          -45.43,
+          45.43
+        ],
+        [
+          -23.7,
+          23.7
+        ],
+        [
+          -23.7,
+          23.7
+        ],
+        [
+          -45.43,
+          45.43
+        ]
+      ],
+      "policy_hz": 50,
+      "pd_hz": 200,
+      "physics_hz": 1000.0,
+      "foot_colliders": 4,
+      "body_linear_velocity_policy_input": false,
+      "initialization": "1.5 s fixed standing PD, 2 s zero-command pretrained policy",
+      "new_training_updates": 0,
+      "hardware_runs": 0,
+      "mujoco_version": "3.17.0",
+      "torch_version": "2.11.0+cu128",
+      "numpy_version": "2.4.6"
+    },
+    "output": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\response.json",
+    "segment_seconds": 4.0,
+    "step_s": 0.1,
+    "fit_sequences": [
+      "speed_curve",
+      "turn_curve"
+    ],
+    "withheld_sequence": "holdout",
+    "physical_episodes": 3,
+    "physical_simulated_seconds": 150.49999999991957,
+    "wall_seconds": 7.643283200013684,
+    "new_optimizer_steps": 0,
+    "body_response_fits": 1,
+    "currency_cost": null
+  },
+  "body_response_records": {
+    "speed_curve": {
+      "platform": "Go2",
+      "seed": 91601,
+      "segments": [
+        {
+          "command": [
+            0.0,
+            0.0
+          ],
+          "start_step": 0,
+          "end_step": 40,
+          "tail_mean_twist": [
+            0.0004436686057748076,
+            0.14178652339859713,
+            0.00010092349268218843
+          ],
+          "tail_mean_speed_mps": 0.017875078593156776
+        },
+        {
+          "command": [
+            0.025,
+            0.0
+          ],
+          "start_step": 40,
+          "end_step": 80,
+          "tail_mean_twist": [
+            -0.0032990669589518357,
+            0.11533860917318783,
+            0.008579775362700928
+          ],
+          "tail_mean_speed_mps": 0.01873475399980567
+        },
+        {
+          "command": [
+            0.075,
+            0.0
+          ],
+          "start_step": 80,
+          "end_step": 120,
+          "tail_mean_twist": [
+            0.002007604767747441,
+            0.02307774828350167,
+            -0.002380368806621988
+          ],
+          "tail_mean_speed_mps": 0.007675164199013404
+        },
+        {
+          "command": [
+            0.15,
+            0.0
+          ],
+          "start_step": 120,
+          "end_step": 160,
+          "tail_mean_twist": [
+            0.00955289509938305,
+            -0.010923387412155226,
+            -0.0036409549100975503
+          ],
+          "tail_mean_speed_mps": 0.013273015458226994
+        },
+        {
+          "command": [
+            0.3,
+            0.0
+          ],
+          "start_step": 160,
+          "end_step": 200,
+          "tail_mean_twist": [
+            0.21359148983706203,
+            0.10267363220792389,
+            0.007665607529886649
+          ],
+          "tail_mean_speed_mps": 0.21766607042156078
+        },
+        {
+          "command": [
+            0.6,
+            0.0
+          ],
+          "start_step": 200,
+          "end_step": 240,
+          "tail_mean_twist": [
+            0.5049866210822211,
+            0.07043795428701795,
+            0.017518880125480186
+          ],
+          "tail_mean_speed_mps": 0.506685117727862
+        },
+        {
+          "command": [
+            0.9,
+            0.0
+          ],
+          "start_step": 240,
+          "end_step": 280,
+          "tail_mean_twist": [
+            0.840046629958319,
+            0.07684190027848228,
+            -0.011750843328540974
+          ],
+          "tail_mean_speed_mps": 0.8404533618087291
+        },
+        {
+          "command": [
+            0.6,
+            0.0
+          ],
+          "start_step": 280,
+          "end_step": 320,
+          "tail_mean_twist": [
+            0.5254621441398373,
+            0.07171007385759232,
+            0.010785093076504115
+          ],
+          "tail_mean_speed_mps": 0.526441188226425
+        },
+        {
+          "command": [
+            0.3,
+            0.0
+          ],
+          "start_step": 320,
+          "end_step": 360,
+          "tail_mean_twist": [
+            0.19593827518321935,
+            0.11189431554417392,
+            0.009874108832678377
+          ],
+          "tail_mean_speed_mps": 0.19826328681044234
+        },
+        {
+          "command": [
+            0.075,
+            0.0
+          ],
+          "start_step": 360,
+          "end_step": 400,
+          "tail_mean_twist": [
+            0.008783716321781088,
+            -0.06037447291548591,
+            -0.006484947357344804
+          ],
+          "tail_mean_speed_mps": 0.011957317566983443
+        },
+        {
+          "command": [
+            0.0,
+            0.0
+          ],
+          "start_step": 400,
+          "end_step": 440,
+          "tail_mean_twist": [
+            0.00170169187356529,
+            -0.0093248717064323,
+            0.0002337533116063306
+          ],
+          "tail_mean_speed_mps": 0.0017214038523868911
+        },
+        {
+          "command": [
+            -0.075,
+            0.0
+          ],
+          "start_step": 440,
+          "end_step": 480,
+          "tail_mean_twist": [
+            -0.01085440523546138,
+            0.07439722273536428,
+            0.007190867702176018
+          ],
+          "tail_mean_speed_mps": 0.018315102539601787
+        },
+        {
+          "command": [
+            -0.15,
+            0.0
+          ],
+          "start_step": 480,
+          "end_step": 520,
+          "tail_mean_twist": [
+            -0.012948483830223751,
+            0.02996767960904827,
+            0.009241838386496243
+          ],
+          "tail_mean_speed_mps": 0.015951564803379423
+        },
+        {
+          "command": [
+            -0.25,
+            0.0
+          ],
+          "start_step": 520,
+          "end_step": 560,
+          "tail_mean_twist": [
+            -0.1387768663810786,
+            0.1775900166835887,
+            0.013694762019702938
+          ],
+          "tail_mean_speed_mps": 0.1434570444699241
+        },
+        {
+          "command": [
+            0.0,
+            0.0
+          ],
+          "start_step": 560,
+          "end_step": 600,
+          "tail_mean_twist": [
+            0.007589258894816908,
+            0.08647162840138578,
+            0.0074278589037751475
+          ],
+          "tail_mean_speed_mps": 0.018138775933225496
+        }
+      ],
+      "max_tilt_rad": 0.07106729067550463,
+      "min_height_m": 0.28897730182859926,
+      "sampled_collision_half_extents_m": [
+        0.40117368499893,
+        0.2472237793964484
+      ],
+      "scope": "Body-frame collision-geometry bounding boxes sampled at 10 Hz; observed envelope, not a universal gait bound"
+    },
+    "turn_curve": {
+      "platform": "Go2",
+      "seed": 91602,
+      "segments": [
+        {
+          "command": [
+            0.0,
+            0.3
+          ],
+          "start_step": 0,
+          "end_step": 40,
+          "tail_mean_twist": [
+            0.03180916106502086,
+            0.44405352909343054,
+            0.021530195946349407
+          ],
+          "tail_mean_speed_mps": 0.055700755107284027
+        },
+        {
+          "command": [
+            0.0,
+            -0.3
+          ],
+          "start_step": 40,
+          "end_step": 80,
+          "tail_mean_twist": [
+            0.014586243075634359,
+            -0.4619205768014413,
+            -0.029706674085240664
+          ],
+          "tail_mean_speed_mps": 0.05433289089091886
+        },
+        {
+          "command": [
+            0.0,
+            0.8
+          ],
+          "start_step": 80,
+          "end_step": 120,
+          "tail_mean_twist": [
+            0.03742448679634597,
+            0.7984224229542463,
+            0.0376823433231108
+          ],
+          "tail_mean_speed_mps": 0.07658113193161095
+        },
+        {
+          "command": [
+            0.0,
+            -0.8
+          ],
+          "start_step": 120,
+          "end_step": 160,
+          "tail_mean_twist": [
+            0.014944068772718502,
+            -0.8050056713947156,
+            -0.06162995446064069
+          ],
+          "tail_mean_speed_mps": 0.08425297743325541
+        },
+        {
+          "command": [
+            0.0,
+            1.1
+          ],
+          "start_step": 160,
+          "end_step": 200,
+          "tail_mean_twist": [
+            0.03814281686117948,
+            1.033506578570608,
+            0.03415407576989731
+          ],
+          "tail_mean_speed_mps": 0.09558138444585301
+        },
+        {
+          "command": [
+            0.0,
+            -1.1
+          ],
+          "start_step": 200,
+          "end_step": 240,
+          "tail_mean_twist": [
+            0.023166763519700668,
+            -1.0412387884320338,
+            -0.06668865338427728
+          ],
+          "tail_mean_speed_mps": 0.08127461039948226
+        },
+        {
+          "command": [
+            0.0,
+            0.0
+          ],
+          "start_step": 240,
+          "end_step": 280,
+          "tail_mean_twist": [
+            0.005879932940751598,
+            0.08933446652892427,
+            0.004421833401963114
+          ],
+          "tail_mean_speed_mps": 0.01939240267506847
+        },
+        {
+          "command": [
+            0.3,
+            0.5
+          ],
+          "start_step": 280,
+          "end_step": 320,
+          "tail_mean_twist": [
+            0.2760689854168775,
+            0.5030210304773781,
+            0.1034250755760012
+          ],
+          "tail_mean_speed_mps": 0.29668461205139834
+        },
+        {
+          "command": [
+            0.6,
+            0.8
+          ],
+          "start_step": 320,
+          "end_step": 360,
+          "tail_mean_twist": [
+            0.5683272760214877,
+            0.6840907650802345,
+            0.17807284066060994
+          ],
+          "tail_mean_speed_mps": 0.5985665530430594
+        },
+        {
+          "command": [
+            0.6,
+            -0.8
+          ],
+          "start_step": 360,
+          "end_step": 400,
+          "tail_mean_twist": [
+            0.5026777046096693,
+            -0.7131417970190354,
+            -0.07724326929635492
+          ],
+          "tail_mean_speed_mps": 0.5099722508842135
+        },
+        {
+          "command": [
+            0.9,
+            1.1
+          ],
+          "start_step": 400,
+          "end_step": 440,
+          "tail_mean_twist": [
+            0.8459361127195889,
+            0.9473715778020507,
+            0.18848666899003313
+          ],
+          "tail_mean_speed_mps": 0.8727853599010276
+        },
+        {
+          "command": [
+            0.9,
+            -1.1
+          ],
+          "start_step": 440,
+          "end_step": 480,
+          "tail_mean_twist": [
+            0.817906647172222,
+            -0.9544361630914098,
+            -0.12020406447318413
+          ],
+          "tail_mean_speed_mps": 0.8291709582167407
+        },
+        {
+          "command": [
+            0.0,
+            0.0
+          ],
+          "start_step": 480,
+          "end_step": 520,
+          "tail_mean_twist": [
+            0.0011340949924091646,
+            0.13499347220259578,
+            -0.0001938606581747166
+          ],
+          "tail_mean_speed_mps": 0.017154386365700828
+        }
+      ],
+      "max_tilt_rad": 0.18917831000806745,
+      "min_height_m": 0.2477658249059398,
+      "sampled_collision_half_extents_m": [
+        0.4178320195332095,
+        0.3066922009885491
+      ],
+      "scope": "Body-frame collision-geometry bounding boxes sampled at 10 Hz; observed envelope, not a universal gait bound"
+    },
+    "holdout": {
+      "platform": "Go2",
+      "seed": 91603,
+      "segments": [
+        {
+          "command": [
+            0.45,
+            0.2
+          ],
+          "start_step": 0,
+          "end_step": 40,
+          "tail_mean_twist": [
+            0.3925306643233365,
+            0.31930301819783474,
+            0.08393830629659174
+          ],
+          "tail_mean_speed_mps": 0.40205677660625183
+        },
+        {
+          "command": [
+            0.75,
+            -0.4
+          ],
+          "start_step": 40,
+          "end_step": 80,
+          "tail_mean_twist": [
+            0.6918944854519126,
+            -0.45469354497854575,
+            -0.05920346846302025
+          ],
+          "tail_mean_speed_mps": 0.695857770591151
+        },
+        {
+          "command": [
+            0.12,
+            0.5
+          ],
+          "start_step": 80,
+          "end_step": 120,
+          "tail_mean_twist": [
+            0.12722622150601415,
+            0.5221819654830085,
+            0.06468722328063237
+          ],
+          "tail_mean_speed_mps": 0.14833837855532245
+        },
+        {
+          "command": [
+            -0.12,
+            -0.4
+          ],
+          "start_step": 120,
+          "end_step": 160,
+          "tail_mean_twist": [
+            -0.06555068854921973,
+            -0.5084497106969126,
+            -0.026558270945527606
+          ],
+          "tail_mean_speed_mps": 0.08151760708886671
+        },
+        {
+          "command": [
+            0.0,
+            0.0
+          ],
+          "start_step": 160,
+          "end_step": 200,
+          "tail_mean_twist": [
+            -0.009807506406659741,
+            0.06358216050524683,
+            0.005886097383047103
+          ],
+          "tail_mean_speed_mps": 0.02269011435540267
+        },
+        {
+          "command": [
+            0.6,
+            0.6
+          ],
+          "start_step": 200,
+          "end_step": 240,
+          "tail_mean_twist": [
+            0.549767967360143,
+            0.522470270736206,
+            0.165347022358811
+          ],
+          "tail_mean_speed_mps": 0.5766327824540336
+        },
+        {
+          "command": [
+            0.0,
+            0.0
+          ],
+          "start_step": 240,
+          "end_step": 280,
+          "tail_mean_twist": [
+            -0.004830869747794148,
+            0.11041882331779351,
+            -0.004987007819438145
+          ],
+          "tail_mean_speed_mps": 0.013072098240173002
+        }
+      ],
+      "max_tilt_rad": 0.12214966203998262,
+      "min_height_m": 0.2809170851756193,
+      "sampled_collision_half_extents_m": [
+        0.40977741058799555,
+        0.2639923052469921
+      ],
+      "scope": "Body-frame collision-geometry bounding boxes sampled at 10 Hz; observed envelope, not a universal gait bound"
+    }
+  },
+  "initial_smoke": {
+    "physical_episodes": 1,
+    "physical_simulated_seconds": 6.5,
+    "scope": "Initial adapter check before the stored calibration runs; console observations only, no raw sequence retained",
+    "recorded_standing_height_m": 0.32661888031920516,
+    "recorded_standing_tilt_rad": 0.03372092068329723,
+    "recorded_forward_sample_speed_mps": 0.390120888346854,
+    "forward_sample_scope": "One sample after three seconds of 0.6 m/s command; not a steady-state mean"
+  },
+  "episodes": [
+    {
+      "task": "go2_empty_arrival",
+      "platform": "Go2",
+      "seed": 91611,
+      "source": "channel_competition\\results\\go2_migration_physics_01\\bio_direct_go2_empty_arrival_s91611.npz",
+      "contact": false,
+      "boundary": false,
+      "tilt": false,
+      "conservative_margin_warning": false,
+      "true_object_passages": {},
+      "objects": 0,
+      "passages": 0,
+      "physical_event_free_completed": true,
+      "reported_complete": true,
+      "first_true_arrival_s": 4.119999999999999,
+      "elapsed_s": 4.82,
+      "final_position_error_m": 0.023669369974602675,
+      "final_speed_mps": 0.020633788877823123,
+      "navigation_mean_speed_mps": 0.6361920566526427,
+      "recorded_qpos_width": 19,
+      "commands_equal_network": true,
+      "public_planner_calls": 0
+    },
+    {
+      "task": "progressive_third_mover_right",
+      "platform": "Go2",
+      "seed": 94100,
+      "source": "channel_competition\\results\\go2_migration_physics_01\\bio_direct_progressive_third_mover_right_s94100.npz",
+      "contact": false,
+      "boundary": false,
+      "tilt": false,
+      "conservative_margin_warning": true,
+      "true_object_passages": {
+        "moving_1": {
+          "first_tail_clear_s": 10.26,
+          "reentries": 0
+        },
+        "moving_2": {
+          "first_tail_clear_s": 22.52,
+          "reentries": 0
+        },
+        "moving_3": {
+          "first_tail_clear_s": 17.96,
+          "reentries": 0
+        },
+        "barrier_1": {
+          "first_tail_clear_s": 28.580000000000002,
+          "reentries": 0
+        },
+        "barrier_2": {
+          "first_tail_clear_s": 33.88,
+          "reentries": 0
+        },
+        "barrier_3": {
+          "first_tail_clear_s": 39.900000000000006,
+          "reentries": 0
+        },
+        "barrier_4": {
+          "first_tail_clear_s": 49.980000000000004,
+          "reentries": 0
+        },
+        "barrier_5": {
+          "first_tail_clear_s": 56.620000000000005,
+          "reentries": 0
+        }
+      },
+      "objects": 8,
+      "passages": 8,
+      "physical_event_free_completed": false,
+      "reported_complete": true,
+      "first_true_arrival_s": null,
+      "elapsed_s": 82.22,
+      "final_position_error_m": 0.047236792235127924,
+      "final_speed_mps": 0.04683661824077049,
+      "navigation_mean_speed_mps": 0.5134474723520353,
+      "recorded_qpos_width": 19,
+      "commands_equal_network": true,
+      "public_planner_calls": 0
+    },
+    {
+      "task": "progressive_third_mover_left",
+      "platform": "Go2",
+      "seed": 94101,
+      "source": "channel_competition\\results\\go2_migration_physics_01\\bio_direct_progressive_third_mover_left_s94101.npz",
+      "contact": false,
+      "boundary": false,
+      "tilt": false,
+      "conservative_margin_warning": true,
+      "true_object_passages": {
+        "moving_1": {
+          "first_tail_clear_s": 11.36,
+          "reentries": 0
+        },
+        "moving_2": {
+          "first_tail_clear_s": 22.86,
+          "reentries": 0
+        },
+        "moving_3": {
+          "first_tail_clear_s": 18.44,
+          "reentries": 0
+        },
+        "barrier_1": {
+          "first_tail_clear_s": 28.8,
+          "reentries": 0
+        },
+        "barrier_2": {
+          "first_tail_clear_s": 34.52,
+          "reentries": 0
+        },
+        "barrier_3": {
+          "first_tail_clear_s": 40.160000000000004,
+          "reentries": 0
+        },
+        "barrier_4": {
+          "first_tail_clear_s": 49.88,
+          "reentries": 0
+        },
+        "barrier_5": {
+          "first_tail_clear_s": 58.760000000000005,
+          "reentries": 0
+        }
+      },
+      "objects": 8,
+      "passages": 8,
+      "physical_event_free_completed": false,
+      "reported_complete": false,
+      "first_true_arrival_s": null,
+      "elapsed_s": 85.0,
+      "final_position_error_m": 0.16382359180668762,
+      "final_speed_mps": 0.007027898531542465,
+      "navigation_mean_speed_mps": 0.5036022829799093,
+      "recorded_qpos_width": 19,
+      "commands_equal_network": true,
+      "public_planner_calls": 0
+    }
+  ],
+  "checks": {
+    "unit_tests": 81,
+    "status": "passed",
+    "test_command": "python -m unittest discover -s tests -v",
+    "log": "channel_competition/results/go2_migration_01/tests.txt",
+    "interfaces": {
+      "active_python_files": 43,
+      "legacy_imports": 0,
+      "packaged_platform": "common.go2",
+      "platform_assets_local": true,
+      "previous_build_artifacts": "C:\\Users\\86138\\Desktop\\MaleCNS\\archives\\go2w_gain24_2026-11-16\\previous_build_artifacts"
+    }
+  },
+  "clearance_audits": {
+    "right": {
+      "platform": "Go2",
+      "task": "progressive_third_mover_right",
+      "source": "channel_competition\\results\\go2_migration_physics_01\\bio_direct_progressive_third_mover_right_s94100.npz",
+      "collision": false,
+      "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+      "footprint_half_size_m": [
+        0.47,
+        0.32
+      ],
+      "warning_margin_m": 0.05,
+      "sampled_min_collider_gap_m": 0.14671259016575636,
+      "sampled_min_collider_time_s": 39.5,
+      "closest_robot_body": "RL_calf",
+      "closest_obstacle": "barrier_3",
+      "rectangle_min_obstacle_gap_m": -0.0005254369014622284,
+      "rectangle_min_boundary_gap_m": 0.4809934405803076,
+      "first_old_safety_label": {
+        "marked_time_s": 27.86,
+        "sampled_time_s": 27.86,
+        "collider_gap_m": 0.22024504738351874,
+        "rectangle_obstacle_gap_m": 0.04825526978244747,
+        "rectangle_boundary_gap_m": 1.9013600645280055
+      },
+      "physical_episodes": 0,
+      "optimizer_steps": 0
+    },
+    "left": {
+      "platform": "Go2",
+      "task": "progressive_third_mover_left",
+      "source": "channel_competition\\results\\go2_migration_physics_01\\bio_direct_progressive_third_mover_left_s94101.npz",
+      "collision": false,
+      "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+      "footprint_half_size_m": [
+        0.47,
+        0.32
+      ],
+      "warning_margin_m": 0.05,
+      "sampled_min_collider_gap_m": 0.13911527544868368,
+      "sampled_min_collider_time_s": 34.26,
+      "closest_robot_body": "RL_calf",
+      "closest_obstacle": "barrier_2",
+      "rectangle_min_obstacle_gap_m": -0.021515486594296362,
+      "rectangle_min_boundary_gap_m": 0.4574374130447284,
+      "first_old_safety_label": {
+        "marked_time_s": 33.540000000000006,
+        "sampled_time_s": 33.54,
+        "collider_gap_m": 0.21883221352067006,
+        "rectangle_obstacle_gap_m": 0.04951453577717988,
+        "rectangle_boundary_gap_m": 1.9150784329224804
+      },
+      "physical_episodes": 0,
+      "optimizer_steps": 0
+    }
+  },
+  "videos": {
+    "right": {
+      "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\go2_migration_physics_01\\bio_direct_progressive_third_mover_right_s94100.npz",
+      "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\go2_migration_videos_01\\right.mp4",
+      "fps": 25,
+      "frames": 2080,
+      "final_still_seconds": 1.0,
+      "render_wall_seconds": 36.14853470001253,
+      "physics_reexecuted": false,
+      "architecture": "fly_circuit_v9",
+      "execution_label": "Legged Go2 | gain 24 | 3 moving + 5 static | right",
+      "first_legacy_buffer_or_tilt_event_s": 27.86,
+      "first_contact_s": null,
+      "first_footprint_margin_warning_s": 27.86,
+      "first_footprint_boundary_violation_s": null,
+      "first_tilt_violation_s": null,
+      "clearance_audit": "channel_competition\\results\\go2_migration_videos_01\\right_clearance.npz",
+      "legacy_buffered_tail_passages": 3,
+      "contact_free_tail_passages": 8,
+      "total_objects": 8,
+      "playback_speed": 1.0,
+      "note": "Recorded complete joint states; visualization never changes control. A footprint-buffer warning is not an actual contact. Collider gap uses the optional offline audit."
+    },
+    "left": {
+      "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\go2_migration_physics_01\\bio_direct_progressive_third_mover_left_s94101.npz",
+      "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\go2_migration_videos_01\\left.mp4",
+      "fps": 25,
+      "frames": 2149,
+      "final_still_seconds": 1.0,
+      "render_wall_seconds": 37.18344900000375,
+      "physics_reexecuted": false,
+      "architecture": "fly_circuit_v9",
+      "execution_label": "Legged Go2 | gain 24 | 3 moving + 5 static | left",
+      "first_legacy_buffer_or_tilt_event_s": 33.540000000000006,
+      "first_contact_s": null,
+      "first_footprint_margin_warning_s": 33.540000000000006,
+      "first_footprint_boundary_violation_s": null,
+      "first_tilt_violation_s": null,
+      "clearance_audit": "channel_competition\\results\\go2_migration_videos_01\\left_clearance.npz",
+      "legacy_buffered_tail_passages": 4,
+      "contact_free_tail_passages": 8,
+      "total_objects": 8,
+      "playback_speed": 1.0,
+      "note": "Recorded complete joint states; visualization never changes control. A footprint-buffer warning is not an actual contact. Collider gap uses the optional offline audit."
+    }
+  },
+  "video_checks": {
+    "right": {
+      "fps": 25.0,
+      "frames": 2080,
+      "duration_s": 83.2,
+      "width": 1280,
+      "height": 768,
+      "samples": {
+        "first": {
+          "frame": 0,
+          "decoded": true,
+          "file": "channel_competition\\results\\go2_migration_videos_01\\right_first_decoded.png"
+        },
+        "walking": {
+          "frame": 500,
+          "decoded": true,
+          "file": "channel_competition\\results\\go2_migration_videos_01\\right_walking_decoded.png"
+        },
+        "last": {
+          "frame": 2079,
+          "decoded": true,
+          "file": "channel_competition\\results\\go2_migration_videos_01\\right_last_decoded.png"
+        }
+      },
+      "visually_reviewed": [
+        "walking",
+        "last"
+      ],
+      "visual_review": "Legged geometry and moving limbs visible; title and physical metrics legible. Incomplete ending retained."
+    },
+    "left": {
+      "fps": 25.0,
+      "frames": 2149,
+      "duration_s": 85.96,
+      "width": 1280,
+      "height": 768,
+      "samples": {
+        "first": {
+          "frame": 0,
+          "decoded": true,
+          "file": "channel_competition\\results\\go2_migration_videos_01\\left_first_decoded.png"
+        },
+        "walking": {
+          "frame": 500,
+          "decoded": true,
+          "file": "channel_competition\\results\\go2_migration_videos_01\\left_walking_decoded.png"
+        },
+        "last": {
+          "frame": 2148,
+          "decoded": true,
+          "file": "channel_competition\\results\\go2_migration_videos_01\\left_last_decoded.png"
+        }
+      },
+      "visually_reviewed": [
+        "walking"
+      ],
+      "visual_review": "Legged geometry and moving limbs visible; title and physical metrics legible. Incomplete ending retained."
+    }
+  },
+  "limitations": [
+    "Both mixed tasks passed all eight objects without contact, boundary crossing or excessive tilt, but neither achieved true arrival",
+    "The right mixed task ended on observed arrival while true speed/position had never jointly met the threshold",
+    "The left mixed task timed out 0.164 m from goal",
+    "The planar fit approximates the legged gait and has a forward recursive RMSE of about 0.065 m/s on the held-out command sequence",
+    "Historical wheel-body successes and failures remain separate; the compact wheel layout was not rerun",
+    "External pretrained body-policy training cost is unknown; no navigation or body policy optimization in this migration"
+  ],
+  "costs": {
+    "new_physical_episodes": 7,
+    "physical_simulated_seconds": 339.5400000000242,
+    "body_calibration_wall_seconds": 7.643283200013684,
+    "navigation_worker_wall_seconds": 46.01579020000645,
+    "initial_smoke_worker_wall_seconds": null,
+    "new_body_response_fits": 1,
+    "new_navigation_optimizer_steps": 0,
+    "new_body_policy_updates": 0,
+    "offline_clearance_audits": 2,
+    "single_video_renders": 2,
+    "offline_render_wall_seconds": 73.33198370001628,
+    "currency_cost": null
+  }
+}

@@ -1,7 +1,7 @@
 """Point arrival accepts one qualifying observation, independent of heading."""
 import unittest
 import numpy as np
-from common.go2w.completion import PointArrival
+from common.go2.completion import PointArrival
 
 
 class PointArrivalTests(unittest.TestCase):

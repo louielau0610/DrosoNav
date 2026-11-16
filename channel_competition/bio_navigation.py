@@ -255,15 +255,23 @@ def model_from_checkpoint(payload):
     elif architecture=='fly_circuit_v2':
         from channel_competition.fly_navigation import FlyNavigationNetwork
         model=FlyNavigationNetwork(parameters)
-    elif architecture in ('fly_circuit_v3','fly_circuit_v4'):
-        from channel_competition.fly_navigation import FlyIntentNetwork,FlyIntentCompetitionNetwork
-        model=(FlyIntentNetwork if architecture=='fly_circuit_v3' else FlyIntentCompetitionNetwork)(parameters)
+    elif architecture in ('fly_circuit_v3','fly_circuit_v4','fly_circuit_v5','fly_circuit_v6','fly_circuit_v7','fly_circuit_v8','fly_circuit_v9'):
+        from channel_competition.fly_navigation import FlyIntentNetwork,FlyIntentCompetitionNetwork,FlyLocalGoalNetwork,FlyPredictiveNavigationNetwork,FlyForecastNavigationNetwork,FlyIntendedMotionNetwork,FlyMotionDirectionNetwork
+        model={'fly_circuit_v3':FlyIntentNetwork,'fly_circuit_v4':FlyIntentCompetitionNetwork,
+               'fly_circuit_v5':FlyLocalGoalNetwork,'fly_circuit_v6':FlyPredictiveNavigationNetwork,
+               'fly_circuit_v7':FlyForecastNavigationNetwork,'fly_circuit_v8':FlyIntendedMotionNetwork,
+               'fly_circuit_v9':FlyMotionDirectionNetwork}[architecture](parameters)
     elif architecture=='split':
         model=SplitNavigationNetwork(parameters)
     else:
         raise ValueError(f'Unknown neural architecture: {architecture}')
     model.load_state_dict(payload['model'])
     return model
+
+
+def neural_motor_command(model,latent,neural):
+    """Decode at the architecture's declared exploration location."""
+    return model.motor_command(latent,neural) if hasattr(model,'motor_command') else model.decode(latent)
 
 
 class BioNavigator:
@@ -280,7 +288,7 @@ class BioNavigator:
         self.sampling_mode=sampling_mode
         self.intent_generator=torch.Generator().manual_seed(sampling_seed+100003)
         self.motor_generator=torch.Generator().manual_seed(sampling_seed+200003)
-        if sampling_mode!='deployment' and self.model.architecture not in ('fly_circuit_v3','fly_circuit_v4'):
+        if sampling_mode!='deployment' and self.model.architecture not in ('fly_circuit_v3','fly_circuit_v4','fly_circuit_v5','fly_circuit_v6','fly_circuit_v7','fly_circuit_v8','fly_circuit_v9'):
             raise ValueError('Intention sampling diagnostics require a fly intention checkpoint')
         self.previous = np.zeros(2)
         self.last_step = None
@@ -312,14 +320,15 @@ class BioNavigator:
             ego, objects = self.observation(pose, twist, variance, tracks, step)
             dt = self.model.p.step_s if self.last_step is None else (step-self.last_step)*.02
             if self.sampling_mode=='deployment':
-                command, self.state, neural = self.model.step(ego, objects, self.state, dt, self.intervention)
+                options=dict(generator=self.intent_generator) if getattr(self.model,'deployment_intent_renewal',False) else {}
+                command, self.state, neural = self.model.step(ego, objects, self.state, dt, self.intervention,**options)
             else:
                 sample_intent=self.sampling_mode in ('intent_only','joint')
                 mean,_,self.state,neural=self.model.policy(ego,objects,self.state,dt,with_value=False,
                     sample_intent=sample_intent,renewal=sample_intent,generator=self.intent_generator)
                 residual=self.model.log_std.exp()*torch.randn(mean.shape,generator=self.motor_generator)
-                if self.sampling_mode=='intent_only':residual.zero_()
-                command=self.model.decode(mean+residual)
+                if self.sampling_mode in ('intent_only','conditional_mean'):residual.zero_()
+                command=neural_motor_command(self.model,mean+residual,neural)
                 neural['motor_residual']=residual
             self.previous = command[0].numpy().copy()
             self.last_step = step

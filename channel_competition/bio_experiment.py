@@ -32,7 +32,7 @@ def cases(prior_validation):
 
 
 def snapshot(folder):
-    for directory in ('common', 'common/go2w', 'channel_competition'):
+    for directory in ('common', 'common/go2', 'channel_competition'):
         for source in (ROOT/directory).glob('*.py'):
             target = folder/'source'/source.relative_to(ROOT)
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -57,11 +57,12 @@ def execute(folder, checkpoint=DEFAULT_CHECKPOINT, case_set='reviewed', workers=
         sample_role=('New editable development tasks; capability exploration, not independent validation.'
                      if case_set in ('exploration', 'turning', 'custom-development') else
                      'Previously viewed conditions with current sensory interfaces; reproduction.'),
-        case_set=case_set, plan=plan, cases=selected,
+        case_set=case_set, workers=workers, plan=plan, cases=selected,
         primary='Position below 5 cm and translation speed below 0.04 m/s once; no heading, yaw-rate, confidence or dwell requirement. Contact/clearance remain separate safety metrics.',
+        safety_reporting='Legacy safe_completed includes the conservative footprint 5 cm buffer. physical_event_free_completed excludes actual contact, map crossing and excessive tilt; it is not a collider-distance guarantee. Collider separation can be audited from saved joint states.',
         stopping='End on observed point arrival, physical fall or deadline. First true arrival is evaluated separately; retain all failures.',
         model_selection='Checkpoint copied before execution; no training or retuning during this batch.',
-        sampling='Deployment uses conditional means; explicit diagnostic modes sample intention and/or motor residual with generators separate from every sensor. Same seed does not imply identical observations or visibility-dependent sensory draws.',
+        sampling='v5 deployment retains hold/reselect intention and omits motor exploration; older architectures use conditional means. Explicit modes sample intention and/or motor residual with separate generators. Same seed does not imply identical observations or visibility-dependent sensory draws.',
         intervention=intervention,
         intervention_scope='Inherited-weight causal intervention, not a retrained alternative' if intervention else None,
         currency_cost=None))
@@ -75,7 +76,12 @@ def execute(folder, checkpoint=DEFAULT_CHECKPOINT, case_set='reviewed', workers=
             save_json(Path(row['source']).with_suffix('.json'), row)
             save_json(folder/'episodes.json', rows)
     summary = dict(episodes=len(rows), expected=len(jobs),
+        legacy_metric_scope='safe_completed and safety_violations include the conservative footprint 5 cm buffer; see separate contact, boundary and tilt counts.',
         safe_completed=sum(r['safe_completed'] for r in rows), collisions=sum(r['collision'] for r in rows),
+        physical_event_free_completed=sum(r['physical_event_free_completed'] for r in rows),
+        clearance_margin_warnings=sum(r['clearance_margin_warning'] for r in rows),
+        footprint_boundary_violations=sum(r['footprint_boundary_violation'] for r in rows),
+        tilt_violations=sum(r['tilt_violation'] for r in rows),
         physically_arrived=sum(r['physically_arrived'] for r in rows),
         safety_violations=sum(r['safety_violation'] for r in rows),
         observed_completions=sum(r['reported_complete'] for r in rows),
@@ -102,7 +108,7 @@ def main():
     parser.add_argument('--limit', type=int)
     parser.add_argument('--deadline', type=float, default=60.)
     parser.add_argument('--intervention', choices=('no_gate', 'no_recurrence'))
-    parser.add_argument('--sampling-mode',choices=('deployment','intent_only','motor_only','joint'),default='deployment')
+    parser.add_argument('--sampling-mode',choices=('deployment','conditional_mean','intent_only','motor_only','joint'),default='deployment')
     args = parser.parse_args()
     execute(args.output, args.checkpoint, args.case_set, args.workers, args.limit, args.deadline,
             args.intervention, args.cases_file,args.sampling_mode)

@@ -4,12 +4,36 @@ from collections import Counter
 import numpy as np
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 from channel_competition.exploration import exploration_cases
-from channel_competition.evaluation import motion_metrics
-from common.go2w.world import DynamicCourse
+from channel_competition.evaluation import motion_metrics, episode_metrics
+from common.go2.world import DynamicCourse
 
 
 class ExplorationTests(unittest.TestCase):
+    def test_rotated_obstacle_clearance_matches_declared_geometry(self):
+        spec=dict(limits=[-3.,3.,-3.,3.],objects=[
+            dict(name='wall',center=[1.5,0.],half_size=[.1,1.],yaw=np.pi/2)])
+        course=DynamicCourse(spec)
+        self.assertAlmostEqual(course.clearance(np.zeros(3),course.centers(0.)),.03)
+        spec['objects'][0]['yaw']=0.
+        course=DynamicCourse(spec)
+        self.assertAlmostEqual(course.clearance(np.zeros(3),course.centers(0.)),.93)
+
+    def test_buffer_warning_is_separate_from_contact_and_boundary(self):
+        course=DynamicCourse(dict(goal=[8.,0.,0.],objects=[]))
+        a=dict(true_arrival=np.array([True,True]),clearance=np.array([.03,.02]),
+            tilt=np.zeros(2),height=np.full(2,.4),pose=np.array([[8.,0.,0.],[8.,0.,0.]]),
+            true_speed_mps=np.zeros(2),heading_error=np.zeros(2),speed_error=np.zeros(2),
+            time=np.array([0.,.02]),latency_ms=np.ones(2))
+        metrics=episode_metrics(a,course,SimpleNamespace(collided=False,contact_steps=0),True,.04,1.)
+        self.assertTrue(metrics['clearance_margin_warning'])
+        self.assertFalse(metrics['collision'])
+        self.assertFalse(metrics['footprint_boundary_violation'])
+        self.assertTrue(metrics['collision_free_completed'])
+        self.assertTrue(metrics['physical_event_free_completed'])
+        self.assertFalse(metrics['safe_completed'])  # Historical buffered metric remains comparable.
+
     def test_three_families_fit_current_input_and_start_clear(self):
         cases = exploration_cases()
         self.assertEqual(Counter(c['spec']['family'] for c in cases),

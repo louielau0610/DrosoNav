@@ -9,6 +9,8 @@ import argparse
 from dataclasses import asdict, replace
 import json
 from pathlib import Path
+from common.go2.response import load_response
+from common.go2.base import require_go2_record
 import shutil
 import time
 import numpy as np
@@ -155,6 +157,21 @@ def body_response_features(velocity,lateral,command,feature_count=8):
 
 def moving_objects(world, t):
     actors=world['actors'].clone()
+    if 'motion_times' in world:
+        times=world['motion_times'];offsets=world['motion_offsets']
+        stamp=(torch.as_tensor(t,device=actors.device)+world['time_offset'][:,None]).clamp_min(0.)
+        stamp=stamp.expand_as(world['motion_duration'])
+        duration=world['motion_duration']
+        stamp=torch.where(world['motion_repeat'],stamp.remainder(duration),torch.minimum(stamp,duration))
+        index=((stamp[...,None]>=times).sum(-1)-1).clamp(0,times.shape[-1]-2)
+        begin=times.gather(-1,index[...,None]).squeeze(-1)
+        end=times.gather(-1,(index+1)[...,None]).squeeze(-1)
+        first=offsets.gather(-2,index[...,None,None].expand(-1,-1,1,2)).squeeze(-2)
+        last=offsets.gather(-2,(index+1)[...,None,None].expand(-1,-1,1,2)).squeeze(-2)
+        velocity=(last-first)/(end-begin)[...,None]
+        actors[:,:,:2]+=first+(stamp-begin)[...,None]*velocity
+        actors[:,:,2:4]=velocity
+        return actors
     angle=world['angle']+world['frequency']*t
     actors[:,:,:2]=world['actors'][:,:,:2]+(world['amplitude']*angle.sin())[:,:,None]*world['motion_axis']
     actors[:,:,2:4]=(world['amplitude']*world['frequency']*angle.cos())[:,:,None]*world['motion_axis']
@@ -167,7 +184,7 @@ def clearance(pose, actors, limits):
     local=torch.stack((delta[...,0]*c+delta[...,1]*s,-delta[...,0]*s+delta[...,1]*c),-1)
     # Same robot footprint as physical evaluation. For rectangular detections,
     # separating-axis clearance avoids the fictitious area of a bounding circle.
-    from common.go2w.geometry import FOOTPRINT
+    from common.go2.geometry import FOOTPRINT
     half=torch.as_tensor(FOOTPRINT,device=pose.device,dtype=pose.dtype)
     if actors.shape[-1]>=11:
         angle=actors[...,10]-pose[:,None,2]
@@ -236,7 +253,7 @@ def safety_risk(gaps, object_count):
 
 
 def rollout(model, world, steps, generator, noise=True, gradient_window=32):
-    from common.go2w.geometry import FOOTPRINT
+    from common.go2.geometry import FOOTPRINT
     batch=len(world['pose']);device=world['pose'].device;dt=model.p.step_s
     pose=world['pose'];velocity=torch.zeros(batch,2,device=device)
     lateral_velocity=torch.zeros(batch,device=device)
@@ -386,6 +403,7 @@ def fit_response(folder):
         protocol=json.loads((directory/'protocol.json').read_text(encoding='utf-8'))
         if protocol.get('independent'):raise ValueError('Fixed validation cannot be used to fit the training plant')
         for row in json.loads((directory/'episodes.json').read_text(encoding='utf-8')):
+            require_go2_record(row)
             if row['collision']:continue
             sources.append(row['source'])
             with np.load(row['source']) as archive:
@@ -405,7 +423,7 @@ def fit_response(folder):
         fitted=np.linalg.lstsq(x[:,indices],y[:,j],rcond=None)[0]
         coefficients[j,indices]=fitted
         residual.append(float(np.std(y[:,j]-x[:,indices]@fitted)))
-    return dict(body_response=coefficients.tolist(),residual_std=residual,sources=sources,samples=len(y),step_s=.1,
+    return dict(platform='Go2',body_response=coefficients.tolist(),residual_std=residual,sources=sources,samples=len(y),step_s=.1,
         features=['forward','yaw_rate','lateral','command_forward','command_yaw','tanh_forward_0.1','command_product','constant'],
         targets=['forward','yaw_rate','lateral'],
         scope='Offline development identification; no true motion targets enter online navigation',
@@ -419,7 +437,7 @@ def train(folder, epochs=240, batch=48, seed=71601, resume=None, phase=None, ste
     generator=torch.Generator(device=device).manual_seed(seed+1)
     model=SplitNavigationNetwork(BioParameters(multiscale_goal=True,raw_tracks=True,circuit_version=5 if upgrade_attention else 3)).to(device)
     calibration=(fit_response(calibration_folder) if calibration_folder else
-                 json.loads(Path(response_calibration or Path(__file__).with_name('models')/'response.json').read_text(encoding='utf-8')))
+                 load_response(response_calibration))
     inherited_updates=0
     if resume:
         previous=torch.load(resume,map_location=device,weights_only=True)

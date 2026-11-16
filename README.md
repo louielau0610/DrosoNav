@@ -1,16 +1,36 @@
-# MaleCNS：面向 Go2-W 的果蝇机制启发导航
+# MaleCNS：面向足式 Go2 的果蝇机制启发导航
+
+**2026-11-16 当前：轮足阶段已归档，全部底座接口迁移为足式 Go2。** 以后统一使用 `common/go2`：45 维身体观测、12 路腿关节、足式 MuJoCo 模型，以及配套训练标定、人工基线、评价和录像。增益 24 网络权重保持不变；新做三段空场响应并替换默认身体拟合，81 项测试通过。首次足式导航中，空场完成；两例三动态加五静态均无实体接触、越界或过度倾斜通过，行进均速 0.504–0.513 m/s，但终点均未完整到达。见[足式视频](channel_competition/results/go2_migration_videos_01/right.mp4)、[实现与分项结果](channel_competition/README.md#足式go2迁移与轮足阶段归档)。
+
+[轮足阶段归档](../../archives/go2w_gain24_2026-11-16/manifest.json)包含 535 个文件，快照约 438 MB，保留当时的代码、权重、场景、物理记录与视频；[仓库内索引](channel_competition/evidence/go2w_gain24_archive_01.json)记录位置及已知限制。下列轮足历史结果保留原口径，不能作为足式成绩；历史实验需从归档快照复现，当前代码和今后命令均运行足式 Go2。
+
+**轮足阶段归档：沿用增益 24，逐步增加混合场景难度。** 分别缩短动静间距、反向横穿、途中停留，再增加第三个移动障碍；四组含镜像共 8 例，均无接触、越界或过度倾斜地通过全部障碍，5/8 满足真实到达条件。最复杂的“3 动态＋5 静态”两例都通过，行进均速 0.572–0.580 m/s；其中一例 65.94 s 完成，另一例距目标 0.110 m 超时。本轮只增加场景复杂度，网络权重和增益保持不变，没有新增训练。见[四场景完整视频](channel_competition/results/progressive_motion_videos_01/comparison.mp4)、[结果与复现](channel_competition/README.md#增益24的渐进场景加难)。原紧凑混合场景的失败仍保留。
+
+**上一轮：拉开动静障碍后定位到方向竞争问题，并获得局部改善。** 只移动静态墙不能解决横穿碰撞：原 v6 在纯动态和分离混合场景分别于 7.60／7.57 s 接触。新增有符号运动方向到局部目标群体的可学习连接后，较强候选在纯动态场景无接触到达；在两个“2 动态＋5 静态”的分离场景（含镜像）均无接触、越界或过度倾斜地通过全部障碍，行进均速约 0.595 m/s，其中一个完成到达，另一个距目标 0.135 m 超时。但同一候选在原紧凑场景撞到第一道静态墙：动态方向驱动与当前几何抑制尚未协调。此次没有新增训练，默认模型未替换。见[定位与全部正负结果](channel_competition/README.md#动静间距与方向竞争诊断)、[同场景对比视频](channel_competition/results/separated_motion_videos_01/comparison.mp4)和试验候选 [motion_direction_candidate.pt](channel_competition/models/motion_direction_candidate.pt)。
+
+**上一轮：定位并接通动态信息通路，但碰撞尚未解决。** 原网络在三个首碰前片段中，将运动体速度清零或反向都不改变局部目标方向；方向竞争实际只读取距离。新增可学习运动预估及跟踪噪声抑制后，速度信息已能改变方向和制动，并完成 24 次 PPO 采样／352 次优化器更新。但四个重点混合案例仍全部发生实际接触，两个静态保留案例无接触完成、行进均速约 0.601 m/s。几个小范围替代探测也未消除动态接触，因此没有替换默认模型。见[诊断、修改和失败结果](channel_competition/README.md#动态信息通路定位与修复)、[同场景完整对比视频](channel_competition/results/dynamic_response_videos_01/comparison.mp4)；试验权重为 [motion_anticipation_candidate.pt](channel_competition/models/motion_anticipation_candidate.pt)。
+
+**2026-11-16 最新：完成多静态／动态混合测试与两轮针对训练，但没有取得避障提升。** 新增 24 个四／五静态加双动态任务，覆盖横穿、反向横穿、停后重启和迎面运动。共完成 48 次 PPO 采样更新、720 次优化器更新，并在同一批 MuJoCo 场景做训练前后比较：混合场景实际接触为 23/24 → 24/24 → 24/24，无接触／越界／过度倾斜的完整到达为 1/24 → 0/24 → 0/24。最终四个静态保留场景仍全部无接触通过、三个完成到达，行进均速约 0.618 m/s。候选另存为 [mixed_sequence_candidate.pt](channel_competition/models/mixed_sequence_candidate.pt)，未替换默认模型。见[混合训练记录](channel_competition/README.md#多静态与动态混合场景的针对训练)、[同场景三阶段视频](channel_competition/results/mixed_sequence_videos_01/training_comparison.mp4)。
+
+**此前的只读审计。** 对提速候选的四条已有物理记录重放 1,913 个神经状态，指令最大差异约 0.00000212；四例均无接触通过全部障碍，但两例到达超时。记录了目标／边界竞争、弱倒退响应、保守包络硬终止及到达速度滤波差异。用户随后将混合避障测试和针对训练设为优先事项，这些审计问题保留为已知限制，不作为混合学习的前置条件。见[当前网络审计](channel_competition/README.md#当前网络审计)。
+
+**2026-11-16 最新：按用户要求移除视频中的 MPPI，重新合成三方法对比。** [三画面正常速度视频](channel_competition/results/comparison_videos_01/three_methods.mp4)仅展示网络、APF 和在线 A*+DWA；三列各保留全场与跟随视角，复用原始记录和统一时间轴，无新增训练或物理回合。网络 32.20 s 完成，DWA 越过五道但 65 s 内未到达，APF 越过两道，三例均无实体接触。原四方法实验及 MPPI 结果仍作为历史证据保留；这个已看开发场景不能证明方法总体优劣。见[同场景人工基线对比](channel_competition/README.md#同场景人工基线对比)。
+
+**2026-11-16 最新：纠正净空标注，并完成约 0.62 m/s 的多障碍巡航。** 此前“安全违反”混合了保守矩形包络的 5 cm 缓冲、倾斜及接触；两个首次标红时刻的实际碰撞体间距仍有约 16.8／17.9 cm。当前录像分别显示实际接触、包络余量、边界、倾斜和离线碰撞体距离，历史严格指标保留但不等同碰撞。空场确认身体能执行较高速度后，仅调整已有网络的运动增益与前进上限；四／五障碍及其镜像四例全部无接触、无越界、无过度倾斜通过，行进均速 0.617–0.625 m/s，离线最小碰撞体间距 0.117–0.155 m。五障碍通过时间约从 61.5 s 降至 27 s；四例中两例完成到达，两例仍有终点问题。本轮无新训练，候选为 [local_goal_cruise_candidate.pt](channel_competition/models/local_goal_cruise_candidate.pt)，默认参考未替换。见[净空复核与提速](channel_competition/README.md#净空复核与提速)。
+
+此前 `fly_circuit_v5` 的持续局部目标修改完成 40 次 PPO 采样更新、1,800 次优化器更新；8 个物理回合零实体接触，但旧包络缓冲标准下为 0/8 完整安全到达。该历史指标不表示 8 例均发生实际危险；解释以最新几何复核为准。原训练、视频和未完成到达记录见 [四五障碍局部目标学习](channel_competition/README.md#四五障碍局部目标学习)。
 
 **2026-11-16 最新：按用户三组执行对照，低速响应单独修正。** 聚焦探测默认比较条件均值、保持／重选且无运动残差、保持／重选加残差，环境／意图／运动随机流分离。新增三个身体空场曲线回合后，只拟合前进响应的不对称候选；未参与拟合的换向序列预测 RMSE 从偏置候选的 0.0192 降至 0.00804 m/s，但弱倒退和运动历史误差仍在。相同 v3 权重在新代理中三组单障碍均为 0/16 安全越过，空场安全完成分别 11/16、4/16、8/16。此前单障碍物理三组也均为 0/2；不能把问题只归结为条件均值或统一关闭残差。此次没有追加网络训练或修改默认权重／标定。实现、历史失败及下一步意图—动作诊断见 [学习诊断与固定单障碍课程](channel_competition/README.md#学习诊断与固定单障碍课程)。
 
-当前唯一主线是 **学习网络直接决定前进、后退与转向**。hΔK/PFG 不再是不可替换的核心；最新候选 `fly_circuit_v3` 在审计后的目标比较、减速和瞬态／持续转向回路中加入可学习持续意图，历史 H/P 默认权重保留作参考。导航中没有公共规划器、人工路线排序、动作否决或人工终点接管。必要感知、Go2-W 仿真底座、评价和录像继续复用。
+当前唯一研究主线是 **学习网络直接决定前进、后退与转向**。hΔK/PFG 不再是不可替换的核心；v5 持续局部目标继续作为静态巡航参考，v6 运动预估和 v9 有符号运动方向等版本仍为开发候选，紧凑混合避障尚未解决，历史 H/P 默认权重保留作参考。神经网络回合没有公共规划器、人工路线排序、动作否决或人工终点接管；新增人工基线只用于独立比较回合。必要感知、Go2-W 仿真底座、评价和录像继续复用。
 
-“完全生物避障”指生物启发网络掌握完整导航决策权。定位与障碍跟踪仍是普通工程感知，身体使用冻结的预训练轮足策略及电机 PD；这些模块不决定避障路线。当前结果来自 MuJoCo 仿真，不涉及实机控制。
+“完全生物避障”指生物启发网络掌握完整导航决策权。定位与障碍跟踪仍是普通工程感知，当前身体使用冻结的预训练足式 Go2 策略及电机 PD；这些模块不决定避障路线。当前结果来自 MuJoCo 仿真，不涉及实机控制。
 
 后续工作服务于论文研究：先探索能力，再比较 GRU／MLP 并依据结果改进网络，明确优势后开展论文级验证。安全成功率、样本效率、遮挡后行为延续、泛化和决策连续性均可形成研究方向，不提前锁定主张或最终结构，不以完整重训、严格统计和全套消融阻塞探索。具体安排见 [论文研究计划](channel_competition/README.md#论文研究计划)。
 
 **2026-11-16 已推进持续意图学习，安全导航仍未学成。** 新候选学习意图目标和危险相关更新概率，训练时可完整续持上一意图或重选，PPO 重放对应的联合概率，执行时保留确定性意图状态。补齐八类开发任务，完成 24 次连续高斯意图更新及 16 次续持／重选更新。单障碍采样中意图可保持约 1.9–3.3 s，但初始化及两份训练权重的三个物理批次均为 **0/6 安全完成、4/6 接触**；最终候选 2/6 真实到达也均不安全。15 项不同的针对性检查通过，默认 H/P 权重未替换。设计、负结果、成本及下一步见 [持续意图学习](channel_competition/README.md#持续意图与学习通路探索)。
 
-此前 `fly_circuit_v2` 已完成结构审计：修复了障碍抑制产生错误倒退、零目标漂移、前后危险混合、旧观测削弱表面、平衡点零梯度和信息／参数缺口，38 项针对性检查通过。该轮没有策略训练；它与本轮学习探索分开记录。审计原理见 [新组合网络](channel_competition/README.md#新组合网络结构先行)，交接入口仍为 [HANDOFF.md](HANDOFF.md)。
+此前 `fly_circuit_v2` 已完成结构审计：修复了障碍抑制产生错误倒退、零目标漂移、前后危险混合、旧观测削弱表面、平衡点零梯度和信息／参数缺口，38 项针对性检查通过。该轮没有策略训练；它与本轮学习探索分开记录。审计原理见 [新组合网络](channel_competition/README.md#新组合网络结构先行)。
 
 **此前候选 A 已完成实现与首轮训练探索，连续换向尚未解决。** 新增 64 方向空间编码、双侧快／持续状态和递归 PPO；新训练器试验中发现价值梯度会改动策略共享状态，已隔离该梯度并提前检查更新幅度。最终候选在同一八例 MuJoCo 中为 2/8 真实到达、0/8 安全到达、8/8 接触；全部回合由新网络独立控制，默认 H/P 权重未替换。神经重放显示障碍能改变转向，却几乎不改变前进速度，实际仍沿目标方向冲向第一道障碍。30 项针对性测试通过。完整负结果、训练成本、代码入口与下一步见 [候选 A 首轮结果](channel_competition/README.md#候选-a-首轮实现与探索结果)。
 
@@ -33,14 +53,13 @@ Python 3.12；Windows 可将 `python` 换为 `.venv-go2/Scripts/python.exe`。
 ```bash
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
-python -m channel_competition.bio_experiment --cases-file channel_competition/evidence/adaptive_navigation_01_cases.json --output channel_competition/results/run_01 --workers 4
+python -m channel_competition.bio_experiment --checkpoint channel_competition/models/motion_direction_candidate.pt --cases-file channel_competition/evidence/go2_migration_01_cases.json --output channel_competition/results/run_01 --workers 3 --deadline 85
 ```
 
-默认加载 [当前 v3 网络](channel_competition/models/navigation.pt)，上面的命令复现 24 个已查看的开发任务。省略 `--cases-file` 时，命令行仍保留 reviewed_case 与 independent 两例的历史入口；当前模型在这两例上仍失败。输出目录必须尚不存在，不依赖旧人工控制器或本机历史实验数据。
+上面的命令显式加载增益 24 候选，复现三个足式迁移开发案例。省略 `--checkpoint` 仍加载历史 H/P [navigation.pt](channel_competition/models/navigation.pt)；无论选择哪个导航权重，当前身体接口均为足式 Go2。输出目录必须尚不存在，运行不依赖本机历史归档。
 
 ```bash
-python -m common.go2w.simulation_video channel_competition/results/run_01/bio_direct_static_count_2_s86100.npz --output channel_competition/results/run_01/videos/two_objects.mp4
-python -m common.go2w.simulation_video channel_competition/results/run_01/bio_direct_static_count_3_s86100.npz --output channel_competition/results/run_01/videos/three_objects.mp4
+python -m common.go2.simulation_video channel_competition/results/run_01/bio_direct_progressive_third_mover_right_s94100.npz --label "Legged Go2 | gain 24" --output channel_competition/results/run_01/videos/go2_mixed.mp4
 ```
 
 录像重放已记录的完整关节状态，末尾追加 1 s 静帧，不再次执行控制。

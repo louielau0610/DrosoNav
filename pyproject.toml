@@ -5,17 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "malecns-fusion-nav"
 version = "0.5.0"
-description = "Fly-circuit-inspired direct neural obstacle avoidance on simulated Go2-W"
+description = "Fly-circuit-inspired direct neural obstacle avoidance on simulated legged Go2"
 requires-python = ">=3.12,<3.13"
 dependencies = ["numpy==2.4.6", "mujoco==3.17.0", "torch==2.11.0", "PyYAML>=6,<7"]
 
 [project.optional-dependencies]
-video = ["imageio==2.38.1", "imageio-ffmpeg==0.6.0", "opencv-python-headless==5.0.0.93"]
+video = ["imageio==2.38.1", "imageio-ffmpeg==0.6.0", "opencv-python-headless==5.0.0.93", "Pillow==12.2.0"]
 
 [tool.setuptools.packages.find]
-include = ["common", "common.go2w", "channel_competition"]
+include = ["common", "common.go2", "channel_competition"]
 namespaces = false
 
 [tool.setuptools.package-data]
-"common.go2w" = ["sources.json", "vendor/*", "vendor/model/*", "vendor/model/assets/*", "vendor/policy/*", "vendor/reference/*"]
+"common.go2" = ["sources.json", "vendor/*", "vendor/model/*", "vendor/model/assets/*", "vendor/policy/*", "vendor/reference/*"]
 "channel_competition" = ["models/*.pt", "models/*.json", "evidence/*.json"]

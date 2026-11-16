@@ -1,0 +1,49 @@
+{
+  "retrieved_date": "2026-11-12",
+  "reference": "main; retained local snapshot, no automatic update",
+  "platform": "go2",
+  "policy_origin": "rl_sar go2/robot_lab, externally pretrained",
+  "external_training_cost": "unknown",
+  "files": [
+    {
+      "repository": "rl_sar",
+      "upstream_path": "policy/go2/base.yaml",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/policy/go2/base.yaml",
+      "local_path": "vendor/policy/base.yaml",
+      "bytes": 1381
+    },
+    {
+      "repository": "rl_sar",
+      "upstream_path": "policy/go2/robot_lab/config.yaml",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/policy/go2/robot_lab/config.yaml",
+      "local_path": "vendor/policy/config.yaml",
+      "bytes": 1881
+    },
+    {
+      "repository": "rl_sar",
+      "upstream_path": "policy/go2/robot_lab/policy.pt",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/policy/go2/robot_lab/policy.pt",
+      "local_path": "vendor/policy/policy.pt",
+      "bytes": 769376
+    },
+    {
+      "repository": "rl_sar",
+      "upstream_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/main/LICENSE",
+      "local_path": "vendor/rl_sar_LICENSE",
+      "bytes": 11342
+    },
+    {
+      "repository": "rl_sar_zoo",
+      "upstream_path": "go2_description/mjcf/go2.xml",
+      "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar_zoo/main/go2_description/mjcf/go2.xml",
+      "local_path": "vendor/model/go2.xml",
+      "bytes": 14881
+    }
+  ],
+  "mesh_assets": "vendor/model/assets",
+  "mesh_provenance": "vendor/mesh_provenance.json",
+  "mesh_license": "vendor/mesh_LICENSE",
+  "note": "Restored previously retained Go2 policy/model and Menagerie meshes into the active package; no archive path is required at runtime.",
+  "migration_date": "2026-11-16"
+}

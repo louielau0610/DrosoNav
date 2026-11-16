@@ -1,0 +1,1738 @@
+{
+  "scope": "Viewed development experiments; no independent validation or general architecture advantage claim",
+  "base_checkpoint": "channel_competition/models/motion_anticipation_candidate.pt",
+  "candidate_checkpoint": "channel_competition/models/motion_direction_candidate.pt",
+  "cases": [
+    "channel_competition/evidence/separated_motion_01_cases.json",
+    "channel_competition/evidence/separated_motion_01_followup_cases.json"
+  ],
+  "protocol": {
+    "spacing": "Same two mover schedules/sizes, five static walls relocated to x=13.2,16,18.8,21.6,24.4 m; goal x=27.2 m",
+    "original_geometry": "Original compact tasks remain failures; separated tasks do not replace those requirements",
+    "paired_spacing": "Dynamic-only and separated-mixed pairs use identical start, goal, limits, mover schedules and seed; visibility-dependent sensory draws need not match",
+    "checkpoint": "Freeze each checkpoint throughout each batch; neural hold/reselect intention and no motor residual",
+    "safety": "Actual 1 kHz contact; boundary and tilt separate; 5 cm footprint warning is not a collision",
+    "changes": "First geometry only, then one motion gate scale probe, then one learned signed-velocity goal connection and its gain check; no new PPO, reward, body or perception changes"
+  },
+  "baseline_reused": {
+    "source": "channel_competition\\results\\dynamic_response_physics_03",
+    "episodes": [
+      {
+        "task": "mixed_sequence_crossing_pair_v01",
+        "family": "mixed",
+        "seed": 94100,
+        "contact": true,
+        "first_contact_s": 10.514999999997947,
+        "first_contact_pair": [
+          "",
+          "moving_1"
+        ],
+        "contact_seconds": 1.453,
+        "boundary": false,
+        "tilt": false,
+        "physical_event_free_completed": false,
+        "completed": false,
+        "elapsed_s": 64.0,
+        "final_distance_m": 0.15346909313171447,
+        "static_barriers": 5,
+        "static_passages_before_first_event": 1,
+        "all_static_passed_before_event": false,
+        "event_free_navigation_mean_speed_mps": 0.4670756588612085,
+        "closest_movers": [
+          {
+            "object": "moving_1",
+            "time_s": 11.72,
+            "center_distance_m": 0.3734389178797624,
+            "obstacle_speed_mps": 0.34999999999985043,
+            "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+          },
+          {
+            "object": "moving_2",
+            "time_s": 33.800000000000004,
+            "center_distance_m": 1.495165648319333,
+            "obstacle_speed_mps": 0.0,
+            "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+          }
+        ],
+        "source": "channel_competition\\results\\dynamic_response_physics_03\\bio_direct_mixed_sequence_crossing_pair_v01_s94100.npz"
+      },
+      {
+        "task": "mixed_sequence_head_on_pair_v01",
+        "family": "mixed",
+        "seed": 94130,
+        "contact": true,
+        "first_contact_s": 8.391999999999122,
+        "first_contact_pair": [
+          "",
+          "moving_1"
+        ],
+        "contact_seconds": 0.548,
+        "boundary": false,
+        "tilt": false,
+        "physical_event_free_completed": false,
+        "completed": false,
+        "elapsed_s": 64.0,
+        "final_distance_m": 0.1383093887908526,
+        "static_barriers": 5,
+        "static_passages_before_first_event": 1,
+        "all_static_passed_before_event": false,
+        "event_free_navigation_mean_speed_mps": 0.5359760954762667,
+        "closest_movers": [
+          {
+            "object": "moving_1",
+            "time_s": 8.48,
+            "center_distance_m": 0.5524657145037221,
+            "obstacle_speed_mps": 0.3500000000000725,
+            "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+          },
+          {
+            "object": "moving_2",
+            "time_s": 27.9,
+            "center_distance_m": 0.6036580490391131,
+            "obstacle_speed_mps": 0.0,
+            "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+          }
+        ],
+        "source": "channel_competition\\results\\dynamic_response_physics_03\\bio_direct_mixed_sequence_head_on_pair_v01_s94130.npz"
+      },
+      {
+        "task": "local_goal_4_positive",
+        "family": "static",
+        "seed": 92204,
+        "contact": false,
+        "first_contact_s": null,
+        "first_contact_pair": null,
+        "contact_seconds": 0.0,
+        "boundary": false,
+        "tilt": false,
+        "physical_event_free_completed": true,
+        "completed": true,
+        "elapsed_s": 27.42,
+        "final_distance_m": 0.0520224566567326,
+        "static_barriers": 4,
+        "static_passages_before_first_event": 4,
+        "all_static_passed_before_event": true,
+        "event_free_navigation_mean_speed_mps": 0.6108674625980726,
+        "closest_movers": [],
+        "source": "channel_competition\\results\\dynamic_response_physics_03\\bio_direct_local_goal_4_positive_s92204.npz"
+      }
+    ],
+    "neural_commands_equal": true,
+    "public_planner_calls": 0
+  },
+  "physical": {
+    "spacing": {
+      "source": "channel_competition\\results\\separated_motion_physics_01",
+      "episodes": [
+        {
+          "task": "separated_crossing_pair_dynamic",
+          "family": "dynamic",
+          "seed": 94100,
+          "contact": true,
+          "first_contact_s": 7.6039999999995596,
+          "first_contact_pair": [
+            "",
+            "moving_1"
+          ],
+          "contact_seconds": 1.608,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": false,
+          "elapsed_s": 85.0,
+          "final_distance_m": 0.17204451118049174,
+          "static_barriers": 0,
+          "static_passages_before_first_event": 0,
+          "all_static_passed_before_event": null,
+          "event_free_navigation_mean_speed_mps": 0.5760407445225068,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 8.42,
+              "center_distance_m": 0.5068937766637075,
+              "obstacle_speed_mps": 0.34999999999985043,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 19.62,
+              "center_distance_m": 0.6006302940679779,
+              "obstacle_speed_mps": 0.3500000000002945,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\separated_motion_physics_01\\bio_direct_separated_crossing_pair_dynamic_s94100.npz"
+        },
+        {
+          "task": "separated_crossing_pair_mixed",
+          "family": "mixed",
+          "seed": 94100,
+          "contact": true,
+          "first_contact_s": 7.5679999999995795,
+          "first_contact_pair": [
+            "",
+            "moving_1"
+          ],
+          "contact_seconds": 3.987,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": false,
+          "elapsed_s": 85.0,
+          "final_distance_m": 0.12865171268441974,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 0,
+          "all_static_passed_before_event": false,
+          "event_free_navigation_mean_speed_mps": 0.5698616405214789,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 8.48,
+              "center_distance_m": 0.47544703350973055,
+              "obstacle_speed_mps": 0.34999999999985043,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 21.28,
+              "center_distance_m": 0.3860031990812994,
+              "obstacle_speed_mps": 0.3500000000002945,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\separated_motion_physics_01\\bio_direct_separated_crossing_pair_mixed_s94100.npz"
+        },
+        {
+          "task": "separated_head_on_pair_dynamic",
+          "family": "dynamic",
+          "seed": 94130,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": true,
+          "completed": true,
+          "elapsed_s": 39.4,
+          "final_distance_m": 0.028598758260291516,
+          "static_barriers": 0,
+          "static_passages_before_first_event": 0,
+          "all_static_passed_before_event": null,
+          "event_free_navigation_mean_speed_mps": 0.7365521188898462,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 6.92,
+              "center_distance_m": 0.9707949396323665,
+              "obstacle_speed_mps": 0.0,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 14.58,
+              "center_distance_m": 0.9013989008610297,
+              "obstacle_speed_mps": 0.0,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\separated_motion_physics_01\\bio_direct_separated_head_on_pair_dynamic_s94130.npz"
+        },
+        {
+          "task": "separated_head_on_pair_mixed",
+          "family": "mixed",
+          "seed": 94130,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": false,
+          "elapsed_s": 85.0,
+          "final_distance_m": 0.17142106120140013,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 5,
+          "all_static_passed_before_event": true,
+          "event_free_navigation_mean_speed_mps": 0.6499650768049179,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 7.0,
+              "center_distance_m": 0.9672301266121159,
+              "obstacle_speed_mps": 0.3500000000000725,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 14.42,
+              "center_distance_m": 0.9862341468639599,
+              "obstacle_speed_mps": 0.0,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\separated_motion_physics_01\\bio_direct_separated_head_on_pair_mixed_s94130.npz"
+        }
+      ],
+      "neural_commands_equal": true,
+      "public_planner_calls": 0,
+      "cost": {
+        "episodes": 4,
+        "expected": 4,
+        "legacy_metric_scope": "safe_completed and safety_violations include the conservative footprint 5 cm buffer; see separate contact, boundary and tilt counts.",
+        "safe_completed": 1,
+        "collisions": 2,
+        "physical_event_free_completed": 1,
+        "clearance_margin_warnings": 2,
+        "footprint_boundary_violations": 0,
+        "tilt_violations": 0,
+        "physically_arrived": 1,
+        "safety_violations": 2,
+        "observed_completions": 1,
+        "neural_command_equality": true,
+        "public_planner_calls": 0,
+        "physical_simulated_seconds": 308.4000000001663,
+        "worker_wall_seconds": 329.49573060002876,
+        "gradient_updates": 0,
+        "currency_cost": null
+      }
+    },
+    "lower_motion_threshold": {
+      "source": "channel_competition\\results\\separated_motion_gate_01",
+      "episodes": [
+        {
+          "task": "separated_crossing_pair_dynamic",
+          "family": "dynamic",
+          "seed": 94100,
+          "contact": true,
+          "first_contact_s": 7.868999999999413,
+          "first_contact_pair": [
+            "",
+            "moving_1"
+          ],
+          "contact_seconds": 2.6350000000000002,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": true,
+          "elapsed_s": 52.06,
+          "final_distance_m": 0.02730373837592686,
+          "static_barriers": 0,
+          "static_passages_before_first_event": 0,
+          "all_static_passed_before_event": null,
+          "event_free_navigation_mean_speed_mps": 0.5496512406688601,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 9.2,
+              "center_distance_m": 0.4419542424712868,
+              "obstacle_speed_mps": 0.3499999999996284,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 19.78,
+              "center_distance_m": 1.6711979770652443,
+              "obstacle_speed_mps": 0.3500000000002945,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\separated_motion_gate_01\\bio_direct_separated_crossing_pair_dynamic_s94100.npz"
+        },
+        {
+          "task": "separated_crossing_pair_mixed",
+          "family": "mixed",
+          "seed": 94100,
+          "contact": true,
+          "first_contact_s": 7.822999999999438,
+          "first_contact_pair": [
+            "",
+            "moving_1"
+          ],
+          "contact_seconds": 3.173,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": false,
+          "elapsed_s": 65.0,
+          "final_distance_m": 0.13657350051841113,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 0,
+          "all_static_passed_before_event": false,
+          "event_free_navigation_mean_speed_mps": 0.5386066016251058,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 11.82,
+              "center_distance_m": 0.4246913013234305,
+              "obstacle_speed_mps": 0.34999999999985043,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 24.22,
+              "center_distance_m": 1.5488030075277541,
+              "obstacle_speed_mps": 0.35000000000051656,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\separated_motion_gate_01\\bio_direct_separated_crossing_pair_mixed_s94100.npz"
+        },
+        {
+          "task": "mixed_sequence_crossing_pair_v01",
+          "family": "mixed",
+          "seed": 94100,
+          "contact": true,
+          "first_contact_s": 10.5989999999979,
+          "first_contact_pair": [
+            "",
+            "moving_1"
+          ],
+          "contact_seconds": 1.171,
+          "boundary": true,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": false,
+          "elapsed_s": 65.0,
+          "final_distance_m": 6.853776218084562,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 1,
+          "all_static_passed_before_event": false,
+          "event_free_navigation_mean_speed_mps": 0.4575397700081145,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 12.18,
+              "center_distance_m": 0.39502313313109166,
+              "obstacle_speed_mps": 0.34999999999985043,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 57.68000000000001,
+              "center_distance_m": 0.9788568289385168,
+              "obstacle_speed_mps": 0.3499999999991843,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\separated_motion_gate_01\\bio_direct_mixed_sequence_crossing_pair_v01_s94100.npz"
+        },
+        {
+          "task": "local_goal_4_positive",
+          "family": "static",
+          "seed": 92204,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": true,
+          "completed": true,
+          "elapsed_s": 30.32,
+          "final_distance_m": 0.026494718295351435,
+          "static_barriers": 4,
+          "static_passages_before_first_event": 4,
+          "all_static_passed_before_event": true,
+          "event_free_navigation_mean_speed_mps": 0.5348319083091609,
+          "closest_movers": [],
+          "source": "channel_competition\\results\\separated_motion_gate_01\\bio_direct_local_goal_4_positive_s92204.npz"
+        }
+      ],
+      "neural_commands_equal": true,
+      "public_planner_calls": 0,
+      "cost": {
+        "episodes": 4,
+        "expected": 4,
+        "legacy_metric_scope": "safe_completed and safety_violations include the conservative footprint 5 cm buffer; see separate contact, boundary and tilt counts.",
+        "safe_completed": 1,
+        "collisions": 3,
+        "physical_event_free_completed": 1,
+        "clearance_margin_warnings": 3,
+        "footprint_boundary_violations": 1,
+        "tilt_violations": 0,
+        "physically_arrived": 2,
+        "safety_violations": 3,
+        "observed_completions": 2,
+        "neural_command_equality": true,
+        "public_planner_calls": 0,
+        "physical_simulated_seconds": 226.37999999989916,
+        "worker_wall_seconds": 190.86566269997275,
+        "gradient_updates": 0,
+        "currency_cost": null
+      }
+    },
+    "signed_motion_gain_8": {
+      "source": "channel_competition\\results\\separated_motion_direction_01",
+      "episodes": [
+        {
+          "task": "separated_crossing_pair_dynamic",
+          "family": "dynamic",
+          "seed": 94100,
+          "contact": true,
+          "first_contact_s": 6.948999999999923,
+          "first_contact_pair": [
+            "",
+            "moving_1"
+          ],
+          "contact_seconds": 3.035,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": true,
+          "elapsed_s": 57.32,
+          "final_distance_m": 0.04950683127870076,
+          "static_barriers": 0,
+          "static_passages_before_first_event": 0,
+          "all_static_passed_before_event": null,
+          "event_free_navigation_mean_speed_mps": 0.5369306582775858,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 9.92,
+              "center_distance_m": 0.5027733464887474,
+              "obstacle_speed_mps": 0.3499999999996284,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 26.38,
+              "center_distance_m": 1.0183762321417278,
+              "obstacle_speed_mps": 0.35000000000040554,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\separated_motion_direction_01\\bio_direct_separated_crossing_pair_dynamic_s94100.npz"
+        },
+        {
+          "task": "separated_crossing_pair_mixed",
+          "family": "mixed",
+          "seed": 94100,
+          "contact": true,
+          "first_contact_s": 7.032999999999876,
+          "first_contact_pair": [
+            "",
+            "moving_1"
+          ],
+          "contact_seconds": 0.912,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": true,
+          "elapsed_s": 54.42,
+          "final_distance_m": 0.03884340007623008,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 0,
+          "all_static_passed_before_event": false,
+          "event_free_navigation_mean_speed_mps": 0.5307402159081243,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 7.72,
+              "center_distance_m": 0.6032421781119229,
+              "obstacle_speed_mps": 0.3500000000000725,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 18.72,
+              "center_distance_m": 1.682357184029824,
+              "obstacle_speed_mps": 0.3500000000002945,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\separated_motion_direction_01\\bio_direct_separated_crossing_pair_mixed_s94100.npz"
+        },
+        {
+          "task": "mixed_sequence_crossing_pair_v01",
+          "family": "mixed",
+          "seed": 94100,
+          "contact": true,
+          "first_contact_s": 26.47900000001393,
+          "first_contact_pair": [
+            "",
+            "moving_2"
+          ],
+          "contact_seconds": 0.191,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": true,
+          "elapsed_s": 42.54,
+          "final_distance_m": 0.04775523225566689,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 3,
+          "all_static_passed_before_event": false,
+          "event_free_navigation_mean_speed_mps": 0.4509351538132004,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 9.06,
+              "center_distance_m": 0.823711769703677,
+              "obstacle_speed_mps": 0.34999999999985043,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 26.42,
+              "center_distance_m": 0.6858517773203091,
+              "obstacle_speed_mps": 0.35000000000040554,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\separated_motion_direction_01\\bio_direct_mixed_sequence_crossing_pair_v01_s94100.npz"
+        },
+        {
+          "task": "local_goal_4_positive",
+          "family": "static",
+          "seed": 92204,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": false,
+          "elapsed_s": 65.0,
+          "final_distance_m": 0.15057369093445136,
+          "static_barriers": 4,
+          "static_passages_before_first_event": 4,
+          "all_static_passed_before_event": true,
+          "event_free_navigation_mean_speed_mps": 0.6095226330748716,
+          "closest_movers": [],
+          "source": "channel_competition\\results\\separated_motion_direction_01\\bio_direct_local_goal_4_positive_s92204.npz"
+        }
+      ],
+      "neural_commands_equal": true,
+      "public_planner_calls": 0,
+      "cost": {
+        "episodes": 4,
+        "expected": 4,
+        "legacy_metric_scope": "safe_completed and safety_violations include the conservative footprint 5 cm buffer; see separate contact, boundary and tilt counts.",
+        "safe_completed": 0,
+        "collisions": 3,
+        "physical_event_free_completed": 0,
+        "clearance_margin_warnings": 3,
+        "footprint_boundary_violations": 0,
+        "tilt_violations": 0,
+        "physically_arrived": 3,
+        "safety_violations": 3,
+        "observed_completions": 3,
+        "neural_command_equality": true,
+        "public_planner_calls": 0,
+        "physical_simulated_seconds": 233.2799999998511,
+        "worker_wall_seconds": 189.1736235000135,
+        "gradient_updates": 0,
+        "currency_cost": null
+      }
+    },
+    "signed_motion_gain_24": {
+      "source": "channel_competition\\results\\separated_motion_direction_02",
+      "episodes": [
+        {
+          "task": "separated_crossing_pair_dynamic",
+          "family": "dynamic",
+          "seed": 94100,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": true,
+          "completed": true,
+          "elapsed_s": 44.5,
+          "final_distance_m": 0.008690165621122297,
+          "static_barriers": 0,
+          "static_passages_before_first_event": 0,
+          "all_static_passed_before_event": null,
+          "event_free_navigation_mean_speed_mps": 0.6686759724282352,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 6.5,
+              "center_distance_m": 1.325765947282987,
+              "obstacle_speed_mps": 0.3500000000001835,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 16.96,
+              "center_distance_m": 1.581148778733234,
+              "obstacle_speed_mps": 0.35000000000040554,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\separated_motion_direction_02\\bio_direct_separated_crossing_pair_dynamic_s94100.npz"
+        },
+        {
+          "task": "mixed_sequence_crossing_pair_v01",
+          "family": "mixed",
+          "seed": 94100,
+          "contact": true,
+          "first_contact_s": 6.840999999999982,
+          "first_contact_pair": [
+            "barrier_1",
+            ""
+          ],
+          "contact_seconds": 0.343,
+          "boundary": true,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": true,
+          "elapsed_s": 60.42,
+          "final_distance_m": 0.04610908085706039,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 0,
+          "all_static_passed_before_event": false,
+          "event_free_navigation_mean_speed_mps": 0.447495442218124,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 30.52,
+              "center_distance_m": 1.0347676589358448,
+              "obstacle_speed_mps": 0.35000000000051656,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 46.78,
+              "center_distance_m": 0.6893965809752263,
+              "obstacle_speed_mps": 0.3499999999991843,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\separated_motion_direction_02\\bio_direct_mixed_sequence_crossing_pair_v01_s94100.npz"
+        },
+        {
+          "task": "local_goal_4_positive",
+          "family": "static",
+          "seed": 92204,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": false,
+          "elapsed_s": 65.0,
+          "final_distance_m": 0.16671525487525596,
+          "static_barriers": 4,
+          "static_passages_before_first_event": 4,
+          "all_static_passed_before_event": true,
+          "event_free_navigation_mean_speed_mps": 0.6039761654450388,
+          "closest_movers": [],
+          "source": "channel_competition\\results\\separated_motion_direction_02\\bio_direct_local_goal_4_positive_s92204.npz"
+        }
+      ],
+      "neural_commands_equal": true,
+      "public_planner_calls": 0,
+      "cost": {
+        "episodes": 3,
+        "expected": 3,
+        "legacy_metric_scope": "safe_completed and safety_violations include the conservative footprint 5 cm buffer; see separate contact, boundary and tilt counts.",
+        "safe_completed": 1,
+        "collisions": 1,
+        "physical_event_free_completed": 1,
+        "clearance_margin_warnings": 1,
+        "footprint_boundary_violations": 1,
+        "tilt_violations": 0,
+        "physically_arrived": 2,
+        "safety_violations": 1,
+        "observed_completions": 2,
+        "neural_command_equality": true,
+        "public_planner_calls": 0,
+        "physical_simulated_seconds": 180.4199999998836,
+        "worker_wall_seconds": 132.14547100002528,
+        "gradient_updates": 0,
+        "currency_cost": null
+      }
+    },
+    "separated_mixed_confirmation": {
+      "source": "channel_competition\\results\\separated_motion_direction_03",
+      "episodes": [
+        {
+          "task": "separated_crossing_pair_mixed",
+          "family": "mixed",
+          "seed": 94100,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": true,
+          "completed": true,
+          "elapsed_s": 54.42,
+          "final_distance_m": 0.03327156543982788,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 5,
+          "all_static_passed_before_event": true,
+          "event_free_navigation_mean_speed_mps": 0.5965013554560924,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 6.34,
+              "center_distance_m": 1.296905798803221,
+              "obstacle_speed_mps": 0.3500000000001835,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 16.78,
+              "center_distance_m": 1.6436925939048217,
+              "obstacle_speed_mps": 0.35000000000040554,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\separated_motion_direction_03\\bio_direct_separated_crossing_pair_mixed_s94100.npz"
+        },
+        {
+          "task": "separated_crossing_pair_mixed_mirror",
+          "family": "mixed",
+          "seed": 94101,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": false,
+          "elapsed_s": 85.0,
+          "final_distance_m": 0.13480594796425316,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 5,
+          "all_static_passed_before_event": true,
+          "event_free_navigation_mean_speed_mps": 0.59414899797758,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 5.859999999999999,
+              "center_distance_m": 1.4713771418890855,
+              "obstacle_speed_mps": 0.3500000000001835,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 17.02,
+              "center_distance_m": 1.6855253127603365,
+              "obstacle_speed_mps": 0.35000000000040554,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\separated_motion_direction_03\\bio_direct_separated_crossing_pair_mixed_mirror_s94101.npz"
+        }
+      ],
+      "neural_commands_equal": true,
+      "public_planner_calls": 0,
+      "cost": {
+        "episodes": 2,
+        "expected": 2,
+        "legacy_metric_scope": "safe_completed and safety_violations include the conservative footprint 5 cm buffer; see separate contact, boundary and tilt counts.",
+        "safe_completed": 1,
+        "collisions": 0,
+        "physical_event_free_completed": 1,
+        "clearance_margin_warnings": 0,
+        "footprint_boundary_violations": 0,
+        "tilt_violations": 0,
+        "physically_arrived": 1,
+        "safety_violations": 0,
+        "observed_completions": 1,
+        "neural_command_equality": true,
+        "public_planner_calls": 0,
+        "physical_simulated_seconds": 146.42000000001423,
+        "worker_wall_seconds": 54.306426099996315,
+        "gradient_updates": 0,
+        "currency_cost": null
+      }
+    }
+  },
+  "motion_gate_evidence": {
+    "actual_mover_speed_mps": 0.35,
+    "observed_drop": [
+      {
+        "time_s": 6.74,
+        "estimated_speed_mps": 0.42457817079771715,
+        "reliability": 0.8575484156608582,
+        "anticipated_brake": [
+          0.2701503038406372,
+          0.18879669904708862
+        ],
+        "command": [
+          0.24819359183311462,
+          2.874146230169572e-05
+        ]
+      },
+      {
+        "time_s": 6.84,
+        "estimated_speed_mps": 0.3560611725375044,
+        "reliability": 0.7212238311767578,
+        "anticipated_brake": [
+          0.21794193983078003,
+          0.16344642639160156
+        ],
+        "command": [
+          0.32732832431793213,
+          -0.014340206980705261
+        ]
+      },
+      {
+        "time_s": 6.94,
+        "estimated_speed_mps": 0.3238047676493374,
+        "reliability": 0.6075107455253601,
+        "anticipated_brake": [
+          0.17484050989151,
+          0.14842498302459717
+        ],
+        "command": [
+          0.37845396995544434,
+          0.13714155554771423
+        ]
+      },
+      {
+        "time_s": 7.04,
+        "estimated_speed_mps": 0.29730175904304146,
+        "reliability": 0.4887741208076477,
+        "anticipated_brake": [
+          0.1420302391052246,
+          0.12255221605300903
+        ],
+        "command": [
+          0.4632687568664551,
+          0.09447509795427322
+        ]
+      },
+      {
+        "time_s": 7.140000000000001,
+        "estimated_speed_mps": 0.24925225862589354,
+        "reliability": 0.25505301356315613,
+        "anticipated_brake": [
+          0.07408612966537476,
+          0.07016801834106445
+        ],
+        "command": [
+          0.612648606300354,
+          0.09640486538410187
+        ]
+      },
+      {
+        "time_s": 7.24,
+        "estimated_speed_mps": 0.19478597428097424,
+        "reliability": 0.07321582734584808,
+        "anticipated_brake": [
+          0.021575927734375,
+          0.02144312858581543
+        ],
+        "command": [
+          0.712999165058136,
+          0.13156886398792267
+        ]
+      }
+    ],
+    "scale_before_mps": 0.2948339581489563,
+    "scale_probe_mps": 0.18,
+    "identical_state_replays": 46,
+    "max_replay_error": 0.0,
+    "role": "The low estimate suppresses motion evidence; closed-loop gate-only intervention retained all three crossing contacts"
+  },
+  "wall_competition_probe": {
+    "scope": "One-step identical-state gain intervention before barrier_1 contact; not closed-loop success",
+    "snapshots": [
+      {
+        "time_s": 5.54,
+        "recorded_command": [
+          0.07247021049261093,
+          0.9139741659164429
+        ],
+        "24.0": {
+          "command": [
+            0.07247021049261093,
+            0.9139741659164429
+          ],
+          "local_direction": [
+            0.2113298922777176,
+            0.9774147868156433
+          ],
+          "motion_logits_max_abs": 6.415639400482178
+        },
+        "8.0": {
+          "command": [
+            0.10662742704153061,
+            0.9005091190338135
+          ],
+          "local_direction": [
+            0.3250453770160675,
+            0.9456984400749207
+          ],
+          "motion_logits_max_abs": 2.1385464668273926
+        },
+        "0.0": {
+          "command": [
+            0.6236962080001831,
+            0.15605144202709198
+          ],
+          "local_direction": [
+            0.997167706489563,
+            0.07520969957113266
+          ],
+          "motion_logits_max_abs": 0.0
+        }
+      },
+      {
+        "time_s": 5.64,
+        "recorded_command": [
+          0.0737881064414978,
+          0.8805233836174011
+        ],
+        "24.0": {
+          "command": [
+            0.0737881064414978,
+            0.8805233836174011
+          ],
+          "local_direction": [
+            0.2754570245742798,
+            0.9613133668899536
+          ],
+          "motion_logits_max_abs": 6.478741645812988
+        },
+        "8.0": {
+          "command": [
+            0.08837945759296417,
+            0.8712900280952454
+          ],
+          "local_direction": [
+            0.33262577652931213,
+            0.9430589079856873
+          ],
+          "motion_logits_max_abs": 2.1595804691314697
+        },
+        "0.0": {
+          "command": [
+            0.5067433714866638,
+            0.1687689870595932
+          ],
+          "local_direction": [
+            0.9895080327987671,
+            0.1444779634475708
+          ],
+          "motion_logits_max_abs": 0.0
+        }
+      },
+      {
+        "time_s": 5.74,
+        "recorded_command": [
+          0.07687198370695114,
+          0.866783857345581
+        ],
+        "24.0": {
+          "command": [
+            0.07687198370695114,
+            0.866783857345581
+          ],
+          "local_direction": [
+            0.2942652702331543,
+            0.955723762512207
+          ],
+          "motion_logits_max_abs": 6.006845951080322
+        },
+        "8.0": {
+          "command": [
+            0.09656356275081635,
+            0.8528069257736206
+          ],
+          "local_direction": [
+            0.3704100251197815,
+            0.9288684129714966
+          ],
+          "motion_logits_max_abs": 2.00228214263916
+        },
+        "0.0": {
+          "command": [
+            0.4314964711666107,
+            -0.2956656515598297
+          ],
+          "local_direction": [
+            0.948226809501648,
+            -0.31759387254714966
+          ],
+          "motion_logits_max_abs": 0.0
+        }
+      },
+      {
+        "time_s": 5.84,
+        "recorded_command": [
+          0.21330009400844574,
+          0.8099365234375
+        ],
+        "24.0": {
+          "command": [
+            0.21330009400844574,
+            0.8099365234375
+          ],
+          "local_direction": [
+            0.6592416167259216,
+            0.7519310712814331
+          ],
+          "motion_logits_max_abs": 3.2733054161071777
+        },
+        "8.0": {
+          "command": [
+            0.5179027318954468,
+            -0.2439308613538742
+          ],
+          "local_direction": [
+            0.9415330290794373,
+            -0.3369208872318268
+          ],
+          "motion_logits_max_abs": 1.0911016464233398
+        },
+        "0.0": {
+          "command": [
+            0.2958786189556122,
+            -0.5262849926948547
+          ],
+          "local_direction": [
+            0.6433815360069275,
+            -0.765545666217804
+          ],
+          "motion_logits_max_abs": 0.0
+        }
+      },
+      {
+        "time_s": 5.94,
+        "recorded_command": [
+          0.13189516961574554,
+          0.8334181308746338
+        ],
+        "24.0": {
+          "command": [
+            0.13189516961574554,
+            0.8334181308746338
+          ],
+          "local_direction": [
+            0.49009355902671814,
+            0.8716698288917542
+          ],
+          "motion_logits_max_abs": 4.663053035736084
+        },
+        "8.0": {
+          "command": [
+            0.27468955516815186,
+            0.6506425142288208
+          ],
+          "local_direction": [
+            0.8053541779518127,
+            0.5927938222885132
+          ],
+          "motion_logits_max_abs": 1.5543510913848877
+        },
+        "0.0": {
+          "command": [
+            0.3002476394176483,
+            -0.5069718360900879
+          ],
+          "local_direction": [
+            0.7581637501716614,
+            -0.6520641446113586
+          ],
+          "motion_logits_max_abs": 0.0
+        }
+      },
+      {
+        "time_s": 6.04,
+        "recorded_command": [
+          0.30171263217926025,
+          0.6484265327453613
+        ],
+        "24.0": {
+          "command": [
+            0.30171263217926025,
+            0.6484265327453613
+          ],
+          "local_direction": [
+            0.8846521377563477,
+            0.4662516713142395
+          ],
+          "motion_logits_max_abs": 2.8013405799865723
+        },
+        "8.0": {
+          "command": [
+            0.3269950747489929,
+            -0.4216032922267914
+          ],
+          "local_direction": [
+            0.7616080641746521,
+            -0.6480379700660706
+          ],
+          "motion_logits_max_abs": 0.9337801933288574
+        },
+        "0.0": {
+          "command": [
+            0.19927465915679932,
+            -0.5432883501052856
+          ],
+          "local_direction": [
+            0.5045055747032166,
+            -0.8634084463119507
+          ],
+          "motion_logits_max_abs": 0.0
+        }
+      },
+      {
+        "time_s": 6.140000000000001,
+        "recorded_command": [
+          0.23775164783000946,
+          0.6429557800292969
+        ],
+        "24.0": {
+          "command": [
+            0.23775164783000946,
+            0.6429557800292969
+          ],
+          "local_direction": [
+            0.7810729146003723,
+            0.6244398355484009
+          ],
+          "motion_logits_max_abs": 3.3930673599243164
+        },
+        "8.0": {
+          "command": [
+            0.29837939143180847,
+            -0.4848766326904297
+          ],
+          "local_direction": [
+            0.8392816781997681,
+            -0.5436968803405762
+          ],
+          "motion_logits_max_abs": 1.1310224533081055
+        },
+        "0.0": {
+          "command": [
+            0.1456063836812973,
+            -0.6506848335266113
+          ],
+          "local_direction": [
+            0.4739226996898651,
+            -0.8805664777755737
+          ],
+          "motion_logits_max_abs": 0.0
+        }
+      },
+      {
+        "time_s": 6.24,
+        "recorded_command": [
+          0.08441570401191711,
+          0.8145831823348999
+        ],
+        "24.0": {
+          "command": [
+            0.08441570401191711,
+            0.8145831823348999
+          ],
+          "local_direction": [
+            0.5277643799781799,
+            0.8493908047676086
+          ],
+          "motion_logits_max_abs": 5.894289493560791
+        },
+        "8.0": {
+          "command": [
+            0.10484518855810165,
+            0.7808008790016174
+          ],
+          "local_direction": [
+            0.6233946681022644,
+            0.781907320022583
+          ],
+          "motion_logits_max_abs": 1.9647631645202637
+        },
+        "0.0": {
+          "command": [
+            0.18809302151203156,
+            -0.4627314507961273
+          ],
+          "local_direction": [
+            0.7701866030693054,
+            -0.6378185749053955
+          ],
+          "motion_logits_max_abs": 0.0
+        }
+      },
+      {
+        "time_s": 6.34,
+        "recorded_command": [
+          0.09965025633573532,
+          0.9086110591888428
+        ],
+        "24.0": {
+          "command": [
+            0.09965025633573532,
+            0.9086110591888428
+          ],
+          "local_direction": [
+            0.6396934986114502,
+            0.7686300873756409
+          ],
+          "motion_logits_max_abs": 6.137090682983398
+        },
+        "8.0": {
+          "command": [
+            0.10072452574968338,
+            0.9074085354804993
+          ],
+          "local_direction": [
+            0.6447818279266357,
+            0.7643666863441467
+          ],
+          "motion_logits_max_abs": 2.04569673538208
+        },
+        "0.0": {
+          "command": [
+            0.27661681175231934,
+            0.5140630602836609
+          ],
+          "local_direction": [
+            0.9970572590827942,
+            0.07665961235761642
+          ],
+          "motion_logits_max_abs": 0.0
+        }
+      },
+      {
+        "time_s": 6.44,
+        "recorded_command": [
+          0.10122127830982208,
+          0.9704720377922058
+        ],
+        "24.0": {
+          "command": [
+            0.10122127830982208,
+            0.9704720377922058
+          ],
+          "local_direction": [
+            0.692642092704773,
+            0.7212814688682556
+          ],
+          "motion_logits_max_abs": 5.14603328704834
+        },
+        "8.0": {
+          "command": [
+            0.11100983619689941,
+            0.9625518918037415
+          ],
+          "local_direction": [
+            0.7396361231803894,
+            0.6730069518089294
+          ],
+          "motion_logits_max_abs": 1.7153444290161133
+        },
+        "0.0": {
+          "command": [
+            0.34511902928352356,
+            0.1355336755514145
+          ],
+          "local_direction": [
+            0.801048994064331,
+            -0.598598837852478
+          ],
+          "motion_logits_max_abs": 0.0
+        }
+      },
+      {
+        "time_s": 6.54,
+        "recorded_command": [
+          0.10426776111125946,
+          1.0001407861709595
+        ],
+        "24.0": {
+          "command": [
+            0.10426776111125946,
+            1.0001407861709595
+          ],
+          "local_direction": [
+            0.7804109454154968,
+            0.6252668499946594
+          ],
+          "motion_logits_max_abs": 3.5443572998046875
+        },
+        "8.0": {
+          "command": [
+            0.18839934468269348,
+            0.8921721577644348
+          ],
+          "local_direction": [
+            0.996688187122345,
+            0.0813174620270729
+          ],
+          "motion_logits_max_abs": 1.1814522743225098
+        },
+        "0.0": {
+          "command": [
+            0.12600187957286835,
+            -0.017186684533953667
+          ],
+          "local_direction": [
+            0.2230200469493866,
+            -0.9748138785362244
+          ],
+          "motion_logits_max_abs": 0.0
+        }
+      },
+      {
+        "time_s": 6.640000000000001,
+        "recorded_command": [
+          0.12772075831890106,
+          1.0125391483306885
+        ],
+        "24.0": {
+          "command": [
+            0.12772075831890106,
+            1.0125391483306885
+          ],
+          "local_direction": [
+            0.8192847967147827,
+            0.5733869075775146
+          ],
+          "motion_logits_max_abs": 5.297848701477051
+        },
+        "8.0": {
+          "command": [
+            0.1283443719148636,
+            1.0122108459472656
+          ],
+          "local_direction": [
+            0.8219121098518372,
+            0.5696143507957458
+          ],
+          "motion_logits_max_abs": 1.7659497261047363
+        },
+        "0.0": {
+          "command": [
+            0.28888198733329773,
+            0.7247136831283569
+          ],
+          "local_direction": [
+            0.928909957408905,
+            -0.3703056275844574
+          ],
+          "motion_logits_max_abs": 0.0
+        }
+      },
+      {
+        "time_s": 6.74,
+        "recorded_command": [
+          0.11767525225877762,
+          1.0283044576644897
+        ],
+        "24.0": {
+          "command": [
+            0.11767525225877762,
+            1.0283044576644897
+          ],
+          "local_direction": [
+            0.8614897131919861,
+            0.5077750086784363
+          ],
+          "motion_logits_max_abs": 5.213345050811768
+        },
+        "8.0": {
+          "command": [
+            0.11496960371732712,
+            1.0294525623321533
+          ],
+          "local_direction": [
+            0.8477769494056702,
+            0.5303529500961304
+          ],
+          "motion_logits_max_abs": 1.7377815246582031
+        },
+        "0.0": {
+          "command": [
+            0.17912882566452026,
+            0.9705823063850403
+          ],
+          "local_direction": [
+            0.9986149072647095,
+            -0.05261385068297386
+          ],
+          "motion_logits_max_abs": 0.0
+        }
+      },
+      {
+        "time_s": 6.84,
+        "recorded_command": [
+          0.13398154079914093,
+          1.0320192575454712
+        ],
+        "24.0": {
+          "command": [
+            0.13398154079914093,
+            1.0320192575454712
+          ],
+          "local_direction": [
+            0.9106778502464294,
+            0.41311725974082947
+          ],
+          "motion_logits_max_abs": 5.808781147003174
+        },
+        "8.0": {
+          "command": [
+            0.12830497324466705,
+            1.0344195365905762
+          ],
+          "local_direction": [
+            0.886273205280304,
+            0.46316275000572205
+          ],
+          "motion_logits_max_abs": 1.93626070022583
+        },
+        "0.0": {
+          "command": [
+            0.1625993698835373,
+            1.0134267807006836
+          ],
+          "local_direction": [
+            0.9896394610404968,
+            0.14357489347457886
+          ],
+          "motion_logits_max_abs": 0.0
+        }
+      }
+    ],
+    "max_replay_error": 0.0
+  },
+  "diagnosis": [
+    "Spacing alone did not eliminate crossing contact: dynamic-only and separated-mixed fail before any static wall encounter",
+    "No-contact head-on spacing cases passed their closest approach while movers were still stationary; they do not establish active head-on avoidance",
+    "Signed motion gain 8 cleared the first mover and three static walls in the compact case, then contacted the second mover",
+    "Gain 24 completed the open crossing task without contact, but overrode static geometry in the compact task and hit barrier_1",
+    "Remaining issue is competition between motion-dependent local direction and current geometry, plus coordination of speed and steering; gate noise is contributory, not a sufficient explanation",
+    "Static control remained contact-free through all four walls but v9 did not finish stopping; arrival is separate from obstacle traversal"
+  ],
+  "model_status": {
+    "default_replaced": false,
+    "cruise_reference_replaced": false,
+    "new_policy_training": false,
+    "candidate_motion_gain": 24.0,
+    "motion_gate_scale_restored_to_trained_value": true
+  },
+  "checks": {
+    "command": "python -m unittest tests.test_motion_anticipation tests.test_local_goal_learning -v",
+    "passed": 10,
+    "scope": "Signed-motion influence/mirroring/gradient, static-input equivalence and checkpoint load plus existing relevant regressions"
+  },
+  "costs": {
+    "new_physical_episodes": 17,
+    "physical_simulated_seconds": 1094.8999999998143,
+    "physical_worker_wall_seconds": 895.9869139000366,
+    "new_collection_updates": 0,
+    "new_optimizer_steps": 0,
+    "new_body_fits": 0,
+    "currency_cost": null,
+    "offline_render_wall_seconds": 363.37747770003625,
+    "offline_clearance_audits": 4,
+    "composition_repeated_for_label_encoding": 1
+  },
+  "video_manifest": [
+    {
+      "label": "\u539f\u7f51\u7edc v6",
+      "source": "channel_competition/results/separated_motion_physics_01/bio_direct_separated_crossing_pair_mixed_s94100.npz",
+      "video": "channel_competition\\results\\separated_motion_videos_01\\before.mp4",
+      "audit": "channel_competition\\results\\separated_motion_videos_01\\before.npz"
+    },
+    {
+      "label": "\u8fd0\u52a8\u65b9\u5411\u901a\u8def / \u589e\u76ca 8",
+      "source": "channel_competition/results/separated_motion_direction_01/bio_direct_separated_crossing_pair_mixed_s94100.npz",
+      "video": "channel_competition\\results\\separated_motion_videos_01\\weak.mp4",
+      "audit": "channel_competition\\results\\separated_motion_videos_01\\weak.npz"
+    },
+    {
+      "label": "\u8fd0\u52a8\u65b9\u5411\u901a\u8def / \u589e\u76ca 24",
+      "source": "channel_competition/results/separated_motion_direction_03/bio_direct_separated_crossing_pair_mixed_s94100.npz",
+      "video": "channel_competition\\results\\separated_motion_videos_01\\after.mp4",
+      "audit": "channel_competition\\results\\separated_motion_videos_01\\after.npz"
+    }
+  ],
+  "clearance_audits": {
+    "direction": {
+      "source": "channel_competition\\results\\separated_motion_videos_01\\direction.npz",
+      "sampled_min_collider_gap_m": -0.005649272267291894,
+      "time_s": 26.740000000000002,
+      "scope": "25 Hz recorded collision geometry; contact authority remains the 1 kHz event log"
+    },
+    "before": {
+      "source": "channel_competition\\results\\separated_motion_videos_01\\before.npz",
+      "sampled_min_collider_gap_m": -0.013062070982395202,
+      "time_s": 20.66,
+      "scope": "25 Hz recorded collision geometry; contact authority remains the 1 kHz event log"
+    },
+    "weak": {
+      "source": "channel_competition\\results\\separated_motion_videos_01\\weak.npz",
+      "sampled_min_collider_gap_m": -0.009508911484152907,
+      "time_s": 7.42,
+      "scope": "25 Hz recorded collision geometry; contact authority remains the 1 kHz event log"
+    },
+    "after": {
+      "source": "channel_competition\\results\\separated_motion_videos_01\\after.npz",
+      "sampled_min_collider_gap_m": 0.22758916746834346,
+      "time_s": 26.62,
+      "scope": "25 Hz recorded collision geometry; contact authority remains the 1 kHz event log"
+    }
+  },
+  "video_records": {
+    "direction": {
+      "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\separated_motion_direction_01\\bio_direct_mixed_sequence_crossing_pair_v01_s94100.npz",
+      "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\separated_motion_videos_01\\direction.mp4",
+      "fps": 25,
+      "frames": 1088,
+      "final_still_seconds": 1.0,
+      "render_wall_seconds": 21.903586500004167,
+      "physics_reexecuted": false,
+      "architecture": "fly_circuit_v9",
+      "execution_label": "\u8fd0\u52a8\u65b9\u5411\u901a\u8def\uff08\u589e\u76ca 8\uff09",
+      "first_legacy_buffer_or_tilt_event_s": 21.6,
+      "first_contact_s": 26.47900000001393,
+      "first_footprint_margin_warning_s": 21.6,
+      "first_footprint_boundary_violation_s": null,
+      "first_tilt_violation_s": null,
+      "clearance_audit": "channel_competition\\results\\separated_motion_videos_01\\direction.npz",
+      "legacy_buffered_tail_passages": 3,
+      "contact_free_tail_passages": 4,
+      "total_objects": 7,
+      "playback_speed": 1.0,
+      "note": "Recorded complete joint states; visualization never changes control. A footprint-buffer warning is not an actual contact. Collider gap uses the optional offline audit."
+    },
+    "before": {
+      "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\separated_motion_physics_01\\bio_direct_separated_crossing_pair_mixed_s94100.npz",
+      "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\separated_motion_videos_01\\before.mp4",
+      "fps": 25,
+      "frames": 2149,
+      "final_still_seconds": 1.0,
+      "render_wall_seconds": 46.48042190002161,
+      "physics_reexecuted": false,
+      "architecture": "fly_circuit_v6",
+      "execution_label": "\u539f v6",
+      "first_legacy_buffer_or_tilt_event_s": 7.239999999999999,
+      "first_contact_s": 7.5679999999995795,
+      "first_footprint_margin_warning_s": 7.239999999999999,
+      "first_footprint_boundary_violation_s": null,
+      "first_tilt_violation_s": null,
+      "clearance_audit": "channel_competition\\results\\separated_motion_videos_01\\before.npz",
+      "legacy_buffered_tail_passages": 0,
+      "contact_free_tail_passages": 0,
+      "total_objects": 7,
+      "playback_speed": 1.0,
+      "note": "Recorded complete joint states; visualization never changes control. A footprint-buffer warning is not an actual contact. Collider gap uses the optional offline audit."
+    },
+    "weak": {
+      "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\separated_motion_direction_01\\bio_direct_separated_crossing_pair_mixed_s94100.npz",
+      "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\separated_motion_videos_01\\weak.mp4",
+      "fps": 25,
+      "frames": 1385,
+      "final_still_seconds": 1.0,
+      "render_wall_seconds": 32.96133849999751,
+      "physics_reexecuted": false,
+      "architecture": "fly_circuit_v9",
+      "execution_label": "\u65b9\u5411\u901a\u8def\uff1a\u589e\u76ca 8",
+      "first_legacy_buffer_or_tilt_event_s": 6.18,
+      "first_contact_s": 7.032999999999876,
+      "first_footprint_margin_warning_s": 6.18,
+      "first_footprint_boundary_violation_s": null,
+      "first_tilt_violation_s": null,
+      "clearance_audit": "channel_competition\\results\\separated_motion_videos_01\\weak.npz",
+      "legacy_buffered_tail_passages": 0,
+      "contact_free_tail_passages": 0,
+      "total_objects": 7,
+      "playback_speed": 1.0,
+      "note": "Recorded complete joint states; visualization never changes control. A footprint-buffer warning is not an actual contact. Collider gap uses the optional offline audit."
+    },
+    "after": {
+      "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\separated_motion_direction_03\\bio_direct_separated_crossing_pair_mixed_s94100.npz",
+      "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\separated_motion_videos_01\\after.mp4",
+      "fps": 25,
+      "frames": 1385,
+      "final_still_seconds": 1.0,
+      "render_wall_seconds": 32.91674509999575,
+      "physics_reexecuted": false,
+      "architecture": "fly_circuit_v9",
+      "execution_label": "\u65b9\u5411\u901a\u8def\uff1a\u589e\u76ca 24",
+      "first_legacy_buffer_or_tilt_event_s": null,
+      "first_contact_s": null,
+      "first_footprint_margin_warning_s": null,
+      "first_footprint_boundary_violation_s": null,
+      "first_tilt_violation_s": null,
+      "clearance_audit": "channel_competition\\results\\separated_motion_videos_01\\after.npz",
+      "legacy_buffered_tail_passages": 7,
+      "contact_free_tail_passages": 7,
+      "total_objects": 7,
+      "playback_speed": 1.0,
+      "note": "Recorded complete joint states; visualization never changes control. A footprint-buffer warning is not an actual contact. Collider gap uses the optional offline audit."
+    },
+    "comparison": {
+      "manifest": "channel_competition\\results\\separated_motion_videos_01\\manifest.json",
+      "output": "channel_competition\\results\\separated_motion_videos_01\\comparison.mp4",
+      "fps": 25,
+      "frames": 2199,
+      "playback_speed": 1.0,
+      "shared_simulation_clock": true,
+      "start_time_s": 0.06,
+      "ended_panels": "Hold final recorded frame, explicitly labelled; never independently rescale time",
+      "physics_reexecuted": false,
+      "render_wall_seconds": 146.2225827999937,
+      "computation_latency_injected": false,
+      "layout": "three_columns",
+      "final_still_seconds": 2.0,
+      "title": "\u62c9\u5f00\u52a8\u9759\u969c\u788d\uff1a\u540c\u4e00\u573a\u666f\u7684\u7f51\u7edc\u4fee\u6539\u5bf9\u6bd4",
+      "footer": "\u5df2\u770b\u5f00\u53d1\u6848\u4f8b\uff0c\u672a\u65b0\u589e\u8bad\u7ec3\u3002\u53f3\u4fa7\u5019\u9009\u5728\u539f\u7d27\u51d1\u5e03\u5c40\u4ecd\u4f1a\u78b0\u649e\uff1b\u672c\u7247\u4e0d\u4ee3\u8868\u666e\u904d\u53ef\u9760\u3002\u7ed3\u675f\u753b\u9762\u4fdd\u6301\uff0c1 \u500d\u901f\u3002",
+      "methods": [
+        "\u539f\u7f51\u7edc v6",
+        "\u8fd0\u52a8\u65b9\u5411\u901a\u8def / \u589e\u76ca 8",
+        "\u8fd0\u52a8\u65b9\u5411\u901a\u8def / \u589e\u76ca 24"
+      ]
+    },
+    "comparison_first_render": {
+      "manifest": "channel_competition\\results\\separated_motion_videos_01\\manifest.json",
+      "output": "channel_competition\\results\\separated_motion_videos_01\\comparison.mp4",
+      "fps": 25,
+      "frames": 2199,
+      "playback_speed": 1.0,
+      "shared_simulation_clock": true,
+      "start_time_s": 0.06,
+      "ended_panels": "Hold final recorded frame, explicitly labelled; never independently rescale time",
+      "physics_reexecuted": false,
+      "render_wall_seconds": 82.89280290002353,
+      "computation_latency_injected": false,
+      "layout": "three_columns",
+      "final_still_seconds": 2.0,
+      "title": "\u62c9\u5f00\u52a8\u9759\u969c\u788d\uff1a\u540c\u4e00\u573a\u666f\u7684\u7f51\u7edc\u4fee\u6539\u5bf9\u6bd4",
+      "footer": "\u5df2\u770b\u5f00\u53d1\u6848\u4f8b\uff0c\u672a\u65b0\u589e\u8bad\u7ec3\u3002\u53f3\u4fa7\u5019\u9009\u5728\u539f\u7d27\u51d1\u5e03\u5c40\u4ecd\u4f1a\u78b0\u649e\uff1b\u672c\u7247\u4e0d\u4ee3\u8868\u666e\u904d\u53ef\u9760\u3002\u7ed3\u675f\u753b\u9762\u4fdd\u6301\uff0c1 \u500d\u901f\u3002",
+      "methods": [
+        "??? v6",
+        "?????? / ?? 8",
+        "?????? / ?? 24"
+      ]
+    }
+  },
+  "video_checks": {
+    "fps": 25.0,
+    "frames": 2199,
+    "duration_s": 87.96,
+    "width": 1920,
+    "height": 1080,
+    "decoded": {
+      "first": true,
+      "encounter": true,
+      "last": true
+    },
+    "visually_reviewed": [
+      "20.06 s comparison PNG",
+      "8.06 s decoded encounter frame",
+      "decoded final frame"
+    ],
+    "review_result": "Chinese labels readable; three stages and contact histories distinguished; final hold and completion states shown; 1x timeline retained"
+  }
+}

@@ -1,103 +1,48 @@
 {
+  "platform": "Go2",
+  "locomotion": "legged",
+  "body_policy": "rl_sar go2/robot_lab",
   "body_response": [
     [
-      0.4589656928296016,
+      0.5250526651455873,
       0.0,
       0.0,
-      0.4681537042532643,
+      0.4988734206018516,
       0.0,
-      -0.007178068091519496,
+      -0.05560684242216907,
       0.0,
-      0.019762063444600186
+      0.007212311874088551,
+      -0.0006697493117801545
     ],
     [
       0.0,
-      -0.003219385621096099,
+      0.20908882239274446,
       0.0,
-      0.019707023423945036,
-      0.8985443416965959,
+      -0.02585722468483337,
+      0.7382793181029365,
       0.0,
       0.0,
-      -0.07694561084711168
+      0.041903229078348925,
+      0.0
     ],
     [
       0.0,
       0.0,
-      0.5384302849297521,
+      0.5676183894041733,
       0.0,
-      0.020500977776144756,
+      0.02493356250470371,
       0.0,
-      0.016785023716896788,
-      -0.004393251494140268
+      0.03933001559817388,
+      0.0023325597759201126,
+      0.0
     ]
   ],
   "residual_std": [
-    0.023563130623930593,
-    0.12245766020257634,
-    0.0324212396709766
+    0.047215038725354055,
+    0.12632754409399255,
+    0.03355772168014077
   ],
-  "sources": [
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_crossing_v01_s85200.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_corridor_crossing_v01_s85300.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_head_on_v01_s85210.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_occluded_crossing_v01_s85310.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_static_two_routes_v01_s85120.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_opposing_crossings_v01_s85220.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_blocked_reopen_v01_s85320.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_static_offset_goal_v01_s85130.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_stop_restart_v01_s85230.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_chain_head_on_v01_s85330.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_static_narrow_passage_v02_s85111.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_head_on_v02_s85211.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_static_two_routes_v02_s85121.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_opposing_crossings_v02_s85221.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_stop_restart_v02_s85231.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_chain_head_on_v02_s85331.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_corridor_crossing_v03_s85302.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_head_on_v03_s85212.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_occluded_crossing_v03_s85312.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_static_two_routes_v03_s85122.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_opposing_crossings_v03_s85222.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_blocked_reopen_v03_s85322.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_chain_head_on_v03_s85332.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_static_narrow_passage_v04_s85113.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_head_on_v04_s85213.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_static_two_routes_v04_s85123.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_static_offset_goal_v04_s85133.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_stop_restart_v04_s85233.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_chain_head_on_v04_s85333.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_crossing_v05_s85204.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_corridor_crossing_v05_s85304.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_head_on_v05_s85214.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_occluded_crossing_v05_s85314.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_static_two_routes_v05_s85124.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_blocked_reopen_v05_s85324.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_static_offset_goal_v05_s85134.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_chain_head_on_v05_s85334.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_static_staggered_v06_s85105.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_static_narrow_passage_v06_s85115.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_head_on_v06_s85215.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_static_two_routes_v06_s85125.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_opposing_crossings_v06_s85225.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_dynamic_stop_restart_v06_s85235.npz",
-    "channel_competition\\results\\capability_exploration_01\\bio_direct_explore_mixed_chain_head_on_v06_s85335.npz",
-    "channel_competition\\results\\capability_diagnostics_01\\bio_direct_empty_goal_zero_s86100.npz",
-    "channel_competition\\results\\capability_diagnostics_01\\bio_direct_empty_goal_positive_small_s86100.npz",
-    "channel_competition\\results\\capability_diagnostics_01\\bio_direct_empty_goal_negative_small_s86100.npz",
-    "channel_competition\\results\\capability_diagnostics_01\\bio_direct_empty_goal_positive_large_s86100.npz",
-    "channel_competition\\results\\capability_diagnostics_01\\bio_direct_empty_goal_negative_large_s86100.npz",
-    "channel_competition\\results\\capability_diagnostics_01\\bio_direct_empty_heading_positive_s86100.npz",
-    "channel_competition\\results\\capability_diagnostics_01\\bio_direct_empty_heading_negative_s86100.npz",
-    "channel_competition\\results\\capability_diagnostics_01\\bio_direct_static_count_2_s86100.npz",
-    "channel_competition\\results\\adaptive_motor_check_01\\bio_direct_empty_goal_zero_s86100.npz",
-    "channel_competition\\results\\adaptive_motor_check_01\\bio_direct_empty_goal_positive_small_s86100.npz",
-    "channel_competition\\results\\adaptive_motor_check_01\\bio_direct_empty_goal_negative_small_s86100.npz",
-    "channel_competition\\results\\adaptive_motor_check_01\\bio_direct_empty_goal_positive_large_s86100.npz",
-    "channel_competition\\results\\adaptive_motor_check_01\\bio_direct_empty_goal_negative_large_s86100.npz",
-    "channel_competition\\results\\adaptive_motor_check_01\\bio_direct_empty_heading_positive_s86100.npz",
-    "channel_competition\\results\\adaptive_motor_check_01\\bio_direct_empty_heading_negative_s86100.npz"
-  ],
-  "samples": 21756,
+  "samples": 1120,
   "step_s": 0.1,
   "features": [
     "forward",
@@ -107,13 +52,64 @@
     "command_yaw",
     "tanh_forward_0.1",
     "command_product",
-    "constant"
+    "constant",
+    "tanh_forward_0.1_squared"
   ],
   "targets": [
     "forward",
     "yaw_rate",
     "lateral"
   ],
-  "scope": "Offline development identification; no true motion targets enter online navigation",
-  "randomization": "Each fitted coefficient multiplied by an independent uniform factor 0.95-1.05 per episode"
+  "sources": [
+    "channel_competition\\results\\go2_body_calibration_01\\speed_curve.npz",
+    "channel_competition\\results\\go2_body_calibration_01\\turn_curve.npz"
+  ],
+  "withheld_fit_source": "channel_competition\\results\\go2_body_calibration_01\\holdout.npz",
+  "response_checks": {
+    "speed_curve": {
+      "one_step_rmse": [
+        0.03827134598784601,
+        0.09764200611694773,
+        0.021184889155133432
+      ],
+      "recursive_rmse": [
+        0.03919369382962293,
+        0.1030077035134763,
+        0.021771670213129122
+      ]
+    },
+    "turn_curve": {
+      "one_step_rmse": [
+        0.055780364504701564,
+        0.15287821566724755,
+        0.04367659665031036
+      ],
+      "recursive_rmse": [
+        0.05934233258058154,
+        0.15628179731387304,
+        0.05245667086799076
+      ]
+    },
+    "holdout": {
+      "one_step_rmse": [
+        0.05728941163369174,
+        0.1382389389013384,
+        0.03417914951385369
+      ],
+      "recursive_rmse": [
+        0.06492281689625061,
+        0.14681722200979558,
+        0.049766904743790585
+      ]
+    }
+  },
+  "fitted_zero_command_equilibrium": [
+    0.015185498148546021,
+    0.05298095445447972,
+    0.005394678494087247
+  ],
+  "randomization": "Each fitted coefficient multiplied by an independent uniform factor 0.95-1.05 per episode",
+  "scope": "Legged Go2 empty-floor development fit, -0.25 to 0.9 m/s and +/-1.1 rad/s commands; gait phase and contact transients remain approximate; not independent navigation validation",
+  "new_optimizer_steps": 0,
+  "body_policy_training": false
 }

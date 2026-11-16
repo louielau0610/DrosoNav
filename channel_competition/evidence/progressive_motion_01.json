@@ -1,0 +1,792 @@
+{
+  "scope": "Viewed development cases; modest scene expansion, not independent generalization or a training gain",
+  "checkpoint": "channel_competition/models/motion_direction_candidate.pt",
+  "architecture": "fly_circuit_v9",
+  "motion_goal_gain": 24.0,
+  "cases": [
+    "channel_competition/evidence/progressive_motion_01_cases.json",
+    "channel_competition/evidence/progressive_motion_01_third_cases.json"
+  ],
+  "protocol": {
+    "checkpoint_frozen": true,
+    "default_replaced": false,
+    "deployment": "Hold/reselect intention, no motor residual; causal observations only",
+    "forward_command_cap_mps": 0.9,
+    "mover_speed_mps": 0.35,
+    "deadline_s": 85.0,
+    "first_batch": "Three single-condition changes, each with its reflected counterpart",
+    "followup": "After all six traversed safely, add one third opposite-moving obstacle at x=7 m; retain the original two schedules and five walls, plus reflection",
+    "near_static": "Move all five walls 1.2 m earlier; nearest longitudinal mover-to-wall center spacing becomes 2.2 m instead of 3.4 m",
+    "opposing": "Reverse only the second mover in Y",
+    "pause": "First mover pauses at y=0 for 1.5 s, then resumes at the original speed",
+    "mirrors": "Reflect start Y/yaw, goal Y, all object Y and motion Y; separate 94100/94101 seeds, not identical sensor samples",
+    "safety": "1 kHz contact events; boundary and tilt separate. Conservative 5 cm margin warnings are not collisions",
+    "arrival": "True position error <0.05 m and translation speed <0.04 m/s once; observed arrival terminates the existing runner",
+    "speed_metric": "Mean actual translation speed while true goal distance exceeds 1 m, before any physical event"
+  },
+  "physical": [
+    {
+      "source": "channel_competition\\results\\progressive_motion_physics_01",
+      "episodes": [
+        {
+          "task": "progressive_near_static_right",
+          "family": "mixed",
+          "seed": 94100,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": false,
+          "elapsed_s": 85.0,
+          "final_distance_m": 0.08620104609602813,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 5,
+          "all_static_passed_before_event": true,
+          "event_free_navigation_mean_speed_mps": 0.5895915268687404,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 6.34,
+              "center_distance_m": 1.296905798803221,
+              "obstacle_speed_mps": 0.3500000000001835,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 23.32,
+              "center_distance_m": 1.6082524683233428,
+              "obstacle_speed_mps": 0.35000000000051656,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\progressive_motion_physics_01\\bio_direct_progressive_near_static_right_s94100.npz",
+          "all_obstacle_passages_s": {
+            "moving_1": 10.36,
+            "moving_2": 21.6,
+            "barrier_1": 26.72,
+            "barrier_2": 31.76,
+            "barrier_3": 37.220000000000006,
+            "barrier_4": 42.38,
+            "barrier_5": 47.46
+          },
+          "event_free_all_obstacles_passed": true,
+          "reported_complete": false,
+          "first_true_arrival_s": null,
+          "final_translation_speed_mps": 0.004880266471347564,
+          "termination": "deadline"
+        },
+        {
+          "task": "progressive_near_static_left",
+          "family": "mixed",
+          "seed": 94101,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": true,
+          "completed": true,
+          "elapsed_s": 55.14,
+          "final_distance_m": 0.03919074368319775,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 5,
+          "all_static_passed_before_event": true,
+          "event_free_navigation_mean_speed_mps": 0.5914963245978955,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 5.859999999999999,
+              "center_distance_m": 1.4713771418890855,
+              "obstacle_speed_mps": 0.3500000000001835,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 23.52,
+              "center_distance_m": 1.5162438617555654,
+              "obstacle_speed_mps": 0.35000000000051656,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\progressive_motion_physics_01\\bio_direct_progressive_near_static_left_s94101.npz",
+          "all_obstacle_passages_s": {
+            "moving_1": 10.42,
+            "moving_2": 22.1,
+            "barrier_1": 26.68,
+            "barrier_2": 32.14,
+            "barrier_3": 37.260000000000005,
+            "barrier_4": 42.620000000000005,
+            "barrier_5": 47.34
+          },
+          "event_free_all_obstacles_passed": true,
+          "reported_complete": true,
+          "first_true_arrival_s": 54.96,
+          "final_translation_speed_mps": 0.03612787574719462,
+          "termination": "observed_arrival"
+        },
+        {
+          "task": "progressive_opposing_right",
+          "family": "mixed",
+          "seed": 94100,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": true,
+          "completed": true,
+          "elapsed_s": 54.08,
+          "final_distance_m": 0.04791994946367998,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 5,
+          "all_static_passed_before_event": true,
+          "event_free_navigation_mean_speed_mps": 0.597617465639336,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 6.34,
+              "center_distance_m": 1.296905798803221,
+              "obstacle_speed_mps": 0.3500000000001835,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 17.16,
+              "center_distance_m": 1.5429972434952837,
+              "obstacle_speed_mps": 0.35000000000040554,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\progressive_motion_physics_01\\bio_direct_progressive_opposing_right_s94100.npz",
+          "all_obstacle_passages_s": {
+            "moving_1": 10.36,
+            "moving_2": 21.18,
+            "barrier_1": 26.7,
+            "barrier_2": 31.9,
+            "barrier_3": 37.38,
+            "barrier_4": 42.38,
+            "barrier_5": 47.68000000000001
+          },
+          "event_free_all_obstacles_passed": true,
+          "reported_complete": true,
+          "first_true_arrival_s": 53.84,
+          "final_translation_speed_mps": 0.05590724403180018,
+          "termination": "observed_arrival"
+        },
+        {
+          "task": "progressive_opposing_left",
+          "family": "mixed",
+          "seed": 94101,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": false,
+          "elapsed_s": 55.64,
+          "final_distance_m": 0.05083473367357824,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 5,
+          "all_static_passed_before_event": true,
+          "event_free_navigation_mean_speed_mps": 0.6008840188965701,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 5.859999999999999,
+              "center_distance_m": 1.4713771418890855,
+              "obstacle_speed_mps": 0.3500000000001835,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 17.52,
+              "center_distance_m": 1.411290873571227,
+              "obstacle_speed_mps": 0.35000000000040554,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\progressive_motion_physics_01\\bio_direct_progressive_opposing_left_s94101.npz",
+          "all_obstacle_passages_s": {
+            "moving_1": 10.4,
+            "moving_2": 20.86,
+            "barrier_1": 26.04,
+            "barrier_2": 31.86,
+            "barrier_3": 36.980000000000004,
+            "barrier_4": 42.480000000000004,
+            "barrier_5": 47.42
+          },
+          "event_free_all_obstacles_passed": true,
+          "reported_complete": true,
+          "first_true_arrival_s": null,
+          "final_translation_speed_mps": 0.031482795999391196,
+          "termination": "observed_arrival"
+        },
+        {
+          "task": "progressive_pause_right",
+          "family": "mixed",
+          "seed": 94100,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": true,
+          "completed": true,
+          "elapsed_s": 54.52,
+          "final_distance_m": 0.011533326493248125,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 5,
+          "all_static_passed_before_event": true,
+          "event_free_navigation_mean_speed_mps": 0.5934157255342014,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 8.84,
+              "center_distance_m": 0.9995619014090931,
+              "obstacle_speed_mps": 0.34999999999985043,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 16.6,
+              "center_distance_m": 1.6453068713415295,
+              "obstacle_speed_mps": 0.35000000000040554,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\progressive_motion_physics_01\\bio_direct_progressive_pause_right_s94100.npz",
+          "all_obstacle_passages_s": {
+            "moving_1": 10.34,
+            "moving_2": 20.44,
+            "barrier_1": 26.92,
+            "barrier_2": 32.1,
+            "barrier_3": 37.6,
+            "barrier_4": 42.88,
+            "barrier_5": 48.2
+          },
+          "event_free_all_obstacles_passed": true,
+          "reported_complete": true,
+          "first_true_arrival_s": 54.220000000000006,
+          "final_translation_speed_mps": 0.02924841258158057,
+          "termination": "observed_arrival"
+        },
+        {
+          "task": "progressive_pause_left",
+          "family": "mixed",
+          "seed": 94101,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": true,
+          "completed": true,
+          "elapsed_s": 56.28,
+          "final_distance_m": 0.020983680213514513,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 5,
+          "all_static_passed_before_event": true,
+          "event_free_navigation_mean_speed_mps": 0.5955518205815911,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 8.84,
+              "center_distance_m": 1.174798826646516,
+              "obstacle_speed_mps": 0.34999999999985043,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 17.08,
+              "center_distance_m": 1.6327493866282317,
+              "obstacle_speed_mps": 0.35000000000051656,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\progressive_motion_physics_01\\bio_direct_progressive_pause_left_s94101.npz",
+          "all_obstacle_passages_s": {
+            "moving_1": 10.4,
+            "moving_2": 20.64,
+            "barrier_1": 26.94,
+            "barrier_2": 32.24,
+            "barrier_3": 37.660000000000004,
+            "barrier_4": 42.96,
+            "barrier_5": 48.080000000000005
+          },
+          "event_free_all_obstacles_passed": true,
+          "reported_complete": true,
+          "first_true_arrival_s": 55.88,
+          "final_translation_speed_mps": 0.05031066770408117,
+          "termination": "observed_arrival"
+        }
+      ],
+      "neural_commands_equal": true,
+      "public_planner_calls": 0,
+      "cost": {
+        "episodes": 6,
+        "expected": 6,
+        "legacy_metric_scope": "safe_completed and safety_violations include the conservative footprint 5 cm buffer; see separate contact, boundary and tilt counts.",
+        "safe_completed": 4,
+        "collisions": 0,
+        "physical_event_free_completed": 4,
+        "clearance_margin_warnings": 0,
+        "footprint_boundary_violations": 0,
+        "tilt_violations": 0,
+        "physically_arrived": 4,
+        "safety_violations": 0,
+        "observed_completions": 5,
+        "neural_command_equality": true,
+        "public_planner_calls": 0,
+        "physical_simulated_seconds": 381.6599999998288,
+        "worker_wall_seconds": 153.57864459999837,
+        "gradient_updates": 0,
+        "currency_cost": null
+      }
+    },
+    {
+      "source": "channel_competition\\results\\progressive_motion_physics_02",
+      "episodes": [
+        {
+          "task": "progressive_third_mover_right",
+          "family": "mixed",
+          "seed": 94100,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": false,
+          "completed": false,
+          "elapsed_s": 85.0,
+          "final_distance_m": 0.11045410499978979,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 5,
+          "all_static_passed_before_event": true,
+          "event_free_navigation_mean_speed_mps": 0.5798070208470698,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 6.4799999999999995,
+              "center_distance_m": 1.327728004101647,
+              "obstacle_speed_mps": 0.3500000000001835,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 23.88,
+              "center_distance_m": 1.525135810645589,
+              "obstacle_speed_mps": 0.35000000000051656,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_3",
+              "time_s": 19.36,
+              "center_distance_m": 1.3880432054122673,
+              "obstacle_speed_mps": 0.35000000000051656,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\progressive_motion_physics_02\\bio_direct_progressive_third_mover_right_s94100.npz",
+          "all_obstacle_passages_s": {
+            "moving_1": 10.84,
+            "moving_2": 23.18,
+            "moving_3": 18.34,
+            "barrier_1": 29.5,
+            "barrier_2": 34.480000000000004,
+            "barrier_3": 40.1,
+            "barrier_4": 45.220000000000006,
+            "barrier_5": 50.34
+          },
+          "event_free_all_obstacles_passed": true,
+          "reported_complete": false,
+          "first_true_arrival_s": null,
+          "final_translation_speed_mps": 0.00676558718262481,
+          "termination": "deadline"
+        },
+        {
+          "task": "progressive_third_mover_left",
+          "family": "mixed",
+          "seed": 94101,
+          "contact": false,
+          "first_contact_s": null,
+          "first_contact_pair": null,
+          "contact_seconds": 0.0,
+          "boundary": false,
+          "tilt": false,
+          "physical_event_free_completed": true,
+          "completed": true,
+          "elapsed_s": 65.94,
+          "final_distance_m": 0.009945711298345098,
+          "static_barriers": 5,
+          "static_passages_before_first_event": 5,
+          "all_static_passed_before_event": true,
+          "event_free_navigation_mean_speed_mps": 0.5721662275632932,
+          "closest_movers": [
+            {
+              "object": "moving_1",
+              "time_s": 6.46,
+              "center_distance_m": 1.4721853881540765,
+              "obstacle_speed_mps": 0.3500000000001835,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_2",
+              "time_s": 24.7,
+              "center_distance_m": 1.6407388542902432,
+              "obstacle_speed_mps": 0.35000000000051656,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            },
+            {
+              "object": "moving_3",
+              "time_s": 18.94,
+              "center_distance_m": 1.249659373019083,
+              "obstacle_speed_mps": 0.35000000000051656,
+              "scope": "Geometric proximity diagnostic only; center distance is not collider clearance"
+            }
+          ],
+          "source": "channel_competition\\results\\progressive_motion_physics_02\\bio_direct_progressive_third_mover_left_s94101.npz",
+          "all_obstacle_passages_s": {
+            "moving_1": 11.1,
+            "moving_2": 23.32,
+            "moving_3": 18.28,
+            "barrier_1": 29.38,
+            "barrier_2": 35.06,
+            "barrier_3": 40.580000000000005,
+            "barrier_4": 46.18000000000001,
+            "barrier_5": 51.040000000000006
+          },
+          "event_free_all_obstacles_passed": true,
+          "reported_complete": true,
+          "first_true_arrival_s": 65.7,
+          "final_translation_speed_mps": 0.026960674015006653,
+          "termination": "observed_arrival"
+        }
+      ],
+      "neural_commands_equal": true,
+      "public_planner_calls": 0,
+      "cost": {
+        "episodes": 2,
+        "expected": 2,
+        "legacy_metric_scope": "safe_completed and safety_violations include the conservative footprint 5 cm buffer; see separate contact, boundary and tilt counts.",
+        "safe_completed": 1,
+        "collisions": 0,
+        "physical_event_free_completed": 1,
+        "clearance_margin_warnings": 0,
+        "footprint_boundary_violations": 0,
+        "tilt_violations": 0,
+        "physically_arrived": 1,
+        "safety_violations": 0,
+        "observed_completions": 1,
+        "neural_command_equality": true,
+        "public_planner_calls": 0,
+        "physical_simulated_seconds": 157.94000000002603,
+        "worker_wall_seconds": 53.53155699998024,
+        "gradient_updates": 0,
+        "currency_cost": null
+      }
+    }
+  ],
+  "summary": {
+    "episodes": 8,
+    "event_free_all_obstacles_passed": 8,
+    "physical_event_free_completed": 5,
+    "contacts": 0,
+    "boundaries": 0,
+    "tilts": 0,
+    "navigation_mean_speed_range_mps": [
+      0.5721662275632932,
+      0.6008840188965701
+    ]
+  },
+  "limitations": [
+    "All eight traversed the obstacles; only five satisfied true arrival",
+    "Near-static right and third-mover right timed out 0.0862/0.1105 m from goal",
+    "Opposing left terminated on observed arrival at 55.64 s, while the true error was 0.0508 m and no true arrival had occurred",
+    "Original compact mixed-layout failure remains unresolved and was not rerun",
+    "No new policy optimization, reward, network architecture, perception or body change"
+  ],
+  "video_manifest": [
+    {
+      "label": "\u7f29\u77ed\u52a8\u9759\u95f4\u8ddd\uff1a3.4 \u2192 2.2 m",
+      "source": "channel_competition/results/progressive_motion_physics_01/bio_direct_progressive_near_static_right_s94100.npz",
+      "video": "channel_competition/results/progressive_motion_videos_01/near_static.mp4",
+      "audit": "channel_competition/results/progressive_motion_videos_01/near_static_clearance.npz"
+    },
+    {
+      "label": "\u7b2c\u4e8c\u4e2a\u79fb\u52a8\u969c\u788d\u53cd\u5411\u6a2a\u7a7f",
+      "source": "channel_competition/results/progressive_motion_physics_01/bio_direct_progressive_opposing_right_s94100.npz",
+      "video": "channel_competition/results/progressive_motion_videos_01/opposing.mp4",
+      "audit": "channel_competition/results/progressive_motion_videos_01/opposing_clearance.npz"
+    },
+    {
+      "label": "\u7b2c\u4e00\u4e2a\u79fb\u52a8\u969c\u788d\u9014\u4e2d\u505c\u7559 1.5 s",
+      "source": "channel_competition/results/progressive_motion_physics_01/bio_direct_progressive_pause_right_s94100.npz",
+      "video": "channel_competition/results/progressive_motion_videos_01/pause.mp4",
+      "audit": "channel_competition/results/progressive_motion_videos_01/pause_clearance.npz"
+    },
+    {
+      "label": "\u65b0\u589e\u6a2a\u7a7f\u969c\u788d\uff1a3 \u52a8\u6001\uff0b5 \u9759\u6001",
+      "source": "channel_competition/results/progressive_motion_physics_02/bio_direct_progressive_third_mover_right_s94100.npz",
+      "video": "channel_competition/results/progressive_motion_videos_01/third_mover.mp4",
+      "audit": "channel_competition/results/progressive_motion_videos_01/third_mover_clearance.npz"
+    }
+  ],
+  "clearance_audits": {
+    "near_static": {
+      "task": "progressive_near_static_right",
+      "source": "channel_competition\\results\\progressive_motion_physics_01\\bio_direct_progressive_near_static_right_s94100.npz",
+      "collision": false,
+      "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+      "footprint_half_size_m": [
+        0.47,
+        0.32
+      ],
+      "warning_margin_m": 0.05,
+      "sampled_min_collider_gap_m": 0.2123447554449623,
+      "sampled_min_collider_time_s": 26.46,
+      "closest_robot_body": "RL_wheel_link",
+      "closest_obstacle": "barrier_1",
+      "rectangle_min_obstacle_gap_m": 0.16342952178454073,
+      "rectangle_min_boundary_gap_m": 0.5071818909542801,
+      "first_old_safety_label": null,
+      "physical_episodes": 0,
+      "optimizer_steps": 0
+    },
+    "opposing": {
+      "task": "progressive_opposing_right",
+      "source": "channel_competition\\results\\progressive_motion_physics_01\\bio_direct_progressive_opposing_right_s94100.npz",
+      "collision": false,
+      "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+      "footprint_half_size_m": [
+        0.47,
+        0.32
+      ],
+      "warning_margin_m": 0.05,
+      "sampled_min_collider_gap_m": 0.20729911057583375,
+      "sampled_min_collider_time_s": 37.1,
+      "closest_robot_body": "RL_wheel_link",
+      "closest_obstacle": "barrier_3",
+      "rectangle_min_obstacle_gap_m": 0.179565159356393,
+      "rectangle_min_boundary_gap_m": 0.5071818909542801,
+      "first_old_safety_label": null,
+      "physical_episodes": 0,
+      "optimizer_steps": 0
+    },
+    "pause": {
+      "task": "progressive_pause_right",
+      "source": "channel_competition\\results\\progressive_motion_physics_01\\bio_direct_progressive_pause_right_s94100.npz",
+      "collision": false,
+      "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+      "footprint_half_size_m": [
+        0.47,
+        0.32
+      ],
+      "warning_margin_m": 0.05,
+      "sampled_min_collider_gap_m": 0.22347517656434787,
+      "sampled_min_collider_time_s": 26.66,
+      "closest_robot_body": "RL_wheel_link",
+      "closest_obstacle": "barrier_1",
+      "rectangle_min_obstacle_gap_m": 0.17378856133976786,
+      "rectangle_min_boundary_gap_m": 0.5071818909542801,
+      "first_old_safety_label": null,
+      "physical_episodes": 0,
+      "optimizer_steps": 0
+    },
+    "third_mover": {
+      "task": "progressive_third_mover_right",
+      "source": "channel_competition\\results\\progressive_motion_physics_02\\bio_direct_progressive_third_mover_right_s94100.npz",
+      "collision": false,
+      "scope": "Signed 3D distance between collision-enabled robot/obstacle geoms at recorded 25 Hz joint states. Contact log remains the 1 kHz collision authority. Ground excluded; map bounds are separate.",
+      "footprint_half_size_m": [
+        0.47,
+        0.32
+      ],
+      "warning_margin_m": 0.05,
+      "sampled_min_collider_gap_m": 0.15157545310766035,
+      "sampled_min_collider_time_s": 39.78,
+      "closest_robot_body": "RL_wheel_link",
+      "closest_obstacle": "barrier_3",
+      "rectangle_min_obstacle_gap_m": 0.12014090732262236,
+      "rectangle_min_boundary_gap_m": 0.5071818909542801,
+      "first_old_safety_label": null,
+      "physical_episodes": 0,
+      "optimizer_steps": 0
+    }
+  },
+  "video_records": {
+    "near_static": {
+      "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\progressive_motion_physics_01\\bio_direct_progressive_near_static_right_s94100.npz",
+      "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\progressive_motion_videos_01\\near_static.mp4",
+      "fps": 25,
+      "frames": 2149,
+      "final_still_seconds": 1.0,
+      "render_wall_seconds": 42.04691519998596,
+      "physics_reexecuted": false,
+      "architecture": "fly_circuit_v9",
+      "execution_label": "Gain 24 - near_static - 5 static + 2 moving",
+      "first_legacy_buffer_or_tilt_event_s": null,
+      "first_contact_s": null,
+      "first_footprint_margin_warning_s": null,
+      "first_footprint_boundary_violation_s": null,
+      "first_tilt_violation_s": null,
+      "clearance_audit": "channel_competition\\results\\progressive_motion_videos_01\\near_static_clearance.npz",
+      "legacy_buffered_tail_passages": 7,
+      "contact_free_tail_passages": 7,
+      "total_objects": 7,
+      "playback_speed": 1.0,
+      "note": "Recorded complete joint states; visualization never changes control. A footprint-buffer warning is not an actual contact. Collider gap uses the optional offline audit."
+    },
+    "opposing": {
+      "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\progressive_motion_physics_01\\bio_direct_progressive_opposing_right_s94100.npz",
+      "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\progressive_motion_videos_01\\opposing.mp4",
+      "fps": 25,
+      "frames": 1377,
+      "final_still_seconds": 1.0,
+      "render_wall_seconds": 28.802989599993452,
+      "physics_reexecuted": false,
+      "architecture": "fly_circuit_v9",
+      "execution_label": "Gain 24 - opposing - 5 static + 2 moving",
+      "first_legacy_buffer_or_tilt_event_s": null,
+      "first_contact_s": null,
+      "first_footprint_margin_warning_s": null,
+      "first_footprint_boundary_violation_s": null,
+      "first_tilt_violation_s": null,
+      "clearance_audit": "channel_competition\\results\\progressive_motion_videos_01\\opposing_clearance.npz",
+      "legacy_buffered_tail_passages": 7,
+      "contact_free_tail_passages": 7,
+      "total_objects": 7,
+      "playback_speed": 1.0,
+      "note": "Recorded complete joint states; visualization never changes control. A footprint-buffer warning is not an actual contact. Collider gap uses the optional offline audit."
+    },
+    "pause": {
+      "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\progressive_motion_physics_01\\bio_direct_progressive_pause_right_s94100.npz",
+      "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\progressive_motion_videos_01\\pause.mp4",
+      "fps": 25,
+      "frames": 1388,
+      "final_still_seconds": 1.0,
+      "render_wall_seconds": 28.821901000017533,
+      "physics_reexecuted": false,
+      "architecture": "fly_circuit_v9",
+      "execution_label": "Gain 24 - pause - 5 static + 2 moving",
+      "first_legacy_buffer_or_tilt_event_s": null,
+      "first_contact_s": null,
+      "first_footprint_margin_warning_s": null,
+      "first_footprint_boundary_violation_s": null,
+      "first_tilt_violation_s": null,
+      "clearance_audit": "channel_competition\\results\\progressive_motion_videos_01\\pause_clearance.npz",
+      "legacy_buffered_tail_passages": 7,
+      "contact_free_tail_passages": 7,
+      "total_objects": 7,
+      "playback_speed": 1.0,
+      "note": "Recorded complete joint states; visualization never changes control. A footprint-buffer warning is not an actual contact. Collider gap uses the optional offline audit."
+    },
+    "third_mover": {
+      "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\progressive_motion_physics_02\\bio_direct_progressive_third_mover_right_s94100.npz",
+      "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\progressive_motion_videos_01\\third_mover.mp4",
+      "fps": 25,
+      "frames": 2149,
+      "final_still_seconds": 1.0,
+      "render_wall_seconds": 34.030380999989575,
+      "physics_reexecuted": false,
+      "architecture": "fly_circuit_v9",
+      "execution_label": "Gain 24 - third mover - 5 static + 3 moving",
+      "first_legacy_buffer_or_tilt_event_s": null,
+      "first_contact_s": null,
+      "first_footprint_margin_warning_s": null,
+      "first_footprint_boundary_violation_s": null,
+      "first_tilt_violation_s": null,
+      "clearance_audit": "channel_competition\\results\\progressive_motion_videos_01\\third_mover_clearance.npz",
+      "legacy_buffered_tail_passages": 8,
+      "contact_free_tail_passages": 8,
+      "total_objects": 8,
+      "playback_speed": 1.0,
+      "note": "Recorded complete joint states; visualization never changes control. A footprint-buffer warning is not an actual contact. Collider gap uses the optional offline audit."
+    },
+    "comparison": {
+      "manifest": "channel_competition\\results\\progressive_motion_videos_01\\manifest.json",
+      "output": "channel_competition\\results\\progressive_motion_videos_01\\comparison.mp4",
+      "fps": 25,
+      "frames": 2199,
+      "playback_speed": 1.0,
+      "shared_simulation_clock": true,
+      "start_time_s": 0.06,
+      "ended_panels": "Hold final recorded frame, explicitly labelled; never independently rescale time",
+      "physics_reexecuted": false,
+      "render_wall_seconds": 100.02304949998506,
+      "computation_latency_injected": false,
+      "layout": "two_by_two",
+      "final_still_seconds": 2.0,
+      "title": "\u589e\u76ca 24\uff1a\u9010\u6b65\u589e\u52a0\u6df7\u5408\u573a\u666f\u96be\u5ea6",
+      "subtitle": "\u540c\u4e00\u7f51\u7edc\uff0f\u8eab\u4f53\uff0f\u611f\u77e5\u3000\u6bcf\u7ec4\u6539\u53d8\u4e00\u9879\u573a\u666f\u6761\u4ef6\u3000\u901f\u5ea6\u4e0a\u9650 0.9 m/s\u30001 \u500d\u4eff\u771f\u901f\u5ea6",
+      "footer": "\u542b\u955c\u50cf\u5171 8 \u4f8b\uff1a\u5168\u90e8\u901a\u8fc7\u969c\u788d\uff0c5 \u4f8b\u6ee1\u8db3\u771f\u5b9e\u5230\u8fbe\u3002\u6b64\u5904\u5c55\u793a\u5404\u7ec4\u6b63\u5411\u5b8c\u6574\u8bb0\u5f55\uff1b\u7ec8\u70b9\u672a\u5b8c\u6210\u4e5f\u4fdd\u7559\u3002\u65e0\u65b0\u589e\u8bad\u7ec3\u3002",
+      "methods": [
+        "\u7f29\u77ed\u52a8\u9759\u95f4\u8ddd\uff1a3.4 \u2192 2.2 m",
+        "\u7b2c\u4e8c\u4e2a\u79fb\u52a8\u969c\u788d\u53cd\u5411\u6a2a\u7a7f",
+        "\u7b2c\u4e00\u4e2a\u79fb\u52a8\u969c\u788d\u9014\u4e2d\u505c\u7559 1.5 s",
+        "\u65b0\u589e\u6a2a\u7a7f\u969c\u788d\uff1a3 \u52a8\u6001\uff0b5 \u9759\u6001"
+      ]
+    }
+  },
+  "video_checks": {
+    "video": "channel_competition\\results\\progressive_motion_videos_01\\comparison.mp4",
+    "fps": 25.0,
+    "frames": 2199,
+    "duration_s": 87.96,
+    "width": 1920,
+    "height": 1080,
+    "sampled_frames": {
+      "first": {
+        "frame": 0,
+        "video_time_s": 0.0,
+        "decoded": true,
+        "file": "channel_competition\\results\\progressive_motion_videos_01\\decoded_first.png"
+      },
+      "crossing": {
+        "frame": 200,
+        "video_time_s": 8.0,
+        "decoded": true,
+        "file": "channel_competition\\results\\progressive_motion_videos_01\\decoded_crossing.png"
+      },
+      "third_encounter": {
+        "frame": 475,
+        "video_time_s": 19.0,
+        "decoded": true,
+        "file": "channel_competition\\results\\progressive_motion_videos_01\\decoded_third_encounter.png"
+      },
+      "last": {
+        "frame": 2198,
+        "video_time_s": 87.92,
+        "decoded": true,
+        "file": "channel_competition\\results\\progressive_motion_videos_01\\decoded_last.png"
+      }
+    },
+    "visually_reviewed": [
+      "third_encounter",
+      "last"
+    ],
+    "visual_review": "Chinese labels, different-scene subtitle, four camera pairs and completion/held-frame labels legible; contact-free and incomplete outcomes retained."
+  },
+  "costs": {
+    "new_physical_episodes": 8,
+    "physical_simulated_seconds": 539.5999999998548,
+    "physical_worker_wall_seconds": 207.1102015999786,
+    "new_collection_updates": 0,
+    "new_optimizer_steps": 0,
+    "new_body_fits": 0,
+    "offline_clearance_audits": 4,
+    "single_video_renders": 4,
+    "compositions": 1,
+    "offline_render_wall_seconds": 233.72523629997158,
+    "currency_cost": null
+  }
+}
