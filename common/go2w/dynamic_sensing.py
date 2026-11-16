@@ -18,6 +18,28 @@ def intersects(start, end, center, half_size):
     return hi > max(lo, .001) and lo < .999
 
 
+def surface_visible(position, identity, centers, objects, maximum_range):
+    """Sample box corners and nearest points on each face, not just its center.
+
+    Axis-aligned analytic sensing: any unobstructed surface sample within range
+    makes the object detectable. This remains an approximation to image sensing.
+    """
+    center = np.asarray(centers[identity]); half = np.asarray(objects[identity]['half_size'])
+    low, high = center-half, center+half
+    nearest = np.clip(position, low, high)
+    points = np.array([[low[0], nearest[1]], [high[0], nearest[1]],
+                       [nearest[0], low[1]], [nearest[0], high[1]],
+                       [low[0], low[1]], [low[0], high[1]],
+                       [high[0], low[1]], [high[0], high[1]]])
+    distances = np.linalg.norm(points-position, axis=1)
+    for index in np.argsort(distances):
+        if distances[index] > maximum_range: break
+        if not any(k != identity and intersects(position, points[index], centers[k], o['half_size'])
+                   for k, o in enumerate(objects)):
+            return True
+    return False
+
+
 class ObstacleDetections:
     def __init__(self, seed, noise=.025, period=5, delay=4, maximum_range=5.):
         self.rng = np.random.default_rng(seed+610031)
@@ -36,11 +58,10 @@ class ObstacleDetections:
             for j, obj in enumerate(objects):
                 delta = centers[j]-pose[:2]
                 relative = rotation@delta+self.rng.normal(0., self.noise, 2)
-                blocked = any(k != j and intersects(pose[:2], centers[j], centers[k], o['half_size'])
-                              for k, o in enumerate(objects))
-                if np.linalg.norm(delta) <= self.maximum_range and not blocked:
+                if surface_visible(pose[:2], j, centers, objects, self.maximum_range):
                     detections.append(dict(identity=obj['name'], relative=relative,
-                                           radius=float(np.linalg.norm(obj['half_size']))))
+                        radius=float(np.linalg.norm(obj['half_size'])), half_size=list(obj['half_size']),
+                        relative_yaw=float(obj.get('yaw',0.)-pose[2])))
             self.queue.append(dict(step=step, detections=detections))
         frames = []
         while self.queue and self.queue[0]['step'] <= step-self.delay:
@@ -95,6 +116,8 @@ class ObstacleTracks:
                     x += gain@(z-x[:2])
                     a = np.eye(6); a[:, :2] -= gain
                     track.update(x=x, p=a@p@a.T+gain@noise@gain.T, step=stamp)
+                self.tracks[identity].update(half_size=np.asarray(detection['half_size']),
+                    yaw=float(detection['relative_yaw']+pose[2]))
                 self.updates += 1
 
     def expire(self, step):

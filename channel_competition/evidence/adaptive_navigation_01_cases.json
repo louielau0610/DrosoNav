@@ -1,0 +1,1590 @@
+[
+  {
+    "seed": 86100,
+    "spec": {
+      "name": "empty_goal_zero",
+      "family": "diagnostic",
+      "pattern": "goal_offset",
+      "length": 8.0,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.3,
+        -2.8,
+        2.8
+      ],
+      "objects": []
+    }
+  },
+  {
+    "seed": 86100,
+    "spec": {
+      "name": "static_count_2",
+      "family": "diagnostic",
+      "pattern": "object_count",
+      "length": 8.0,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.3,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            2.4,
+            0.3
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        },
+        {
+          "name": "object_1",
+          "center": [
+            4.6,
+            -0.3
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 86100,
+    "spec": {
+      "name": "static_count_3",
+      "family": "diagnostic",
+      "pattern": "object_count",
+      "length": 8.0,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.3,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            2.4,
+            0.3
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        },
+        {
+          "name": "object_1",
+          "center": [
+            4.6,
+            -0.3
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        },
+        {
+          "name": "object_2",
+          "center": [
+            6.3,
+            0.3
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 86100,
+    "spec": {
+      "name": "static_count_4",
+      "family": "diagnostic",
+      "pattern": "object_count",
+      "length": 8.0,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.3,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            2.4,
+            0.3
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        },
+        {
+          "name": "object_1",
+          "center": [
+            4.6,
+            -0.3
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        },
+        {
+          "name": "object_2",
+          "center": [
+            6.3,
+            0.3
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        },
+        {
+          "name": "object_3",
+          "center": [
+            7.0,
+            -0.3
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 61501,
+    "spec": {
+      "name": "reviewed_success_case",
+      "dynamic": true,
+      "occlusion": true,
+      "length": 8.4,
+      "phase": 0.95,
+      "mirror": 1,
+      "second_motion": "persistent"
+    }
+  },
+  {
+    "seed": 71612,
+    "spec": {
+      "name": "frozen_independent",
+      "dynamic": true,
+      "occlusion": true,
+      "length": 8.6,
+      "phase": 1.35,
+      "mirror": 1,
+      "second_motion": "independent",
+      "second_phase": 0.9
+    }
+  },
+  {
+    "seed": 86100,
+    "spec": {
+      "name": "empty_goal_positive_small",
+      "family": "diagnostic",
+      "pattern": "goal_offset",
+      "length": 8.0,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.0,
+        0.8,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.3,
+        -2.8,
+        2.8
+      ],
+      "objects": []
+    }
+  },
+  {
+    "seed": 86100,
+    "spec": {
+      "name": "empty_goal_negative_small",
+      "family": "diagnostic",
+      "pattern": "goal_offset",
+      "length": 8.0,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.0,
+        -0.8,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.3,
+        -2.8,
+        2.8
+      ],
+      "objects": []
+    }
+  },
+  {
+    "seed": 86100,
+    "spec": {
+      "name": "empty_goal_positive_large",
+      "family": "diagnostic",
+      "pattern": "goal_offset",
+      "length": 8.0,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.0,
+        1.3,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.3,
+        -2.8,
+        2.8
+      ],
+      "objects": []
+    }
+  },
+  {
+    "seed": 86100,
+    "spec": {
+      "name": "empty_goal_negative_large",
+      "family": "diagnostic",
+      "pattern": "goal_offset",
+      "length": 8.0,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.0,
+        -1.3,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.3,
+        -2.8,
+        2.8
+      ],
+      "objects": []
+    }
+  },
+  {
+    "seed": 86100,
+    "spec": {
+      "name": "empty_heading_positive",
+      "family": "diagnostic",
+      "pattern": "initial_heading",
+      "length": 8.0,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        0.18
+      ],
+      "goal": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.3,
+        -2.8,
+        2.8
+      ],
+      "objects": []
+    }
+  },
+  {
+    "seed": 86100,
+    "spec": {
+      "name": "empty_heading_negative",
+      "family": "diagnostic",
+      "pattern": "initial_heading",
+      "length": 8.0,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.0,
+        -0.18
+      ],
+      "goal": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.3,
+        -2.8,
+        2.8
+      ],
+      "objects": []
+    }
+  },
+  {
+    "seed": 85100,
+    "spec": {
+      "name": "explore_static_staggered_v01",
+      "family": "static",
+      "pattern": "staggered",
+      "variant": 1,
+      "length": 7.542846659689102,
+      "occlusion": true,
+      "start": [
+        0.0,
+        -0.038901383624441455,
+        0.17700053821025802
+      ],
+      "goal": [
+        7.542846659689102,
+        0.4975370244626147,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        8.842846659689103,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            1.9642251636735442,
+            0.5350198107605783
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        },
+        {
+          "name": "object_1",
+          "center": [
+            3.8635891592435327,
+            -0.07071429159162995
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        },
+        {
+          "name": "object_2",
+          "center": [
+            6.032603824202932,
+            0.7821474983577457
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 85200,
+    "spec": {
+      "name": "explore_dynamic_crossing_v01",
+      "family": "dynamic",
+      "pattern": "crossing",
+      "variant": 1,
+      "length": 8.735550902015211,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.026156440769169786,
+        0.12060080604653345
+      ],
+      "goal": [
+        8.735550902015211,
+        0.26343379156988833,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        10.035550902015212,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            2.0594601198896925,
+            1.782096042839879
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              2.1251774755087296,
+              8.714548025775608,
+              15.303918576042486
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -3.4
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "repeat": true
+          }
+        },
+        {
+          "name": "object_1",
+          "center": [
+            4.710910527760448,
+            1.8541154421446124
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              3.3853645884259778,
+              10.397678665209495,
+              17.409992741993015
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -3.4
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "repeat": true
+          }
+        },
+        {
+          "name": "object_2",
+          "center": [
+            7.00347008545512,
+            1.9163865529771495
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              4.809048692030444,
+              11.698867999275828,
+              18.588687306521212
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -3.4
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "repeat": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "seed": 85300,
+    "spec": {
+      "name": "explore_mixed_corridor_crossing_v01",
+      "family": "mixed",
+      "pattern": "corridor_crossing",
+      "variant": 1,
+      "length": 7.975940497929731,
+      "occlusion": true,
+      "start": [
+        0.0,
+        -0.16484593563258948,
+        0.07225591367298717
+      ],
+      "goal": [
+        7.975940497929731,
+        -0.37933658299058914,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.275940497929732,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            3.589173224068379,
+            -1.0299408394671163
+          ],
+          "half_size": [
+            0.65,
+            0.12
+          ]
+        },
+        {
+          "name": "object_1",
+          "center": [
+            3.589173224068379,
+            0.5072073855797377
+          ],
+          "half_size": [
+            0.65,
+            0.12
+          ]
+        },
+        {
+          "name": "object_2",
+          "center": [
+            4.945083108716433,
+            1.4021698630054507
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              2.1437759401173313,
+              7.580712008753991,
+              13.017648077390652
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -3.4
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "repeat": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "seed": 85110,
+    "spec": {
+      "name": "explore_static_narrow_passage_v01",
+      "family": "static",
+      "pattern": "narrow_passage",
+      "variant": 1,
+      "length": 8.156671129895464,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.052775750575297486,
+        0.15558672256070283
+      ],
+      "goal": [
+        8.156671129895464,
+        0.605688687307439,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.456671129895465,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            3.7520687197519136,
+            -0.395782638102814
+          ],
+          "half_size": [
+            0.55,
+            0.16
+          ]
+        },
+        {
+          "name": "object_1",
+          "center": [
+            3.7520687197519136,
+            1.0100140410469791
+          ],
+          "half_size": [
+            0.55,
+            0.16
+          ]
+        },
+        {
+          "name": "object_2",
+          "center": [
+            6.199070058720553,
+            0.922989582491725
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 85210,
+    "spec": {
+      "name": "explore_dynamic_head_on_v01",
+      "family": "dynamic",
+      "pattern": "head_on",
+      "variant": 1,
+      "length": 7.250764576523892,
+      "occlusion": true,
+      "start": [
+        0.0,
+        -0.06400646416503497,
+        0.0038855804067952637
+      ],
+      "goal": [
+        7.250764576523892,
+        0.5342110975456387,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        8.550764576523893,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            3.480366996731468,
+            -0.2768620345439116
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              0.5,
+              7.5,
+              14.5
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                -3.0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "repeat": true
+          }
+        },
+        {
+          "name": "object_1",
+          "center": [
+            4.330366996731468,
+            0.29326642185369584
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              2.0,
+              9.0,
+              16.0
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                -3.0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "repeat": true
+          }
+        },
+        {
+          "name": "object_2",
+          "center": [
+            5.180366996731468,
+            0.8633948782513033
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              3.5,
+              10.5,
+              17.5
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                -3.0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "repeat": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "seed": 85310,
+    "spec": {
+      "name": "explore_mixed_occluded_crossing_v01",
+      "family": "mixed",
+      "pattern": "occluded_crossing",
+      "variant": 1,
+      "length": 7.815224462791786,
+      "occlusion": true,
+      "start": [
+        0.0,
+        -0.24022715138721495,
+        0.16007624545674887
+      ],
+      "goal": [
+        7.815224462791786,
+        0.5946029339696035,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.115224462791787,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            2.5790240727212894,
+            0.5352667767805351
+          ],
+          "half_size": [
+            0.3,
+            0.5
+          ]
+        },
+        {
+          "name": "object_1",
+          "center": [
+            3.985764476023811,
+            1.8855361921447624
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              2.344723466507812,
+              10.32545747508953,
+              18.30619148367125
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -3.4
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "repeat": true
+          }
+        },
+        {
+          "name": "object_2",
+          "center": [
+            5.939570591721758,
+            -0.0057562865160329935
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 85120,
+    "spec": {
+      "name": "explore_static_two_routes_v01",
+      "family": "static",
+      "pattern": "two_routes",
+      "variant": 1,
+      "length": 8.144077999645194,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.08377277582507808,
+        0.05681158895178426
+      ],
+      "goal": [
+        8.144077999645194,
+        0.20573554339132594,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.444077999645195,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            3.6091574398296933,
+            0.1378222127242728
+          ],
+          "half_size": [
+            0.2,
+            0.22
+          ]
+        },
+        {
+          "name": "object_1",
+          "center": [
+            4.159157439829693,
+            -0.4039411861326195
+          ],
+          "half_size": [
+            0.2,
+            0.22
+          ]
+        },
+        {
+          "name": "object_2",
+          "center": [
+            4.159157439829693,
+            0.6960588138673807
+          ],
+          "half_size": [
+            0.2,
+            0.22
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 85220,
+    "spec": {
+      "name": "explore_dynamic_opposing_crossings_v01",
+      "family": "dynamic",
+      "pattern": "opposing_crossings",
+      "variant": 1,
+      "length": 7.926919655745758,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.21704011032866066,
+        -0.15475476937736454
+      ],
+      "goal": [
+        7.926919655745758,
+        0.23186940516210686,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.226919655745759,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            1.8784379746221775,
+            1.9205542005127112
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              0.5365649820307716,
+              5.835530025041879,
+              11.134495068052987
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -3.4
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "repeat": true
+          }
+        },
+        {
+          "name": "object_1",
+          "center": [
+            4.2327682169133505,
+            -1.4750414332499031
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              3.0236862436986307,
+              9.075509203088526,
+              15.12733216247842
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                3.4
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "repeat": true
+          }
+        },
+        {
+          "name": "object_2",
+          "center": [
+            6.2057293648633225,
+            1.9286494862785517
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              5.2653829650655695,
+              12.812537214039153,
+              20.359691463012737
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -3.4
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "repeat": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "seed": 85320,
+    "spec": {
+      "name": "explore_mixed_blocked_reopen_v01",
+      "family": "mixed",
+      "pattern": "blocked_reopen",
+      "variant": 1,
+      "length": 8.71865702867986,
+      "occlusion": true,
+      "start": [
+        0.0,
+        0.08661705167661293,
+        0.13408497991512186
+      ],
+      "goal": [
+        8.71865702867986,
+        -0.23095268436312588,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        10.018657028679861,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            4.35932851433993,
+            -1.1721678163432565
+          ],
+          "half_size": [
+            0.5,
+            0.15
+          ]
+        },
+        {
+          "name": "object_1",
+          "center": [
+            4.35932851433993,
+            1.0278321836567437
+          ],
+          "half_size": [
+            0.5,
+            0.15
+          ]
+        },
+        {
+          "name": "object_2",
+          "center": [
+            4.35932851433993,
+            -0.07216781634325647
+          ],
+          "half_size": [
+            0.25,
+            0.35
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              7.437037500407305,
+              10.437037500407305
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1.8
+              ]
+            ],
+            "repeat": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "seed": 85130,
+    "spec": {
+      "name": "explore_static_offset_goal_v01",
+      "family": "static",
+      "pattern": "offset_goal",
+      "variant": 1,
+      "length": 7.8263782733629155,
+      "occlusion": true,
+      "start": [
+        0.0,
+        -0.11696568178806999,
+        -0.10640368872430021
+      ],
+      "goal": [
+        7.8263782733629155,
+        1.3,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        9.126378273362915,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            1.8571998888897503,
+            0.5057633304152177
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        },
+        {
+          "name": "object_1",
+          "center": [
+            3.9738342441400833,
+            0.21266966381252167
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        },
+        {
+          "name": "object_2",
+          "center": [
+            6.2084468327125615,
+            1.4044551721600802
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 85230,
+    "spec": {
+      "name": "explore_dynamic_stop_restart_v01",
+      "family": "dynamic",
+      "pattern": "stop_restart",
+      "variant": 1,
+      "length": 7.607380117393145,
+      "occlusion": true,
+      "start": [
+        0.0,
+        -0.21735613157860612,
+        -0.11712822149122586
+      ],
+      "goal": [
+        7.607380117393145,
+        -0.6106305089099799,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        8.907380117393146,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            2.010939953985925,
+            1.278685456188721
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              1.0,
+              4.0,
+              6.404155401207612,
+              9.404155401207612
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1.6
+              ],
+              [
+                0,
+                -1.6
+              ],
+              [
+                0,
+                -3.2
+              ]
+            ],
+            "repeat": false
+          }
+        },
+        {
+          "name": "object_1",
+          "center": [
+            3.856390831406708,
+            -2.0167177619380996
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              3.0,
+              6.0,
+              8.464923827403162,
+              11.464923827403162
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1.6
+              ],
+              [
+                0,
+                1.6
+              ],
+              [
+                0,
+                3.2
+              ]
+            ],
+            "repeat": false
+          }
+        },
+        {
+          "name": "object_2",
+          "center": [
+            5.85417900393248,
+            1.0800037259505209
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              5.0,
+              8.0,
+              11.899137570670563,
+              14.899137570670563
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1.6
+              ],
+              [
+                0,
+                -1.6
+              ],
+              [
+                0,
+                -3.2
+              ]
+            ],
+            "repeat": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "seed": 85330,
+    "spec": {
+      "name": "explore_mixed_chain_head_on_v01",
+      "family": "mixed",
+      "pattern": "chain_head_on",
+      "variant": 1,
+      "length": 8.884491787690331,
+      "occlusion": true,
+      "start": [
+        0.0,
+        -0.07227736064142715,
+        0.043049125609526145
+      ],
+      "goal": [
+        8.884491787690331,
+        -0.695207504088947,
+        0.0
+      ],
+      "limits": [
+        -1.0,
+        10.184491787690332,
+        -2.8,
+        2.8
+      ],
+      "objects": [
+        {
+          "name": "object_0",
+          "center": [
+            2.6653475363070993,
+            0.09084359632431688
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        },
+        {
+          "name": "object_1",
+          "center": [
+            5.774919661998716,
+            -0.8271819538823151
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ]
+        },
+        {
+          "name": "object_2",
+          "center": [
+            7.285283265906071,
+            -0.43308007826839334
+          ],
+          "half_size": [
+            0.23,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              2.0,
+              10.0,
+              13.0,
+              21.0
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                -3.0,
+                0
+              ],
+              [
+                -3.0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "repeat": true
+          }
+        }
+      ]
+    }
+  }
+]

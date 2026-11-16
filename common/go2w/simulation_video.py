@@ -42,6 +42,8 @@ def render(source, output):
     overview.distance, overview.azimuth, overview.elevation = course.goal[0]*1.45, 90., -58.
     follow = mujoco.MjvCamera(); mujoco.mjv_defaultCamera(follow)
     follow.distance, follow.azimuth, follow.elevation = 3.0, 135., -35.
+    lx, hx, ly, hy = course.limits
+    boundary = np.array([[lx, ly, .025], [hx, ly, .025], [hx, hy, .025], [lx, hy, .025]])
     writer = imageio.get_writer(str(output), fps=25, codec='libx264', quality=8,
                                macro_block_size=16, ffmpeg_log_level='error')
     modes = ('LOW FORWARD SPEED', 'FORWARD', 'TURN LEFT', 'TURN RIGHT', 'NEAR GOAL', 'REVERSE')
@@ -55,6 +57,8 @@ def render(source, output):
             panels = []
             for camera in (overview, follow):
                 renderer.update_scene(data, camera)
+                for j in range(4):
+                    line(renderer.scene, boundary[j], boundary[(j+1)%4], [.3, .55, 1., 1.], 2.)
                 for j, point in enumerate(course.landmarks.values()):
                     colour = [.25, .7, 1., 1.] if a['visible'][index, j] else [.8, .3, .3, 1.]
                     line(renderer.scene, np.r_[qpos[:2], .3], np.r_[point, .3], colour)
@@ -83,7 +87,7 @@ def render(source, output):
                 (f'Observed position {a["completion_distance_m"][index]:.4f} m   Observed speed {a["completion_speed_mps"][index]:.4f} m/s', 660),
                 ('Observed arrival blocked by: '+(', '.join(blockers) or 'none'), 688),
                 (f'Neural forward {a["command"][index,0]:+.3f} m/s   Neural yaw / actual yaw rate {a["command"][index,1]:+.3f} / {a["true_twist"][index,1]:+.3f} rad/s', 716),
-                ('Green: position tolerance | Yellow cross: goal | White: body reference | Overlays are evaluation only', 744)]
+                ('Blue box: task limits | Green: position tolerance | Yellow: goal | White: body reference', 744)]
             for text, y in texts:
                 cv2.putText(frame, text, (18, y), cv2.FONT_HERSHEY_SIMPLEX, .60, (235, 240, 245), 1, cv2.LINE_AA)
             writer.append_data(frame)

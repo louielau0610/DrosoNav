@@ -1,0 +1,1290 @@
+{
+  "date": "2026-11-16",
+  "scope": "Frozen-weight development diagnosis. No training updates, physical reruns or production behavior changes. Recorded-input interventions are not closed-loop navigation results.",
+  "episodes": [
+    {
+      "task": "turning_walled_3_lower_first",
+      "folder": "turning_training_03_check",
+      "source": "channel_competition\\results\\turning_training_03_check\\bio_direct_turning_walled_3_lower_first_s87106.npz",
+      "checkpoint": "channel_competition/results/turning_training_03_check/controller.pt",
+      "replay_max_command_difference": 0.0,
+      "first_second_obstacle_selected_s": 1.44,
+      "window_start_s": 6.04,
+      "second_obstacle_attention_mean": [
+        0.12582759149372577,
+        0.7415449231863022
+      ],
+      "natural_mean_command": [
+        0.746236515045166,
+        -0.08299094289541245
+      ],
+      "natural_yaw_std": 0.3442457741475593,
+      "natural_forward_logits_range": [
+        2.47871470451355,
+        3.1855602264404297
+      ],
+      "first_contact": [
+        {
+          "physics_time_s": 8.268999999999192,
+          "geometry_time_s": 8.267999999999192,
+          "geom_ids": [
+            2,
+            34
+          ],
+          "bodies": [
+            "world",
+            "FR_wheel_link"
+          ],
+          "pair": [
+            "barrier_1",
+            ""
+          ]
+        }
+      ],
+      "teacher_forced_branches": {
+        "baseline": {
+          "first_command": [
+            0.7450130581855774,
+            -0.12314356863498688
+          ],
+          "mean_command": [
+            0.746236515045166,
+            -0.08299094289541245
+          ],
+          "last_command": [
+            0.7479788064956665,
+            -0.6123197078704834
+          ]
+        },
+        "remove_second": {
+          "first_command": [
+            0.7436856031417847,
+            -0.7585200667381287
+          ],
+          "mean_command": [
+            0.7408616274595261,
+            -1.0754563331604003
+          ],
+          "last_command": [
+            0.7378236055374146,
+            -1.0999184846878052
+          ]
+        },
+        "remove_first": {
+          "first_command": [
+            0.7450129985809326,
+            -0.1231391429901123
+          ],
+          "mean_command": [
+            0.746236476302147,
+            -0.08298773989081383
+          ],
+          "last_command": [
+            0.7479788064956665,
+            -0.6123179197311401
+          ]
+        },
+        "no_objects": {
+          "first_command": [
+            0.7440066337585449,
+            -0.7552105188369751
+          ],
+          "mean_command": [
+            0.7409566342830658,
+            -1.074991485476494
+          ],
+          "last_command": [
+            0.7367979288101196,
+            -1.0997778177261353
+          ]
+        },
+        "reset_h": {
+          "first_command": [
+            0.7264299392700195,
+            0.7325130105018616
+          ],
+          "mean_command": [
+            0.7444033861160279,
+            0.07272835746407509
+          ],
+          "last_command": [
+            0.7479491233825684,
+            -0.5788363814353943
+          ]
+        },
+        "reset_p": {
+          "first_command": [
+            0.7253371477127075,
+            -0.18595977127552032
+          ],
+          "mean_command": [
+            0.7358485639095307,
+            0.748727660626173
+          ],
+          "last_command": [
+            0.7473739385604858,
+            0.029472708702087402
+          ]
+        },
+        "reset_hp": {
+          "first_command": [
+            0.5923833250999451,
+            0.7454850077629089
+          ],
+          "mean_command": [
+            0.7294730216264724,
+            0.7780999153852463
+          ],
+          "last_command": [
+            0.7474842071533203,
+            -0.01661372184753418
+          ]
+        },
+        "no_recurrence": {
+          "first_command": [
+            0.7442779541015625,
+            0.3861415386199951
+          ],
+          "mean_command": [
+            0.7243198484182358,
+            0.9682208806276321
+          ],
+          "last_command": [
+            0.7423593401908875,
+            0.9217742681503296
+          ]
+        },
+        "open_gate": {
+          "first_command": [
+            0.7442540526390076,
+            0.3935416042804718
+          ],
+          "mean_command": [
+            0.7214370608329773,
+            0.9796540603041649
+          ],
+          "last_command": [
+            0.7415602207183838,
+            0.9555072784423828
+          ]
+        }
+      }
+    },
+    {
+      "task": "turning_deep_6_lower_first",
+      "folder": "turning_training_03_check",
+      "source": "channel_competition\\results\\turning_training_03_check\\bio_direct_turning_deep_6_lower_first_s87105.npz",
+      "checkpoint": "channel_competition/results/turning_training_03_check/controller.pt",
+      "replay_max_command_difference": 0.0,
+      "first_second_obstacle_selected_s": 1.44,
+      "window_start_s": 6.04,
+      "second_obstacle_attention_mean": [
+        0.563585801422596,
+        0.848304396867752
+      ],
+      "natural_mean_command": [
+        0.7038800716400146,
+        -0.007940353453159332
+      ],
+      "natural_yaw_std": 0.512806982792108,
+      "natural_forward_logits_range": [
+        0.5338197946548462,
+        2.54673171043396
+      ],
+      "first_contact": [
+        {
+          "physics_time_s": 9.496999999998511,
+          "geometry_time_s": 9.495999999998512,
+          "geom_ids": [
+            2,
+            35
+          ],
+          "bodies": [
+            "world",
+            "FR_wheel_link"
+          ],
+          "pair": [
+            "barrier_1",
+            ""
+          ]
+        }
+      ],
+      "teacher_forced_branches": {
+        "baseline": {
+          "first_command": [
+            0.5604996085166931,
+            0.6188440322875977
+          ],
+          "mean_command": [
+            0.7038800716400146,
+            -0.007940353453159332
+          ],
+          "last_command": [
+            0.7352600693702698,
+            0.31527769565582275
+          ]
+        },
+        "remove_second": {
+          "first_command": [
+            0.730163037776947,
+            -0.8788574934005737
+          ],
+          "mean_command": [
+            0.7399533301591873,
+            -1.0839428305625916
+          ],
+          "last_command": [
+            0.7383046746253967,
+            -1.0998215675354004
+          ]
+        },
+        "remove_first": {
+          "first_command": [
+            0.5603962540626526,
+            0.6188832521438599
+          ],
+          "mean_command": [
+            0.7038321614265441,
+            -0.007273332774639129
+          ],
+          "last_command": [
+            0.7352533936500549,
+            0.3158781826496124
+          ]
+        },
+        "no_objects": {
+          "first_command": [
+            0.7301621437072754,
+            -0.8788549900054932
+          ],
+          "mean_command": [
+            0.7399531722068786,
+            -1.0839425921440125
+          ],
+          "last_command": [
+            0.7383049130439758,
+            -1.0998215675354004
+          ]
+        },
+        "reset_h": {
+          "first_command": [
+            0.5352585315704346,
+            0.6439056396484375
+          ],
+          "mean_command": [
+            0.7014650195837021,
+            0.04206292927265167
+          ],
+          "last_command": [
+            0.7353319525718689,
+            0.3501569330692291
+          ]
+        },
+        "reset_p": {
+          "first_command": [
+            0.3472094237804413,
+            0.6156819462776184
+          ],
+          "mean_command": [
+            0.6819452747702599,
+            0.47539577782154085
+          ],
+          "last_command": [
+            0.7353362441062927,
+            0.7500958442687988
+          ]
+        },
+        "reset_hp": {
+          "first_command": [
+            0.35053035616874695,
+            0.641075611114502
+          ],
+          "mean_command": [
+            0.6834930315613746,
+            0.4622776746749878
+          ],
+          "last_command": [
+            0.7358728051185608,
+            0.7426936626434326
+          ]
+        },
+        "no_recurrence": {
+          "first_command": [
+            0.5308902263641357,
+            0.6442937850952148
+          ],
+          "mean_command": [
+            0.686423796415329,
+            0.7000537633895874
+          ],
+          "last_command": [
+            0.7288660407066345,
+            1.0059232711791992
+          ]
+        },
+        "open_gate": {
+          "first_command": [
+            0.5299851298332214,
+            0.6444288492202759
+          ],
+          "mean_command": [
+            0.6853502511978149,
+            0.7174847796559334
+          ],
+          "last_command": [
+            0.7285289168357849,
+            1.012932300567627
+          ]
+        }
+      }
+    },
+    {
+      "task": "turning_walled_3_upper_first",
+      "folder": "turning_training_03_check",
+      "source": "channel_competition\\results\\turning_training_03_check\\bio_direct_turning_walled_3_upper_first_s87106.npz",
+      "checkpoint": "channel_competition/results/turning_training_03_check/controller.pt",
+      "replay_max_command_difference": 0.0,
+      "first_second_obstacle_selected_s": null,
+      "window_start_s": 3.04,
+      "second_obstacle_attention_mean": null,
+      "natural_mean_command": [
+        0.7390949338674545,
+        -0.3646057158708572
+      ],
+      "natural_yaw_std": 0.5072961029556778,
+      "natural_forward_logits_range": [
+        1.258410096168518,
+        3.1718931198120117
+      ],
+      "first_contact": [
+        {
+          "physics_time_s": 5.548000000000699,
+          "geometry_time_s": 5.547000000000699,
+          "geom_ids": [
+            1,
+            23
+          ],
+          "bodies": [
+            "world",
+            "FL_wheel_link"
+          ],
+          "pair": [
+            "barrier_0",
+            ""
+          ]
+        }
+      ],
+      "teacher_forced_branches": {
+        "baseline": {
+          "first_command": [
+            0.7412762641906738,
+            -0.5902785658836365
+          ],
+          "mean_command": [
+            0.7390949338674545,
+            -0.3646057158708572
+          ],
+          "last_command": [
+            0.7468792200088501,
+            -0.6156574487686157
+          ]
+        },
+        "remove_second": {
+          "first_command": [
+            0.7412762641906738,
+            -0.5902785658836365
+          ],
+          "mean_command": [
+            0.7390949338674545,
+            -0.3646057158708572
+          ],
+          "last_command": [
+            0.7468792200088501,
+            -0.6156574487686157
+          ]
+        },
+        "remove_first": {
+          "first_command": [
+            0.7398656010627747,
+            -0.6313520073890686
+          ],
+          "mean_command": [
+            0.7353502959012985,
+            -1.066386768221855
+          ],
+          "last_command": [
+            0.7324755787849426,
+            -1.099928379058838
+          ]
+        },
+        "no_objects": {
+          "first_command": [
+            0.7403435111045837,
+            -0.6302487254142761
+          ],
+          "mean_command": [
+            0.7394456565380096,
+            -1.066132488846779
+          ],
+          "last_command": [
+            0.7350844144821167,
+            -1.0996934175491333
+          ]
+        },
+        "reset_h": {
+          "first_command": [
+            0.7416927218437195,
+            -0.4206168055534363
+          ],
+          "mean_command": [
+            0.7378349751234055,
+            -0.3085198700428009
+          ],
+          "last_command": [
+            0.7468257546424866,
+            -0.5844849944114685
+          ]
+        },
+        "reset_p": {
+          "first_command": [
+            0.7168737649917603,
+            -0.6205094456672668
+          ],
+          "mean_command": [
+            0.717654111981392,
+            0.33417671993374826
+          ],
+          "last_command": [
+            0.7455730438232422,
+            0.12170624732971191
+          ]
+        },
+        "reset_hp": {
+          "first_command": [
+            0.70589679479599,
+            -0.6130165457725525
+          ],
+          "mean_command": [
+            0.7268802881240845,
+            0.2956002041697502
+          ],
+          "last_command": [
+            0.7459232807159424,
+            0.06246486306190491
+          ]
+        },
+        "no_recurrence": {
+          "first_command": [
+            0.7420458793640137,
+            -0.45808422565460205
+          ],
+          "mean_command": [
+            0.7039763987064361,
+            0.7334533601999282
+          ],
+          "last_command": [
+            0.731360912322998,
+            0.9921965599060059
+          ]
+        },
+        "open_gate": {
+          "first_command": [
+            0.7420200109481812,
+            -0.4530079960823059
+          ],
+          "mean_command": [
+            0.7019038155674935,
+            0.7557797104120254
+          ],
+          "last_command": [
+            0.7295113205909729,
+            1.0093343257904053
+          ]
+        }
+      }
+    },
+    {
+      "task": "turning_walled_3_lower_first",
+      "folder": "turning_input_fix_01",
+      "source": "channel_competition\\results\\turning_input_fix_01\\bio_direct_turning_walled_3_lower_first_s87106.npz",
+      "checkpoint": "channel_competition/results/turning_input_fix_01/controller.pt",
+      "replay_max_command_difference": 0.0,
+      "first_second_obstacle_selected_s": 1.54,
+      "window_start_s": 6.04,
+      "second_obstacle_attention_mean": [
+        0.030729419151657566,
+        0.032316637999111816
+      ],
+      "natural_mean_command": [
+        0.4878741092979908,
+        1.0999567925930023
+      ],
+      "natural_yaw_std": 9.319211104640033e-05,
+      "natural_forward_logits_range": [
+        -0.12905876338481903,
+        3.0471749305725098
+      ],
+      "first_contact": [
+        {
+          "physics_time_s": 13.394999999997939,
+          "geometry_time_s": 13.39399999999794,
+          "geom_ids": [
+            5,
+            23
+          ],
+          "bodies": [
+            "world",
+            "FL_wheel_link"
+          ],
+          "pair": [
+            "sidewall_upper",
+            ""
+          ]
+        }
+      ],
+      "teacher_forced_branches": {
+        "baseline": {
+          "first_command": [
+            0.18194423615932465,
+            1.0999797582626343
+          ],
+          "mean_command": [
+            0.4878741092979908,
+            1.0999567925930023
+          ],
+          "last_command": [
+            0.746150016784668,
+            1.0995546579360962
+          ]
+        },
+        "remove_second": {
+          "first_command": [
+            0.18393045663833618,
+            1.0999797582626343
+          ],
+          "mean_command": [
+            0.4901739373803139,
+            1.0999568462371827
+          ],
+          "last_command": [
+            0.7461534142494202,
+            1.0995550155639648
+          ]
+        },
+        "remove_first": {
+          "first_command": [
+            0.1817288100719452,
+            1.0999797582626343
+          ],
+          "mean_command": [
+            0.4877332657575607,
+            1.099956899881363
+          ],
+          "last_command": [
+            0.7461411356925964,
+            1.099556803703308
+          ]
+        },
+        "no_objects": {
+          "first_command": [
+            0.489106684923172,
+            1.0999795198440552
+          ],
+          "mean_command": [
+            0.7265494897961616,
+            -0.38073342144489286
+          ],
+          "last_command": [
+            0.7346591353416443,
+            -1.0994163751602173
+          ]
+        },
+        "reset_h": {
+          "first_command": [
+            0.16725850105285645,
+            1.0999771356582642
+          ],
+          "mean_command": [
+            0.4875344380736351,
+            1.0999565958976745
+          ],
+          "last_command": [
+            0.7461502552032471,
+            1.0995546579360962
+          ]
+        },
+        "reset_p": {
+          "first_command": [
+            0.1411985456943512,
+            1.0995756387710571
+          ],
+          "mean_command": [
+            0.430188325047493,
+            1.0999181807041167
+          ],
+          "last_command": [
+            0.7453222274780273,
+            1.0995181798934937
+          ]
+        },
+        "reset_hp": {
+          "first_command": [
+            0.06757238507270813,
+            1.0995100736618042
+          ],
+          "mean_command": [
+            0.40643666591495275,
+            1.0999146044254302
+          ],
+          "last_command": [
+            0.7453641891479492,
+            1.0995218753814697
+          ]
+        },
+        "no_recurrence": {
+          "first_command": [
+            0.1650848239660263,
+            1.099976658821106
+          ],
+          "mean_command": [
+            0.42282837331295015,
+            1.0999261081218719
+          ],
+          "last_command": [
+            0.7394426465034485,
+            1.0991183519363403
+          ]
+        },
+        "open_gate": {
+          "first_command": [
+            0.16534718871116638,
+            1.0999765396118164
+          ],
+          "mean_command": [
+            0.4214988499879837,
+            1.099924635887146
+          ],
+          "last_command": [
+            0.7391356229782104,
+            1.0990984439849854
+          ]
+        }
+      }
+    }
+  ],
+  "geometry_probe": {
+    "scope": "Local synthetic feature perturbations at recorded state; no physical navigation or learned causal mechanism claim.",
+    "results": [
+      {
+        "task": "turning_walled_3_lower_first",
+        "time_s": 6.04,
+        "probes": [
+          {
+            "feature": "half_width_m",
+            "value": 0.25,
+            "command": [
+              0.7441381812095642,
+              -0.757775604724884
+            ],
+            "second_attention": [
+              0.01139012724161148,
+              0.17180019617080688
+            ]
+          },
+          {
+            "feature": "half_width_m",
+            "value": 0.8,
+            "command": [
+              0.7455276250839233,
+              -0.7464895844459534
+            ],
+            "second_attention": [
+              0.035374950617551804,
+              0.4143916070461273
+            ]
+          },
+          {
+            "feature": "half_width_m",
+            "value": 1.55,
+            "command": [
+              0.7450130581855774,
+              -0.12314356863498688
+            ],
+            "second_attention": [
+              0.13365618884563446,
+              0.7292340397834778
+            ]
+          },
+          {
+            "feature": "half_width_m",
+            "value": 2.2,
+            "command": [
+              0.7431328892707825,
+              0.38298362493515015
+            ],
+            "second_attention": [
+              0.286324679851532,
+              0.8442373275756836
+            ]
+          },
+          {
+            "feature": "relative_y_offset_m",
+            "value": -0.1,
+            "command": [
+              0.7461370825767517,
+              -0.6704800128936768
+            ],
+            "second_attention": [
+              0.09526411443948746,
+              0.6028352379798889
+            ]
+          },
+          {
+            "feature": "relative_y_offset_m",
+            "value": -0.05,
+            "command": [
+              0.7457108497619629,
+              -0.49664306640625
+            ],
+            "second_attention": [
+              0.11320540308952332,
+              0.6695897579193115
+            ]
+          },
+          {
+            "feature": "relative_y_offset_m",
+            "value": 0.0,
+            "command": [
+              0.7450130581855774,
+              -0.12314356863498688
+            ],
+            "second_attention": [
+              0.13365621864795685,
+              0.7292340397834778
+            ]
+          },
+          {
+            "feature": "relative_y_offset_m",
+            "value": 0.05,
+            "command": [
+              0.7438763976097107,
+              0.3297305703163147
+            ],
+            "second_attention": [
+              0.1567150354385376,
+              0.7808122038841248
+            ]
+          },
+          {
+            "feature": "relative_y_offset_m",
+            "value": 0.1,
+            "command": [
+              0.7409632205963135,
+              0.5924802422523499
+            ],
+            "second_attention": [
+              0.18241450190544128,
+              0.8242232799530029
+            ]
+          }
+        ],
+        "instantaneous_yaw_response_per_observed_heading_rad": -15.21109390258789,
+        "instantaneous_yaw_response_per_second_obstacle_lateral_m": 9.22385025024414
+      },
+      {
+        "task": "turning_deep_6_lower_first",
+        "time_s": 6.04,
+        "probes": [
+          {
+            "feature": "half_width_m",
+            "value": 0.25,
+            "command": [
+              0.7325998544692993,
+              -0.8121765851974487
+            ],
+            "second_attention": [
+              0.09273579716682434,
+              0.426188588142395
+            ]
+          },
+          {
+            "feature": "half_width_m",
+            "value": 0.8,
+            "command": [
+              0.6904070377349854,
+              0.35316622257232666
+            ],
+            "second_attention": [
+              0.2730863392353058,
+              0.747454047203064
+            ]
+          },
+          {
+            "feature": "half_width_m",
+            "value": 1.55,
+            "command": [
+              0.5604995489120483,
+              0.6188440918922424
+            ],
+            "second_attention": [
+              0.6933879852294922,
+              0.9453195929527283
+            ]
+          },
+          {
+            "feature": "half_width_m",
+            "value": 2.2,
+            "command": [
+              0.602675199508667,
+              0.5604866743087769
+            ],
+            "second_attention": [
+              0.8948888778686523,
+              0.9821169972419739
+            ]
+          },
+          {
+            "feature": "relative_y_offset_m",
+            "value": -0.1,
+            "command": [
+              0.6389203667640686,
+              0.48994123935699463
+            ],
+            "second_attention": [
+              0.5866876840591431,
+              0.8975464105606079
+            ]
+          },
+          {
+            "feature": "relative_y_offset_m",
+            "value": -0.05,
+            "command": [
+              0.5998708009719849,
+              0.585026204586029
+            ],
+            "second_attention": [
+              0.6419786810874939,
+              0.9249322414398193
+            ]
+          },
+          {
+            "feature": "relative_y_offset_m",
+            "value": 0.0,
+            "command": [
+              0.5604996085166931,
+              0.6188440322875977
+            ],
+            "second_attention": [
+              0.6933879256248474,
+              0.9453195929527283
+            ]
+          },
+          {
+            "feature": "relative_y_offset_m",
+            "value": 0.05,
+            "command": [
+              0.5175893902778625,
+              0.6336328983306885
+            ],
+            "second_attention": [
+              0.7400498390197754,
+              0.9603061079978943
+            ]
+          },
+          {
+            "feature": "relative_y_offset_m",
+            "value": 0.1,
+            "command": [
+              0.47941240668296814,
+              0.6401904821395874
+            ],
+            "second_attention": [
+              0.7815014123916626,
+              0.9712286591529846
+            ]
+          }
+        ],
+        "instantaneous_yaw_response_per_observed_heading_rad": -1.184727668762207,
+        "instantaneous_yaw_response_per_second_obstacle_lateral_m": 0.428967148065567
+      }
+    ]
+  },
+  "attention_probe": {
+    "scope": "Frozen-state feature interventions. Local derivatives partition the gain into attention reweighting and object-token changes; neither is a physical rollout.",
+    "results": [
+      {
+        "task": "turning_walled_3_lower_first",
+        "neural_time_s": 6.04,
+        "yaw_derivative_per_lateral_m": {
+          "full": 9.22385025024414,
+          "fixed_attention": 2.15942120552063,
+          "fixed_tokens": 7.064428329467773
+        },
+        "derivative_decomposition_error": 7.152557373046875e-07,
+        "probes": [
+          {
+            "mode": "full",
+            "lateral_shift_m": -0.05,
+            "yaw_command": -0.49664306640625
+          },
+          {
+            "mode": "full",
+            "lateral_shift_m": 0.0,
+            "yaw_command": -0.12314356863498688
+          },
+          {
+            "mode": "full",
+            "lateral_shift_m": 0.05,
+            "yaw_command": 0.3297305703163147
+          },
+          {
+            "mode": "fixed_attention",
+            "lateral_shift_m": -0.05,
+            "yaw_command": -0.2282058298587799
+          },
+          {
+            "mode": "fixed_attention",
+            "lateral_shift_m": 0.0,
+            "yaw_command": -0.12314356863498688
+          },
+          {
+            "mode": "fixed_attention",
+            "lateral_shift_m": 0.05,
+            "yaw_command": -0.013617094606161118
+          },
+          {
+            "mode": "fixed_tokens",
+            "lateral_shift_m": -0.05,
+            "yaw_command": -0.43402060866355896
+          },
+          {
+            "mode": "fixed_tokens",
+            "lateral_shift_m": 0.0,
+            "yaw_command": -0.12314356863498688
+          },
+          {
+            "mode": "fixed_tokens",
+            "lateral_shift_m": 0.05,
+            "yaw_command": 0.22295397520065308
+          }
+        ],
+        "query_norms": [
+          18.19591522216797,
+          23.697040557861328
+        ]
+      },
+      {
+        "task": "turning_deep_6_lower_first",
+        "neural_time_s": 6.04,
+        "yaw_derivative_per_lateral_m": {
+          "full": 0.428967148065567,
+          "fixed_attention": 0.2667904794216156,
+          "fixed_tokens": 0.16217665374279022
+        },
+        "derivative_decomposition_error": 1.4901161193847656e-08,
+        "probes": [
+          {
+            "mode": "full",
+            "lateral_shift_m": -0.05,
+            "yaw_command": 0.585026204586029
+          },
+          {
+            "mode": "full",
+            "lateral_shift_m": 0.0,
+            "yaw_command": 0.6188440322875977
+          },
+          {
+            "mode": "full",
+            "lateral_shift_m": 0.05,
+            "yaw_command": 0.6336328983306885
+          },
+          {
+            "mode": "fixed_attention",
+            "lateral_shift_m": -0.05,
+            "yaw_command": 0.6013315320014954
+          },
+          {
+            "mode": "fixed_attention",
+            "lateral_shift_m": 0.0,
+            "yaw_command": 0.6188440322875977
+          },
+          {
+            "mode": "fixed_attention",
+            "lateral_shift_m": 0.05,
+            "yaw_command": 0.6293997764587402
+          },
+          {
+            "mode": "fixed_tokens",
+            "lateral_shift_m": -0.05,
+            "yaw_command": 0.6084539294242859
+          },
+          {
+            "mode": "fixed_tokens",
+            "lateral_shift_m": 0.0,
+            "yaw_command": 0.6188440322875977
+          },
+          {
+            "mode": "fixed_tokens",
+            "lateral_shift_m": 0.05,
+            "yaw_command": 0.625375509262085
+          }
+        ],
+        "query_norms": [
+          19.493379592895508,
+          24.642276763916016
+        ]
+      }
+    ]
+  },
+  "readout_probe": {
+    "scope": "Readout-only substitutions and local derivatives; population dynamics and physical movement are not re-executed.",
+    "summaries": [
+      {
+        "folder": "turning_training_03_check",
+        "task": "turning_walled_3_lower_first",
+        "mean_H_gradient_norm": 1.5496666848659515,
+        "mean_P_gradient_norm": 2.9390669882297518,
+        "mean_abs_raw_yaw_error_freeze_H": 0.02562510468997061,
+        "mean_abs_raw_yaw_error_freeze_P": 0.4430282178800553,
+        "raw_yaw_std": 0.5133321781141991,
+        "H_rms_change_from_start": 0.018499673014493904,
+        "P_rms_change_from_start": 0.05252685204087768
+      },
+      {
+        "folder": "turning_training_03_check",
+        "task": "turning_deep_6_lower_first",
+        "mean_H_gradient_norm": 1.0092738352715969,
+        "mean_P_gradient_norm": 1.9066789358854295,
+        "mean_abs_raw_yaw_error_freeze_H": 0.07209037430584431,
+        "mean_abs_raw_yaw_error_freeze_P": 1.0272797513753176,
+        "raw_yaw_std": 0.7829415190486593,
+        "H_rms_change_from_start": 0.03005370650539501,
+        "P_rms_change_from_start": 0.16118427186123888
+      },
+      {
+        "folder": "turning_input_fix_01",
+        "task": "turning_walled_3_lower_first",
+        "mean_H_gradient_norm": 0.00011509248006404959,
+        "mean_P_gradient_norm": 0.00022939368300285424,
+        "mean_abs_raw_yaw_error_freeze_H": 1.1545419692993163e-05,
+        "mean_abs_raw_yaw_error_freeze_P": 3.511309623718262e-05,
+        "raw_yaw_std": 0.00012743296788725542,
+        "H_rms_change_from_start": 0.057846682635768316,
+        "P_rms_change_from_start": 0.13395353175117408
+      }
+    ]
+  },
+  "proxy_subset_probe": {
+    "seed": 71691,
+    "batch": 128,
+    "steps": 320,
+    "groups": {
+      "near_goal": [
+        0,
+        32
+      ],
+      "alternating": [
+        32,
+        96
+      ],
+      "ordinary": [
+        96,
+        128
+      ]
+    },
+    "metrics": {
+      "turning_input_fix_01": {
+        "near_goal": {
+          "progress": 0.019778216257691383,
+          "collision": 0.0,
+          "boundary": 4.0298355472902225e-13,
+          "settle": 0.0007431050180457532,
+          "smooth": 0.0015774266794323921,
+          "motor_saturation": 0.06185665726661682,
+          "motor_effort": 0.032953664660453796,
+          "final": 0.013505205512046814,
+          "precision": 0.1352415680885315,
+          "peak_risk": 3.7215504983256764e-11,
+          "terminal_motion": 0.0012914964463561773,
+          "loss": 0.1743696630001068,
+          "collision_fraction": 0.0,
+          "mean_final_distance_m": 0.013505205512046814,
+          "proxy_arrival_fraction": 0.9375,
+          "safety_failure_fraction": 0.0,
+          "false_observed_arrival_fraction": 0.0625
+        },
+        "alternating": {
+          "progress": 7.466991424560547,
+          "collision": 0.00033339380752295256,
+          "boundary": 0.0004293247184250504,
+          "settle": 0.00010115441546076909,
+          "smooth": 0.01149943470954895,
+          "motor_saturation": 0.9588526487350464,
+          "motor_effort": 0.1278718113899231,
+          "final": 7.29926872253418,
+          "precision": 0.9382045865058899,
+          "peak_risk": 0.052108652889728546,
+          "terminal_motion": 6.867984484415501e-05,
+          "loss": 19.277475357055664,
+          "collision_fraction": 0.078125,
+          "mean_final_distance_m": 7.29926872253418,
+          "proxy_arrival_fraction": 0.0625,
+          "safety_failure_fraction": 0.9375,
+          "false_observed_arrival_fraction": 0.0
+        },
+        "ordinary": {
+          "progress": 2.56355357170105,
+          "collision": 0.00013839275925420225,
+          "boundary": 0.00038068718276917934,
+          "settle": 0.0008718366734683514,
+          "smooth": 0.06612615287303925,
+          "motor_saturation": 1.3202701807022095,
+          "motor_effort": 0.196304053068161,
+          "final": 0.8741907477378845,
+          "precision": 0.3653426468372345,
+          "peak_risk": 0.017270103096961975,
+          "terminal_motion": 0.0004730517393909395,
+          "loss": 3.428107500076294,
+          "collision_fraction": 0.0,
+          "mean_final_distance_m": 0.8741907477378845,
+          "proxy_arrival_fraction": 0.65625,
+          "safety_failure_fraction": 0.28125,
+          "false_observed_arrival_fraction": 0.0
+        }
+      },
+      "turning_training_03_check": {
+        "near_goal": {
+          "progress": 0.025882869958877563,
+          "collision": 0.0,
+          "boundary": 4.99902257176249e-13,
+          "settle": 0.00038326362846419215,
+          "smooth": 0.0016642961418256164,
+          "motor_saturation": 0.05498313158750534,
+          "motor_effort": 0.025892868638038635,
+          "final": 0.012465937994420528,
+          "precision": 0.12888605892658234,
+          "peak_risk": 3.705815168619786e-11,
+          "terminal_motion": 0.0012192924041301012,
+          "loss": 0.16704125702381134,
+          "collision_fraction": 0.0,
+          "mean_final_distance_m": 0.012465937994420528,
+          "proxy_arrival_fraction": 0.84375,
+          "safety_failure_fraction": 0.0,
+          "false_observed_arrival_fraction": 0.15625
+        },
+        "alternating": {
+          "progress": 6.654234886169434,
+          "collision": 0.00037076539592817426,
+          "boundary": 0.0002750325947999954,
+          "settle": 9.975389730243478e-06,
+          "smooth": 0.054507650434970856,
+          "motor_saturation": 1.0328824520111084,
+          "motor_effort": 0.2234327495098114,
+          "final": 6.35498046875,
+          "precision": 0.9746896028518677,
+          "peak_risk": 0.040468260645866394,
+          "terminal_motion": 1.0230312000203412e-05,
+          "loss": 16.90270233154297,
+          "collision_fraction": 0.0625,
+          "mean_final_distance_m": 6.35498046875,
+          "proxy_arrival_fraction": 0.015625,
+          "safety_failure_fraction": 0.734375,
+          "false_observed_arrival_fraction": 0.0
+        },
+        "ordinary": {
+          "progress": 2.9461584091186523,
+          "collision": 0.000679589866194874,
+          "boundary": 5.912065535085276e-05,
+          "settle": 0.00031910359393805265,
+          "smooth": 0.14803162217140198,
+          "motor_saturation": 0.15745362639427185,
+          "motor_effort": 0.17502257227897644,
+          "final": 1.1407501697540283,
+          "precision": 0.41743600368499756,
+          "peak_risk": 0.016750900074839592,
+          "terminal_motion": 0.000692518602591008,
+          "loss": 4.16009521484375,
+          "collision_fraction": 0.0,
+          "mean_final_distance_m": 1.1407501697540283,
+          "proxy_arrival_fraction": 0.5625,
+          "safety_failure_fraction": 0.28125,
+          "false_observed_arrival_fraction": 0.0625
+        }
+      }
+    },
+    "local_loss_probe": {
+      "time_s": 6.06,
+      "pose": [
+        2.939979314804077,
+        1.4708255529403687,
+        0.35026878118515015
+      ],
+      "gaps": [
+        0.7089753150939941,
+        1.2887507677078247,
+        3.788750648498535,
+        3.8089749813079834,
+        0.8673241138458252,
+        3.388709545135498,
+        7.808750629425049,
+        3.8089752197265625,
+        0.8673239946365356
+      ],
+      "weighted_step_risk": 0.00010642973938956857,
+      "step_risk_pose_gradient": [
+        0.0,
+        -0.001944964868016541,
+        0.0007025168742984533
+      ],
+      "second_obstacle_gap_gradient": [
+        -1.0,
+        0.0,
+        -0.13928911089897156
+      ],
+      "interpretation": "Local derivatives only. A zero lateral derivative on a rectangular face does not imply the whole trajectory objective has no useful gradient."
+    },
+    "wall_seconds": 8.410644899995532,
+    "gradient_updates": 0,
+    "nominal_proxy_slots": 81920,
+    "physical_episodes": 0,
+    "scope": "One newly sampled development batch with frozen weights. Subset results are proxy diagnostics, not physical success estimates."
+  },
+  "established": [
+    "All four replayed command traces match recorded commands exactly.",
+    "The second obstacle is selected and substantially changes the candidate motor output; this is not a missing-input explanation.",
+    "Clearing H does not produce the required sustained right turn; forced release moves the tested responses further left.",
+    "Candidate transient yaw variation is strongly transmitted through P at the readout in the two second-encounter windows.",
+    "A five-centimetre lateral input perturbation flips yaw sign in the walled snapshot.",
+    "At that walled snapshot, attention reweighting accounts for 7.064 of the total 9.224 rad/s per metre lateral derivative. Holding attention weights fixed removes the sign flip for the tested plus/minus five-centimetre perturbation.",
+    "The candidate completes only one of sixty-four alternating proxy samples in the new diagnostic batch."
+  ],
+  "interpretations": [
+    "The learned sensory-to-motor mapping and its local sensitivity are immediate failure sources in these cases.",
+    "The current training mixture and loss do not provide evidence that the forced-turn subtask has been learned.",
+    "At the inspected pose the second rectangular face has zero local lateral gap derivative, while the worst-object risk still selects the passed obstacle. This can make early turn credit weak; it is not a proof about the whole rollout gradient."
+  ],
+  "unresolved": [
+    "The attention pathway is a concrete high-gain location, but reducing its gain has not been shown to solve physical passage selection.",
+    "H reset, forced release and readout substitutions are interventions on a trained policy, not retrained structural ablations.",
+    "High local input sensitivity is not by itself a proof of a global closed-loop instability.",
+    "No physical benefit or biological mechanism advantage is established by these diagnostics."
+  ],
+  "next_steps": [
+    "Instrument training success and loss by actual subtask; isolate mirrored two-barrier passages before expanding training.",
+    "Inspect rectangle surface/endpoints in the learned sensory representation; retaining geometry fields alone has not yielded a suitable passage decision.",
+    "First test learned attention-query scale or temperature constraints within the network, jointly with correct passage choice; do not substitute external output smoothing or a planner."
+  ],
+  "artifacts": {
+    "figure": "channel_competition/results/turning_decision_diagnosis_01/diagnosis.png",
+    "raw_directory": "channel_competition/results/turning_decision_diagnosis_01"
+  },
+  "costs": {
+    "gradient_updates": 0,
+    "physical_episodes": 0,
+    "new_proxy_samples": 256,
+    "nominal_proxy_slots": 81920,
+    "proxy_wall_seconds": 8.410644899995532,
+    "total_diagnostic_wall_seconds": null,
+    "currency_cost": null
+  }
+}

@@ -7,6 +7,22 @@ from common.go2w.dynamic_sensing import ObstacleDetections, ObstacleTracks
 
 
 class PerceptionTests(unittest.TestCase):
+    def test_long_wall_visible_surface_survives_hidden_or_distant_center(self):
+        wall = dict(name='sidewall', center=[5., 2.95], half_size=[6., .15])
+        barrier = dict(name='barrier', center=[2.5, 1.25], half_size=[.22, 1.55])
+        # Initial pose: center beyond range. Recorded approach: center occluded,
+        # although the nearby wall surface is in range and unobstructed.
+        for pose in ([0., 0., 0.], [.734, 1.968, 0.]):
+            with self.subTest(pose=pose):
+                sensor = ObstacleDetections(1, noise=0., period=1, delay=0)
+                frame = sensor.sample(np.array(pose), [], [], [barrier, wall], 0)[0]
+                self.assertIn('sidewall', [d['identity'] for d in frame['detections']])
+        # A nearer wall covering the whole angular extent still occludes it.
+        cover = dict(name='cover', center=[5., 1.9], half_size=[6., .2])
+        sensor = ObstacleDetections(1, noise=0., period=1, delay=0)
+        frame = sensor.sample(np.zeros(3), [], [], [cover, wall], 0)[0]
+        self.assertEqual([d['identity'] for d in frame['detections']], ['cover'])
+
     def test_static_wall_is_detected_and_occludes_actor_with_same_delay(self):
         sensor = ObstacleDetections(1, noise=0., period=1, delay=2)
         actor = dict(name='moving', half_size=[.2, .2])
@@ -17,10 +33,14 @@ class PerceptionTests(unittest.TestCase):
         self.assertEqual(frames[0]['step'], 0)
         self.assertEqual([d['identity'] for d in frames[0]['detections']], ['wall'])
         np.testing.assert_allclose(frames[0]['detections'][0]['relative'], [2., 0.])
+        tracks=ObstacleTracks()
+        tracks.update(frames,{0:(np.array([0.,0.,.2]),0.)})
+        np.testing.assert_allclose(tracks.tracks['wall']['half_size'],[.2,.4])
+        self.assertAlmostEqual(tracks.tracks['wall']['yaw'],.2)
 
     def test_lost_track_releases_slot_and_reappearance_reinitializes(self):
         tracks = ObstacleTracks(maximum_age_s=1.2)
-        detection = dict(identity='object_3', relative=np.array([2., 0.]), radius=.3)
+        detection = dict(identity='object_3', relative=np.array([2., 0.]), radius=.3,half_size=[.2,.22],relative_yaw=0.)
         history = {0: (np.zeros(3), 0.), 62: (np.zeros(3), 0.)}
         tracks.update([dict(step=0, detections=[detection])], history)
         tracks.expire(60)

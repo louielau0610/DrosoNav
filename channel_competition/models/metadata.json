@@ -9,34 +9,71 @@
     "turn_limit_rps": 1.1,
     "multiscale_goal": true,
     "raw_tracks": true,
-    "activation": "rectified"
+    "activation": "rectified",
+    "circuit_version": 3
   },
   "checkpoint": "navigation.pt",
-  "origin": "bio_direct_01/training_attractor; last scheduled update before physical evaluation",
+  "origin": "adaptive_navigation_04 final update; selected after development physics comparison",
   "training": {
-    "seed": 71601,
-    "gradient_updates": 480,
-    "batch": 64,
-    "arrival_objective": "historical precision pose",
-    "loss_weights": {
-      "progress": 0.35,
-      "final": 2.0,
-      "precision": 1.0,
-      "collision": 100.0,
-      "peak_risk": 20.0,
-      "boundary": 30.0,
-      "heading": 3.0,
-      "final_heading": 2.0,
-      "settle": 0.4,
-      "smooth": 0.15
-    },
-    "proxy_transitions": 3072000,
-    "wall_seconds": 801.1344862999977
+    "gradient_updates": 800,
+    "new_gradient_updates": 260,
+    "proxy_transitions": 3328000,
+    "proxy_simulated_seconds": 332800.0,
+    "physical_episodes": 0,
+    "wall_seconds": 571.5355260999931,
+    "currency_cost": null,
+    "seed": 71614,
+    "arrival_mode": "point_stop"
   },
-  "current_evaluation": "Position below 0.05 m and translation speed below 0.04 m/s once; no heading/yaw-rate/dwell requirement.",
-  "cleanup_training_updates": 0,
+  "training_ancestry": [
+    {
+      "source": "channel_competition\\results\\adaptive_count_check_01\\controller.pt",
+      "gradient_updates": 420,
+      "new_gradient_updates": 420,
+      "proxy_transitions": 3014400,
+      "proxy_simulated_seconds": 301440.0,
+      "physical_episodes": 0,
+      "wall_seconds": 325.88687310001114,
+      "currency_cost": null,
+      "seed": 71611,
+      "arrival_mode": "point_stop"
+    },
+    {
+      "source": "channel_competition\\results\\adaptive_count_check_02\\controller.pt",
+      "gradient_updates": 540,
+      "new_gradient_updates": 120,
+      "proxy_transitions": 1536000,
+      "proxy_simulated_seconds": 153600.0,
+      "physical_episodes": 0,
+      "wall_seconds": 367.8761493000202,
+      "currency_cost": null,
+      "seed": 71612,
+      "arrival_mode": "point_stop"
+    },
+    {
+      "source": "channel_competition\\results\\adaptive_diagnostics_04_final\\controller.pt",
+      "gradient_updates": 800,
+      "new_gradient_updates": 260,
+      "proxy_transitions": 3328000,
+      "proxy_simulated_seconds": 332800.0,
+      "physical_episodes": 0,
+      "wall_seconds": 571.5355260999931,
+      "currency_cost": null,
+      "seed": 71614,
+      "arrival_mode": "point_stop"
+    }
+  ],
+  "selected_model_total_proxy_transitions": 7878400,
+  "selection": "Development selection among neural candidates; not independent validation or an equal-budget structural comparison",
+  "physical_evidence": "channel_competition/evidence/adaptive_navigation_01.json",
+  "current_evaluation": "Position <0.05m and XY translation speed <0.04m/s once; unchanged physical/observed/safety rules",
   "response_calibration": "response.json",
-  "new_training_default": "point_stop; no terminal heading or yaw-speed loss",
+  "training_code_note": "Bundled model uses v3 shape inputs; v4 surface-extent trial remains loadable for research replay and is not the default",
+  "total_research_training": {
+    "new_gradient_updates": 1620,
+    "proxy_transitions": 18240000,
+    "wall_seconds": 3347.1380628999905
+  },
   "external_body_pretraining_cost": null,
   "currency_cost": null
 }

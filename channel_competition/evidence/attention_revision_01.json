@@ -1,0 +1,2820 @@
+{
+  "date": "2026-11-16",
+  "scope": "Exploratory neural sensory revision and focused training, on viewed development tasks. No superiority or independent-validation claim.",
+  "result": "Rejected as a default checkpoint: zero safe physical arrivals; local input sensitivity reduction did not solve closed-loop turning.",
+  "default_checkpoint": "channel_competition/models/navigation.pt remains adaptive_navigation_04 v3; this experiment did not replace it.",
+  "changes": [
+    "v5 normalizes the H/P-dependent attention query by sqrt(1+mean(q^2)) and learns each head gain within 0.5 to 2.0.",
+    "A shared corner-set encoder adds a learned residual to rectangle features; last residual layer is zero at migration.",
+    "turning_pair training uses quarter near-goal, three quarters mirrored two-barrier tasks with full and free middle starts; half have sidewalls.",
+    "Subtask completion, failure, first/second passage and active step counts are reporting only; they never enter actions or loss.",
+    "No output filter, manual route, action veto, body policy change or arrival-threshold change was added."
+  ],
+  "preparation": {
+    "scope": "Zero-update architectural intervention and local probes. No claim of physical improvement.",
+    "parent": "channel_competition/results/turning_training_03/controller.pt",
+    "budget": {
+      "parameters": {
+        "units": 32,
+        "hidden": 64,
+        "step_s": 0.1,
+        "object_slots": 4,
+        "forward_limit_mps": 0.75,
+        "reverse_limit_mps": 0.25,
+        "turn_limit_rps": 1.1,
+        "multiscale_goal": true,
+        "raw_tracks": true,
+        "activation": "rectified",
+        "circuit_version": 5
+      },
+      "trainable_parameters": 19882,
+      "dynamic_scalars": 197,
+      "fixed_kernel_scalars": 1024,
+      "object_features": [
+        "relative_x",
+        "relative_y",
+        "velocity_x",
+        "velocity_y",
+        "radius",
+        "age",
+        "position_std",
+        "present",
+        "half_length",
+        "half_width",
+        "sin_double_orientation",
+        "cos_double_orientation",
+        "corner_0_x",
+        "corner_0_y",
+        "corner_1_x",
+        "corner_1_y",
+        "corner_2_x",
+        "corner_2_y",
+        "corner_3_x",
+        "corner_3_y"
+      ],
+      "coordinate_frame": "robot",
+      "authority": "direct forward/yaw command; no public planner, candidate mask, PFL, PI or terminal controller",
+      "biology": "hDeltaK/PFG-inspired split recurrence; robot encoders/readout learned, not MaleCNS reconstruction"
+    },
+    "local_probes": [
+      {
+        "model": "inherited_v3",
+        "shift_m": -0.05,
+        "command": [
+          0.7457108497619629,
+          -0.49664306640625
+        ],
+        "yaw_derivative_per_m": 5.424550533294678,
+        "attention": [
+          [
+            0.11320540308952332,
+            0.8813018202781677,
+            6.394730462488951e-06,
+            2.952379327325616e-05,
+            0.005456769373267889
+          ],
+          [
+            0.6695897579193115,
+            0.3287022113800049,
+            1.359221784014153e-07,
+            7.672216639775797e-08,
+            0.00170773861464113
+          ]
+        ]
+      },
+      {
+        "model": "inherited_v3",
+        "shift_m": 0.0,
+        "command": [
+          0.7450130581855774,
+          -0.12314356863498688
+        ],
+        "yaw_derivative_per_m": 9.22385025024414,
+        "attention": [
+          [
+            0.13365621864795685,
+            0.8609777688980103,
+            6.247259079827927e-06,
+            2.8842934625572525e-05,
+            0.005330928601324558
+          ],
+          [
+            0.7292340397834778,
+            0.26936641335487366,
+            1.1138608613237011e-07,
+            6.287255871484376e-08,
+            0.0013994657201692462
+          ]
+        ]
+      },
+      {
+        "model": "inherited_v3",
+        "shift_m": 0.05,
+        "command": [
+          0.7438763976097107,
+          0.3297305703163147
+        ],
+        "yaw_derivative_per_m": 7.695737361907959,
+        "attention": [
+          [
+            0.1567150354385376,
+            0.8380618095397949,
+            6.0809807109762914e-06,
+            2.8075244699721225e-05,
+            0.005189039744436741
+          ],
+          [
+            0.7808122038841248,
+            0.21805474162101746,
+            9.016816449047838e-08,
+            5.089601629038043e-08,
+            0.0011328811524435878
+          ]
+        ]
+      },
+      {
+        "model": "upgraded_v5",
+        "shift_m": -0.05,
+        "command": [
+          0.7458818554878235,
+          -0.6943208575248718
+        ],
+        "yaw_derivative_per_m": 0.6452512741088867,
+        "attention": [
+          [
+            0.29804494976997375,
+            0.5081461668014526,
+            0.023436138406395912,
+            0.034882064908742905,
+            0.13549065589904785
+          ],
+          [
+            0.4448675811290741,
+            0.38518694043159485,
+            0.01964770257472992,
+            0.01749962568283081,
+            0.13279825448989868
+          ]
+        ]
+      },
+      {
+        "model": "upgraded_v5",
+        "shift_m": 0.0,
+        "command": [
+          0.7458342909812927,
+          -0.6530253291130066
+        ],
+        "yaw_derivative_per_m": 1.0550693273544312,
+        "attention": [
+          [
+            0.30844783782958984,
+            0.5006155371665955,
+            0.023088818415999413,
+            0.03436511754989624,
+            0.13348270952701569
+          ],
+          [
+            0.45912879705429077,
+            0.37529152631759644,
+            0.019142959266901016,
+            0.017050066962838173,
+            0.12938666343688965
+          ]
+        ]
+      },
+      {
+        "model": "upgraded_v5",
+        "shift_m": 0.05,
+        "command": [
+          0.7456254363059998,
+          -0.5831623673439026
+        ],
+        "yaw_derivative_per_m": 1.7940797805786133,
+        "attention": [
+          [
+            0.3188645839691162,
+            0.493074893951416,
+            0.022741038352251053,
+            0.03384748473763466,
+            0.13147209584712982
+          ],
+          [
+            0.47321781516075134,
+            0.36551564931869507,
+            0.0186443068087101,
+            0.016605932265520096,
+            0.126016303896904
+          ]
+        ]
+      }
+    ],
+    "gradient_probes": [
+      {
+        "window": 32,
+        "loss": 10.628311157226562,
+        "norm": 9.150983692659727,
+        "finite": true,
+        "subtasks": {
+          "near_goal": {
+            "count": 8,
+            "proxy_arrival_fraction": 1.0,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 0.01737602986395359
+          },
+          "turning_start": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 1.0,
+            "mean_final_distance_m": 5.964305400848389,
+            "first_barrier_passed_fraction": 0.5,
+            "second_barrier_passed_fraction": 0.0
+          },
+          "turning_middle": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.6666666865348816,
+            "mean_final_distance_m": 4.240885257720947,
+            "first_barrier_passed_fraction": 1.0,
+            "second_barrier_passed_fraction": 0.1666666716337204
+          }
+        },
+        "wall_seconds": 3.039782899984857
+      },
+      {
+        "window": 64,
+        "loss": 10.628311157226562,
+        "norm": 3068.073529876496,
+        "finite": true,
+        "subtasks": {
+          "near_goal": {
+            "count": 8,
+            "proxy_arrival_fraction": 1.0,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 0.01737602986395359
+          },
+          "turning_start": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 1.0,
+            "mean_final_distance_m": 5.964305400848389,
+            "first_barrier_passed_fraction": 0.5,
+            "second_barrier_passed_fraction": 0.0
+          },
+          "turning_middle": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.6666666865348816,
+            "mean_final_distance_m": 4.240885257720947,
+            "first_barrier_passed_fraction": 1.0,
+            "second_barrier_passed_fraction": 0.1666666716337204
+          }
+        },
+        "wall_seconds": 3.157865599991055
+      }
+    ],
+    "training": {
+      "gradient_updates": 920,
+      "new_gradient_updates": 0,
+      "proxy_transitions": 0,
+      "active_proxy_transitions": 0,
+      "physical_episodes": 0,
+      "parent_checkpoint": "channel_competition/results/turning_training_03/controller.pt",
+      "intervention": "Bounded query, learned per-head gain, initially zero corner-set residual",
+      "wall_seconds": 0.0,
+      "currency_cost": null
+    }
+  },
+  "training": {
+    "inherited_checkpoint": "channel_competition/results/turning_training_03/controller.pt",
+    "inherited_updates": 920,
+    "settings": {
+      "seed": 71631,
+      "epochs": 120,
+      "batch": 32,
+      "device": "cpu",
+      "parameters": {
+        "units": 32,
+        "hidden": 64,
+        "step_s": 0.1,
+        "object_slots": 4,
+        "forward_limit_mps": 0.75,
+        "reverse_limit_mps": 0.25,
+        "turn_limit_rps": 1.1,
+        "multiscale_goal": true,
+        "raw_tracks": true,
+        "activation": "rectified",
+        "circuit_version": 5
+      },
+      "phase": "turning_pair",
+      "steps": 320,
+      "resume": "channel_competition\\results\\attention_revision_01\\initial.pt",
+      "learning_rate": 0.0006,
+      "gradient_window_steps": 32,
+      "loss_weights": {
+        "progress": 0.35,
+        "final": 2.0,
+        "precision": 1.0,
+        "collision": 100.0,
+        "peak_risk": 20.0,
+        "boundary": 100.0,
+        "settle": 2.0,
+        "terminal_motion": 2.0,
+        "smooth": 0.1,
+        "motor_saturation": 0.005,
+        "motor_effort": 0.02
+      },
+      "checkpoint_selection": "last scheduled update; no physical validation selection"
+    },
+    "completion": {
+      "gradient_updates": 1040,
+      "new_gradient_updates": 120,
+      "proxy_transitions": 1228800,
+      "proxy_simulated_seconds": 122880.0,
+      "active_proxy_transitions": 756712,
+      "physical_episodes": 0,
+      "wall_seconds": 624.0293266999943,
+      "currency_cost": null,
+      "seed": 71631,
+      "arrival_mode": "point_stop"
+    },
+    "all_gradient_norms_finite": true,
+    "pre_clip_gradient_norm_range": [
+      1.2158418893814087,
+      1580.6651611328125
+    ],
+    "gradient_clip_norm": 5.0,
+    "history_samples": [
+      {
+        "update": 1,
+        "phase": "turning_pair",
+        "learning_rate": 0.0006,
+        "gradient_norm": 6.812439441680908,
+        "progress": 4.08137845993042,
+        "collision": 0.0005476953228935599,
+        "boundary": 0.00016011515981517732,
+        "settle": 8.735938172321767e-05,
+        "smooth": 0.0458676740527153,
+        "motor_saturation": 0.35436034202575684,
+        "motor_effort": 0.09539364278316498,
+        "final": 3.8456311225891113,
+        "precision": 0.7744409441947937,
+        "peak_risk": 0.03480792045593262,
+        "terminal_motion": 0.0002594831748865545,
+        "loss": 10.670084953308105,
+        "collision_fraction": 0.03125,
+        "mean_final_distance_m": 3.8456311225891113,
+        "proxy_arrival_fraction": 0.25,
+        "safety_failure_fraction": 0.625,
+        "false_observed_arrival_fraction": 0.0,
+        "active_proxy_transitions": 3337,
+        "subtasks": {
+          "near_goal": {
+            "count": 8,
+            "proxy_arrival_fraction": 1.0,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 0.01586822234094143
+          },
+          "turning_start": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 1.0,
+            "mean_final_distance_m": 5.962579250335693,
+            "first_barrier_passed_fraction": 0.5,
+            "second_barrier_passed_fraction": 0.0
+          },
+          "turning_middle": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.6666666865348816,
+            "mean_final_distance_m": 4.281858921051025,
+            "first_barrier_passed_fraction": 1.0,
+            "second_barrier_passed_fraction": 0.1666666716337204
+          }
+        }
+      },
+      {
+        "update": 20,
+        "phase": "turning_pair",
+        "learning_rate": 0.0006,
+        "gradient_norm": 7.710610389709473,
+        "progress": 4.759737491607666,
+        "collision": 0.0005394216859713197,
+        "boundary": 0.0002889614552259445,
+        "settle": 8.425843407167122e-05,
+        "smooth": 0.1221853718161583,
+        "motor_saturation": 0.2620181143283844,
+        "motor_effort": 0.08598886430263519,
+        "final": 4.441409111022949,
+        "precision": 0.7882072329521179,
+        "peak_risk": 0.015142995864152908,
+        "terminal_motion": 0.00038653158117085695,
+        "loss": 11.738822937011719,
+        "collision_fraction": 0.0,
+        "mean_final_distance_m": 4.441409111022949,
+        "proxy_arrival_fraction": 0.15625,
+        "safety_failure_fraction": 0.3125,
+        "false_observed_arrival_fraction": 0.09375,
+        "active_proxy_transitions": 6305,
+        "subtasks": {
+          "near_goal": {
+            "count": 8,
+            "proxy_arrival_fraction": 0.625,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 0.02040502056479454
+          },
+          "turning_start": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 7.5768303871154785,
+            "first_barrier_passed_fraction": 0.0,
+            "second_barrier_passed_fraction": 0.0
+          },
+          "turning_middle": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.8333333134651184,
+            "mean_final_distance_m": 4.25332498550415,
+            "first_barrier_passed_fraction": 1.0,
+            "second_barrier_passed_fraction": 0.1666666716337204
+          }
+        }
+      },
+      {
+        "update": 40,
+        "phase": "turning_pair",
+        "learning_rate": 0.0006,
+        "gradient_norm": 2.9643075466156006,
+        "progress": 4.479201316833496,
+        "collision": 0.0007523593958467245,
+        "boundary": 0.0002848754229489714,
+        "settle": 6.839880370534956e-05,
+        "smooth": 0.1276438683271408,
+        "motor_saturation": 0.21912881731987,
+        "motor_effort": 0.0896010547876358,
+        "final": 3.924879789352417,
+        "precision": 0.7779756188392639,
+        "peak_risk": 0.0160165224224329,
+        "terminal_motion": 0.00032845805981196463,
+        "loss": 10.635955810546875,
+        "collision_fraction": 0.0,
+        "mean_final_distance_m": 3.924879789352417,
+        "proxy_arrival_fraction": 0.1875,
+        "safety_failure_fraction": 0.28125,
+        "false_observed_arrival_fraction": 0.0625,
+        "active_proxy_transitions": 6556,
+        "subtasks": {
+          "near_goal": {
+            "count": 8,
+            "proxy_arrival_fraction": 0.75,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 0.019851120188832283
+          },
+          "turning_start": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 6.745771884918213,
+            "first_barrier_passed_fraction": 0.0,
+            "second_barrier_passed_fraction": 0.0
+          },
+          "turning_middle": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.75,
+            "mean_final_distance_m": 3.707339286804199,
+            "first_barrier_passed_fraction": 1.0,
+            "second_barrier_passed_fraction": 0.25
+          }
+        }
+      },
+      {
+        "update": 60,
+        "phase": "turning_pair",
+        "learning_rate": 0.0006,
+        "gradient_norm": 31.092267990112305,
+        "progress": 4.542227745056152,
+        "collision": 0.0003125480725429952,
+        "boundary": 1.6173140465980396e-05,
+        "settle": 7.68459722166881e-05,
+        "smooth": 0.17451414465904236,
+        "motor_saturation": 0.22988393902778625,
+        "motor_effort": 0.10238011181354523,
+        "final": 4.045602798461914,
+        "precision": 0.7802571058273315,
+        "peak_risk": 0.005758101120591164,
+        "terminal_motion": 0.00027298458735458553,
+        "loss": 10.630623817443848,
+        "collision_fraction": 0.0,
+        "mean_final_distance_m": 4.045602798461914,
+        "proxy_arrival_fraction": 0.1875,
+        "safety_failure_fraction": 0.09375,
+        "false_observed_arrival_fraction": 0.0625,
+        "active_proxy_transitions": 7484,
+        "subtasks": {
+          "near_goal": {
+            "count": 8,
+            "proxy_arrival_fraction": 0.75,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 0.01812434382736683
+          },
+          "turning_start": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 6.565536022186279,
+            "first_barrier_passed_fraction": 0.25,
+            "second_barrier_passed_fraction": 0.0
+          },
+          "turning_middle": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.25,
+            "mean_final_distance_m": 4.2106547355651855,
+            "first_barrier_passed_fraction": 1.0,
+            "second_barrier_passed_fraction": 0.25
+          }
+        }
+      },
+      {
+        "update": 80,
+        "phase": "turning_pair",
+        "learning_rate": 0.0006,
+        "gradient_norm": 2.1377193927764893,
+        "progress": 4.491156578063965,
+        "collision": 0.0011560298735275865,
+        "boundary": 0.00027365999994799495,
+        "settle": 7.740491128060967e-05,
+        "smooth": 0.12117122113704681,
+        "motor_saturation": 0.1297576129436493,
+        "motor_effort": 0.07992695271968842,
+        "final": 4.152795791625977,
+        "precision": 0.775326132774353,
+        "peak_risk": 0.015054283663630486,
+        "terminal_motion": 0.0003368063480593264,
+        "loss": 11.112069129943848,
+        "collision_fraction": 0.0,
+        "mean_final_distance_m": 4.152795791625977,
+        "proxy_arrival_fraction": 0.125,
+        "safety_failure_fraction": 0.28125,
+        "false_observed_arrival_fraction": 0.125,
+        "active_proxy_transitions": 6520,
+        "subtasks": {
+          "near_goal": {
+            "count": 8,
+            "proxy_arrival_fraction": 0.5,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 0.01404815074056387
+          },
+          "turning_start": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.0833333358168602,
+            "mean_final_distance_m": 6.276630401611328,
+            "first_barrier_passed_fraction": 0.25,
+            "second_barrier_passed_fraction": 0.0
+          },
+          "turning_middle": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.6666666865348816,
+            "mean_final_distance_m": 4.788125038146973,
+            "first_barrier_passed_fraction": 1.0,
+            "second_barrier_passed_fraction": 0.0
+          }
+        }
+      },
+      {
+        "update": 100,
+        "phase": "turning_pair",
+        "learning_rate": 0.0006,
+        "gradient_norm": 23.131227493286133,
+        "progress": 4.391922950744629,
+        "collision": 0.0007938297349028289,
+        "boundary": 0.00017791376740206033,
+        "settle": 7.7204400440678e-05,
+        "smooth": 0.1450447291135788,
+        "motor_saturation": 0.1465551257133484,
+        "motor_effort": 0.08976522088050842,
+        "final": 3.9702248573303223,
+        "precision": 0.7684422731399536,
+        "peak_risk": 0.009025425650179386,
+        "terminal_motion": 0.00043141416972503066,
+        "loss": 10.541797637939453,
+        "collision_fraction": 0.0,
+        "mean_final_distance_m": 3.9702248573303223,
+        "proxy_arrival_fraction": 0.125,
+        "safety_failure_fraction": 0.125,
+        "false_observed_arrival_fraction": 0.125,
+        "active_proxy_transitions": 7377,
+        "subtasks": {
+          "near_goal": {
+            "count": 8,
+            "proxy_arrival_fraction": 0.5,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 0.0120090926066041
+          },
+          "turning_start": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 6.027845859527588,
+            "first_barrier_passed_fraction": 0.25,
+            "second_barrier_passed_fraction": 0.0
+          },
+          "turning_middle": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.3333333432674408,
+            "mean_final_distance_m": 4.551413536071777,
+            "first_barrier_passed_fraction": 1.0,
+            "second_barrier_passed_fraction": 0.0
+          }
+        }
+      },
+      {
+        "update": 120,
+        "phase": "turning_pair",
+        "learning_rate": 0.0006,
+        "gradient_norm": 7.617269039154053,
+        "progress": 4.505341529846191,
+        "collision": 0.0009021693840622902,
+        "boundary": 0.00019171675376128405,
+        "settle": 9.992245031753555e-05,
+        "smooth": 0.12436504662036896,
+        "motor_saturation": 0.12496131658554077,
+        "motor_effort": 0.08593658357858658,
+        "final": 4.149646759033203,
+        "precision": 0.7708362936973572,
+        "peak_risk": 0.012625782750546932,
+        "terminal_motion": 0.00035342140472494066,
+        "loss": 11.024589538574219,
+        "collision_fraction": 0.0,
+        "mean_final_distance_m": 4.149646759033203,
+        "proxy_arrival_fraction": 0.1875,
+        "safety_failure_fraction": 0.1875,
+        "false_observed_arrival_fraction": 0.0625,
+        "active_proxy_transitions": 7036,
+        "subtasks": {
+          "near_goal": {
+            "count": 8,
+            "proxy_arrival_fraction": 0.75,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 0.012279374524950981
+          },
+          "turning_start": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.1666666716337204,
+            "mean_final_distance_m": 6.6645355224609375,
+            "first_barrier_passed_fraction": 0.25,
+            "second_barrier_passed_fraction": 0.0
+          },
+          "turning_middle": {
+            "count": 12,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.3333333432674408,
+            "mean_final_distance_m": 4.393002510070801,
+            "first_barrier_passed_fraction": 1.0,
+            "second_barrier_passed_fraction": 0.0833333358168602
+          }
+        }
+      }
+    ],
+    "last_20_training_batch_means": {
+      "near_goal": {
+        "proxy_arrival_fraction": 0.78125,
+        "safety_failure_fraction": 0.0,
+        "mean_final_distance_m": 0.012808017269708215
+      },
+      "turning_start": {
+        "proxy_arrival_fraction": 0.0,
+        "safety_failure_fraction": 0.12083333469927311,
+        "mean_final_distance_m": 6.517188644409179,
+        "first_barrier_passed_fraction": 0.254166666418314,
+        "second_barrier_passed_fraction": 0.0
+      },
+      "turning_middle": {
+        "proxy_arrival_fraction": 0.00416666679084301,
+        "safety_failure_fraction": 0.341666667163372,
+        "mean_final_distance_m": 4.38949464559555,
+        "first_barrier_passed_fraction": 1.0,
+        "second_barrier_passed_fraction": 0.05000000149011612
+      }
+    },
+    "caveat": "Fresh random training batches per update; these fractions are not held-out or physical validation rates."
+  },
+  "physical": {
+    "inherited_v3": {
+      "episodes": 8,
+      "safe_completed": 2,
+      "physically_arrived": 2,
+      "collisions": 6,
+      "safety_violations": 6,
+      "falls": 6,
+      "completion": {
+        "episodes": 8,
+        "expected": 8,
+        "safe_completed": 2,
+        "collisions": 6,
+        "physically_arrived": 2,
+        "safety_violations": 6,
+        "observed_completions": 2,
+        "neural_command_equality": true,
+        "public_planner_calls": 0,
+        "physical_simulated_seconds": 131.20000000000078,
+        "worker_wall_seconds": 37.930138199968496,
+        "gradient_updates": 0,
+        "currency_cost": null
+      },
+      "cases": [
+        {
+          "task": "turning_short_3_lower_first",
+          "seed": 87100,
+          "safe_completed": true,
+          "physically_arrived": true,
+          "collision": false,
+          "safety_violation": false,
+          "fallen": false,
+          "elapsed_s": 20.62,
+          "final_position_error_m": 0.04654136640922645,
+          "min_clearance_m": 0.40047957700469106,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 7.08,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": 11.16,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": 15.5,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": 20.62,
+            "navigation_command_turn_reversals": 103,
+            "whole_episode_command_turn_reversals": 106,
+            "navigation_angular_travel_rad": 9.667054387065486,
+            "control_overrun_fraction": 0.0009718172983479105,
+            "minimum_true_goal_distance_m": 0.025647165718107726,
+            "final_true_goal_distance_m": 0.04654136640922645,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 2.9252882911564786,
+              "net_displacement_m": 3.0920365256110363,
+              "travel_m": 3.1210815380281645,
+              "angular_travel_rad": 2.587829612200955
+            },
+            "rotating_without_progress_s": 0.0,
+            "near_goal_rotating_with_little_displacement_s": 0.06
+          },
+          "logit_median": [
+            1.2658175230026245,
+            -0.0012663576781051233
+          ],
+          "logit_abs95": [
+            2.3589783906936646,
+            2.925911009311676
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.23300970873786409,
+            0.24271844660194175
+          ],
+          "command_mean": [
+            0.571203796364801,
+            0.026089478085197293
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_short_3_upper_first",
+          "seed": 87100,
+          "safe_completed": true,
+          "physically_arrived": true,
+          "collision": false,
+          "safety_violation": false,
+          "fallen": false,
+          "elapsed_s": 21.26,
+          "final_position_error_m": 0.026492687844999297,
+          "min_clearance_m": 0.23783733293373488,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 7.199999999999999,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": 11.52,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": 15.86,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": 21.26,
+            "navigation_command_turn_reversals": 99,
+            "whole_episode_command_turn_reversals": 102,
+            "navigation_angular_travel_rad": 9.863775986630484,
+            "control_overrun_fraction": 0.000942507068803016,
+            "minimum_true_goal_distance_m": 0.023581090908981743,
+            "final_true_goal_distance_m": 0.026492687844999297,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 2.535620676686219,
+              "net_displacement_m": 2.7543977169092018,
+              "travel_m": 2.767868377696258,
+              "angular_travel_rad": 2.8945015435504615
+            },
+            "rotating_without_progress_s": 0.0,
+            "near_goal_rotating_with_little_displacement_s": 0.12
+          },
+          "logit_median": [
+            1.4319308996200562,
+            0.012420686893165112
+          ],
+          "logit_abs95": [
+            2.64094557762146,
+            3.3772795677185
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.3286384976525822,
+            0.1784037558685446
+          ],
+          "command_mean": [
+            0.5688442260752751,
+            0.008910081703478182
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_alternating_3_lower_first",
+          "seed": 87102,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": true,
+          "safety_violation": true,
+          "fallen": true,
+          "elapsed_s": 11.36,
+          "final_position_error_m": 6.128358419506878,
+          "min_clearance_m": -0.21227647098622882,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 8.459999999999999,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 50,
+            "whole_episode_command_turn_reversals": 50,
+            "navigation_angular_travel_rad": 6.384613321662672,
+            "control_overrun_fraction": 0.0017667844522968198,
+            "minimum_true_goal_distance_m": 6.128358419506878,
+            "final_true_goal_distance_m": 6.128358419506878,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 2.3520194378038948,
+              "net_displacement_m": 3.0401917225683324,
+              "travel_m": 3.083679661341385,
+              "angular_travel_rad": 2.178867690140878
+            },
+            "rotating_without_progress_s": 0.1,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            1.7805904746055603,
+            0.12196202948689461
+          ],
+          "logit_abs95": [
+            2.7054057002067564,
+            4.527233600616452
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.38596491228070173,
+            0.30701754385964913
+          ],
+          "command_mean": [
+            0.5976594801534686,
+            0.09478202945830529
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_alternating_3_upper_first",
+          "seed": 87102,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": true,
+          "safety_violation": true,
+          "fallen": true,
+          "elapsed_s": 11.98,
+          "final_position_error_m": 8.142317509352125,
+          "min_clearance_m": -0.4400000000000004,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 39,
+            "whole_episode_command_turn_reversals": 39,
+            "navigation_angular_travel_rad": 6.065903171127367,
+            "control_overrun_fraction": 0.0016750418760469012,
+            "minimum_true_goal_distance_m": 8.122255234264777,
+            "final_true_goal_distance_m": 8.142317509352125,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 0.6883433952015015,
+              "net_displacement_m": 1.165446102403298,
+              "travel_m": 1.6896462573103253,
+              "angular_travel_rad": 2.0125854108431573
+            },
+            "rotating_without_progress_s": 1.5,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            2.439033031463623,
+            -0.0871865376830101
+          ],
+          "logit_abs95": [
+            3.1824966192245485,
+            5.026772546768188
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.8333333333333334,
+            0.13333333333333333
+          ],
+          "command_mean": [
+            0.6382502810408671,
+            -0.0448646519643565
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_deep_6_lower_first",
+          "seed": 87105,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": true,
+          "safety_violation": true,
+          "fallen": true,
+          "elapsed_s": 10.42,
+          "final_position_error_m": 13.277950911773646,
+          "min_clearance_m": -0.1736702881597907,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 7.819999999999999,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_3": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_4": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_5": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 46,
+            "whole_episode_command_turn_reversals": 46,
+            "navigation_angular_travel_rad": 5.918868564205469,
+            "control_overrun_fraction": 0.0,
+            "minimum_true_goal_distance_m": 13.269290605346264,
+            "final_true_goal_distance_m": 13.277950911773646,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 2.490623174155324,
+              "net_displacement_m": 2.881486995534068,
+              "travel_m": 2.9769255049759256,
+              "angular_travel_rad": 2.3607399895527035
+            },
+            "rotating_without_progress_s": 0.02,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            2.146715760231018,
+            0.14290396869182587
+          ],
+          "logit_abs95": [
+            2.7497005462646484,
+            4.449501299858092
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.6057692307692307,
+            0.25961538461538464
+          ],
+          "command_mean": [
+            0.6217716651467177,
+            0.07166535478944962
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_deep_6_upper_first",
+          "seed": 87105,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": true,
+          "safety_violation": true,
+          "fallen": true,
+          "elapsed_s": 7.38,
+          "final_position_error_m": 15.777437341295263,
+          "min_clearance_m": -0.25371131706813443,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_3": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_4": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_5": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 19,
+            "whole_episode_command_turn_reversals": 19,
+            "navigation_angular_travel_rad": 3.807152319896441,
+            "control_overrun_fraction": 0.0,
+            "minimum_true_goal_distance_m": 15.684976019835908,
+            "final_true_goal_distance_m": 15.777437341295263,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 0.5873644772841065,
+              "net_displacement_m": 0.7156838865778093,
+              "travel_m": 0.9596416689935123,
+              "angular_travel_rad": 0.8048648336866548
+            },
+            "rotating_without_progress_s": 0.12,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            2.508891463279724,
+            -0.04296283796429634
+          ],
+          "logit_abs95": [
+            3.007689034938812,
+            5.087114334106445
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.8108108108108109,
+            0.21621621621621623
+          ],
+          "command_mean": [
+            0.5880298129207379,
+            0.0714980225405983
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_walled_3_lower_first",
+          "seed": 87106,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": true,
+          "safety_violation": true,
+          "fallen": true,
+          "elapsed_s": 9.56,
+          "final_position_error_m": 5.705938960494622,
+          "min_clearance_m": -0.2556399173105799,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 6.56,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "sidewall_lower": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "sidewall_upper": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 39,
+            "whole_episode_command_turn_reversals": 39,
+            "navigation_angular_travel_rad": 4.505531185854019,
+            "control_overrun_fraction": 0.0,
+            "minimum_true_goal_distance_m": 5.705938960494622,
+            "final_true_goal_distance_m": 5.705938960494622,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 2.0474268930995736,
+              "net_displacement_m": 2.278207764807306,
+              "travel_m": 2.496233256010488,
+              "angular_travel_rad": 1.8448721713451381
+            },
+            "rotating_without_progress_s": 0.18,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            2.597075343132019,
+            0.050175078213214874
+          ],
+          "logit_abs95": [
+            3.2023876309394836,
+            3.4698238372802734
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.7916666666666666,
+            0.16666666666666666
+          ],
+          "command_mean": [
+            0.6747656470785538,
+            0.03150811356802782
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_walled_3_upper_first",
+          "seed": 87106,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": true,
+          "safety_violation": true,
+          "fallen": true,
+          "elapsed_s": 10.620000000000001,
+          "final_position_error_m": 7.8982019708746405,
+          "min_clearance_m": -0.4400000000000004,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "sidewall_lower": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "sidewall_upper": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 23,
+            "whole_episode_command_turn_reversals": 23,
+            "navigation_angular_travel_rad": 7.217619474927849,
+            "control_overrun_fraction": 0.0,
+            "minimum_true_goal_distance_m": 7.812144668141691,
+            "final_true_goal_distance_m": 7.8982019708746405,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 0.6662020430530475,
+              "net_displacement_m": 0.7071075795466351,
+              "travel_m": 1.4874568770434848,
+              "angular_travel_rad": 3.3883935333664392
+            },
+            "rotating_without_progress_s": 1.86,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            2.3424923419952393,
+            0.1473504900932312
+          ],
+          "logit_abs95": [
+            3.2132837176322937,
+            4.90958046913147
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.6509433962264151,
+            0.330188679245283
+          ],
+          "command_mean": [
+            0.5262463979844777,
+            0.13594368205599064
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        }
+      ]
+    },
+    "initial_v5": {
+      "episodes": 8,
+      "safe_completed": 0,
+      "physically_arrived": 0,
+      "collisions": 6,
+      "safety_violations": 6,
+      "falls": 6,
+      "completion": {
+        "episodes": 8,
+        "expected": 8,
+        "safe_completed": 0,
+        "collisions": 6,
+        "physically_arrived": 0,
+        "safety_violations": 6,
+        "observed_completions": 0,
+        "neural_command_equality": true,
+        "public_planner_calls": 0,
+        "physical_simulated_seconds": 232.77999999987057,
+        "worker_wall_seconds": 57.506055099947844,
+        "gradient_updates": 0,
+        "currency_cost": null
+      },
+      "cases": [
+        {
+          "task": "turning_short_3_lower_first",
+          "seed": 87100,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": false,
+          "safety_violation": false,
+          "fallen": false,
+          "elapsed_s": 60.0,
+          "final_position_error_m": 0.1498120725558134,
+          "min_clearance_m": 0.39413510695666076,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 6.859999999999999,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": 11.1,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": 15.4,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 99,
+            "whole_episode_command_turn_reversals": 164,
+            "navigation_angular_travel_rad": 8.85807471396148,
+            "control_overrun_fraction": 0.0,
+            "minimum_true_goal_distance_m": 0.1125340352086464,
+            "final_true_goal_distance_m": 0.1498120725558134,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 2.822135044342935,
+              "net_displacement_m": 2.9935603849825263,
+              "travel_m": 3.0169827565751497,
+              "angular_travel_rad": 2.493683504360269
+            },
+            "rotating_without_progress_s": 0.0,
+            "near_goal_rotating_with_little_displacement_s": 21.2
+          },
+          "logit_median": [
+            -0.6133155822753906,
+            0.06389879807829857
+          ],
+          "logit_abs95": [
+            2.0026604413986204,
+            1.558343482017517
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.051666666666666666,
+            0.025
+          ],
+          "command_mean": [
+            0.16831770495666812,
+            0.05115404128096998
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_short_3_upper_first",
+          "seed": 87100,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": false,
+          "safety_violation": false,
+          "fallen": false,
+          "elapsed_s": 60.0,
+          "final_position_error_m": 0.13443600227870958,
+          "min_clearance_m": 0.24804412669133682,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 6.84,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": 11.04,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": 15.26,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 83,
+            "whole_episode_command_turn_reversals": 150,
+            "navigation_angular_travel_rad": 8.801643050990062,
+            "control_overrun_fraction": 0.0,
+            "minimum_true_goal_distance_m": 0.11314527704684774,
+            "final_true_goal_distance_m": 0.13443600227870958,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 2.702569376760427,
+              "net_displacement_m": 2.9124664248934358,
+              "travel_m": 2.9310331426474185,
+              "angular_travel_rad": 2.615769528432945
+            },
+            "rotating_without_progress_s": 0.0,
+            "near_goal_rotating_with_little_displacement_s": 18.56
+          },
+          "logit_median": [
+            -0.6166239082813263,
+            0.08017817884683609
+          ],
+          "logit_abs95": [
+            2.1576284408569335,
+            1.4962969601154312
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.08333333333333333,
+            0.02666666666666667
+          ],
+          "command_mean": [
+            0.1728068167277767,
+            0.04095396843738854
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_alternating_3_lower_first",
+          "seed": 87102,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": true,
+          "safety_violation": true,
+          "fallen": true,
+          "elapsed_s": 38.22,
+          "final_position_error_m": 5.926262362405978,
+          "min_clearance_m": -0.4422671872253443,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 8.12,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 93,
+            "whole_episode_command_turn_reversals": 93,
+            "navigation_angular_travel_rad": 11.46797701469756,
+            "control_overrun_fraction": 0.0005238344683080147,
+            "minimum_true_goal_distance_m": 5.926262362405978,
+            "final_true_goal_distance_m": 5.926262362405978,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 2.4243565197148182,
+              "net_displacement_m": 3.02906859890009,
+              "travel_m": 3.092685517165965,
+              "angular_travel_rad": 1.8819642300806365
+            },
+            "rotating_without_progress_s": 1.8800000000000001,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            2.6353155374526978,
+            0.17393340170383453
+          ],
+          "logit_abs95": [
+            2.950092542171478,
+            2.206225728988647
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.7827225130890052,
+            0.060209424083769635
+          ],
+          "command_mean": [
+            0.7004768162653708,
+            0.13521079182702833
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_alternating_3_upper_first",
+          "seed": 87102,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": true,
+          "safety_violation": true,
+          "fallen": true,
+          "elapsed_s": 9.9,
+          "final_position_error_m": 8.041331326965626,
+          "min_clearance_m": -0.4400000000000004,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 30,
+            "whole_episode_command_turn_reversals": 30,
+            "navigation_angular_travel_rad": 5.0160509027200515,
+            "control_overrun_fraction": 0.002028397565922921,
+            "minimum_true_goal_distance_m": 8.010661995462755,
+            "final_true_goal_distance_m": 8.041331326965626,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 0.9673907861211966,
+              "net_displacement_m": 1.2537224005082326,
+              "travel_m": 1.630229871275128,
+              "angular_travel_rad": 2.2059686806191543
+            },
+            "rotating_without_progress_s": 1.1,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            2.319943428039551,
+            -0.03891677409410477
+          ],
+          "logit_abs95": [
+            2.948387885093689,
+            4.999757862091064
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.7474747474747475,
+            0.13131313131313133
+          ],
+          "command_mean": [
+            0.6269928179305009,
+            0.0810247678497825
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_deep_6_lower_first",
+          "seed": 87105,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": true,
+          "safety_violation": true,
+          "fallen": true,
+          "elapsed_s": 11.200000000000001,
+          "final_position_error_m": 13.251521410399656,
+          "min_clearance_m": -0.1885261618487215,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 7.359999999999999,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_3": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_4": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_5": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 45,
+            "whole_episode_command_turn_reversals": 45,
+            "navigation_angular_travel_rad": 5.7561617156322,
+            "control_overrun_fraction": 0.0,
+            "minimum_true_goal_distance_m": 13.232017010909052,
+            "final_true_goal_distance_m": 13.251521410399656,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 2.2621816891498536,
+              "net_displacement_m": 2.6315931528774743,
+              "travel_m": 2.8013601508704875,
+              "angular_travel_rad": 1.7767654732574738
+            },
+            "rotating_without_progress_s": 0.36,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            2.3044652938842773,
+            0.05234165117144585
+          ],
+          "logit_abs95": [
+            2.9519227266311643,
+            4.180142259597776
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.6696428571428571,
+            0.125
+          ],
+          "command_mean": [
+            0.6527004066322531,
+            0.05900610863630261
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_deep_6_upper_first",
+          "seed": 87105,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": true,
+          "safety_violation": true,
+          "fallen": true,
+          "elapsed_s": 10.82,
+          "final_position_error_m": 15.76234220282832,
+          "min_clearance_m": -0.2541509044390944,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_3": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_4": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_5": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 21,
+            "whole_episode_command_turn_reversals": 21,
+            "navigation_angular_travel_rad": 4.6736535159832275,
+            "control_overrun_fraction": 0.0,
+            "minimum_true_goal_distance_m": 15.663800341206922,
+            "final_true_goal_distance_m": 15.76234220282832,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 0.4151331445304791,
+              "net_displacement_m": 0.6043940113465144,
+              "travel_m": 1.4773737790534258,
+              "angular_travel_rad": 1.9977058343988177
+            },
+            "rotating_without_progress_s": 0.92,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            2.653138279914856,
+            -0.0964258499443531
+          ],
+          "logit_abs95": [
+            3.101412224769592,
+            4.968832635879515
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.9074074074074074,
+            0.1111111111111111
+          ],
+          "command_mean": [
+            0.6511809120851534,
+            0.0163374588376394
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_walled_3_lower_first",
+          "seed": 87106,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": true,
+          "safety_violation": true,
+          "fallen": true,
+          "elapsed_s": 8.78,
+          "final_position_error_m": 5.779967241469182,
+          "min_clearance_m": -0.15154224339789213,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 6.319999999999999,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "sidewall_lower": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "sidewall_upper": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 34,
+            "whole_episode_command_turn_reversals": 34,
+            "navigation_angular_travel_rad": 3.47971814398091,
+            "control_overrun_fraction": 0.0,
+            "minimum_true_goal_distance_m": 5.771500070368258,
+            "final_true_goal_distance_m": 5.779967241469182,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 1.8082992490800498,
+              "net_displacement_m": 1.9904896997911892,
+              "travel_m": 2.122533718696844,
+              "angular_travel_rad": 1.0728110372187194
+            },
+            "rotating_without_progress_s": 0.0,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            2.4309494495391846,
+            0.03218018636107445
+          ],
+          "logit_abs95": [
+            2.929213511943817,
+            3.444531655311579
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.75,
+            0.09090909090909091
+          ],
+          "command_mean": [
+            0.6817700375210155,
+            0.06359386257827282
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_walled_3_upper_first",
+          "seed": 87106,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": true,
+          "safety_violation": true,
+          "fallen": true,
+          "elapsed_s": 5.86,
+          "final_position_error_m": 8.107577960554604,
+          "min_clearance_m": -0.27694287209948554,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "sidewall_lower": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "sidewall_upper": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 19,
+            "whole_episode_command_turn_reversals": 19,
+            "navigation_angular_travel_rad": 2.8254862142964257,
+            "control_overrun_fraction": 0.0,
+            "minimum_true_goal_distance_m": 8.107577960554604,
+            "final_true_goal_distance_m": 8.107577960554604,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 0.0883775276998886,
+              "net_displacement_m": 0.11670331560124973,
+              "travel_m": 0.21981739327966668,
+              "angular_travel_rad": 0.283750121067597
+            },
+            "rotating_without_progress_s": 0.0,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            2.504600763320923,
+            -0.08342389762401581
+          ],
+          "logit_abs95": [
+            2.96791090965271,
+            4.806023168563843
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.847457627118644,
+            0.15254237288135594
+          ],
+          "command_mean": [
+            0.6173423220545559,
+            0.06745387386467497
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        }
+      ]
+    },
+    "trained_v5": {
+      "episodes": 8,
+      "safe_completed": 0,
+      "physically_arrived": 0,
+      "collisions": 1,
+      "safety_violations": 5,
+      "falls": 0,
+      "completion": {
+        "episodes": 8,
+        "expected": 8,
+        "safe_completed": 0,
+        "collisions": 1,
+        "physically_arrived": 0,
+        "safety_violations": 5,
+        "observed_completions": 0,
+        "neural_command_equality": true,
+        "public_planner_calls": 0,
+        "physical_simulated_seconds": 507.99999999954167,
+        "worker_wall_seconds": 112.36757930001477,
+        "gradient_updates": 0,
+        "currency_cost": null
+      },
+      "cases": [
+        {
+          "task": "turning_short_3_lower_first",
+          "seed": 87100,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": false,
+          "safety_violation": false,
+          "fallen": false,
+          "elapsed_s": 60.0,
+          "final_position_error_m": 0.18419355138636012,
+          "min_clearance_m": 0.08126099780481355,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 15.24,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": 26.72,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": 35.2,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 211,
+            "whole_episode_command_turn_reversals": 262,
+            "navigation_angular_travel_rad": 13.69071990324135,
+            "control_overrun_fraction": 0.0,
+            "minimum_true_goal_distance_m": 0.1341652803864447,
+            "final_true_goal_distance_m": 0.18419355138636012,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 1.0235804824630836,
+              "net_displacement_m": 1.0889836565083801,
+              "travel_m": 1.0948736235963958,
+              "angular_travel_rad": 1.543647764170427
+            },
+            "rotating_without_progress_s": 0.0,
+            "near_goal_rotating_with_little_displacement_s": 12.9
+          },
+          "logit_median": [
+            -0.11134450510144234,
+            0.028808675706386566
+          ],
+          "logit_abs95": [
+            0.8349885404109955,
+            1.6860679268836969
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.0,
+            0.03666666666666667
+          ],
+          "command_mean": [
+            0.15724024348698246,
+            0.028319429870073996
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_short_3_upper_first",
+          "seed": 87100,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": false,
+          "safety_violation": true,
+          "fallen": false,
+          "elapsed_s": 60.0,
+          "final_position_error_m": 0.19226224286642588,
+          "min_clearance_m": -0.06485740731383993,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 20.9,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": 31.86,
+              "reentries": 1
+            },
+            "barrier_2": {
+              "first_tail_clear_s": 43.7,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 213,
+            "whole_episode_command_turn_reversals": 233,
+            "navigation_angular_travel_rad": 16.390022716651927,
+            "control_overrun_fraction": 0.0,
+            "minimum_true_goal_distance_m": 0.17846299940534333,
+            "final_true_goal_distance_m": 0.19226224286642588,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 0.5684511573203821,
+              "net_displacement_m": 0.6227703662402193,
+              "travel_m": 0.6284858770958126,
+              "angular_travel_rad": 1.5734331782785222
+            },
+            "rotating_without_progress_s": 0.0,
+            "near_goal_rotating_with_little_displacement_s": 2.7800000000000002
+          },
+          "logit_median": [
+            -0.12364184111356735,
+            0.007122277282178402
+          ],
+          "logit_abs95": [
+            0.7877652883529649,
+            1.3876162886619552
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.0,
+            0.03166666666666667
+          ],
+          "command_mean": [
+            0.15948484622873366,
+            0.008393393328102926
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_alternating_3_lower_first",
+          "seed": 87102,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": true,
+          "safety_violation": true,
+          "fallen": false,
+          "elapsed_s": 60.0,
+          "final_position_error_m": 5.881469773507139,
+          "min_clearance_m": -0.15223965039844245,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 21.44,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 196,
+            "whole_episode_command_turn_reversals": 196,
+            "navigation_angular_travel_rad": 21.874294096288917,
+            "control_overrun_fraction": 0.000333555703802535,
+            "minimum_true_goal_distance_m": 5.857647336227131,
+            "final_true_goal_distance_m": 5.881469773507139,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 0.8911490076117143,
+              "net_displacement_m": 1.0766918153539315,
+              "travel_m": 1.084949492683913,
+              "angular_travel_rad": 2.4721819481414418
+            },
+            "rotating_without_progress_s": 15.200000000000001,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            -0.43427489697933197,
+            0.06175294890999794
+          ],
+          "logit_abs95": [
+            0.8149530827999114,
+            1.7362457334995267
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.006666666666666667,
+            0.03
+          ],
+          "command_mean": [
+            0.06258649823682694,
+            0.07406115670998892
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_alternating_3_upper_first",
+          "seed": 87102,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": false,
+          "safety_violation": true,
+          "fallen": false,
+          "elapsed_s": 60.0,
+          "final_position_error_m": 8.340134984782837,
+          "min_clearance_m": -0.125147771582506,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 169,
+            "whole_episode_command_turn_reversals": 169,
+            "navigation_angular_travel_rad": 19.475017885798795,
+            "control_overrun_fraction": 0.000333555703802535,
+            "minimum_true_goal_distance_m": 8.318336688713819,
+            "final_true_goal_distance_m": 8.340134984782837,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 0.3170391222421003,
+              "net_displacement_m": 0.48590987929143226,
+              "travel_m": 0.49193657655066453,
+              "angular_travel_rad": 1.6886009464799354
+            },
+            "rotating_without_progress_s": 21.48,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            -0.5933711230754852,
+            0.06433984637260437
+          ],
+          "logit_abs95": [
+            0.8881172358989715,
+            1.0904675483703612
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.01,
+            0.016666666666666666
+          ],
+          "command_mean": [
+            -0.0014396971200282375,
+            0.08272608397994191
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_deep_6_lower_first",
+          "seed": 87105,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": false,
+          "safety_violation": true,
+          "fallen": false,
+          "elapsed_s": 60.0,
+          "final_position_error_m": 13.330898272297045,
+          "min_clearance_m": 0.029054492420359956,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 24.9,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_3": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_4": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_5": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 197,
+            "whole_episode_command_turn_reversals": 197,
+            "navigation_angular_travel_rad": 22.108835073531807,
+            "control_overrun_fraction": 0.0,
+            "minimum_true_goal_distance_m": 13.320269454917732,
+            "final_true_goal_distance_m": 13.330898272297045,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 0.7987598630843067,
+              "net_displacement_m": 0.9230047238759622,
+              "travel_m": 0.9312253520970541,
+              "angular_travel_rad": 2.2512323973110315
+            },
+            "rotating_without_progress_s": 21.740000000000002,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            -0.5037050247192383,
+            0.06820761039853096
+          ],
+          "logit_abs95": [
+            0.8198659837245941,
+            1.5201639413833616
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.0033333333333333335,
+            0.021666666666666667
+          ],
+          "command_mean": [
+            0.04434728203030924,
+            0.08551488328414658
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_deep_6_upper_first",
+          "seed": 87105,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": false,
+          "safety_violation": false,
+          "fallen": false,
+          "elapsed_s": 60.0,
+          "final_position_error_m": 16.081772035686598,
+          "min_clearance_m": 0.26203647704954713,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_3": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_4": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_5": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 160,
+            "whole_episode_command_turn_reversals": 160,
+            "navigation_angular_travel_rad": 20.167173497378776,
+            "control_overrun_fraction": 0.0,
+            "minimum_true_goal_distance_m": 16.081772035686598,
+            "final_true_goal_distance_m": 16.081772035686598,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 0.2610443001961116,
+              "net_displacement_m": 0.34992067045540187,
+              "travel_m": 0.3591623826590648,
+              "angular_travel_rad": 1.690886276840334
+            },
+            "rotating_without_progress_s": 32.22,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            -0.6232140362262726,
+            0.0757143534719944
+          ],
+          "logit_abs95": [
+            0.8704204320907593,
+            1.0545994699001302
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.008333333333333333,
+            0.015
+          ],
+          "command_mean": [
+            -0.013610295729401211,
+            0.08919166211349269
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_walled_3_lower_first",
+          "seed": 87106,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": false,
+          "safety_violation": true,
+          "fallen": false,
+          "elapsed_s": 60.0,
+          "final_position_error_m": 6.49092205617672,
+          "min_clearance_m": -0.07049532196838254,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": 39.24,
+              "reentries": 1
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "sidewall_lower": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "sidewall_upper": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 225,
+            "whole_episode_command_turn_reversals": 225,
+            "navigation_angular_travel_rad": 22.436810772933605,
+            "control_overrun_fraction": 0.000333555703802535,
+            "minimum_true_goal_distance_m": 6.49092205617672,
+            "final_true_goal_distance_m": 6.49092205617672,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 0.7291405401985163,
+              "net_displacement_m": 0.7931337664861973,
+              "travel_m": 0.7992590610408641,
+              "angular_travel_rad": 2.131041584165869
+            },
+            "rotating_without_progress_s": 26.560000000000002,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            -0.5223902463912964,
+            0.09479888901114464
+          ],
+          "logit_abs95": [
+            0.8364809811115265,
+            1.5453929901123027
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.0,
+            0.028333333333333332
+          ],
+          "command_mean": [
+            0.02341903778297516,
+            0.08374351962779959
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        },
+        {
+          "task": "turning_walled_3_upper_first",
+          "seed": 87106,
+          "safe_completed": false,
+          "physically_arrived": false,
+          "collision": false,
+          "safety_violation": false,
+          "fallen": false,
+          "elapsed_s": 60.0,
+          "final_position_error_m": 8.405689630047492,
+          "min_clearance_m": 0.09619120531646042,
+          "passages": {
+            "barrier_0": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "sidewall_lower": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "sidewall_upper": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "motion_quality": {
+            "safe_task_time_s": null,
+            "navigation_command_turn_reversals": 148,
+            "whole_episode_command_turn_reversals": 148,
+            "navigation_angular_travel_rad": 18.79725526962343,
+            "control_overrun_fraction": 0.000333555703802535,
+            "minimum_true_goal_distance_m": 8.363535269355367,
+            "final_true_goal_distance_m": 8.405689630047492,
+            "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+            "command_source": "Neural motor cells; physical policy receives exactly the recorded neural command.",
+            "video_5_10_seconds": {
+              "true_goal_progress_m": 0.3596827057063354,
+              "net_displacement_m": 0.4187408927804131,
+              "travel_m": 0.42534304413980806,
+              "angular_travel_rad": 1.4030056396461164
+            },
+            "rotating_without_progress_s": 25.060000000000002,
+            "near_goal_rotating_with_little_displacement_s": 0.0
+          },
+          "logit_median": [
+            -0.6301417946815491,
+            0.07169423997402191
+          ],
+          "logit_abs95": [
+            0.8834912210702895,
+            0.8521755546331382
+          ],
+          "logit_abs_gt_2_fraction": [
+            0.0016666666666666668,
+            0.011666666666666667
+          ],
+          "command_mean": [
+            -0.013387435493835559,
+            0.07359380898686747
+          ],
+          "commands_equal_network": true,
+          "public_planner_calls": 0
+        }
+      ]
+    }
+  },
+  "frozen_proxy": {
+    "scope": "Viewed development proxy batches, not physical validation or independent testing.",
+    "batch": 128,
+    "horizon_steps": 320,
+    "noise_seed": 71642,
+    "models": {
+      "inherited_v3": {
+        "checkpoint": "channel_competition/results/turning_training_03/controller.pt",
+        "inherited_updates": 920,
+        "batches": {
+          "pair": {
+            "progress": 4.044001579284668,
+            "collision": 0.000549513497389853,
+            "boundary": 0.00023415226314682513,
+            "settle": 0.00010518448107177392,
+            "smooth": 0.0694756880402565,
+            "motor_saturation": 0.5549800992012024,
+            "motor_effort": 0.14445672929286957,
+            "final": 3.758509397506714,
+            "precision": 0.7566792368888855,
+            "peak_risk": 0.03090513125061989,
+            "terminal_motion": 0.0002906894951593131,
+            "loss": 10.398972511291504,
+            "collision_fraction": 0.0390625,
+            "mean_final_distance_m": 3.758509397506714,
+            "proxy_arrival_fraction": 0.2421875,
+            "safety_failure_fraction": 0.578125,
+            "false_observed_arrival_fraction": 0.0234375,
+            "active_proxy_transitions": 14898,
+            "subtasks": {
+              "near_goal": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.90625,
+                "safety_failure_fraction": 0.0,
+                "mean_final_distance_m": 0.013231568038463593
+              },
+              "turning_start": {
+                "count": 48,
+                "proxy_arrival_fraction": 0.0,
+                "safety_failure_fraction": 1.0,
+                "mean_final_distance_m": 6.009807586669922,
+                "first_barrier_passed_fraction": 0.4583333432674408,
+                "second_barrier_passed_fraction": 0.0
+              },
+              "turning_middle": {
+                "count": 48,
+                "proxy_arrival_fraction": 0.0416666679084301,
+                "safety_failure_fraction": 0.5416666865348816,
+                "mean_final_distance_m": 4.004062652587891,
+                "first_barrier_passed_fraction": 1.0,
+                "second_barrier_passed_fraction": 0.1875
+              }
+            }
+          },
+          "previous_mixed": {
+            "progress": 4.068512916564941,
+            "collision": 0.00042422665865160525,
+            "boundary": 0.0001550591696286574,
+            "settle": 0.00018097391875926405,
+            "smooth": 0.0639076754450798,
+            "motor_saturation": 0.5681421160697937,
+            "motor_effort": 0.1615239679813385,
+            "final": 3.4648778438568115,
+            "precision": 0.6223455667495728,
+            "peak_risk": 0.024396810680627823,
+            "terminal_motion": 0.00044894422171637416,
+            "loss": 9.53566837310791,
+            "collision_fraction": 0.03125,
+            "mean_final_distance_m": 3.4648778438568115,
+            "proxy_arrival_fraction": 0.3515625,
+            "safety_failure_fraction": 0.4375,
+            "false_observed_arrival_fraction": 0.0625,
+            "active_proxy_transitions": 15968,
+            "subtasks": {
+              "near_goal": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.8125,
+                "safety_failure_fraction": 0.0,
+                "mean_final_distance_m": 0.01213323324918747
+              },
+              "ordinary": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.5625,
+                "safety_failure_fraction": 0.25,
+                "mean_final_distance_m": 1.1476315259933472
+              },
+              "turning_start": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.0,
+                "safety_failure_fraction": 1.0,
+                "mean_final_distance_m": 7.062068939208984,
+                "first_barrier_passed_fraction": 0.5,
+                "second_barrier_passed_fraction": 0.0
+              },
+              "turning_middle": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.03125,
+                "safety_failure_fraction": 0.5,
+                "mean_final_distance_m": 5.637677192687988,
+                "first_barrier_passed_fraction": 0.8125,
+                "second_barrier_passed_fraction": 0.46875
+              }
+            }
+          }
+        }
+      },
+      "initial_v5": {
+        "checkpoint": "channel_competition/results/attention_revision_01/initial.pt",
+        "inherited_updates": 920,
+        "batches": {
+          "pair": {
+            "progress": 4.014182090759277,
+            "collision": 0.0005686674267053604,
+            "boundary": 0.0002134936657967046,
+            "settle": 9.633215086068958e-05,
+            "smooth": 0.0464819073677063,
+            "motor_saturation": 0.4589248597621918,
+            "motor_effort": 0.11833710968494415,
+            "final": 3.7663114070892334,
+            "precision": 0.7662330865859985,
+            "peak_risk": 0.03437172248959541,
+            "terminal_motion": 0.0002773790620267391,
+            "loss": 10.479527473449707,
+            "collision_fraction": 0.046875,
+            "mean_final_distance_m": 3.7663114070892334,
+            "proxy_arrival_fraction": 0.2265625,
+            "safety_failure_fraction": 0.609375,
+            "false_observed_arrival_fraction": 0.0234375,
+            "active_proxy_transitions": 14156,
+            "subtasks": {
+              "near_goal": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.90625,
+                "safety_failure_fraction": 0.0,
+                "mean_final_distance_m": 0.013231568038463593
+              },
+              "turning_start": {
+                "count": 48,
+                "proxy_arrival_fraction": 0.0,
+                "safety_failure_fraction": 1.0,
+                "mean_final_distance_m": 5.831742763519287,
+                "first_barrier_passed_fraction": 0.5,
+                "second_barrier_passed_fraction": 0.0
+              },
+              "turning_middle": {
+                "count": 48,
+                "proxy_arrival_fraction": 0.0,
+                "safety_failure_fraction": 0.625,
+                "mean_final_distance_m": 4.2029337882995605,
+                "first_barrier_passed_fraction": 1.0,
+                "second_barrier_passed_fraction": 0.125
+              }
+            }
+          },
+          "previous_mixed": {
+            "progress": 3.96905779838562,
+            "collision": 0.0004858073662035167,
+            "boundary": 0.0001568281149957329,
+            "settle": 0.00017892496543936431,
+            "smooth": 0.04743954911828041,
+            "motor_saturation": 0.3825874328613281,
+            "motor_effort": 0.12104006111621857,
+            "final": 3.35339617729187,
+            "precision": 0.6825112104415894,
+            "peak_risk": 0.028260646387934685,
+            "terminal_motion": 0.00037725456058979034,
+            "loss": 9.418140411376953,
+            "collision_fraction": 0.0546875,
+            "mean_final_distance_m": 3.35339617729187,
+            "proxy_arrival_fraction": 0.2734375,
+            "safety_failure_fraction": 0.5,
+            "false_observed_arrival_fraction": 0.046875,
+            "active_proxy_transitions": 15641,
+            "subtasks": {
+              "near_goal": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.8125,
+                "safety_failure_fraction": 0.0,
+                "mean_final_distance_m": 0.01213323324918747
+              },
+              "ordinary": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.28125,
+                "safety_failure_fraction": 0.25,
+                "mean_final_distance_m": 0.9632662534713745
+              },
+              "turning_start": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.0,
+                "safety_failure_fraction": 1.0,
+                "mean_final_distance_m": 6.8892059326171875,
+                "first_barrier_passed_fraction": 0.5,
+                "second_barrier_passed_fraction": 0.0
+              },
+              "turning_middle": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.0,
+                "safety_failure_fraction": 0.75,
+                "mean_final_distance_m": 5.548979759216309,
+                "first_barrier_passed_fraction": 0.78125,
+                "second_barrier_passed_fraction": 0.40625
+              }
+            }
+          }
+        }
+      },
+      "trained_v5": {
+        "checkpoint": "channel_competition/results/attention_revision_train_01/controller.pt",
+        "inherited_updates": 1040,
+        "batches": {
+          "pair": {
+            "progress": 4.387543678283691,
+            "collision": 0.0011948093306273222,
+            "boundary": 0.00019209897436667234,
+            "settle": 9.340343967778608e-05,
+            "smooth": 0.14068743586540222,
+            "motor_saturation": 0.1482042372226715,
+            "motor_effort": 0.09335488080978394,
+            "final": 4.013670444488525,
+            "precision": 0.7795371413230896,
+            "peak_risk": 0.016096267849206924,
+            "terminal_motion": 0.0003319496172480285,
+            "loss": 10.820661544799805,
+            "collision_fraction": 0.0,
+            "mean_final_distance_m": 4.013670444488525,
+            "proxy_arrival_fraction": 0.1640625,
+            "safety_failure_fraction": 0.2421875,
+            "false_observed_arrival_fraction": 0.0859375,
+            "active_proxy_transitions": 27667,
+            "subtasks": {
+              "near_goal": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.65625,
+                "safety_failure_fraction": 0.0,
+                "mean_final_distance_m": 0.01711108908057213
+              },
+              "turning_start": {
+                "count": 48,
+                "proxy_arrival_fraction": 0.0,
+                "safety_failure_fraction": 0.3333333432674408,
+                "mean_final_distance_m": 6.22649621963501,
+                "first_barrier_passed_fraction": 0.2291666716337204,
+                "second_barrier_passed_fraction": 0.0
+              },
+              "turning_middle": {
+                "count": 48,
+                "proxy_arrival_fraction": 0.0,
+                "safety_failure_fraction": 0.3125,
+                "mean_final_distance_m": 4.465217113494873,
+                "first_barrier_passed_fraction": 1.0,
+                "second_barrier_passed_fraction": 0.0416666679084301
+              }
+            }
+          },
+          "previous_mixed": {
+            "progress": 4.832273483276367,
+            "collision": 0.0011950335465371609,
+            "boundary": 0.00017656311683822423,
+            "settle": 0.00013328510976862162,
+            "smooth": 0.08780492842197418,
+            "motor_saturation": 0.11012914031744003,
+            "motor_effort": 0.07081723213195801,
+            "final": 4.115964889526367,
+            "precision": 0.7149542570114136,
+            "peak_risk": 0.02132602222263813,
+            "terminal_motion": 0.0003736846265383065,
+            "loss": 11.213622093200684,
+            "collision_fraction": 0.0,
+            "mean_final_distance_m": 4.115964889526367,
+            "proxy_arrival_fraction": 0.2890625,
+            "safety_failure_fraction": 0.3515625,
+            "false_observed_arrival_fraction": 0.03125,
+            "active_proxy_transitions": 23649,
+            "subtasks": {
+              "near_goal": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.875,
+                "safety_failure_fraction": 0.0,
+                "mean_final_distance_m": 0.013442913070321083
+              },
+              "ordinary": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.25,
+                "safety_failure_fraction": 0.5625,
+                "mean_final_distance_m": 3.4109652042388916
+              },
+              "turning_start": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.0,
+                "safety_failure_fraction": 0.21875,
+                "mean_final_distance_m": 7.340655326843262,
+                "first_barrier_passed_fraction": 0.28125,
+                "second_barrier_passed_fraction": 0.0
+              },
+              "turning_middle": {
+                "count": 32,
+                "proxy_arrival_fraction": 0.03125,
+                "safety_failure_fraction": 0.625,
+                "mean_final_distance_m": 5.698797225952148,
+                "first_barrier_passed_fraction": 0.78125,
+                "second_barrier_passed_fraction": 0.40625
+              }
+            }
+          }
+        }
+      }
+    },
+    "worlds": {
+      "pair": [
+        71641,
+        "turning_pair"
+      ],
+      "previous_mixed": [
+        71691,
+        "turning"
+      ]
+    },
+    "gradient_updates": 0,
+    "wall_seconds": 14.022248500026762,
+    "proxy_samples": 768,
+    "nominal_proxy_transitions": 245760,
+    "active_proxy_transitions": 111979
+  },
+  "late_physical_commands": [
+    {
+      "task": "turning_walled_3_lower_first",
+      "interval_s": [
+        20.0,
+        60.0
+      ],
+      "command_mean": [
+        -0.020685765549424105,
+        0.077250738972798
+      ],
+      "command_std": [
+        0.043468098854000506,
+        0.3365346107671357
+      ],
+      "rotating_without_progress_s": 26.560000000000002
+    },
+    {
+      "task": "turning_walled_3_upper_first",
+      "interval_s": [
+        20.0,
+        60.0
+      ],
+      "command_mean": [
+        -0.04278562533785589,
+        0.05993563933297992
+      ],
+      "command_std": [
+        0.042152424661665244,
+        0.27078899442393684
+      ],
+      "rotating_without_progress_s": 25.060000000000002
+    }
+  ],
+  "validation": {
+    "neural_tests_passed": 17,
+    "new_tests": 3,
+    "coverage": "Corner coordinates and permutation invariance, query bound and gradients, paired layouts and full gradient path; 14 existing neural tests also passed.",
+    "physical_command_equality": true,
+    "public_planner_calls": 0
+  },
+  "new_work_cost": {
+    "gradient_updates": 120,
+    "nominal_training_proxy_transitions": 1228800,
+    "active_training_proxy_transitions": 756712,
+    "preparation_proxy_rollouts": 64,
+    "preparation_nominal_steps": 20480,
+    "assessment_proxy_rollouts": 768,
+    "assessment_nominal_steps": 245760,
+    "assessment_active_steps": 111979,
+    "assessment_wall_seconds": 14.022248500026762,
+    "physical_episodes": 16,
+    "physical_simulated_seconds": 740.7799999994122,
+    "physical_worker_wall_seconds": 169.8736343999626,
+    "reused_physical_episodes": 8,
+    "body_policy": "unchanged bundled externally pretrained wheel-leg policy",
+    "rendered_video": {
+      "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\attention_revision_trained_check\\bio_direct_turning_walled_3_lower_first_s87106.npz",
+      "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\attention_revision_trained_check\\videos\\walled_lower.mp4",
+      "fps": 25,
+      "frames": 1524,
+      "final_still_seconds": 1.0,
+      "render_wall_seconds": 22.909488900011638,
+      "physics_reexecuted": false,
+      "note": "Recorded complete joint states; visualization never changes control."
+    },
+    "currency_cost": null,
+    "scope": "No extra physical simulation for plotting or video. Offline preparation times are in preparation.gradient_probes; total analysis time was not measured."
+  },
+  "interpretation": [
+    "Query normalization removes the earlier sign flip in a one-step matched old failure state, not throughout navigation.",
+    "Frozen paired full starts remain 0/48; after training only 11/48 pass the first and none pass the second barrier.",
+    "Physical contact reduction accompanies timeout/stalling and persistent yaw oscillation; five of eight trained episodes still violate clearance/boundary criteria.",
+    "Simple-task goal behavior and ordinary proxy-task performance regress; preserve the default checkpoint.",
+    "Further work should address how learning discovers and credits detours and successive passage while retaining goal approach; no evidence supports simply increasing H release."
+  ],
+  "artifacts": {
+    "paths": "channel_competition/results/attention_revision_01/physical_paths.png",
+    "learning": "channel_competition/results/attention_revision_01/learning.png",
+    "video": "channel_competition/results/attention_revision_trained_check/videos/walled_lower.mp4"
+  }
+}

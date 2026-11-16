@@ -113,6 +113,39 @@ def exploration_cases():
     return cases
 
 
+def turning_cases():
+    """Paired development layouts: stretch Y, then force alternating passages.
+
+    The short and elongated blocks permit an outer bypass. Alternating barriers
+    meet the map boundary, so a safe traversal must change passage side. Longer
+    chains also change travel distance; they are exploration, not a count ablation.
+    The final pair adds physical sidewalls to expose attempts to leave the area.
+    """
+    layouts = (
+        ('short_3', 3, .30, .28),
+        ('elongated_3', 3, .45, .85),
+        ('alternating_3', 3, 1.50, 1.30),
+        ('deep_3', 3, 1.25, 1.55),
+        ('deep_4', 4, 1.25, 1.55),
+        ('deep_6', 6, 1.25, 1.55),
+        ('walled_3', 3, 1.25, 1.55))
+    cases = []
+    for index, (pattern, count, offset, half_y) in enumerate(layouts):
+        length = 2.5*(count+1)
+        for mirror, label in ((1, 'lower_first'), (-1, 'upper_first')):
+            objects = [dict(name=f'barrier_{j}', center=[2.5*(j+1), mirror*(-1)**(j+1)*offset],
+                            half_size=[.22, half_y]) for j in range(count)]
+            if pattern == 'walled_3':
+                objects += [dict(name=f'sidewall_{label}', center=[length/2, side*2.95],
+                                 half_size=[length/2+1., .15])
+                            for side, label in ((-1, 'lower'), (1, 'upper'))]
+            spec = dict(name=f'turning_{pattern}_{label}', family='static', pattern=pattern,
+                mirror=mirror, length=length, occlusion=True, start=[0., 0., 0.],
+                goal=[length, 0., 0.], limits=[-1., length+1.3, -2.8, 2.8], objects=objects)
+            cases.append(dict(seed=87100+index, spec=spec))
+    return cases
+
+
 def exploration_summary(rows):
     """Descriptive development results; overlapping failure categories stay separate."""
     groups = {}
