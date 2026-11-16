@@ -12,6 +12,7 @@ from common.go2.base import scene_xml, require_go2_record
 from common.go2.world import DynamicCourse
 from common.go2.localization import DT
 from common.go2.geometry import footprint_boundary_clearance
+from common.go2.completion import ARRIVAL_MODE, GOAL_MARKER_RADIUS_M
 
 
 def line(scene, start, end, color, width=2.):
@@ -58,6 +59,9 @@ def render(source, output, label=None, clearance_audit=None):
             audited = {key: saved_audit[key] for key in ('time', 'collider_gap')}
     parameters = row['arrival_criterion']['parameters']
     radius = parameters['position_limit_m']
+    arrival_text = (f'Arrival: robot center within {radius:.2f} m goal marker | No speed, heading or dwell requirement'
+        if row['arrival_criterion']['mode']==ARRIVAL_MODE else
+        f'Historical arrival: position < {radius:.2f} m and speed < {parameters["speed_limit_mps"]:.2f} m/s')
     model = mujoco.MjModel.from_xml_string(scene_xml(obstacles=course.obstacles+course.actors))
     data = mujoco.MjData(model)
     model.vis.global_.offwidth, model.vis.global_.offheight = 640, 480
@@ -88,8 +92,8 @@ def render(source, output, label=None, clearance_audit=None):
                     colour = [.25, .7, 1., 1.] if a['visible'][index, j] else [.8, .3, .3, 1.]
                     line(renderer.scene, np.r_[qpos[:2], .3], np.r_[point, .3], colour)
                 goal = np.r_[course.goal[:2], .02]
-                line(renderer.scene, goal-[.08, 0., 0.], goal+[.08, 0., 0.], [.9, .9, .2, 1.], 5.)
-                line(renderer.scene, goal-[0., .08, 0.], goal+[0., .08, 0.], [.9, .9, .2, 1.], 5.)
+                line(renderer.scene, goal-[GOAL_MARKER_RADIUS_M, 0., 0.], goal+[GOAL_MARKER_RADIUS_M, 0., 0.], [.9, .9, .2, 1.], 5.)
+                line(renderer.scene, goal-[0., GOAL_MARKER_RADIUS_M, 0.], goal+[0., GOAL_MARKER_RADIUS_M, 0.], [.9, .9, .2, 1.], 5.)
                 circle = np.c_[goal[0]+radius*np.cos(np.linspace(0., 2*np.pi, 33)),
                     goal[1]+radius*np.sin(np.linspace(0., 2*np.pi, 33)), np.full(33, .035)]
                 for first, second in zip(circle[:-1], circle[1:]):
@@ -115,7 +119,7 @@ def render(source, output, label=None, clearance_audit=None):
                 (f'MuJoCo Go2 | {label or row["method"]} | {row["task"]} | seed {row["seed"]}', 27),
                 (f't = {t:.2f} s   {modes[int(a["mode"][index])]}   {status}', 53),
                 (f'True position error {distance:.4f} m   True translation speed {a["true_speed_mps"][index]:.4f} m/s   {collider_text}', 575),
-                (f'Arrival: position < {radius:.2f} m and speed < {parameters["speed_limit_mps"]:.2f} m/s | No heading or dwell requirement', 604),
+                (arrival_text, 604),
                 (f'{architecture} -> forward / yaw command | {authority} | Recorded physical states', 632),
                 (f'Observed position {a["completion_distance_m"][index]:.4f} m   Observed speed {a["completion_speed_mps"][index]:.4f} m/s', 660),
                 (f'Conservative footprint gap {a["clearance"][index]:.3f} m ({margin} buffer); map-boundary gap {boundary_gap[index]:.3f} m', 688),
@@ -130,7 +134,8 @@ def render(source, output, label=None, clearance_audit=None):
         final = frame.copy()
         cv2.rectangle(final, (80, 180), (1200, 250), (22, 29, 38), -1)
         if row['completed'] and first_contact is None and first_boundary is None and first_tilt is None:
-            message = f'ARRIVED | first physical {row["first_true_arrival_s"]:.2f} s | observed end {row["elapsed_s"]:.2f} s'
+            end_label = 'environment end' if row['arrival_criterion']['mode']==ARRIVAL_MODE else 'observed end'
+            message = f'ARRIVED | first physical {row["first_true_arrival_s"]:.2f} s | {end_label} {row["elapsed_s"]:.2f} s'
         elif first_contact is not None or first_boundary is not None or first_tilt is not None:
             message = 'CONTACT / BOUNDARY / TILT EVENT | retained in results'
         else:

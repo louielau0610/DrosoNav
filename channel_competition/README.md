@@ -2,7 +2,27 @@
 
 本目录是项目唯一导航主线。学习网络直接驱动机身速度和转向，拥有完整动作权限；神经回合不依赖公共规划器。2026-11-16 起，全部身体／感知／训练标定／评价／录像接口统一为足式 Go2。当前研究候选仍为 v9 增益 24，导航参数未因底座迁移而更新；轮足历史进度已归档，不能将其成绩写成足式结果。
 
+## 终点标记到达与代理余量修复
+
+2026-11-17 按用户新口径取消停稳要求。当前把“位姿与终点十字重合”落实为机器人中心进入标记圆，半径取现有十字半长 0.08 m；不是整个保守包络擦到终点即到达。速度、朝向、持续停稳均不作为门槛，流畅性沿用已有运动诊断，不另加阈值。共同判据 `common/go2/completion.py::goal_reached` 用于物理评价、PPO 代理和可微回放，录像显示同一标记范围。可微训练的 `settle`／`terminal_motion` 权重改为 0，数值仅保留诊断。
+
+两个训练入口原来都在包络间距 <5 cm 时终止并判失败。现在正净空不足 5 cm 只保留连续风险代价与预警，代理仅在几何穿透／越界时终止，防止穿墙继续拿进度收益；物体穿透与边界越界分列。对用户指出的旧轨迹重放几何，旧规则在 21.20 s 终止，最小代理间距为 0.040559 m；新终止条件全段不触发。附近既有碰撞体审计约 0.1553 m、全程无实际接触。该回放只使用历史轮足的平面位姿，没有恢复轮足底座。
+
+第一次验证还发现观测终止会引入另一种误判：正向混合例在 65.96 s 被估计位置提前结束，真实中心尚未到达。最终改为真实环境位置触发成功与结束，观测到达只作诊断；PPO 也不再因定位估计宣布到达而截断或惩罚误报。真实位置仅在训练奖励／终止和物理评价中使用，不进入策略输入，不接管动作。
+
+同一增益 24 权重的最终足式验证：空场 3.80 s、三动态＋五静态正向例 77.78 s 完成；两例均无实际接触、地图越界或过度倾斜。混合例仍有包络预警，已正常计成功。镜像旧记录最接近终点 0.1129 m，未满足新标记范围，未重跑也未改判成功。没有修改网络权重或追加学习，不能将本次判定修复写成避障行为提升。
+
+`safe_completed` 现按真实到达及无接触／越界／过度倾斜计；旧缓冲口径移到 `legacy_buffered_*` 字段，历史文件不改写。代理仍使用保守平面矩形；即使间距为负，也不等同足式碰撞体实际接触，本次没有重建完整腿部代理几何。实际碰撞仍以 MuJoCo 1 kHz 接触日志为准。
+
+35 项针对性测试通过，覆盖移动中到达、训练／物理判据一致、4 cm 余量继续采样、几何穿透后冻结、观测误报不截断和 PPO 回放。两次小验证共 4 个物理回合、165.34 s 仿真，包含第一次提前结束的结果；训练更新和身体重拟合均为 0。见[全部证据](evidence/goal_marker_proxy_fix_01.json)与[新规则混合场景视频](results/goal_marker_videos_01/right.mp4)。
+
+```bash
+python -m channel_competition.bio_experiment --checkpoint channel_competition/models/motion_direction_candidate.pt --cases-file channel_competition/evidence/go2_migration_01_cases.json --limit 2 --workers 2 --deadline 85 --output channel_competition/results/goal_marker_reproduce
+```
+
 ## 足式Go2迁移与轮足阶段归档
+
+本节保留迁移当时的位置／速度联合到达口径；当前规则见上节。
 
 按用户要求，先保存当前轮足阶段，再迁移全部底座。归档为工作区 `archives/go2w_gain24_2026-11-16/snapshot.zip`，535 个文件、约 438 MB，包含当前代码／模型／证据和九个近期物理／视频目录。最近轮足八例的 8/8 障碍通过、5/8 真实到达，以及原紧凑场景撞墙的限制均保留在[归档索引](evidence/go2w_gain24_archive_01.json)。旧运行包另存于归档的 `wheel_runtime`，旧响应文件存于 `wheel_models`；历史结果原文件不改写。下面的历史轮足章节及其旧实验命令需使用冻结快照复现。
 
@@ -562,7 +582,7 @@ flowchart LR
     P -.停止梯度.-> V
 ```
 
-`spatial_training` 先在无障碍任务中用原可微代理学习基本运动，再用 recurrent PPO 学习避障。反传窗口仍为 32 步，前向状态继续保留；折扣为 0.999、λ=1 的回报包含整个采样回合的后续成功／失败，因此不会在第 32 步切断早期动作的回报优势。价值头仅用于训练，输入与策略相同，不读真实位姿、未来运动或路线。回合首次观测到达或净空小于 5 cm 时结束，截止时间按有限任务终点处理。保留近目标、普通与交替开口子任务分别报告，不能用总体均值掩盖后续换向失败。
+`spatial_training` 先在无障碍任务中用原可微代理学习基本运动，再用 recurrent PPO 学习避障。反传窗口仍为 32 步，前向状态继续保留；折扣为 0.999、λ=1 的回报包含整个采样回合的后续成功／失败，因此不会在第 32 步切断早期动作的回报优势。价值头仅用于训练，输入与策略相同，不读真实位姿、未来运动或路线。当前回合在真实中心进入终点标记或代理几何穿透／越界时结束，5 cm 余量只作软风险与预警；截止时间按有限任务终点处理。保留近目标、普通与交替开口子任务分别报告，不能用总体均值掩盖后续换向失败。
 
 价值头读取停止梯度的群体活动，其损失不能绕过策略损失改动感觉编码和递归状态。PPO 每次小批次更新前检查近似 KL，超过 0.03 即停止该批后续更新；这不是动作限制，也不保证单步更新绝不超过阈值。可选 `--opening-curriculum` 只改变训练障碍半高，始终保持外端贴住地图边界，最后 20 次更新使用完整几何；不向策略提供开口中心、通过顺序或路线标签。原难度确定性代理探测和 MuJoCo 复测另列。
 
@@ -639,19 +659,19 @@ flowchart LR
 | [fly_navigation.py](fly_navigation.py) 持续局部目标 | `FlyLocalGoalNetwork`：407 行／构造：41`?9 ?行／`features`：43`?5 ?行／`project_intent`：44`?1 ?行／`local_surface`：48`?4 ?行／`motion_goal_logits`：48`?7 ?行／`dynamics`：49`?0 ?行／`policy`：49`?5 ?行／`motor_command`：50`?1 ?行／`motor_log_prob`：51`?1 ?行／`step`：52`?7 ?行／`budget`：53`?3 ?行。学习局部方向、统一速度／转向目标、制动前探索及动作变换密度 |
 | [fly_navigation.py](fly_navigation.py) 动态响应试验 | `MotionAnticipation`：54`?0 ?行；`FlyPredictiveNavigationNetwork`：60`?1 ?行／`features`：60`?9 ?行；`FlyForecastNavigationNetwork`：63`?3 ?行；`FlyIntendedMotionNetwork`：69`?1 ?行／`expected_speed`：70`?0 ?行；`FlyMotionDirectionNetwork`：70`?9 ?行／`features`：72`?4 ?行／`motion_goal_logits`：73`?3 ?行。因果运动预估、噪声选择、有符号速度到局部目标的竞争；紧凑混合任务仍失败 |
 | [spatial_navigation.py](spatial_navigation.py) | `directional_field`：1`?5 ?行；`SpatialTurnNetwork`：7`?7 ?行；`initial`：10`?1 ?行；`features`：10`?4 ?行；`dynamics`：12`?2 ?行；`decode`：14`?2 ?行；`policy`：14`?8 ?行；`step`：15`?4 ?行；`budget`：16`?0 ?行。共用方向编码及可选几何运动字段；保留旧空间候选 |
-| [spatial_training.py](spatial_training.py) | `random_streams`：3`?0 ?行；`NavigationProxy`：3`?6 ?行／`barriers_passed`：6`?5 ?行／`observation`：7`?3 ?行／`step`：9`?6 ?行／`metrics`：12`?9 ?行；`advantages`：15`?2 ?行；`collect`：16`?9 ?行；`ppo_update`：23`?2 ?行；`training_world`：29`?4 ?行；`static_sequence_world`：31`?2 ?行；`single_obstacle_world`：35`?3 ?行；`intention_world`：37`?9 ?行；`train`：434 行；CLI：52`?8 ?行。独立随机流、联合 PPO、运动预估诊断和分组学习率、静态／混合课程与带速度重置 |
+| [spatial_training.py](spatial_training.py) | `random_streams`：32 行；`NavigationProxy`：38 行；`barriers_passed`：68 行；`observation`：76 行；`step`：99 行；`metrics`：136 行；`advantages`：164 行；`collect`：181 行；`ppo_update`：244 行；`training_world`：306 行；`static_sequence_world`：324 行；`single_obstacle_world`：365 行；`intention_world`：391 行；`train`：445 行；`main`：541 行 |
 | [mixed_training.py](mixed_training.py) | `MixedSequenceWorlds`：1`?5 ?行；`sample`：6`?4 ?行；`description`：9`?3 ?行。显式混合场景、完整回合与安全会遇起点采样；环境运动相位不进入神经输入，全部 PPO 动作重新采样 |
 | [intention_probe.py](intention_probe.py) | `behavior`：2`?0 ?行；`probe`：5`?0 ?行；`exploration_study`：9`?6 ?行；`focused_metrics`：12`?8 ?行；`focused_probe`：167 行；CLI：22`?7 ?行。部署语义按检查点区分，显式 `conditional_mean`／`motor_only`；固定任务与驱动对照、首次失败前汇总和环境扰动核对，不更新参数 |
-| [bio_training.py](bio_training.py) | `sample_world`：2`?5 ?行；`body_response_features`：14`?8 ?行；`moving_objects`：15`?6 ?行；`clearance`：17`?9 ?行；`surface_visibility`：20`?9 ?行；`safety_risk`：24`?7 ?行；`rollout`：25`?3 ?行；`fit_response`：39`?0 ?行；`train`：433 行；CLI：50`?9 ?行。交替开口训练、分子任务记录、表面遮挡、安全失败终止、分段反传与身体拟合；与 PPO 共用响应特征，支持分段运动日程 |
-| [bio_simulation.py](bio_simulation.py) | `protocol`：2`?2 ?行；`navigate`：3`?2 ?行。物理运行链按协议传递采样模式和独立策略种子，隔离神经控制和真值评价 |
+| [bio_training.py](bio_training.py) | `sample_world`：28 行；`body_response_features`：151 行；`moving_objects`：159 行；`clearance`：182 行；`proxy_failure`：211 行；`surface_visibility`：221 行；`safety_risk`：259 行；`rollout`：265 行；`fit_response`：409 行；`train`：450 行；`main`：529 行 |
+| [bio_simulation.py](bio_simulation.py) | `protocol`：22 行；`navigate`：32 行 |
 | [classical_navigation.py](classical_navigation.py) | `BaselineParameters`：2`?7 ?行；`tracked_boxes`：5`?4 ?行；`rectangle_gaps`：6`?1 ?行；`observed_route`：8`?3 ?行；`ClassicalNavigator`：12`?7 ?行／`route_distance`：14`?3 ?行／`rollout`：16`?8 ?行／`apf`：18`?5 ?行／`dwa`：21`?3 ?行／`trajectory_cost`：24`?9 ?行／`mppi`：26`?7 ?行／`command`：28`?9 ?行／`budget`：31`?0 ?行。独立人工基线与可选观测 A*，从不接管网络回合 |
-| [comparison_experiment.py](comparison_experiment.py) | `execute`：17 行；CLI：6`?2 ?行。共同物理接口上的独立方法比较，冻结权重、参数、来源及全部结果 |
-| [bio_experiment.py](bio_experiment.py) | `cases`：1`?8 ?行；`snapshot`：3`?4 ?行；`execute`：44 行；CLI：9`?9 ?行。保存设置、源码与权重，分列历史缓冲指标及物理事件；自定义任务和 `--sampling-mode` 诊断 |
+| [comparison_experiment.py](comparison_experiment.py) | `execute`：17 行；`main`：62 行 |
+| [bio_experiment.py](bio_experiment.py) | `cases`：18 行；`snapshot`：34 行；`execute`：44 行；`main`：99 行 |
 | [response_probe.py](../common/go2/response_probe.py) | `response_features`：1`?1 ?行；`probe`：1`?7 ?行；`fit_offset`：9`?6 ?行；`fit_speed_response`：126 行；CLI：17`?6 ?行。冻结身体空场归零、正反向及巡航／转向响应，离线偏置／低速候选，不更新策略 |
 | [exploration.py](exploration.py) | `exploration_cases`：`?5 ?行；`mixed_sequence_cases`：11`?6 ?行；`separated_motion_cases`：15`?9 ?行；`progressive_motion_cases`：18`?5 ?行；`turning_cases`：22`?7 ?行；`exploration_summary`：260 行。原有 72 个三类任务、14 个交替开口任务、2`?4 ?个混合任务及四例动静分离诊断；新增八例单项加难与镜像，最多三动态加五静态 |
-| [evaluation.py](evaluation.py) | `episode_metrics`：`?7 ?行；`motion_metrics`：3`?8 ?行。分列接触、包络缓冲、地图边界与倾斜，保留历史严格指标；到达、效率、低位移转向和通过前前缀诊断 |
+| [evaluation.py](evaluation.py) | `episode_metrics`：7 行；`motion_metrics`：42 行 |
 
-`BioNavigator` 没有旧规划器兼容壳、人工终点状态、候选动作集合或 PI 积分。动作标签仅供日志使用，不反馈到神经状态。每个回合按所选网络保存 H/P 或方向柱、快／持续群体与门控，同时保存原始读出及实际指令，核对送入底层的指令与网络输出逐值相同。新增 `safe_prefix_object_passages` 要求越过物体平面前没有任何接触、净空或倾斜违反，防止把越界绕行计为安全过障；它不替代终点到达率。
+`BioNavigator` 没有旧规划器兼容壳、人工终点状态、候选动作集合或 PI 积分。动作标签仅供日志使用，不反馈到神经状态。每个回合按所选网络保存 H/P 或方向柱、快／持续群体与门控，同时保存原始读出及实际指令，核对送入底层的指令与网络输出逐值相同。`safe_prefix_object_passages` 要求越过物体平面前没有接触、地图越界或过度倾斜，包络预警不否决通过；它不替代终点到达率。
 
 ## 权重与训练
 
@@ -678,7 +698,7 @@ python -m channel_competition.bio_experiment --output channel_competition/result
 
 默认 `--case-set reviewed` 只运行用户查看的两例；另有 `development` 和 `prior-validation`。所有内置条件都已经查看，均标记为复现，不能重复称为新独立验证。`--intervention no_gate` 或 `no_recurrence` 是继承权重的因果干预，不等同于重新训练的替代结构比较。
 
-到达条件统一为位置误差 < 0.05 m、完整 XY 平移速度 < 0.04 m/s。观测沿用 0.12 s 速度滤波，没有朝向、角速度、置信度、导航阶段或持续停稳门槛。评价器只结束回合，不接管运动或人为归零。真实首次到达、观测完成声明和安全完成分开报告；安全完成要求曾真实到达且观测确认，并且全程无实体接触、足迹净空 < 0.05 m 或倾斜 > 0.35 rad 的违反。失败／不安全回合的安全完成耗时记缺失，不混入快速成功。
+当前到达条件统一为真实中心进入半径 0.08 m 的终点标记，不要求平移速度或观测确认。0.12 s 速度滤波只保留诊断用途，没有朝向、角速度、置信度、导航阶段或持续停稳门槛。环境依据真实到达结束回合，不接管运动或人为归零。真实首次到达、观测声明和安全完成分开报告；安全完成要求真实到达且全程无实体接触、地图越界或倾斜 >0.35 rad 的事件，5 cm 包络预警不否决成功。失败／不安全回合的安全完成耗时记缺失，不混入快速成功。下列旧实验数值保留当时阈值。
 
 **此前旧权重的目录清理回归：8 项测试通过，2 个物理回合均安全完成。** 这些结果来自当时尚未统一静态检测的感知接口。reviewed_case 在 15.68 s 首次真实到达，16.00 s 观测结束；independent 对应 15.72 s、16.04 s。12 类记录，包括真实／观测位姿、神经指令、障碍状态、速度、到达事件、完整关节状态，与清理前最大差异全部为 0。证据见 [mainline_regression.json](evidence/mainline_regression.json)。
 

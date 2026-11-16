@@ -224,7 +224,7 @@ class DirectNeuralTests(unittest.TestCase):
         self.assertGreater(float((updated-original).detach().abs().max()),1e-5)
         self.assertTrue((z['object_attention'][:,:,1]>0).all())
 
-    def test_proxy_arrival_includes_lateral_translation(self):
+    def test_proxy_arrival_no_longer_requires_zero_lateral_translation(self):
         generator=torch.Generator().manual_seed(9)
         world=sample_world(1,'cpu',generator,'motor')
         world['pose']=torch.zeros(1,3);world['goal']=torch.zeros(1,3)
@@ -234,7 +234,7 @@ class DirectNeuralTests(unittest.TestCase):
         _,moving=rollout(self.model,world,1,generator,noise=False)
         world['body_response'][0,2,-1]=0.
         _,stopped=rollout(self.model,world,1,generator,noise=False)
-        self.assertEqual(moving['proxy_arrival_fraction'],0.)
+        self.assertEqual(moving['proxy_arrival_fraction'],1.)
         self.assertEqual(stopped['proxy_arrival_fraction'],1.)
 
     def test_thin_wall_does_not_fill_free_goal_with_its_bounding_circle(self):

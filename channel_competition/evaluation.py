@@ -6,22 +6,26 @@ from common.go2.geometry import footprint_boundary_clearance
 
 def episode_metrics(a, course, contact, reported, elapsed, deadline):
     """A first physical arrival is an event; observed declaration is separate."""
-    completed = bool(reported and a['true_arrival'].any())
-    violated = (a['clearance'] < .05) | (a['tilt'] > .35)
+    completed = bool(a['true_arrival'].any())
+    margin_warning = a['clearance'] < .05
     boundary_gap = footprint_boundary_clearance(a['pose'], course.limits)
+    violated = (boundary_gap < 0.) | (a['tilt'] > .35)
+    legacy_violated = margin_warning | (a['tilt'] > .35)
     fallen = bool(a['height'].min() < .22 or a['tilt'].max() > .7)
     length = float(np.linalg.norm(np.diff(a['pose'][:, :2], axis=0), axis=1).sum())
     return dict(completed=completed, safe_completed=bool(completed and not contact.collided and not violated.any()),
         reported_complete=reported, collision=bool(contact.collided), collision_contact_seconds=contact.contact_steps*.001,
-        safety_violation=bool(violated.any()), safety_violation_fraction=float(violated.mean()), fallen=fallen,
-        clearance_margin_warning=bool((a['clearance'] < .05).any()),
+        safety_violation=bool(contact.collided or violated.any()), safety_violation_fraction=float(violated.mean()), fallen=fallen,
+        clearance_margin_warning=bool(margin_warning.any()),
+        legacy_buffered_safe_completed=bool(completed and not contact.collided and not legacy_violated.any()),
+        legacy_buffered_safety_violation=bool(legacy_violated.any()),
         footprint_boundary_violation=bool((boundary_gap < 0.).any()),
         min_footprint_boundary_gap_m=float(boundary_gap.min()),
         tilt_violation=bool((a['tilt'] > .35).any()),
         collision_free_completed=bool(completed and not contact.collided),
         physical_event_free_completed=bool(completed and not contact.collided
             and not (boundary_gap < 0.).any() and not (a['tilt'] > .35).any()),
-        safety_metric_scope='Legacy safe_completed/safety_violation include a 5 cm conservative-footprint buffer. Contact, buffer warning, boundary crossing and tilt are distinct; footprint gap is not collider gap.',
+        safety_metric_scope='safe_completed excludes actual contact, map crossing and excessive tilt. Conservative-footprint margin warnings do not invalidate success; old buffered labels are explicitly legacy. safety_violation_fraction describes boundary/tilt samples; contact duration is recorded independently at 1 kHz.',
         elapsed_s=elapsed, arrival_s=elapsed if completed else None, penalized_time_s=elapsed if completed else deadline,
         path_length_m=length,
         path_efficiency=float(min(1., np.linalg.norm(course.goal[:2]-a['pose'][0, :2])/max(length, .001))) if completed else None,
@@ -53,7 +57,8 @@ def motion_metrics(row):
             command_source=('Neural motor cells' if row.get('controller_kind','neural')=='neural' else row['controller_kind'].upper())+
                 '; physical policy receives exactly the recorded controller command.')
         if 'true_object_passages' in row:
-            safe_prefix=np.logical_and.accumulate((a['clearance']>=.05)&(a['tilt']<=.35))
+            limits=row['spec'].get('limits',[-1.,goal[0]+1.3,-2.8,2.8])
+            safe_prefix=np.logical_and.accumulate((footprint_boundary_clearance(a['pose'],limits)>=0.)&(a['tilt']<=.35))
             first_contact=min((event['physics_time_s'] for event in row['contact_events']),default=np.inf)
             passages={}
             for name,event in row['true_object_passages'].items():
@@ -62,7 +67,7 @@ def motion_metrics(row):
                 passages[name]=bool(index is not None and index<len(safe_prefix) and safe_prefix[index]
                                     and first_contact>crossing)
             quality['safe_prefix_object_passages']=passages
-            quality['passage_scope']='Tail clears the object plane with no prior contact, clearance or tilt violation; not a goal-success substitute.'
+            quality['passage_scope']='Tail clears the object plane with no prior contact, map crossing or tilt violation; margin warnings do not veto passage. Not a goal-success substitute.'
         # Historical videos start at the first recorded control state, t=0.06 s.
         window = (a['time'] >= 5.06-1e-8)&(a['time'] <= 10.06+1e-8)
         p = a['pose'][window]

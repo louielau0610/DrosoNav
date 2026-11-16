@@ -32,7 +32,8 @@ class ExplorationTests(unittest.TestCase):
         self.assertFalse(metrics['footprint_boundary_violation'])
         self.assertTrue(metrics['collision_free_completed'])
         self.assertTrue(metrics['physical_event_free_completed'])
-        self.assertFalse(metrics['safe_completed'])  # Historical buffered metric remains comparable.
+        self.assertTrue(metrics['safe_completed'])
+        self.assertFalse(metrics['legacy_buffered_safe_completed'])
 
     def test_three_families_fit_current_input_and_start_clear(self):
         cases = exploration_cases()

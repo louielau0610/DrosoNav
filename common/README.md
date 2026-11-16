@@ -40,13 +40,15 @@ python -m common.go2.response_probe --output channel_competition/results/go2_sto
 
 ## 到达、接触与录像
 
-到达条件仍为位置误差 <0.05 m 且 XY 平移速度 <0.04 m/s，满足一次即可，不要求朝向或持续停稳。观测确认触发回合结束，真实到达单独记录；评价器不修改网络动作。
+2026-11-17 起，到达条件改为真实机器人中心进入终点标记范围，满足一次即可，不要求速度、朝向或持续停稳。当前采用现有十字半长对应的 0.08 m 半径；绿色圆准确显示判定范围。环境依据真实位置结束回合，观测到达另记，不因估计误差提前截断；评价真值不进入导航输入，也不改变网络动作。`goal_reached` 供 NumPy 物理评价和 Torch 训练共用。速度滤波仅保留诊断用途。
 
 实际碰撞依据每 1 ms 的接触记录。保守矩形包络的 5 cm 提示、地图越界和过度倾斜分别记录。原 0.47×0.32 m 半尺寸包络暂时保留：本轮空场采样的碰撞几何半尺寸最大约 0.418×0.307 m，落在该包络内；这只是所测步态范围，不是所有姿态的保证。离线审计使用足式实际碰撞几何，25 Hz 的采样距离不替代物理接触日志。
 
+新记录的 `safe_completed` 与 `physical_event_free_completed` 均排除实际接触、地图越界和过度倾斜；包络预警不否决成功。旧严格口径另存 `legacy_buffered_safe_completed`。代理训练只在包络间距 <0 时终止，正间距不足 5 cm 仍有软代价；它仍是几何近似，负包络间距也不能证明实际腿部接触。“流畅”沿用运动诊断，不另设未经约定的成功门槛。历史视频按各自保存的到达参数显示，不能自动改写为新成绩。
+
 新回合声明 `platform=Go2` 并记录身体接口预算。录像、几何审计和视频合成会拒绝旧轮足记录，避免用 12 关节身体解释旧 16 关节配置；历史轮足录像请使用归档快照。视频只重放保存的关节状态，不再次运行控制，不绘制虚构规划路线。运行中与结束保持画面明确区分。
 
-足式迁移后的两例三动态加五静态均无实体接触、越界或过度倾斜通过全部障碍，最小采样实际碰撞体距离约 0.147／0.139 m；两例终点仍未完成。详见 [迁移结果与视频](../channel_competition/README.md#足式go2迁移与轮足阶段归档)。
+足式迁移的旧规则下，两例三动态加五静态均通过全部障碍、终点未完成。此次新规则复跑正向例，77.78 s 无接触／越界／过度倾斜完成；镜像旧记录最接近 0.1129 m，仍未进入 8 cm 范围，没有据此改判成功。详见[本次修复](../channel_competition/README.md#终点标记到达与代理余量修复)和[历史迁移记录](../channel_competition/README.md#足式go2迁移与轮足阶段归档)。
 
 ## 实现索引
 
@@ -63,9 +65,9 @@ python -m common.go2.response_probe --output channel_competition/results/go2_sto
 | [dynamic_sensing.py](go2/dynamic_sensing.py) | `surface_visible`：21 行；`ObstacleDetections`：43 行；`ObstacleTracks`：72 行；`update`：92 行；`expire`：123 行。表面可见性和因果对象跟踪 |
 | [world.py](go2/world.py) | `DynamicCourse`：7 行；`centers`：25 行；`object_centers`：46 行；`clearance`：57 行；`MovingWorld`：65 行；接触回调：79 行。环境专用运动日程与碰撞记录 |
 | [geometry.py](go2/geometry.py) | `rectangle`：7 行；`footprint_boundary_clearance`：12 行；`polygon_clearance`：22 行。保守包络及独立几何评价 |
-| [completion.py](go2/completion.py) | `PointArrival`：14 行；`reached`：25 行；`update`：29 行。一次位置／平移零速到达 |
+| [completion.py](go2/completion.py) | `goal_reached`：10 行；`PointArrivalParameters`：17 行；`PointArrival`：22 行；`reached`：33 行；`update`：36 行 |
 | [clearance_audit.py](go2/clearance_audit.py) | `audit`：16 行；CLI：77 行。保存状态上的足式碰撞体距离 |
-| [simulation_video.py](go2/simulation_video.py) | `render`：26 行；CLI：158 行。足式关节回放、接触／边界／倾斜分项标注 |
+| [simulation_video.py](go2/simulation_video.py) | `render`：27 行；`main`：163 行 |
 | [comparison_video.py](go2/comparison_video.py) | `compose`：17 行；CLI：124 行。三／四项足式记录，共同时钟、1 倍速合成；支持标题、副标题与页脚 |
 
 `tests/test_go2_platform.py` 核对外部策略的关节／观测维度、足端摩擦和轮足数据拒绝；迁移后的全部 81 项测试通过。接口修改同步三个 README，未来实验继续使用足式底座；硬件执行需另行明确授权。

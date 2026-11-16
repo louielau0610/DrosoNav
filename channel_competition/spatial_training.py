@@ -16,8 +16,9 @@ from torch import nn
 from torch.nn import functional as F
 from common.experiment import save_json
 from common.go2.geometry import FOOTPRINT
+from common.go2.completion import ARRIVAL_MODE, GOAL_MARKER_RADIUS_M, goal_reached
 from channel_competition.bio_navigation import encode_observation, model_from_checkpoint, neural_motor_command
-from channel_competition.bio_training import sample_world, moving_objects, surface_visibility, clearance, rollout, SUBTASKS, body_response_features
+from channel_competition.bio_training import sample_world, moving_objects, surface_visibility, clearance, proxy_failure, rollout, SUBTASKS, body_response_features
 from channel_competition.spatial_navigation import SpatialTurnNetwork
 from channel_competition.fly_navigation import FlyNavigationNetwork,FlyIntentNetwork,FlyIntentCompetitionNetwork,FlyLocalGoalNetwork,FlyPredictiveNavigationNetwork,FlyIntendedMotionNetwork,FlyMotionDirectionNetwork
 
@@ -35,7 +36,7 @@ def random_streams(seed,device='cpu'):
 
 
 class NavigationProxy:
-    """Batched finite-horizon episodes, ending on first report or safety failure."""
+    """Episodes end on true marker entry or proxy penetration; margins are soft."""
     def __init__(self,world,generator,dt=.1,noise=True):
         self.world,self.generator,self.dt,self.noise=world,generator,dt,noise
         self.pose=world['pose'].clone();self.batch=len(self.pose);self.device=self.pose.device
@@ -54,6 +55,7 @@ class NavigationProxy:
         self.finished=torch.zeros(self.batch,dtype=torch.bool,device=self.device)
         self.failed=self.finished.clone();self.reported=self.finished.clone();self.true_arrival=self.finished.clone()
         self.minimum=self.pose.new_full((self.batch,),10.)
+        self.object_minimum=self.minimum.clone();self.boundary_minimum=self.minimum.clone()
         self.passed=self.finished[:,None].expand(-1,world['actors'].shape[1]).clone()
         self.initially_past=self.barriers_passed()
         self.distance=(self.pose[:,:2]-world['goal'][:,:2]).norm(dim=-1)
@@ -89,7 +91,7 @@ class NavigationProxy:
         self.measured_world+=(1.-torch.exp(self.pose.new_tensor(-self.dt/.12)))*((sensed[:,:2]-self.previous_sensed)/self.dt-self.measured_world)
         measured=torch.stack((self.measured_world[:,0]*sensed[:,2].cos()+self.measured_world[:,1]*sensed[:,2].sin(),self.velocity[:,1]),-1)
         measured+=velocity_noise*.02
-        self.observed_arrival=((sensed[:,:2]-w['goal'][:,:2]).norm(dim=-1)<.05)&(self.measured_world.norm(dim=-1)<.04)
+        self.observed_arrival=goal_reached(sensed,w['goal'])
         self.previous_xy=self.pose[:,:2].clone();self.previous_sensed=sensed[:,:2].clone()
         return encode_observation(sensed,measured,w['goal'],w['limits'],observations,self.previous,
                                   self.heading_std,parameters.multiscale_goal,True,parameters.circuit_version)
@@ -111,26 +113,34 @@ class NavigationProxy:
         self.lateral=torch.where(active,lateral,self.lateral)
         distance=(self.pose[:,:2]-w['goal'][:,:2]).norm(dim=-1)
         self.steps+=1
-        gaps=clearance(self.pose,moving_objects(w,self.steps*dt),w['limits']).amin(-1)
+        all_gaps=clearance(self.pose,moving_objects(w,self.steps*dt),w['limits'])
+        count=w['actors'].shape[1]
+        gaps=all_gaps.amin(-1)
         self.minimum=torch.where(active,torch.minimum(self.minimum,gaps),self.minimum)
-        unsafe=active&(gaps<.05)
-        true=active&(~unsafe)&(distance<.05)&(self.velocity[:,0].square()+self.lateral.square()<.04**2)
+        self.object_minimum=torch.where(active,torch.minimum(self.object_minimum,all_gaps[:,:count].amin(-1)),self.object_minimum)
+        self.boundary_minimum=torch.where(active,torch.minimum(self.boundary_minimum,all_gaps[:,count:].amin(-1)),self.boundary_minimum)
+        unsafe=active&proxy_failure(all_gaps)
+        true=active&(~unsafe)&goal_reached(self.pose,w['goal'])
         report=active&(~unsafe)&self.observed_arrival
         self.failed|=unsafe;self.true_arrival|=true;self.reported|=report
-        success=report&self.true_arrival
+        success=true
         potential=2.*(self.distance-distance)+1.5*(.1/(.1+distance)-.1/(.1+self.distance))
         reward=potential-.01-.1*F.relu(.2-gaps)-.005*(command-self.previous).square().sum(-1)
-        reward=reward+12.*success-8.*unsafe-2.*(report&~self.true_arrival)
+        reward=reward+12.*success-8.*unsafe
         reward=reward*active
         self.passed|=self.barriers_passed()&active[:,None]&(~unsafe[:,None])
-        self.finished|=unsafe|report
+        self.finished|=unsafe|true
         self.distance=distance;self.previous=torch.where(active[:,None],command,self.previous)
         return reward,self.finished.clone(),active
 
     def metrics(self):
-        arrived=self.reported&self.true_arrival&(~self.failed)
+        arrived=self.true_arrival&(~self.failed)
         result=dict(proxy_arrival_fraction=float(arrived.float().mean()),
-            collision_fraction=float((self.minimum<0).float().mean()),
+            arrival_mode=ARRIVAL_MODE,arrival_radius_m=GOAL_MARKER_RADIUS_M,
+            collision_fraction=float((self.object_minimum<0).float().mean()),
+            footprint_boundary_violation_fraction=float((self.boundary_minimum<0).float().mean()),
+            clearance_margin_warning_fraction=float((self.minimum<.05).float().mean()),
+            safety_metric_scope='Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.',
             safety_failure_fraction=float(self.failed.float().mean()),
             false_observed_arrival_fraction=float((self.reported&~self.true_arrival).float().mean()),
             mean_final_distance_m=float(self.distance.mean()),subtasks={})
@@ -141,6 +151,7 @@ class NavigationProxy:
                 result['subtasks'][name]=dict(count=int(selected.sum()),
                     proxy_arrival_fraction=float(arrived[selected].float().mean()),
                     safety_failure_fraction=float(self.failed[selected].float().mean()),
+                    clearance_margin_warning_fraction=float((self.minimum[selected]<.05).float().mean()),
                     mean_final_distance_m=float(self.distance[selected].mean()),
                     first_barrier_passed_fraction=float(self.passed[selected,0].float().mean()) if (counts[selected]>=1).all() else None,
                     second_barrier_passed_fraction=float(self.passed[selected,1].float().mean()) if (counts[selected]>=2).all() else None,
@@ -469,7 +480,8 @@ def train(folder,updates=60,batch=128,steps=384,warmup=0,seed=89101,device='cuda
                    if isinstance(model,FlyIntentNetwork) else None),
         update_limit='Check approximate KL > .03 before each minibatch mutation; actor/value gradient clips .5/5 separately',
         authority='No teacher route or action, masks, safety override or terminal takeover',
-        reward='2*distance progress + 1.5*near-goal potential change - .01 time - .1*relu(.2-gap) - .005*action change squared; +12 true-and-reported arrival, -8 safety failure, -2 false report',
+        arrival_mode=ARRIVAL_MODE,arrival_radius_m=GOAL_MARKER_RADIUS_M,
+        reward='2*distance progress + 1.5*near-goal potential change - .01 time - .1*relu(.2-gap) - .005*action change squared; +12 true marker entry, -8 proxy penetration or map crossing. Observed arrival is diagnostic; the 5 cm buffer never terminates an episode.',
         horizon='Finite task deadline, zero terminal value; returns cross every recurrent gradient window',
         selection='Last scheduled update; deployment development probe is reported, not used to select weights',
         sensing='Same delayed tracks / rectangular surface visibility / filtered XY velocity as existing proxy; heading_std feature uniform .03-.25, heading noise .012 rad',

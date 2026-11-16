@@ -12,7 +12,7 @@ from common.go2.landmark_sensing import LandmarkBearings
 from common.go2.dynamic_sensing import ObstacleDetections, ObstacleTracks
 from common.go2.heading import HeadingEstimator, HeadingParameters
 from common.go2.motion_heading import MotionHeading, CourseParameters
-from common.go2.completion import PointArrival, PointArrivalParameters
+from common.go2.completion import ARRIVAL_MODE, PointArrival, PointArrivalParameters
 from common.go2.geometry import FOOTPRINT
 from common.go2.world import DynamicCourse, MovingWorld
 from channel_competition.bio_navigation import BioNavigator
@@ -20,7 +20,7 @@ from channel_competition.evaluation import episode_metrics
 
 
 def protocol():
-    return dict(platform='Go2', locomotion='legged', arrival_mode='point_stop', deadline_s=60.,
+    return dict(platform='Go2', locomotion='legged', arrival_mode=ARRIVAL_MODE, deadline_s=60.,
         estimator=asdict(HeadingParameters(initial_heading_std=.08, mapping_walk=2e-4)),
         motion_heading=asdict(CourseParameters()), track_jerk_std=.35, track_maximum_age_s=1.2,
         completion=asdict(PointArrivalParameters()),
@@ -103,17 +103,19 @@ def navigate(job):
         forward = np.array([np.cos(estimator.heading), np.sin(estimator.heading)])
         measured = np.array([localization.velocity_world@forward, yaw_rate])
         desired = navigator.command(observed, measured, estimator.covariance[0, 0], tracks, step)
-        settled = completion.update(observed, localization.velocity_world, course.goal)
+        reported |= completion.update(observed, localization.velocity_world, course.goal)
         command = desired.copy()
         latency = (time.perf_counter()-tick)*1000
         heading_error = float(wrap(estimator.heading-pose[2]))
         true_v = float((base.data.xmat[base.base_id].reshape(3, 3).T@base.data.qvel[:3])[0])
         base.step([command[0], 0., command[1]], step_observer=world)
-        if video and (step%2 == 0 or settled):
-            video_qpos.append(base.data.qpos.copy()); video_time.append((step+1)*DT)
-            video_mocap.append(base.data.mocap_pos.copy())
         truth = base.measure()
         actual = np.array([truth['x_m'], truth['y_m'], truth['yaw_rad']])
+        reached = completion.reached(actual, course.goal)
+        fallen = truth['height_m'] < .22 or truth['tilt_rad'] > .7
+        if video and (step%2 == 0 or reached or fallen):
+            video_qpos.append(base.data.qpos.copy()); video_time.append((step+1)*DT)
+            video_mocap.append(base.data.mocap_pos.copy())
         values = dict(time=t, pose=actual, true_twist=[truth['vx_mps'], truth['yaw_rate_rps']],
             heading=estimator.heading, measured=measured, command=command, desired=desired,
             clearance=course.clearance(actual, course.centers((step+1)*DT)),
@@ -129,13 +131,10 @@ def navigate(job):
                        for o in course.objects],
             observed_pose=observed.copy(), goal_distance_m=float(np.linalg.norm(observed[:2]-course.goal[:2])),
             course_used=motion.last['course_used'], course_updates=motion.accepted,
-            true_speed_mps=truth['speed_mps'], true_arrival=completion.reached(actual, truth['speed_mps'], course.goal))
+            true_speed_mps=truth['speed_mps'], true_arrival=reached)
         for key in keys:
             log[key].append(values[key])
-        if truth['height_m'] < .22 or truth['tilt_rad'] > .7:
-            break
-        if settled:
-            reported = True
+        if fallen or reached:
             break
     a = {key: np.asarray(value) for key, value in log.items()}
     source = folder/f'{label}_{spec["name"]}_s{seed}.npz'
@@ -146,19 +145,22 @@ def navigate(job):
     elapsed = (step+1)*DT
     arrived = np.flatnonzero(a['true_arrival'])
     first_arrival = float(a['time'][arrived[0]]+DT) if len(arrived) else None
+    observed_arrivals = np.flatnonzero(a['completion_blocked']==0)
+    first_observed = float(a['time'][observed_arrivals[0]]) if len(observed_arrivals) else None
     trace_path = source.with_name(source.stem+('_neural.json' if controller_kind=='neural' else '_controller.json'))
     save_json(trace_path, navigator.trace)
     control_record=dict(trace=str(trace_path),updates=len(navigator.trace),
         commands_equal_controller=bool(np.array_equal(a['desired'],a['command'])),
-        completion_observer='Evaluation and episode termination only; never feeds motor commands')
+        completion_observer='True marker entry ends the environment; observed entry is diagnostic. Neither feeds motor commands.')
     controller_budget=navigator.budget()
     row = dict(method=label, navigator=label, controller_kind=controller_kind, task=spec['name'], spec=spec, seed=seed,
         family=spec.get('family', 'legacy'), pattern=spec.get('pattern', 'legacy'),
         object_names=object_names, initial_pose_prior=course.start.tolist(),
         platform='Go2', body_budget=base.audit(), source=str(source), **episode_metrics(a, course, world, reported, elapsed, plan['deadline_s']),
         physically_arrived=bool(len(arrived)), first_true_arrival_s=first_arrival,
-        confirmation_delay_s=elapsed-first_arrival if reported and first_arrival is not None else None,
-        arrival_criterion=dict(mode='point_stop', parameters=completion.parameters()),
+        first_observed_arrival_s=first_observed,
+        confirmation_delay_s=first_observed-first_arrival if reported and first_arrival is not None else None,
+        arrival_criterion=dict(mode=ARRIVAL_MODE, parameters=completion.parameters()),
         decision_switches=navigator.switches, simulated_seconds=float(base.data.time),
         wall_seconds=time.perf_counter()-started, executed_task_seconds=elapsed,
         initialization_seconds=initialization_seconds,
@@ -186,5 +188,5 @@ def navigate(job):
             reentries=int((np.diff(passed.astype(int)) < 0).sum()))
     save_json(source.with_suffix('.json'), row)
     print(label, spec['name'], seed, 'physical_event_free_completed', row['physical_event_free_completed'],
-          'legacy_buffered_safe', row['safe_completed'], 'collision', row['collision'], 'time', elapsed, flush=True)
+          'margin_warning', row['clearance_margin_warning'], 'collision', row['collision'], 'time', elapsed, flush=True)
     return row

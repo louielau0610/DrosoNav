@@ -30,7 +30,7 @@ def execute(folder,checkpoint,cases_file,methods,deadline=65.,workers=4,paramete
     save_json(folder/'protocol.json',dict(cases=cases,methods=methods,plan=plan,workers=workers,
         reference_sources=REFERENCES,
         scope='Viewed development comparison, not independent validation or an optimized benchmark of the method families.',
-        shared='Same task, initial pose, body policy, friction, causal sensors/tracks, 10 Hz decisions, command limits and point-stop evaluation. No controller receives world objects or schedules.',
+        shared='Same task, initial pose, body policy, friction, causal sensors/tracks, 10 Hz decisions, command limits and goal-marker arrival evaluation. No controller receives world objects or schedules.',
         sampling='Same environment seed; different paths change visibility and therefore observations. MPPI uses a separate controller RNG. No claim of identical sensory samples.',
         selection='All requested methods retained, including collisions, stalls and incomplete arrivals. No neural training.',
         currency_cost=None))

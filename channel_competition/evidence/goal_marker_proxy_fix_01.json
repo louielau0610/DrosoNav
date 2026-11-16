@@ -1,0 +1,312 @@
+{
+  "scope": "Development check of termination/labels, not improved or retrained neural behavior.",
+  "arrival": {
+    "mode": "goal_marker_overlap",
+    "position_radius_m": 0.08,
+    "interpretation": "Robot center enters the disk spanning the existing 16 cm goal cross.",
+    "speed_required": false,
+    "heading_required": false,
+    "dwell_required": false,
+    "termination": "True environment position; observed position is diagnostic only; no truth enters policy."
+  },
+  "proxy": {
+    "terminal": "Planar envelope penetration or map crossing, gap < 0.",
+    "warning": "Gap < 0.05 m remains a soft risk cost and a separately recorded warning.",
+    "limitation": "The planar envelope still approximates leg geometry. A negative proxy gap is not proof of physical contact."
+  },
+  "original_regression": {
+    "source": "channel_competition\\results\\cruise_physics_02\\bio_direct_local_goal_5_positive_s92205.npz",
+    "platform": "Go2-W historical pose replay only",
+    "scope": "Re-evaluate the existing planar geometry; no wheel body is loaded or simulated.",
+    "old_first_terminal_state_s": 21.2,
+    "new_first_terminal_state_s": null,
+    "minimum_proxy_gap_m": 0.04055929183959961,
+    "old_warning_frames": 22,
+    "actual_contact": false,
+    "previous_collider_audit": {
+      "record_time_s": 21.2,
+      "audit_time_s": 21.18,
+      "collider_gap_m": 0.15531639542546058
+    }
+  },
+  "prior_go2_record_reinterpretation": [
+    {
+      "task": "go2_empty_arrival",
+      "source": "channel_competition\\results\\go2_migration_physics_01\\bio_direct_go2_empty_arrival_s91611.npz",
+      "physical_rerun": false,
+      "first_marker_entry_s": 3.8000000000000003,
+      "minimum_distance_m": 0.023669369974602675
+    },
+    {
+      "task": "progressive_third_mover_right",
+      "source": "channel_competition\\results\\go2_migration_physics_01\\bio_direct_progressive_third_mover_right_s94100.npz",
+      "physical_rerun": false,
+      "first_marker_entry_s": 77.78,
+      "minimum_distance_m": 0.047236792235127924
+    },
+    {
+      "task": "progressive_third_mover_left",
+      "source": "channel_competition\\results\\go2_migration_physics_01\\bio_direct_progressive_third_mover_left_s94101.npz",
+      "physical_rerun": false,
+      "first_marker_entry_s": null,
+      "minimum_distance_m": 0.11293807274491738
+    }
+  ],
+  "physical_batches": {
+    "goal_marker_physics_01": {
+      "summary": {
+        "episodes": 2,
+        "expected": 2,
+        "safety_metric_scope": "safe_completed excludes contact, map crossing and excessive tilt; conservative margin warnings do not invalidate success.",
+        "safe_completed": 1,
+        "collisions": 0,
+        "physical_event_free_completed": 1,
+        "clearance_margin_warnings": 1,
+        "footprint_boundary_violations": 0,
+        "tilt_violations": 0,
+        "physically_arrived": 1,
+        "safety_violations": 0,
+        "observed_completions": 2,
+        "neural_command_equality": true,
+        "public_planner_calls": 0,
+        "physical_simulated_seconds": 76.75999999996839,
+        "worker_wall_seconds": 39.10580769999069,
+        "gradient_updates": 0,
+        "currency_cost": null
+      },
+      "rows": [
+        {
+          "task": "go2_empty_arrival",
+          "source": "channel_competition\\results\\goal_marker_physics_01\\bio_direct_go2_empty_arrival_s91611.npz",
+          "platform": "Go2",
+          "safe_completed": true,
+          "collision": false,
+          "clearance_margin_warning": false,
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 3.8000000000000003,
+          "first_true_arrival_s": 3.8000000000000003,
+          "first_observed_arrival_s": null,
+          "final_position_error_m": 0.0789464137425185,
+          "final_translation_speed_mps": 0.15116731001287398,
+          "true_object_passages": {}
+        },
+        {
+          "task": "progressive_third_mover_right",
+          "source": "channel_competition\\results\\goal_marker_physics_01\\bio_direct_progressive_third_mover_right_s94100.npz",
+          "platform": "Go2",
+          "safe_completed": false,
+          "collision": false,
+          "clearance_margin_warning": true,
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 65.96000000000001,
+          "first_true_arrival_s": null,
+          "first_observed_arrival_s": null,
+          "final_position_error_m": 0.082261275396591,
+          "final_translation_speed_mps": 0.008733058148109873,
+          "true_object_passages": {
+            "moving_1": {
+              "first_tail_clear_s": 10.26,
+              "reentries": 0
+            },
+            "moving_2": {
+              "first_tail_clear_s": 22.52,
+              "reentries": 0
+            },
+            "moving_3": {
+              "first_tail_clear_s": 17.96,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": 28.580000000000002,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": 33.88,
+              "reentries": 0
+            },
+            "barrier_3": {
+              "first_tail_clear_s": 39.900000000000006,
+              "reentries": 0
+            },
+            "barrier_4": {
+              "first_tail_clear_s": 49.980000000000004,
+              "reentries": 0
+            },
+            "barrier_5": {
+              "first_tail_clear_s": 56.620000000000005,
+              "reentries": 0
+            }
+          }
+        }
+      ]
+    },
+    "goal_marker_physics_02": {
+      "summary": {
+        "episodes": 2,
+        "expected": 2,
+        "safety_metric_scope": "safe_completed excludes contact, map crossing and excessive tilt; conservative margin warnings do not invalidate success.",
+        "safe_completed": 2,
+        "collisions": 0,
+        "physical_event_free_completed": 2,
+        "clearance_margin_warnings": 1,
+        "footprint_boundary_violations": 0,
+        "tilt_violations": 0,
+        "physically_arrived": 2,
+        "safety_violations": 0,
+        "observed_completions": 2,
+        "neural_command_equality": true,
+        "public_planner_calls": 0,
+        "physical_simulated_seconds": 88.58000000002482,
+        "worker_wall_seconds": 44.05773020000197,
+        "gradient_updates": 0,
+        "currency_cost": null
+      },
+      "rows": [
+        {
+          "task": "go2_empty_arrival",
+          "source": "channel_competition\\results\\goal_marker_physics_02\\bio_direct_go2_empty_arrival_s91611.npz",
+          "platform": "Go2",
+          "safe_completed": true,
+          "collision": false,
+          "clearance_margin_warning": false,
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 3.8000000000000003,
+          "first_true_arrival_s": 3.8000000000000003,
+          "first_observed_arrival_s": 3.7800000000000002,
+          "final_position_error_m": 0.0789464137425185,
+          "final_translation_speed_mps": 0.15116731001287398,
+          "true_object_passages": {}
+        },
+        {
+          "task": "progressive_third_mover_right",
+          "source": "channel_competition\\results\\goal_marker_physics_02\\bio_direct_progressive_third_mover_right_s94100.npz",
+          "platform": "Go2",
+          "safe_completed": true,
+          "collision": false,
+          "clearance_margin_warning": true,
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 77.78,
+          "first_true_arrival_s": 77.78,
+          "first_observed_arrival_s": 65.94,
+          "final_position_error_m": 0.07935342682773384,
+          "final_translation_speed_mps": 0.04197142558195565,
+          "true_object_passages": {
+            "moving_1": {
+              "first_tail_clear_s": 10.26,
+              "reentries": 0
+            },
+            "moving_2": {
+              "first_tail_clear_s": 22.52,
+              "reentries": 0
+            },
+            "moving_3": {
+              "first_tail_clear_s": 17.96,
+              "reentries": 0
+            },
+            "barrier_1": {
+              "first_tail_clear_s": 28.580000000000002,
+              "reentries": 0
+            },
+            "barrier_2": {
+              "first_tail_clear_s": 33.88,
+              "reentries": 0
+            },
+            "barrier_3": {
+              "first_tail_clear_s": 39.900000000000006,
+              "reentries": 0
+            },
+            "barrier_4": {
+              "first_tail_clear_s": 49.980000000000004,
+              "reentries": 0
+            },
+            "barrier_5": {
+              "first_tail_clear_s": 56.620000000000005,
+              "reentries": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "intermediate_finding": "First version still stopped on the estimated position; mixed task ended falsely at 65.96 s. Final version ends only on true marker entry.",
+  "tests": {
+    "commands": [
+      "python -m unittest tests.test_point_arrival tests.test_proxy_margin tests.test_bio_navigation tests.test_spatial_navigation -q",
+      "python -m unittest tests.test_local_goal_learning -q"
+    ],
+    "passed": 35
+  },
+  "costs": {
+    "physical_episodes": 4,
+    "new_optimizer_steps": 0,
+    "new_body_fits": 0,
+    "simulated_seconds": 165.3399999999932,
+    "worker_wall_seconds": 83.16353789999266,
+    "currency_cost": null,
+    "rendered_videos": 1,
+    "render_wall_seconds": 30.076378699974157
+  },
+  "checkpoint": "channel_competition/models/motion_direction_candidate.pt",
+  "weights_changed": false,
+  "video": {
+    "video": "channel_competition\\results\\goal_marker_videos_01\\right.mp4",
+    "fps": 25.0,
+    "frames": 1969,
+    "duration_s": 78.76,
+    "decode_checks": [
+      {
+        "frame": 0,
+        "decoded": true,
+        "shape": [
+          768,
+          1280,
+          3
+        ]
+      },
+      {
+        "frame": 500,
+        "decoded": true,
+        "shape": [
+          768,
+          1280,
+          3
+        ]
+      },
+      {
+        "frame": 1968,
+        "decoded": true,
+        "shape": [
+          768,
+          1280,
+          3
+        ]
+      }
+    ],
+    "render_metadata": {
+      "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\goal_marker_physics_02\\bio_direct_progressive_third_mover_right_s94100.npz",
+      "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\goal_marker_videos_01\\right.mp4",
+      "fps": 25,
+      "frames": 1969,
+      "final_still_seconds": 1.0,
+      "render_wall_seconds": 30.076378699974157,
+      "physics_reexecuted": false,
+      "architecture": "fly_circuit_v9",
+      "execution_label": "Legged Go2 | gain 24 | marker arrival",
+      "first_legacy_buffer_or_tilt_event_s": 27.86,
+      "first_contact_s": null,
+      "first_footprint_margin_warning_s": 27.86,
+      "first_footprint_boundary_violation_s": null,
+      "first_tilt_violation_s": null,
+      "clearance_audit": null,
+      "legacy_buffered_tail_passages": 3,
+      "contact_free_tail_passages": 8,
+      "total_objects": 8,
+      "playback_speed": 1.0,
+      "note": "Recorded complete joint states; visualization never changes control. A footprint-buffer warning is not an actual contact. Collider gap uses the optional offline audit."
+    }
+  }
+}

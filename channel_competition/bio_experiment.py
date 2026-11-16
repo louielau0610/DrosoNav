@@ -58,9 +58,9 @@ def execute(folder, checkpoint=DEFAULT_CHECKPOINT, case_set='reviewed', workers=
                      if case_set in ('exploration', 'turning', 'custom-development') else
                      'Previously viewed conditions with current sensory interfaces; reproduction.'),
         case_set=case_set, workers=workers, plan=plan, cases=selected,
-        primary='Position below 5 cm and translation speed below 0.04 m/s once; no heading, yaw-rate, confidence or dwell requirement. Contact/clearance remain separate safety metrics.',
-        safety_reporting='Legacy safe_completed includes the conservative footprint 5 cm buffer. physical_event_free_completed excludes actual contact, map crossing and excessive tilt; it is not a collider-distance guarantee. Collider separation can be audited from saved joint states.',
-        stopping='End on observed point arrival, physical fall or deadline. First true arrival is evaluated separately; retain all failures.',
+        primary='Robot center enters the goal-marker disk once; radius comes from plan.completion. No speed, heading or dwell requirement. Motion fluency remains descriptive, without an added cutoff.',
+        safety_reporting='safe_completed and physical_event_free_completed exclude actual contact, map crossing and excessive tilt. The 5 cm envelope buffer is a warning; old buffered labels use legacy_buffered_* names.',
+        stopping='End on true marker entry, physical fall or deadline. Observed entry is diagnostic only; neither evaluation truth nor success labels enter the controller.',
         model_selection='Checkpoint copied before execution; no training or retuning during this batch.',
         sampling='v5 deployment retains hold/reselect intention and omits motor exploration; older architectures use conditional means. Explicit modes sample intention and/or motor residual with separate generators. Same seed does not imply identical observations or visibility-dependent sensory draws.',
         intervention=intervention,
@@ -76,7 +76,7 @@ def execute(folder, checkpoint=DEFAULT_CHECKPOINT, case_set='reviewed', workers=
             save_json(Path(row['source']).with_suffix('.json'), row)
             save_json(folder/'episodes.json', rows)
     summary = dict(episodes=len(rows), expected=len(jobs),
-        legacy_metric_scope='safe_completed and safety_violations include the conservative footprint 5 cm buffer; see separate contact, boundary and tilt counts.',
+        safety_metric_scope='safe_completed excludes contact, map crossing and excessive tilt; conservative margin warnings do not invalidate success.',
         safe_completed=sum(r['safe_completed'] for r in rows), collisions=sum(r['collision'] for r in rows),
         physical_event_free_completed=sum(r['physical_event_free_completed'] for r in rows),
         clearance_margin_warnings=sum(r['clearance_margin_warning'] for r in rows),

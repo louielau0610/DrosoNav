@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 from common.go2.response import load_response
 from common.go2.base import require_go2_record
+from common.go2.completion import ARRIVAL_MODE, GOAL_MARKER_RADIUS_M, goal_reached
 import shutil
 import time
 import numpy as np
@@ -20,7 +21,7 @@ from common.experiment import save_json
 from channel_competition.bio_navigation import BioParameters, SplitNavigationNetwork, encode_observation, checkpoint_parameters
 
 LOSS_WEIGHTS = dict(progress=.35, final=2., precision=1., collision=100., peak_risk=20.,
-    boundary=100., settle=2., terminal_motion=2., smooth=.1, motor_saturation=.005, motor_effort=.02)
+    boundary=100., settle=0., terminal_motion=0., smooth=.1, motor_saturation=.005, motor_effort=.02)
 SUBTASKS = ('near_goal', 'ordinary', 'turning_start', 'turning_middle')
 
 
@@ -207,6 +208,15 @@ def clearance(pose, actors, limits):
     return torch.cat((object_gap,boundary),-1)
 
 
+def proxy_failure(gaps):
+    """Terminate on proxy geometry penetration, never on the 5 cm buffer.
+
+    This planar envelope is a collision surrogate, not a MuJoCo contact label.
+    Positive near-obstacle gaps still contribute continuous risk penalties.
+    """
+    return (gaps < 0.).any(-1)
+
+
 @torch.no_grad()
 def surface_visibility(pose, actors, maximum_range=5.):
     """Vectorized surface-sample visibility for the proxy's oriented rectangles.
@@ -260,6 +270,7 @@ def rollout(model, world, steps, generator, noise=True, gradient_window=32):
     previous=velocity.clone();state=model.initial(batch,device)
     totals={k:torch.zeros((),device=device) for k in ('progress','collision','boundary','settle','smooth','motor_saturation','motor_effort')}
     minimum=torch.full((batch,),10.,device=device)
+    object_minimum=minimum.clone();boundary_minimum=minimum.clone()
     peak_risk=torch.zeros(batch,device=device)
     memory=torch.zeros_like(world['actors']);ages=torch.zeros_like(world['actors'][...,7])
     finished=torch.zeros(batch,dtype=torch.bool,device=device)
@@ -311,7 +322,7 @@ def rollout(model, world, steps, generator, noise=True, gradient_window=32):
         measured_world_velocity=measured_world_velocity+(1.-np.exp(-dt/.12))*((sensed[:,:2]-previous_sensed_xy)/dt-measured_world_velocity)
         measured=torch.stack((measured_world_velocity[:,0]*sensed[:,2].cos()+measured_world_velocity[:,1]*sensed[:,2].sin(),velocity[:,1]),-1)
         if noise:measured=measured+torch.randn(velocity.shape,device=device,generator=generator)*.02
-        observed_arrival=((sensed[:,:2]-world['goal'][:,:2]).norm(dim=-1).detach()<.05)&(measured_world_velocity.norm(dim=-1).detach()<.04)
+        observed_arrival=goal_reached(sensed.detach(),world['goal'])
         previous_xy=pose[:,:2];previous_sensed_xy=sensed[:,:2]
         ego,obj=encode_observation(sensed,measured,world['goal'],world['limits'],observations,
             previous,torch.full((batch,),.03,device=device),model.p.multiscale_goal,model.p.circuit_version>=2,model.p.circuit_version)
@@ -333,6 +344,8 @@ def rollout(model, world, steps, generator, noise=True, gradient_window=32):
         active=(~finished).float()
         active_transitions+=(~finished).sum()
         minimum=torch.minimum(minimum,torch.where(finished,minimum,gaps.min(-1).values.detach()))
+        object_minimum=torch.minimum(object_minimum,torch.where(finished,object_minimum,gaps[:,:world['actors'].shape[1]].amin(-1).detach()))
+        boundary_minimum=torch.minimum(boundary_minimum,torch.where(finished,boundary_minimum,gaps[:,world['actors'].shape[1]:].amin(-1).detach()))
         # Failed episodes retain their remaining-distance cost through the
         # horizon; an early collision must not buy a shorter objective window.
         totals['progress']+=(distance*((~finished)|failed).float()).mean()
@@ -347,19 +360,19 @@ def rollout(model, world, steps, generator, noise=True, gradient_window=32):
         totals['smooth']+=((command-previous).square().mean(-1)*active).mean()
         totals['motor_saturation']+=(F.relu(neural['motor_logits'].abs()-2.).square().mean(-1)*active).mean()
         totals['motor_effort']+=(command.square().mean(-1)*active).mean()
-        unsafe=(~finished)&(gaps.detach().amin(-1)<.05)
+        unsafe=(~finished)&proxy_failure(gaps.detach())
         # Reporting only: fully clear the first/second barrier's far face.
         # The task identity and passage counters never enter the network.
         front_extent=pose[:,2].detach().cos().abs()*FOOTPRINT[0]+pose[:,2].detach().sin().abs()*FOOTPRINT[1]
         past=pose[:,0:1].detach()-front_extent[:,None]>world['actors'][:,:2,0]+world['actors'][:,:2,8]+.05
         passed_barriers|=past&(~finished[:,None])&(~unsafe[:,None])
         failed=failed|unsafe
-        true_arrival=true_arrival|((~finished)&(~unsafe)&(distance.detach()<.05)&(motion.detach()<.04**2))
+        true_arrival=true_arrival|((~finished)&(~unsafe)&goal_reached(pose.detach(),world['goal']))
         terminal_speed_sq=torch.where(finished,terminal_speed_sq,motion)
         reported=reported|((~finished)&(~unsafe)&observed_arrival)
         # A failed proxy episode cannot pass through a wall and keep collecting
         # goal progress. This is training termination, never an online veto.
-        finished=finished|observed_arrival|unsafe
+        finished=finished|true_arrival|unsafe
         previous=command
     final=torch.sqrt((pose[:,:2]-world['goal'][:,:2]).square().sum(-1)+1e-6)
     parts={key:value/steps for key,value in totals.items()}
@@ -369,8 +382,12 @@ def rollout(model, world, steps, generator, noise=True, gradient_window=32):
     parts['terminal_motion']=(terminal_speed_sq*torch.exp(-final.square()/.04)).mean()
     loss=sum(LOSS_WEIGHTS[key]*value for key,value in parts.items())
     metrics={k:float(v.detach()) for k,v in parts.items()}
-    arrived=reported&true_arrival&(minimum>=.05)
-    metrics.update(loss=float(loss.detach()),collision_fraction=float((minimum<0).float().mean()),
+    arrived=true_arrival&(~failed)
+    metrics.update(loss=float(loss.detach()),collision_fraction=float((object_minimum<0).float().mean()),
+        arrival_mode=ARRIVAL_MODE,arrival_radius_m=GOAL_MARKER_RADIUS_M,
+        footprint_boundary_violation_fraction=float((boundary_minimum<0).float().mean()),
+        clearance_margin_warning_fraction=float((minimum<.05).float().mean()),
+        safety_metric_scope='Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.',
         mean_final_distance_m=float(final.detach().mean()),proxy_arrival_fraction=float(arrived.float().mean()),
         safety_failure_fraction=float(failed.float().mean()),
         false_observed_arrival_fraction=float((reported&~true_arrival).float().mean()),
@@ -394,7 +411,7 @@ def fit_response(folder):
 
     Recorded motion is averaged over each navigation interval. The previous
     proxy omitted lateral motion and fitted an affine zero-command drift from
-    just two routes; both distort the point-stop learning signal.
+    just two routes; both distort the goal-arrival learning signal.
     """
     folders=folder if isinstance(folder,(list,tuple)) else [folder]
     x=[];y=[];sources=[]
@@ -462,7 +479,7 @@ def train(folder, epochs=240, batch=48, seed=71601, resume=None, phase=None, ste
         curriculum='motor/avoid/full: 80/130/200 steps, full learning rate x0.2; explicit turning/turning_pair: 320 steps at requested rate. Pair phase uses three quarters mirrored two-barrier tasks, split into full and middle starts.',
         checkpoint_selection='last scheduled update; no physical validation selection',
         biological_status='split attractor inspired; learned encoders/readout and robot losses are engineering extensions',
-        calibration=calibration,arrival_mode='point_stop',
+        calibration=calibration,arrival_mode=ARRIVAL_MODE,arrival_radius_m=GOAL_MARKER_RADIUS_M,
         learning_rate=learning_rate,loss_weights=LOSS_WEIGHTS,
         gradient_window_steps=gradient_window,
         gradient_scope='Truncated backpropagation; recurrent/body forward states persist across windows. Non-finite gradients stop before optimizer mutation.',
@@ -502,7 +519,7 @@ def train(folder, epochs=240, batch=48, seed=71601, resume=None, phase=None, ste
             training=dict(gradient_updates=inherited_updates+epoch+1,new_gradient_updates=epoch+1,
                 proxy_transitions=transitions,proxy_simulated_seconds=transitions*model.p.step_s,
                 active_proxy_transitions=active_transitions,
-                physical_episodes=0,wall_seconds=elapsed,currency_cost=None,seed=seed,arrival_mode='point_stop')
+                physical_episodes=0,wall_seconds=elapsed,currency_cost=None,seed=seed,arrival_mode=ARRIVAL_MODE)
             torch.save(dict(parameters=asdict(model.p),model=model.cpu().state_dict(),training=training),folder/'controller.pt')
             model.to(device)
     save_json(folder/'completion.json',training)
