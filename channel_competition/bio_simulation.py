@@ -26,7 +26,7 @@ def protocol():
         completion=asdict(PointArrivalParameters()),
         static_obstacle_detections=True, expire_unobserved_tracks=True,
         inputs='Delayed XY, gyro and identified landmark/obstacle detections; no actor schedules or evaluation truth.',
-        authority='Only H/P neural motor cells generate navigation commands. Perception estimates state; evaluation ends episodes.')
+        authority='Only the selected neural network generates navigation commands. Perception estimates state; evaluation ends episodes.')
 
 
 def navigate(job):

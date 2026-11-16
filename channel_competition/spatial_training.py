@@ -1,0 +1,302 @@
+"""Shared exploratory trainer: motor bootstrap, then recurrent PPO returns.
+
+The calibrated planar plant and causal sensing assumptions are reused. Training
+rewards use environment truth; policy and critic both see only causal inputs.
+No reference path, action teacher, collision mask or online safety layer exists.
+"""
+import argparse
+from dataclasses import asdict
+import json
+from pathlib import Path
+import shutil
+import time
+import torch
+from torch import nn
+from torch.nn import functional as F
+from common.experiment import save_json
+from common.go2w.geometry import FOOTPRINT
+from channel_competition.bio_navigation import encode_observation, model_from_checkpoint
+from channel_competition.bio_training import sample_world, moving_objects, surface_visibility, clearance, rollout, SUBTASKS
+from channel_competition.spatial_navigation import SpatialTurnNetwork
+from channel_competition.fly_navigation import FlyNavigationNetwork
+
+
+class NavigationProxy:
+    """Batched finite-horizon episodes, ending on first report or safety failure."""
+    def __init__(self,world,generator,dt=.1,noise=True):
+        self.world,self.generator,self.dt,self.noise=world,generator,dt,noise
+        self.pose=world['pose'].clone();self.batch=len(self.pose);self.device=self.pose.device
+        self.velocity=self.pose.new_zeros(self.batch,2);self.lateral=self.pose.new_zeros(self.batch)
+        self.previous=self.velocity.clone();self.previous_xy=self.pose[:,:2].clone()
+        self.previous_sensed=self.previous_xy.clone();self.measured_world=self.velocity.clone()
+        self.memory=torch.zeros_like(world['actors']);self.ages=world['track_age'].clone()
+        self.finished=torch.zeros(self.batch,dtype=torch.bool,device=self.device)
+        self.failed=self.finished.clone();self.reported=self.finished.clone();self.true_arrival=self.finished.clone()
+        self.minimum=self.pose.new_full((self.batch,),10.);self.passed=self.finished[:,None].expand(-1,2).clone()
+        self.distance=(self.pose[:,:2]-world['goal'][:,:2]).norm(dim=-1)
+        self.heading_std=.03+.22*torch.rand(self.batch,device=self.device,generator=generator)
+        self.steps=0
+
+    def normal(self,like):
+        return torch.randn(like.shape,device=self.device,generator=self.generator)
+
+    def observation(self,parameters):
+        w=self.world;t=self.steps*self.dt;age=w['track_age']
+        old=moving_objects(w,t-age)
+        visible=surface_visibility(self.pose,old)
+        self.memory=torch.where(visible[...,None],old,self.memory)
+        self.ages=torch.where(visible,age,self.ages+self.dt)
+        self.memory=self.memory*(self.ages<=1.2)[...,None]
+        observations=self.memory.clone();observations[:,:,5]=self.ages;observations[:,:,6]=.035
+        if self.noise:
+            observations[:,:,:4]+=self.normal(observations[:,:,:4])*self.pose.new_tensor([.025,.025,.07,.07])
+        sensed=self.pose.clone();sensed[:,:2]=.4*self.previous_xy+.6*self.pose[:,:2]
+        if self.noise:sensed+=self.normal(sensed)*self.pose.new_tensor([.002,.002,.012])
+        self.measured_world+=(1.-torch.exp(self.pose.new_tensor(-self.dt/.12)))*((sensed[:,:2]-self.previous_sensed)/self.dt-self.measured_world)
+        measured=torch.stack((self.measured_world[:,0]*sensed[:,2].cos()+self.measured_world[:,1]*sensed[:,2].sin(),self.velocity[:,1]),-1)
+        if self.noise:measured+=self.normal(measured)*.02
+        self.observed_arrival=((sensed[:,:2]-w['goal'][:,:2]).norm(dim=-1)<.05)&(self.measured_world.norm(dim=-1)<.04)
+        self.previous_xy=self.pose[:,:2].clone();self.previous_sensed=sensed[:,:2].clone()
+        return encode_observation(sensed,measured,w['goal'],w['limits'],observations,self.previous,
+                                  self.heading_std,parameters.multiscale_goal,True,parameters.circuit_version)
+
+    def step(self,command):
+        active=~self.finished;w=self.world;dt=self.dt
+        features=torch.cat((self.velocity,self.lateral[:,None],command,
+            torch.tanh(command[:,:1]/.1),(command[:,0]*command[:,1])[:,None],torch.ones_like(self.lateral[:,None])),-1)
+        if 'body_response' in w:
+            response=(w['body_response']*features[:,None]).sum(-1)
+            velocity,lateral=response[:,:2],response[:,2]
+        else:
+            velocity=self.velocity+(1.-torch.exp(-dt/w['lag']))*(command*w['gain']+w['bias']-self.velocity)
+            lateral=self.lateral
+        heading=self.pose[:,2]+velocity[:,1]*dt
+        xy=self.pose[:,:2]+dt*torch.stack((velocity[:,0]*heading.cos()-lateral*heading.sin(),
+                                         velocity[:,0]*heading.sin()+lateral*heading.cos()),-1)
+        self.pose=torch.where(active[:,None],torch.cat((xy,heading[:,None]),-1),self.pose)
+        self.velocity=torch.where(active[:,None],velocity,self.velocity)
+        self.lateral=torch.where(active,lateral,self.lateral)
+        distance=(self.pose[:,:2]-w['goal'][:,:2]).norm(dim=-1)
+        self.steps+=1
+        gaps=clearance(self.pose,moving_objects(w,self.steps*dt),w['limits']).amin(-1)
+        self.minimum=torch.where(active,torch.minimum(self.minimum,gaps),self.minimum)
+        unsafe=active&(gaps<.05)
+        true=active&(~unsafe)&(distance<.05)&(self.velocity[:,0].square()+self.lateral.square()<.04**2)
+        report=active&(~unsafe)&self.observed_arrival
+        self.failed|=unsafe;self.true_arrival|=true;self.reported|=report
+        success=report&self.true_arrival
+        potential=2.*(self.distance-distance)+1.5*(.1/(.1+distance)-.1/(.1+self.distance))
+        reward=potential-.01-.1*F.relu(.2-gaps)-.005*(command-self.previous).square().sum(-1)
+        reward=reward+12.*success-8.*unsafe-2.*(report&~self.true_arrival)
+        reward=reward*active
+        extent=self.pose[:,2].cos().abs()*FOOTPRINT[0]+self.pose[:,2].sin().abs()*FOOTPRINT[1]
+        past=self.pose[:,0:1]-extent[:,None]>w['actors'][:,:2,0]+w['actors'][:,:2,8]+.05
+        self.passed|=past&active[:,None]&(~unsafe[:,None])
+        self.finished|=unsafe|report
+        self.distance=distance;self.previous=torch.where(active[:,None],command,self.previous)
+        return reward,self.finished.clone(),active
+
+    def metrics(self):
+        arrived=self.reported&self.true_arrival&(~self.failed)
+        result=dict(proxy_arrival_fraction=float(arrived.float().mean()),
+            collision_fraction=float((self.minimum<0).float().mean()),
+            safety_failure_fraction=float(self.failed.float().mean()),
+            false_observed_arrival_fraction=float((self.reported&~self.true_arrival).float().mean()),
+            mean_final_distance_m=float(self.distance.mean()),subtasks={})
+        for i,name in enumerate(SUBTASKS):
+            selected=self.world['subtask']==i
+            if selected.any():
+                result['subtasks'][name]=dict(count=int(selected.sum()),
+                    proxy_arrival_fraction=float(arrived[selected].float().mean()),
+                    safety_failure_fraction=float(self.failed[selected].float().mean()),
+                    mean_final_distance_m=float(self.distance[selected].mean()),
+                    first_barrier_passed_fraction=float(self.passed[selected,0].float().mean()) if i>=2 else None,
+                    second_barrier_passed_fraction=float(self.passed[selected,1].float().mean()) if i>=2 else None)
+        return result
+
+
+def advantages(rewards,values,done,valid,gamma=.999,lam=1.):
+    """Episode returns cross recurrent gradient windows; terminal/padded steps do not.
+
+    The collection horizon is the task deadline, so its terminal value is zero.
+    Default lambda=1 includes all later sampled rewards, including collisions.
+    """
+    carry=torch.zeros_like(values[0]);next_value=torch.zeros_like(carry)
+    output=torch.zeros_like(rewards)
+    for t in reversed(range(len(rewards))):
+        alive=(~done[t]).float()
+        delta=rewards[t]+gamma*next_value*alive-values[t]
+        carry=(delta+gamma*lam*alive*carry)*valid[t]
+        output[t]=carry;next_value=values[t]
+    return output,output+values
+
+
+@torch.no_grad()
+def collect(model,world,steps,generator,stochastic=True,noise=True):
+    env=NavigationProxy(world,generator,model.p.step_s,noise)
+    state=model.initial(env.batch,env.device)
+    data={key:[] for key in ('ego','objects','latent','log_prob','value','reward','done','valid')}
+    states=[[] for _ in state]
+    for _ in range(steps):
+        ego,objects=env.observation(model.p)
+        for saved,current in zip(states,state):saved.append(current.clone())
+        mean,value,state,_=model.policy(ego,objects,state)
+        distribution=torch.distributions.Normal(mean,model.log_std.exp())
+        latent=mean+model.log_std.exp()*env.normal(mean) if stochastic else mean
+        reward,done,valid=env.step(model.decode(latent))
+        row=(ego,objects,latent,distribution.log_prob(latent).sum(-1),value,reward,done,valid)
+        for key,item in zip(data,row):data[key].append(item)
+    data={key:torch.stack(value) for key,value in data.items()}
+    data['states']=tuple(torch.stack(s) for s in states)
+    metrics=env.metrics();metrics['active_proxy_transitions']=int(data['valid'].sum())
+    return data,metrics
+
+
+def ppo_update(model,optimizer,data,generator,window=32,epochs=3,sequence_batch=256):
+    adv,returns=advantages(data['reward'],data['value'],data['done'],data['valid'])
+    active=adv[data['valid']]
+    adv=(adv-active.mean())/(active.std()+1e-6)
+    length,batch=data['value'].shape
+    def chunks(value):
+        return value.reshape(length//window,window,batch,*value.shape[2:]).transpose(1,2).flatten(0,1)
+    samples={k:chunks(v) for k,v in data.items() if k!='states'}
+    samples['advantage'],samples['return']=chunks(adv),chunks(returns)
+    initial=tuple(s[::window].flatten(0,1) for s in data['states'])
+    count=len(samples['ego']);records=[];stopped=False;last_kl=0.
+    actor_parameters=[p for name,p in model.named_parameters() if not name.startswith('critic.')]
+    for _ in range(epochs):
+        order=torch.randperm(count,device=data['ego'].device,generator=generator)
+        for ids in order.split(sequence_batch):
+            valid=samples['valid'][ids]
+            if not valid.any():continue
+            optimizer.zero_grad(set_to_none=True)
+            x={k:v[ids] for k,v in samples.items()}
+            features,_=model.features(x['ego'].flatten(0,1),x['objects'].flatten(0,1))
+            features=features.reshape(len(ids),window,*features.shape[1:])
+            state=tuple(s[ids] for s in initial);means=[];values=[]
+            for t in range(window):
+                mean,value,state,_=model.dynamics(features[:,t],state)
+                means.append(mean);values.append(value)
+            mean=torch.stack(means,1);value=torch.stack(values,1)
+            distribution=torch.distributions.Normal(mean,model.log_std.exp())
+            log_ratio=distribution.log_prob(x['latent']).sum(-1)-x['log_prob']
+            ratio=log_ratio.exp();a=x['advantage']
+            last_kl=float((ratio-1.-log_ratio)[valid].mean().detach())
+            if last_kl>.03:
+                stopped=True
+                break
+            actor=-torch.minimum(ratio*a,ratio.clamp(.8,1.2)*a)[valid].mean()
+            critic=(value-x['return']).square()[valid].mean()
+            entropy=distribution.entropy().sum(-1)[valid].mean()
+            loss=actor+.25*critic-.005*entropy
+            loss.backward()
+            grad=nn.utils.clip_grad_norm_(actor_parameters,.5,error_if_nonfinite=True)
+            value_grad=nn.utils.clip_grad_norm_(model.critic.parameters(),5.,error_if_nonfinite=True)
+            optimizer.step()
+            with torch.no_grad():model.log_std.clamp_(-3.,.2)
+            records.append((float(actor.detach()),float(critic.detach()),last_kl,float(grad),float(value_grad)))
+        if stopped:break
+    return dict(optimizer_steps=len(records),actor_loss=sum(r[0] for r in records)/len(records),
+                value_loss=sum(r[1] for r in records)/len(records),last_approximate_kl=last_kl,
+                stopped_on_kl=stopped,maximum_gradient_norm=max(r[3] for r in records),
+                maximum_value_gradient_norm=max(r[4] for r in records))
+
+
+def training_world(batch,device,generator,phase,calibration,difficulty=1.):
+    world=sample_world(batch,device,generator,phase,calibration)
+    if difficulty<1.:
+        actors=world['actors']
+        barriers=(world['subtask'][:,None]>=2)&(actors[...,7]>0)&(actors[...,8]<.5)
+        height=.6+difficulty*(actors[...,9]-.6)
+        # Change only task geometry. Outer ends remain attached to map limits;
+        # no opening center, passage side, milestone or action enters the policy.
+        actors[...,9]=torch.where(barriers,height,actors[...,9])
+        actors[...,1]=torch.where(barriers,actors[...,1].sign()*(2.8-height),actors[...,1])
+        actors[...,4]=actors[...,8:10].norm(dim=-1)
+    return world
+
+
+def train(folder,updates=60,batch=128,steps=384,warmup=40,seed=89101,device='cuda',resume=None,phase='turning',curriculum=False,architecture='fly_circuit_v1'):
+    folder=Path(folder);folder.mkdir(parents=True,exist_ok=False)
+    torch.set_num_threads(2);torch.manual_seed(seed)
+    generator=torch.Generator(device=device).manual_seed(seed+1)
+    calibration=json.loads(Path(__file__).with_name('models').joinpath('response.json').read_text(encoding='utf-8'))
+    network=FlyNavigationNetwork if architecture=='fly_circuit_v1' else SpatialTurnNetwork
+    model=(model_from_checkpoint(torch.load(resume,map_location='cpu',weights_only=True)) if resume else network()).to(device)
+    optimizer=torch.optim.Adam(model.parameters(),lr=.0015 if warmup else 3e-4)
+    protocol=dict(architecture=model.architecture,seed=seed,updates=updates,batch=batch,steps=steps,warmup=warmup,
+        device=device,resume=str(resume) if resume else None,phase=phase,calibration=calibration,
+        opening_curriculum=curriculum,
+        curriculum_schedule='Barrier half-height .6 + difficulty*(original-.6); difficulty .45 to 1 over updates-20; final 20 updates full geometry; near/ordinary tasks unchanged',
+        recurrent_window=32,ppo_epochs=3,sequence_batch=256,discount=.999,gae_lambda=1.,
+        warmup_learning_rate=.0015,ppo_learning_rate=.0003,
+        value_gradient='Detached actor activity; value head updates cannot change policy encoders or recurrence',
+        update_limit='Check approximate KL > .03 before each minibatch mutation; actor/value gradient clips .5/5 separately',
+        authority='No teacher route or action, masks, safety override or terminal takeover',
+        reward='2*distance progress + 1.5*near-goal potential change - .01 time - .1*relu(.2-gap) - .005*action change squared; +12 true-and-reported arrival, -8 safety failure, -2 false report',
+        horizon='Finite task deadline, zero terminal value; returns cross every recurrent gradient window',
+        selection='Last scheduled update; deterministic development probe is reported, not used to select weights',
+        sensing='Same delayed tracks / rectangular surface visibility / filtered XY velocity as existing proxy; heading_std feature uniform .03-.25, heading noise .012 rad',
+        scope='Exploration using synthetic planar training; physical outcomes evaluated separately',currency_cost=None)
+    save_json(folder/'protocol.json',protocol)
+    source=folder/'source';source.mkdir()
+    for name in ('fly_navigation.py','spatial_navigation.py','spatial_training.py','bio_training.py','bio_navigation.py'):
+        shutil.copy2(Path(__file__).with_name(name),source/name)
+    history=[];started=time.perf_counter();transitions=0;active_transitions=0;optimizer_steps=0
+    for update in range(warmup+updates):
+        if update<warmup:
+            world=sample_world(batch,device,generator,'motor',calibration)
+            optimizer.zero_grad(set_to_none=True)
+            loss,metrics=rollout(model,world,96,generator,gradient_window=32)
+            loss.backward();nn.utils.clip_grad_norm_(model.parameters(),5.,error_if_nonfinite=True)
+            optimizer.step();optimizer_steps+=1;transitions+=batch*96
+            stage='motor_bootstrap'
+        else:
+            if update==warmup:
+                torch.save(dict(architecture=model.architecture,parameters=asdict(model.p),model=model.state_dict()),folder/'before_ppo.pt')
+                optimizer=torch.optim.Adam(model.parameters(),lr=3e-4)
+            difficulty=min(1.,.45+.55*(update-warmup)/max(1,updates-20)) if curriculum else 1.
+            world=training_world(batch,device,generator,phase,calibration,difficulty)
+            data,metrics=collect(model,world,steps,generator)
+            learning=ppo_update(model,optimizer,data,generator)
+            optimizer_steps+=learning['optimizer_steps'];metrics.update(learning,difficulty=difficulty)
+            transitions+=batch*steps;stage='recurrent_ppo'
+        active_transitions+=metrics['active_proxy_transitions']
+        history.append(dict(update=update+1,stage=stage,**metrics))
+        if update==0 or (update+1)%10==0 or update+1==warmup+updates:
+            elapsed=time.perf_counter()-started
+            training=dict(new_optimizer_steps=optimizer_steps,collection_updates=max(0,update+1-warmup),
+                warmup_updates=min(update+1,warmup),proxy_transitions=transitions,active_proxy_transitions=active_transitions,
+                wall_seconds=elapsed,seed=seed,physical_episodes=0,currency_cost=None)
+            torch.save(dict(architecture=model.architecture,parameters=asdict(model.p),model=model.state_dict(),training=training),folder/'controller.pt')
+            save_json(folder/'learning.json',history);save_json(folder/'completion.json',training)
+            print(update+1,stage,'safe',{k:round(v['proxy_arrival_fraction'],3) for k,v in metrics['subtasks'].items()},
+                  'distance',round(metrics['mean_final_distance_m'],3),'wall_s',round(elapsed,1),flush=True)
+    probe_generator=torch.Generator(device=device).manual_seed(seed+1000)
+    world=sample_world(128,device,probe_generator,'turning',calibration)
+    _,metrics=collect(model,world,steps,probe_generator,stochastic=False)
+    save_json(folder/'development_probe.json',metrics)
+    print('deterministic_development',json.dumps(metrics),flush=True)
+    return folder/'controller.pt'
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--updates',type=int,default=60)
+    parser.add_argument('--batch',type=int,default=128)
+    parser.add_argument('--steps',type=int,default=384)
+    parser.add_argument('--warmup',type=int,default=40)
+    parser.add_argument('--seed',type=int,default=89101)
+    parser.add_argument('--device',choices=('cpu','cuda'),default='cuda')
+    parser.add_argument('--resume',type=Path)
+    parser.add_argument('--architecture',choices=('fly_circuit_v1','spatial_turn_v1'),default='fly_circuit_v1',
+                        help='New run architecture; --resume instead uses the architecture saved in its checkpoint')
+    parser.add_argument('--phase',choices=('motor','avoid','full','turning','turning_pair'),default='turning')
+    parser.add_argument('--opening-curriculum',action='store_true')
+    args=parser.parse_args()
+    if args.steps%32:parser.error('--steps must be a multiple of the 32-step recurrent window')
+    train(args.output,args.updates,args.batch,args.steps,args.warmup,args.seed,args.device,args.resume,args.phase,args.opening_curriculum,args.architecture)
+
+
+if __name__=='__main__':main()

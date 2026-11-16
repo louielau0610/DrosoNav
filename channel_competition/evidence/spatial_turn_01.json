@@ -1,0 +1,1498 @@
+{
+  "date": "2026-11-16",
+  "scope": "Candidate A implementation and small exploratory training; all scenes are viewed development tasks.",
+  "architecture": {
+    "architecture": "spatial_turn_v1",
+    "parameters": {
+      "units": 32,
+      "hidden": 64,
+      "step_s": 0.1,
+      "object_slots": 8,
+      "forward_limit_mps": 0.75,
+      "reverse_limit_mps": 0.25,
+      "turn_limit_rps": 1.1,
+      "multiscale_goal": true,
+      "raw_tracks": true,
+      "activation": "rectified",
+      "circuit_version": 3
+    },
+    "trainable_parameters": 28119,
+    "deployment_parameters": 23892,
+    "dynamic_scalars": 128,
+    "directional_columns": 64,
+    "authority": "Direct learned forward/reverse/yaw; no action veto, route teacher or terminal takeover",
+    "biology": "PFL direction comparison and fast/sustained descending pathways inspire functions; not a connectome reconstruction",
+    "perception": "Causal tracked rectangles and known map boundaries; not real LiDAR or visual looming"
+  },
+  "default_checkpoint_replaced": false,
+  "result": "Two new 8-episode physical batches each had 0 safe arrivals and 8 contact episodes; final candidate physically arrived in 2 episodes, both unsafe.",
+  "implementation": [
+    "64 directional surface columns, bilateral fast/sustained neural states, learned direct speed and yaw; no planner or action veto.",
+    "Monte-Carlo-return recurrent PPO retains forward state across 32-step gradient windows.",
+    "After observed actor drift, detach critic inputs and check KL before each minibatch; value fitting cannot update the actor representation.",
+    "Optional geometry-only opening curriculum; ordinary and near-goal tasks retained.",
+    "Safe-prefix passage reporting excludes crossings after contact, boundary/clearance or tilt violations."
+  ],
+  "biology_sources": [
+    "https://www.nature.com/articles/s41586-024-07039-2",
+    "https://elifesciences.org/articles/102230"
+  ],
+  "biological_scope": "Functional inspiration only; not copied PFL2/PFL3/DNa01/DNa02 connectivity or a complete VNC. Existing analytic box sensing is not real LiDAR/vision.",
+  "training_runs": {
+    "spatial_turn_01": {
+      "cost": {
+        "new_optimizer_steps": 1068,
+        "collection_updates": 60,
+        "warmup_updates": 60,
+        "proxy_transitions": 3686400,
+        "active_proxy_transitions": 1300771,
+        "wall_seconds": 561.242149800004,
+        "seed": 89101,
+        "physical_episodes": 0,
+        "currency_cost": null
+      },
+      "protocol": {
+        "architecture": "spatial_turn_v1",
+        "seed": 89101,
+        "updates": 60,
+        "batch": 128,
+        "steps": 384,
+        "warmup": 60,
+        "device": "cuda",
+        "resume": null,
+        "phase": "turning",
+        "recurrent_window": 32,
+        "ppo_epochs": 3,
+        "sequence_batch": 256,
+        "discount": 0.999,
+        "gae_lambda": 1.0,
+        "warmup_learning_rate": 0.0015,
+        "ppo_learning_rate": 0.0003,
+        "authority": "No teacher route or action, masks, safety override or terminal takeover",
+        "reward": "2*distance progress + 1.5*near-goal potential change - .01 time - .1*relu(.2-gap) - .005*action change squared; +12 true-and-reported arrival, -8 safety failure, -2 false report",
+        "horizon": "Finite task deadline, zero terminal value; returns cross every recurrent gradient window",
+        "selection": "Last scheduled update; deterministic development probe is reported, not used to select weights",
+        "sensing": "Same delayed tracks / rectangular surface visibility / filtered XY velocity as existing proxy; heading_std feature uniform .03-.25, heading noise .012 rad",
+        "scope": "Exploration using synthetic planar training; physical outcomes evaluated separately",
+        "currency_cost": null
+      },
+      "max_logged_kl": 0.17922089993953705,
+      "last_training_subtasks": {
+        "near_goal": {
+          "count": 32,
+          "proxy_arrival_fraction": 0.90625,
+          "safety_failure_fraction": 0.0,
+          "mean_final_distance_m": 0.03385351225733757,
+          "first_barrier_passed_fraction": null,
+          "second_barrier_passed_fraction": null
+        },
+        "ordinary": {
+          "count": 32,
+          "proxy_arrival_fraction": 0.03125,
+          "safety_failure_fraction": 0.8125,
+          "mean_final_distance_m": 4.576922416687012,
+          "first_barrier_passed_fraction": null,
+          "second_barrier_passed_fraction": null
+        },
+        "turning_start": {
+          "count": 32,
+          "proxy_arrival_fraction": 0.0,
+          "safety_failure_fraction": 1.0,
+          "mean_final_distance_m": 8.204452514648438,
+          "first_barrier_passed_fraction": 0.0,
+          "second_barrier_passed_fraction": 0.0
+        },
+        "turning_middle": {
+          "count": 32,
+          "proxy_arrival_fraction": 0.03125,
+          "safety_failure_fraction": 0.9375,
+          "mean_final_distance_m": 4.477092742919922,
+          "first_barrier_passed_fraction": 0.8125,
+          "second_barrier_passed_fraction": 0.4375
+        }
+      },
+      "deterministic_probe": {
+        "proxy_arrival_fraction": 0.1328125,
+        "collision_fraction": 0.0703125,
+        "safety_failure_fraction": 0.703125,
+        "false_observed_arrival_fraction": 0.03125,
+        "mean_final_distance_m": 4.627860069274902,
+        "subtasks": {
+          "near_goal": {
+            "count": 32,
+            "proxy_arrival_fraction": 0.46875,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 0.10496601462364197,
+            "first_barrier_passed_fraction": null,
+            "second_barrier_passed_fraction": null
+          },
+          "ordinary": {
+            "count": 32,
+            "proxy_arrival_fraction": 0.0625,
+            "safety_failure_fraction": 0.90625,
+            "mean_final_distance_m": 4.818650245666504,
+            "first_barrier_passed_fraction": null,
+            "second_barrier_passed_fraction": null
+          },
+          "turning_start": {
+            "count": 32,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 1.0,
+            "mean_final_distance_m": 8.432097434997559,
+            "first_barrier_passed_fraction": 0.0,
+            "second_barrier_passed_fraction": 0.0
+          },
+          "turning_middle": {
+            "count": 32,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 0.90625,
+            "mean_final_distance_m": 5.155725955963135,
+            "first_barrier_passed_fraction": 0.84375,
+            "second_barrier_passed_fraction": 0.46875
+          }
+        },
+        "active_proxy_transitions": 13166
+      }
+    },
+    "spatial_turn_02": {
+      "cost": {
+        "new_optimizer_steps": 822,
+        "collection_updates": 50,
+        "warmup_updates": 0,
+        "proxy_transitions": 2457600,
+        "active_proxy_transitions": 823881,
+        "wall_seconds": 335.7685735000123,
+        "seed": 89101,
+        "physical_episodes": 0,
+        "currency_cost": null
+      },
+      "protocol": {
+        "architecture": "spatial_turn_v1",
+        "seed": 89101,
+        "updates": 80,
+        "batch": 128,
+        "steps": 384,
+        "warmup": 0,
+        "device": "cuda",
+        "resume": "channel_competition\\results\\spatial_turn_01\\before_ppo.pt",
+        "phase": "turning",
+        "opening_curriculum": true,
+        "curriculum_schedule": "Barrier half-height .6 + difficulty*(original-.6); difficulty .45 to 1 over updates-20; final 20 updates full geometry; near/ordinary tasks unchanged",
+        "recurrent_window": 32,
+        "ppo_epochs": 3,
+        "sequence_batch": 256,
+        "discount": 0.999,
+        "gae_lambda": 1.0,
+        "warmup_learning_rate": 0.0015,
+        "ppo_learning_rate": 0.0003,
+        "authority": "No teacher route or action, masks, safety override or terminal takeover",
+        "reward": "2*distance progress + 1.5*near-goal potential change - .01 time - .1*relu(.2-gap) - .005*action change squared; +12 true-and-reported arrival, -8 safety failure, -2 false report",
+        "horizon": "Finite task deadline, zero terminal value; returns cross every recurrent gradient window",
+        "selection": "Last scheduled update; deterministic development probe is reported, not used to select weights",
+        "sensing": "Same delayed tracks / rectangular surface visibility / filtered XY velocity as existing proxy; heading_std feature uniform .03-.25, heading noise .012 rad",
+        "scope": "Exploration using synthetic planar training; physical outcomes evaluated separately",
+        "currency_cost": null
+      },
+      "max_logged_kl": 0.555112898349762,
+      "last_training_subtasks": {
+        "near_goal": {
+          "count": 32,
+          "proxy_arrival_fraction": 0.0,
+          "safety_failure_fraction": 0.125,
+          "mean_final_distance_m": 1.0856671333312988,
+          "first_barrier_passed_fraction": null,
+          "second_barrier_passed_fraction": null
+        },
+        "ordinary": {
+          "count": 32,
+          "proxy_arrival_fraction": 0.0,
+          "safety_failure_fraction": 0.90625,
+          "mean_final_distance_m": 4.543943881988525,
+          "first_barrier_passed_fraction": null,
+          "second_barrier_passed_fraction": null
+        },
+        "turning_start": {
+          "count": 32,
+          "proxy_arrival_fraction": 0.0,
+          "safety_failure_fraction": 1.0,
+          "mean_final_distance_m": 7.89246129989624,
+          "first_barrier_passed_fraction": 0.28125,
+          "second_barrier_passed_fraction": 0.0
+        },
+        "turning_middle": {
+          "count": 32,
+          "proxy_arrival_fraction": 0.0,
+          "safety_failure_fraction": 1.0,
+          "mean_final_distance_m": 5.4623236656188965,
+          "first_barrier_passed_fraction": 0.65625,
+          "second_barrier_passed_fraction": 0.34375
+        }
+      },
+      "interruption": {
+        "reason": "Value loss changed shared actor states outside the PPO policy clip; stopped to isolate critic gradients and check KL before each update.",
+        "saved_updates": 50,
+        "process_elapsed_seconds": 346.7148338,
+        "uncheckpointed_updates": null,
+        "cost_scope": "Completion JSON covers the last saved update only; any uncheckpointed tail is unmeasured."
+      }
+    },
+    "spatial_turn_03": {
+      "cost": {
+        "new_optimizer_steps": 1440,
+        "collection_updates": 80,
+        "warmup_updates": 0,
+        "proxy_transitions": 3932160,
+        "active_proxy_transitions": 708352,
+        "wall_seconds": 533.2193254999875,
+        "seed": 89101,
+        "physical_episodes": 0,
+        "currency_cost": null
+      },
+      "protocol": {
+        "architecture": "spatial_turn_v1",
+        "seed": 89101,
+        "updates": 80,
+        "batch": 128,
+        "steps": 384,
+        "warmup": 0,
+        "device": "cuda",
+        "resume": "channel_competition\\results\\spatial_turn_01\\before_ppo.pt",
+        "phase": "turning",
+        "opening_curriculum": true,
+        "curriculum_schedule": "Barrier half-height .6 + difficulty*(original-.6); difficulty .45 to 1 over updates-20; final 20 updates full geometry; near/ordinary tasks unchanged",
+        "recurrent_window": 32,
+        "ppo_epochs": 3,
+        "sequence_batch": 256,
+        "discount": 0.999,
+        "gae_lambda": 1.0,
+        "warmup_learning_rate": 0.0015,
+        "ppo_learning_rate": 0.0003,
+        "value_gradient": "Detached actor activity; value head updates cannot change policy encoders or recurrence",
+        "update_limit": "Check approximate KL > .03 before each minibatch mutation; actor/value gradient clips .5/5 separately",
+        "authority": "No teacher route or action, masks, safety override or terminal takeover",
+        "reward": "2*distance progress + 1.5*near-goal potential change - .01 time - .1*relu(.2-gap) - .005*action change squared; +12 true-and-reported arrival, -8 safety failure, -2 false report",
+        "horizon": "Finite task deadline, zero terminal value; returns cross every recurrent gradient window",
+        "selection": "Last scheduled update; deterministic development probe is reported, not used to select weights",
+        "sensing": "Same delayed tracks / rectangular surface visibility / filtered XY velocity as existing proxy; heading_std feature uniform .03-.25, heading noise .012 rad",
+        "scope": "Exploration using synthetic planar training; physical outcomes evaluated separately",
+        "currency_cost": null
+      },
+      "max_logged_kl": 0.0073105948977172375,
+      "last_training_subtasks": {
+        "near_goal": {
+          "count": 32,
+          "proxy_arrival_fraction": 0.90625,
+          "safety_failure_fraction": 0.0,
+          "mean_final_distance_m": 0.022773349657654762,
+          "first_barrier_passed_fraction": null,
+          "second_barrier_passed_fraction": null
+        },
+        "ordinary": {
+          "count": 32,
+          "proxy_arrival_fraction": 0.3125,
+          "safety_failure_fraction": 0.65625,
+          "mean_final_distance_m": 3.9470131397247314,
+          "first_barrier_passed_fraction": null,
+          "second_barrier_passed_fraction": null
+        },
+        "turning_start": {
+          "count": 32,
+          "proxy_arrival_fraction": 0.0,
+          "safety_failure_fraction": 1.0,
+          "mean_final_distance_m": 8.223198890686035,
+          "first_barrier_passed_fraction": 0.0,
+          "second_barrier_passed_fraction": 0.0
+        },
+        "turning_middle": {
+          "count": 32,
+          "proxy_arrival_fraction": 0.03125,
+          "safety_failure_fraction": 0.96875,
+          "mean_final_distance_m": 5.633591175079346,
+          "first_barrier_passed_fraction": 0.75,
+          "second_barrier_passed_fraction": 0.4375
+        }
+      },
+      "deterministic_probe": {
+        "proxy_arrival_fraction": 0.3203125,
+        "collision_fraction": 0.0234375,
+        "safety_failure_fraction": 0.671875,
+        "false_observed_arrival_fraction": 0.0078125,
+        "mean_final_distance_m": 4.5056657791137695,
+        "subtasks": {
+          "near_goal": {
+            "count": 32,
+            "proxy_arrival_fraction": 0.96875,
+            "safety_failure_fraction": 0.0,
+            "mean_final_distance_m": 0.03882405906915665,
+            "first_barrier_passed_fraction": null,
+            "second_barrier_passed_fraction": null
+          },
+          "ordinary": {
+            "count": 32,
+            "proxy_arrival_fraction": 0.21875,
+            "safety_failure_fraction": 0.78125,
+            "mean_final_distance_m": 4.580878257751465,
+            "first_barrier_passed_fraction": null,
+            "second_barrier_passed_fraction": null
+          },
+          "turning_start": {
+            "count": 32,
+            "proxy_arrival_fraction": 0.0,
+            "safety_failure_fraction": 1.0,
+            "mean_final_distance_m": 8.425406455993652,
+            "first_barrier_passed_fraction": 0.0,
+            "second_barrier_passed_fraction": 0.0
+          },
+          "turning_middle": {
+            "count": 32,
+            "proxy_arrival_fraction": 0.09375,
+            "safety_failure_fraction": 0.90625,
+            "mean_final_distance_m": 4.9775567054748535,
+            "first_barrier_passed_fraction": 0.84375,
+            "second_barrier_passed_fraction": 0.5
+          }
+        },
+        "active_proxy_transitions": 6504
+      }
+    }
+  },
+  "physical_summaries": {
+    "turning_input_fix_01": {
+      "episodes": 8,
+      "expected": 8,
+      "safe_completed": 2,
+      "collisions": 2,
+      "physically_arrived": 4,
+      "safety_violations": 6,
+      "observed_completions": 4,
+      "neural_command_equality": true,
+      "public_planner_calls": 0,
+      "physical_simulated_seconds": 293.93999999990905,
+      "worker_wall_seconds": 69.50567349995254,
+      "gradient_updates": 0,
+      "currency_cost": null
+    },
+    "spatial_turn_01_check": {
+      "episodes": 8,
+      "expected": 8,
+      "safe_completed": 0,
+      "collisions": 8,
+      "physically_arrived": 0,
+      "safety_violations": 8,
+      "observed_completions": 0,
+      "neural_command_equality": true,
+      "public_planner_calls": 0,
+      "physical_simulated_seconds": 233.43999999983146,
+      "worker_wall_seconds": 78.99782810002216,
+      "gradient_updates": 0,
+      "currency_cost": null
+    },
+    "spatial_turn_03_check": {
+      "episodes": 8,
+      "expected": 8,
+      "safe_completed": 0,
+      "collisions": 8,
+      "physically_arrived": 2,
+      "safety_violations": 8,
+      "observed_completions": 2,
+      "neural_command_equality": true,
+      "public_planner_calls": 0,
+      "physical_simulated_seconds": 117.88000000002683,
+      "worker_wall_seconds": 30.885352000041166,
+      "gradient_updates": 0,
+      "currency_cost": null
+    }
+  },
+  "episodes": {
+    "turning_input_fix_01": [
+      {
+        "task": "turning_short_3_lower_first",
+        "safe_completed": true,
+        "physically_arrived": true,
+        "reported_complete": true,
+        "collision": false,
+        "fallen": false,
+        "safety_violation": false,
+        "elapsed_s": 17.36,
+        "final_position_error_m": 0.038081669682607094,
+        "safe_passages": {
+          "barrier_0": true,
+          "barrier_1": true,
+          "barrier_2": true
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 17.34,
+          "observed_object_steps": 173,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.008651175536215305,
+            0.8462231755256653
+          ],
+          "maximum_abs_command_change": [
+            0.3565663993358612,
+            2.1329197883605957
+          ],
+          "mean_original_command": [
+            0.6868944764137268,
+            0.01656094379723072
+          ],
+          "mean_without_objects_command": [
+            0.6934607028961182,
+            -0.8049033880233765
+          ]
+        }
+      },
+      {
+        "task": "turning_short_3_upper_first",
+        "safe_completed": true,
+        "physically_arrived": true,
+        "reported_complete": true,
+        "collision": false,
+        "fallen": false,
+        "safety_violation": false,
+        "elapsed_s": 17.96,
+        "final_position_error_m": 0.028745730286311135,
+        "safe_passages": {
+          "barrier_0": true,
+          "barrier_1": true,
+          "barrier_2": true
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 17.94,
+          "observed_object_steps": 179,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.010503052733838558,
+            0.9020958542823792
+          ],
+          "maximum_abs_command_change": [
+            0.3824790120124817,
+            2.1707253456115723
+          ],
+          "mean_original_command": [
+            0.6891432404518127,
+            0.007823986932635307
+          ],
+          "mean_without_objects_command": [
+            0.6962553858757019,
+            -0.8778839111328125
+          ]
+        }
+      },
+      {
+        "task": "turning_alternating_3_lower_first",
+        "safe_completed": false,
+        "physically_arrived": true,
+        "reported_complete": true,
+        "collision": false,
+        "fallen": false,
+        "safety_violation": true,
+        "elapsed_s": 19.94,
+        "final_position_error_m": 0.04816812938244244,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 5.18,
+          "observed_object_steps": 51,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.06397603452205658,
+            1.1884311437606812
+          ],
+          "maximum_abs_command_change": [
+            0.5382971167564392,
+            2.1757521629333496
+          ],
+          "mean_original_command": [
+            0.6843387484550476,
+            0.20987409353256226
+          ],
+          "mean_without_objects_command": [
+            0.7469174861907959,
+            -0.9785570502281189
+          ]
+        }
+      },
+      {
+        "task": "turning_alternating_3_upper_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": false,
+        "fallen": false,
+        "safety_violation": true,
+        "elapsed_s": 60.0,
+        "final_position_error_m": 0.36791267188726606,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 4.4,
+          "observed_object_steps": 43,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.10236671566963196,
+            1.2425209283828735
+          ],
+          "maximum_abs_command_change": [
+            0.5349560379981995,
+            2.1932497024536133
+          ],
+          "mean_original_command": [
+            0.6462603807449341,
+            0.2828083336353302
+          ],
+          "mean_without_objects_command": [
+            0.745596170425415,
+            -0.9597128033638
+          ]
+        }
+      },
+      {
+        "task": "turning_deep_6_lower_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": false,
+        "fallen": false,
+        "safety_violation": true,
+        "elapsed_s": 60.0,
+        "final_position_error_m": 0.06999480729695863,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false,
+          "barrier_3": false,
+          "barrier_4": false,
+          "barrier_5": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 4.98,
+          "observed_object_steps": 49,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.006968769710510969,
+            1.195639729499817
+          ],
+          "maximum_abs_command_change": [
+            0.12775754928588867,
+            2.1691606044769287
+          ],
+          "mean_original_command": [
+            0.7411518692970276,
+            0.21494092047214508
+          ],
+          "mean_without_objects_command": [
+            0.7469866871833801,
+            -0.9806988835334778
+          ]
+        }
+      },
+      {
+        "task": "turning_deep_6_upper_first",
+        "safe_completed": false,
+        "physically_arrived": true,
+        "reported_complete": true,
+        "collision": false,
+        "fallen": false,
+        "safety_violation": true,
+        "elapsed_s": 33.3,
+        "final_position_error_m": 0.020770246041387996,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false,
+          "barrier_3": false,
+          "barrier_4": false,
+          "barrier_5": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 4.32,
+          "observed_object_steps": 42,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.0855422392487526,
+            1.2664610147476196
+          ],
+          "maximum_abs_command_change": [
+            0.488991916179657,
+            2.194525957107544
+          ],
+          "mean_original_command": [
+            0.6631028056144714,
+            0.3077048063278198
+          ],
+          "mean_without_objects_command": [
+            0.7454074025154114,
+            -0.9587563276290894
+          ]
+        }
+      },
+      {
+        "task": "turning_walled_3_lower_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": true,
+        "safety_violation": true,
+        "elapsed_s": 21.72,
+        "final_position_error_m": 8.53287036595554,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false,
+          "sidewall_lower": false,
+          "sidewall_upper": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 8.78,
+          "observed_object_steps": 87,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.19420559704303741,
+            1.384719967842102
+          ],
+          "maximum_abs_command_change": [
+            0.5160301923751831,
+            2.199801206588745
+          ],
+          "mean_original_command": [
+            0.3661328852176666,
+            1.0607227087020874
+          ],
+          "mean_without_objects_command": [
+            0.47922638058662415,
+            -0.32399773597717285
+          ]
+        }
+      },
+      {
+        "task": "turning_walled_3_upper_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": true,
+        "safety_violation": true,
+        "elapsed_s": 35.660000000000004,
+        "final_position_error_m": 8.15796007435543,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false,
+          "sidewall_lower": false,
+          "sidewall_upper": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 8.8,
+          "observed_object_steps": 87,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.19550751149654388,
+            1.3787786960601807
+          ],
+          "maximum_abs_command_change": [
+            0.512721061706543,
+            2.1997997760772705
+          ],
+          "mean_original_command": [
+            0.3633696138858795,
+            1.0624722242355347
+          ],
+          "mean_without_objects_command": [
+            0.4811863601207733,
+            -0.3163068890571594
+          ]
+        }
+      }
+    ],
+    "spatial_turn_01_check": [
+      {
+        "task": "turning_short_3_lower_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": false,
+        "safety_violation": true,
+        "elapsed_s": 60.0,
+        "final_position_error_m": 5.564066744568618,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 4.24,
+          "observed_object_steps": 42,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.2310999035835266,
+            0.05440423637628555
+          ],
+          "maximum_abs_command_change": [
+            0.36635154485702515,
+            0.19416791200637817
+          ],
+          "mean_original_command": [
+            0.4641129970550537,
+            0.028189903125166893
+          ],
+          "mean_without_objects_command": [
+            0.23301315307617188,
+            0.06867829710245132
+          ]
+        }
+      },
+      {
+        "task": "turning_short_3_upper_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": true,
+        "safety_violation": true,
+        "elapsed_s": 7.4,
+        "final_position_error_m": 7.3159269974451435,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 4.32,
+          "observed_object_steps": 42,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.22062218189239502,
+            0.05269588902592659
+          ],
+          "maximum_abs_command_change": [
+            0.36809974908828735,
+            0.1612960696220398
+          ],
+          "mean_original_command": [
+            0.45354557037353516,
+            0.025505950674414635
+          ],
+          "mean_without_objects_command": [
+            0.23292337357997894,
+            0.06292753666639328
+          ]
+        }
+      },
+      {
+        "task": "turning_alternating_3_lower_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": false,
+        "safety_violation": true,
+        "elapsed_s": 60.0,
+        "final_position_error_m": 2.2212697253153006,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 3.52,
+          "observed_object_steps": 34,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.34834760427474976,
+            0.47480320930480957
+          ],
+          "maximum_abs_command_change": [
+            0.400216281414032,
+            0.6385592222213745
+          ],
+          "mean_original_command": [
+            0.5774969458580017,
+            0.015838133171200752
+          ],
+          "mean_without_objects_command": [
+            0.22914929687976837,
+            0.49064135551452637
+          ]
+        }
+      },
+      {
+        "task": "turning_alternating_3_upper_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": false,
+        "safety_violation": true,
+        "elapsed_s": 60.0,
+        "final_position_error_m": 0.843663688589924,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 3.54,
+          "observed_object_steps": 35,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.3441300094127655,
+            0.3601236641407013
+          ],
+          "maximum_abs_command_change": [
+            0.3992346227169037,
+            0.5466005206108093
+          ],
+          "mean_original_command": [
+            0.5733321309089661,
+            0.035276398062705994
+          ],
+          "mean_without_objects_command": [
+            0.2292020469903946,
+            -0.3143311142921448
+          ]
+        }
+      },
+      {
+        "task": "turning_deep_6_lower_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": true,
+        "safety_violation": true,
+        "elapsed_s": 4.48,
+        "final_position_error_m": 15.576081957986657,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false,
+          "barrier_3": false,
+          "barrier_4": false,
+          "barrier_5": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 3.48,
+          "observed_object_steps": 34,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.2834855914115906,
+            0.4938821792602539
+          ],
+          "maximum_abs_command_change": [
+            0.3368504047393799,
+            0.6397790908813477
+          ],
+          "mean_original_command": [
+            0.575305163860321,
+            0.018155617639422417
+          ],
+          "mean_without_objects_command": [
+            0.29181939363479614,
+            0.5120378136634827
+          ]
+        }
+      },
+      {
+        "task": "turning_deep_6_upper_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": true,
+        "safety_violation": true,
+        "elapsed_s": 4.58,
+        "final_position_error_m": 15.547586640697382,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false,
+          "barrier_3": false,
+          "barrier_4": false,
+          "barrier_5": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 3.54,
+          "observed_object_steps": 35,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.27557674050331116,
+            0.36311736702919006
+          ],
+          "maximum_abs_command_change": [
+            0.33514508605003357,
+            0.5747125148773193
+          ],
+          "mean_original_command": [
+            0.5703668594360352,
+            0.03579559549689293
+          ],
+          "mean_without_objects_command": [
+            0.29479002952575684,
+            -0.30888664722442627
+          ]
+        }
+      },
+      {
+        "task": "turning_walled_3_lower_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": true,
+        "safety_violation": true,
+        "elapsed_s": 4.44,
+        "final_position_error_m": 8.097330183921931,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false,
+          "sidewall_lower": false,
+          "sidewall_upper": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 3.48,
+          "observed_object_steps": 34,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.34495818614959717,
+            0.49467816948890686
+          ],
+          "maximum_abs_command_change": [
+            0.3904317319393158,
+            0.7495438456535339
+          ],
+          "mean_original_command": [
+            0.5742180943489075,
+            0.02539472095668316
+          ],
+          "mean_without_objects_command": [
+            0.2292599380016327,
+            0.5200728178024292
+          ]
+        }
+      },
+      {
+        "task": "turning_walled_3_upper_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": true,
+        "safety_violation": true,
+        "elapsed_s": 4.54,
+        "final_position_error_m": 8.051746539485094,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false,
+          "sidewall_lower": false,
+          "sidewall_upper": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 3.52,
+          "observed_object_steps": 34,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.3482474982738495,
+            0.3064630925655365
+          ],
+          "maximum_abs_command_change": [
+            0.3893398642539978,
+            0.6404966711997986
+          ],
+          "mean_original_command": [
+            0.5767185688018799,
+            0.04362502321600914
+          ],
+          "mean_without_objects_command": [
+            0.228471040725708,
+            0.017720665782690048
+          ]
+        }
+      }
+    ],
+    "spatial_turn_03_check": [
+      {
+        "task": "turning_short_3_lower_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": true,
+        "safety_violation": true,
+        "elapsed_s": 6.5600000000000005,
+        "final_position_error_m": 7.8172394123169315,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 3.56,
+          "observed_object_steps": 35,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.0040424722246825695,
+            0.03007206879556179
+          ],
+          "maximum_abs_command_change": [
+            0.006923377513885498,
+            0.11194443702697754
+          ],
+          "mean_original_command": [
+            0.5549795031547546,
+            0.038581591099500656
+          ],
+          "mean_without_objects_command": [
+            0.5590219497680664,
+            0.008509519509971142
+          ]
+        },
+        "forward_exploration": {
+          "mean_command": [
+            0.5549794452530997,
+            0.038581590547359414
+          ],
+          "mean_motor_logits": [
+            0.9555021933146886,
+            0.03519359571593148
+          ],
+          "forward_command_over_0_7_fraction": 0.0,
+          "mean_training_probability_forward_below_0_3": 0.11739454458028578,
+          "forward_latent_std": 0.439872682094574
+        }
+      },
+      {
+        "task": "turning_short_3_upper_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": true,
+        "safety_violation": true,
+        "elapsed_s": 16.9,
+        "final_position_error_m": 2.998397063309845,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 3.56,
+          "observed_object_steps": 35,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.0037155167665332556,
+            0.0386250838637352
+          ],
+          "maximum_abs_command_change": [
+            0.0064005255699157715,
+            0.13185593485832214
+          ],
+          "mean_original_command": [
+            0.5552541613578796,
+            0.02944372408092022
+          ],
+          "mean_without_objects_command": [
+            0.5589697360992432,
+            0.06806880980730057
+          ]
+        },
+        "forward_exploration": {
+          "mean_command": [
+            0.5552541834967477,
+            0.02944372544963179
+          ],
+          "mean_motor_logits": [
+            0.9563986948558263,
+            0.026855143478938512
+          ],
+          "forward_command_over_0_7_fraction": 0.0,
+          "mean_training_probability_forward_below_0_3": 0.11706621547760042,
+          "forward_latent_std": 0.439872682094574
+        }
+      },
+      {
+        "task": "turning_alternating_3_lower_first",
+        "safe_completed": false,
+        "physically_arrived": true,
+        "reported_complete": true,
+        "collision": true,
+        "fallen": false,
+        "safety_violation": true,
+        "elapsed_s": 23.78,
+        "final_position_error_m": 0.02094352383238815,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 3.58,
+          "observed_object_steps": 35,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.004365989007055759,
+            0.18953700363636017
+          ],
+          "maximum_abs_command_change": [
+            0.008175551891326904,
+            0.30093514919281006
+          ],
+          "mean_original_command": [
+            0.5539685487747192,
+            0.042888276278972626
+          ],
+          "mean_without_objects_command": [
+            0.5583345890045166,
+            -0.14664871990680695
+          ]
+        },
+        "forward_exploration": {
+          "mean_command": [
+            0.5539685096059527,
+            0.04288828238246164
+          ],
+          "mean_motor_logits": [
+            0.9521927799497332,
+            0.03937193666185652
+          ],
+          "forward_command_over_0_7_fraction": 0.0,
+          "mean_training_probability_forward_below_0_3": 0.1185962070460831,
+          "forward_latent_std": 0.439872682094574
+        }
+      },
+      {
+        "task": "turning_alternating_3_upper_first",
+        "safe_completed": false,
+        "physically_arrived": true,
+        "reported_complete": true,
+        "collision": true,
+        "fallen": false,
+        "safety_violation": true,
+        "elapsed_s": 24.2,
+        "final_position_error_m": 0.001881623334226655,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 3.56,
+          "observed_object_steps": 35,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.004005072638392448,
+            0.20080795884132385
+          ],
+          "maximum_abs_command_change": [
+            0.008456945419311523,
+            0.3282468616962433
+          ],
+          "mean_original_command": [
+            0.5540369153022766,
+            0.03236645460128784
+          ],
+          "mean_without_objects_command": [
+            0.558042049407959,
+            0.2331744283437729
+          ]
+        },
+        "forward_exploration": {
+          "mean_command": [
+            0.5540369033813477,
+            0.0323664567965482
+          ],
+          "mean_motor_logits": [
+            0.9525859986032759,
+            0.02955672485487802
+          ],
+          "forward_command_over_0_7_fraction": 0.0,
+          "mean_training_probability_forward_below_0_3": 0.11857619197753078,
+          "forward_latent_std": 0.439872682094574
+        }
+      },
+      {
+        "task": "turning_deep_6_lower_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": true,
+        "safety_violation": true,
+        "elapsed_s": 4.5600000000000005,
+        "final_position_error_m": 15.533950504446773,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false,
+          "barrier_3": false,
+          "barrier_4": false,
+          "barrier_5": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 3.46,
+          "observed_object_steps": 34,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.003666592063382268,
+            0.18455258011817932
+          ],
+          "maximum_abs_command_change": [
+            0.007783174514770508,
+            0.3006705343723297
+          ],
+          "mean_original_command": [
+            0.5732995867729187,
+            0.04220403730869293
+          ],
+          "mean_without_objects_command": [
+            0.5769661068916321,
+            -0.142348513007164
+          ]
+        },
+        "forward_exploration": {
+          "mean_command": [
+            0.5732995446990518,
+            0.042204042612438035
+          ],
+          "mean_motor_logits": [
+            1.0118006608065437,
+            0.03864500846932916
+          ],
+          "forward_command_over_0_7_fraction": 0.0,
+          "mean_training_probability_forward_below_0_3": 0.09428149233548158,
+          "forward_latent_std": 0.439872682094574
+        }
+      },
+      {
+        "task": "turning_deep_6_upper_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": true,
+        "safety_violation": true,
+        "elapsed_s": 4.5600000000000005,
+        "final_position_error_m": 15.563359329479797,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false,
+          "barrier_3": false,
+          "barrier_4": false,
+          "barrier_5": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 3.48,
+          "observed_object_steps": 34,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.0032575621735304594,
+            0.19690348207950592
+          ],
+          "maximum_abs_command_change": [
+            0.006967782974243164,
+            0.30609288811683655
+          ],
+          "mean_original_command": [
+            0.5732675194740295,
+            0.0339190699160099
+          ],
+          "mean_without_objects_command": [
+            0.5764548778533936,
+            0.23082256317138672
+          ]
+        },
+        "forward_exploration": {
+          "mean_command": [
+            0.5732675966094521,
+            0.033919080726370926
+          ],
+          "mean_motor_logits": [
+            1.0117947722182554,
+            0.03094692002324497
+          ],
+          "forward_command_over_0_7_fraction": 0.0,
+          "mean_training_probability_forward_below_0_3": 0.0943535647157192,
+          "forward_latent_std": 0.439872682094574
+        }
+      },
+      {
+        "task": "turning_walled_3_lower_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": true,
+        "safety_violation": true,
+        "elapsed_s": 4.7,
+        "final_position_error_m": 8.083992055851027,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false,
+          "sidewall_lower": false,
+          "sidewall_upper": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 3.58,
+          "observed_object_steps": 35,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.0031842452008277178,
+            0.17809730768203735
+          ],
+          "maximum_abs_command_change": [
+            0.010412096977233887,
+            0.3410378694534302
+          ],
+          "mean_original_command": [
+            0.5561394095420837,
+            0.06819984316825867
+          ],
+          "mean_without_objects_command": [
+            0.5577441453933716,
+            -0.0524129793047905
+          ]
+        },
+        "forward_exploration": {
+          "mean_command": [
+            0.5561394657407488,
+            0.06819983727223838
+          ],
+          "mean_motor_logits": [
+            0.9595778073583331,
+            0.0644382676907948
+          ],
+          "forward_command_over_0_7_fraction": 0.0,
+          "mean_training_probability_forward_below_0_3": 0.11611756510336667,
+          "forward_latent_std": 0.439872682094574
+        }
+      },
+      {
+        "task": "turning_walled_3_upper_first",
+        "safe_completed": false,
+        "physically_arrived": false,
+        "reported_complete": false,
+        "collision": true,
+        "fallen": true,
+        "safety_violation": true,
+        "elapsed_s": 4.62,
+        "final_position_error_m": 8.056945413323637,
+        "safe_passages": {
+          "barrier_0": false,
+          "barrier_1": false,
+          "barrier_2": false,
+          "sidewall_lower": false,
+          "sidewall_upper": false
+        },
+        "neural_command_equality": true,
+        "object_deletion_replay": {
+          "end_before_violation_s": 3.58,
+          "observed_object_steps": 35,
+          "maximum_original_replay_error": 0.0,
+          "mean_abs_command_change": [
+            0.002638006117194891,
+            0.12585850059986115
+          ],
+          "maximum_abs_command_change": [
+            0.009127676486968994,
+            0.45402592420578003
+          ],
+          "mean_original_command": [
+            0.5566275119781494,
+            0.06409589946269989
+          ],
+          "mean_without_objects_command": [
+            0.5575361847877502,
+            0.16711458563804626
+          ]
+        },
+        "forward_exploration": {
+          "mean_command": [
+            0.5566274268286568,
+            0.06409589791936533
+          ],
+          "mean_motor_logits": [
+            0.9609513674463545,
+            0.06029890903404781
+          ],
+          "forward_command_over_0_7_fraction": 0.0,
+          "mean_training_probability_forward_below_0_3": 0.11545553137914702,
+          "forward_latent_std": 0.439872682094574
+        }
+      }
+    ]
+  },
+  "replay_scope": "Replay original neural outputs, then delete object tokens while retaining the same recorded ego observations and previous commands. Different recurrent states evolve. This is conditional input-dependence analysis, not closed-loop removal or retraining.",
+  "observed_findings": [
+    "Final original neural replays were exact on all 8 pre-violation prefixes.",
+    "Deleting detected objects changes final-candidate forward command by only 0.0026-0.0044 m/s on average per episode, while yaw changes 0.030-0.201 rad/s.",
+    "Before violation, final candidate commands about 0.55-0.57 m/s; no sampled deterministic command exceeds 0.7 m/s, so motor saturation is not supported as this failure explanation.",
+    "Original-difficulty deterministic proxy: near-goal 31/32, ordinary 7/32, full alternating starts 0/32 with zero first passages, middle starts 3/32.",
+    "Old reference safe completion 2/8 is reused from the earlier identical case batch, not newly rerun."
+  ],
+  "interpretation": "Goal control is learned and obstacle evidence affects turning, but learned braking/turning coordination and sustained detour exploration are insufficient in this pilot. This does not establish a structural limitation or an advantage.",
+  "next_hypotheses": [
+    "Train obstacle-conditioned speed and turning jointly, using local differentiable safety feedback plus long returns; preserve full neural authority.",
+    "Explore persistent neural action-intent perturbations rather than only independent output noise at 10 Hz; evaluate first and second safe passages.",
+    "Do not add additional biological modules or a large benchmark until the first required detour improves."
+  ],
+  "verification": {
+    "spatial_tests": 7,
+    "existing_neural_and_arrival_tests": 19,
+    "exploration_tests": 4,
+    "total_targeted_tests": 30
+  },
+  "costs": {
+    "new_physical_episodes": 16,
+    "new_physical_simulated_seconds": 351.3199999998583,
+    "new_physical_worker_wall_seconds": 109.88318010006333,
+    "recorded_training_proxy_transitions_lower_bound": 10076160,
+    "recorded_training_active_transitions_lower_bound": 2833004,
+    "recorded_optimizer_steps_lower_bound": 3330,
+    "training_wall_seconds_approximate": 1441.1763090999914,
+    "counting": "Shared 60-update motor bootstrap counted once. Interrupted run includes 50 saved collection updates and an unmeasured tail. Probe/analysis forward calls are not training updates. No new body-policy training, hardware episodes or video rendering.",
+    "currency_cost": null
+  },
+  "artifacts": {
+    "final_checkpoint": "channel_competition/results/spatial_turn_03/controller.pt",
+    "cases": "channel_competition/evidence/spatial_turn_01_cases.json",
+    "final_episodes": "channel_competition/results/spatial_turn_03_check/episodes.json",
+    "trajectories": "channel_competition/results/spatial_turn_03_check/trajectories.png",
+    "learning_curves": "channel_competition/results/spatial_turn_03/learning_curves.png"
+  }
+}

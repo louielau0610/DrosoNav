@@ -41,6 +41,17 @@ def motion_metrics(row):
             minimum_true_goal_distance_m=float(distance.min()), final_true_goal_distance_m=float(distance[-1]),
             scope='Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.',
             command_source='Neural motor cells; physical policy receives exactly the recorded neural command.')
+        if 'true_object_passages' in row:
+            safe_prefix=np.logical_and.accumulate((a['clearance']>=.05)&(a['tilt']<=.35))
+            first_contact=min((event['physics_time_s'] for event in row['contact_events']),default=np.inf)
+            passages={}
+            for name,event in row['true_object_passages'].items():
+                crossing=event['first_tail_clear_s']
+                index=np.searchsorted(a['time']+DT,crossing,side='left') if crossing is not None else None
+                passages[name]=bool(index is not None and index<len(safe_prefix) and safe_prefix[index]
+                                    and first_contact>crossing)
+            quality['safe_prefix_object_passages']=passages
+            quality['passage_scope']='Tail clears the object plane with no prior contact, clearance or tilt violation; not a goal-success substitute.'
         # Historical videos start at the first recorded control state, t=0.06 s.
         window = (a['time'] >= 5.06-1e-8)&(a['time'] <= 10.06+1e-8)
         p = a['pose'][window]

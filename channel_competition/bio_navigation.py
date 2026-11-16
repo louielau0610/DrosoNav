@@ -1,10 +1,11 @@
-"""Direct hDeltaK/PFG-inspired navigation, with no public planning decision.
+"""Shared neural adapter and hDeltaK/PFG research reference.
 
 The split recurrence, unequal synaptic time scales and disinhibitory writing
 follow the computational motif of Lanz et al., Nature 2026. Sensory encoding,
 motor decoding and the robot objective are trainable engineering extensions;
 these are not measured MaleCNS weights. There is no route ranker, feasibility
-mask, safety override, terminal tracker, PFL or PI in this navigation branch.
+mask, safety override or terminal tracker. The checkpoint factory also loads the
+spatial/descending-pathway candidate; it does not add an external controller.
 """
 from dataclasses import asdict, dataclass
 import math
@@ -245,6 +246,23 @@ class SplitNavigationNetwork(nn.Module):
             biology='hDeltaK/PFG-inspired split recurrence; robot encoders/readout learned, not MaleCNS reconstruction')
 
 
+def model_from_checkpoint(payload):
+    parameters=checkpoint_parameters(payload)
+    architecture=payload.get('architecture','split')
+    if architecture=='spatial_turn_v1':
+        from channel_competition.spatial_navigation import SpatialTurnNetwork
+        model=SpatialTurnNetwork(parameters)
+    elif architecture=='fly_circuit_v1':
+        from channel_competition.fly_navigation import FlyNavigationNetwork
+        model=FlyNavigationNetwork(parameters)
+    elif architecture=='split':
+        model=SplitNavigationNetwork(parameters)
+    else:
+        raise ValueError(f'Unknown neural architecture: {architecture}')
+    model.load_state_dict(payload['model'])
+    return model
+
+
 class BioNavigator:
     """Simulation adapter. All conditional labels below are reporting only."""
     direct_motor = True
@@ -252,8 +270,7 @@ class BioNavigator:
     def __init__(self, course, checkpoint, intervention=None):
         torch.set_num_threads(1)
         payload = torch.load(checkpoint, map_location='cpu', weights_only=True)
-        self.model = SplitNavigationNetwork(checkpoint_parameters(payload)).eval()
-        self.model.load_state_dict(payload['model'])
+        self.model = model_from_checkpoint(payload).eval()
         self.training = payload.get('training', {})
         self.course, self.checkpoint, self.intervention = course, str(checkpoint), intervention
         self.state = self.model.initial(1)

@@ -48,5 +48,16 @@ class ExplorationTests(unittest.TestCase):
             self.assertEqual(quality['minimum_true_goal_distance_m'], 0.)
             self.assertEqual(quality['final_true_goal_distance_m'], 0.)
 
+    def test_plane_crossing_after_boundary_violation_is_not_safe_passage(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source=Path(folder)/'passage.npz'
+            np.savez(source,pose=np.array([[0.,0.,0.],[1.,3.,0.],[3.,0.,0.]]),mode=[1,1,1],
+                command=np.zeros((3,2)),latency_ms=[1.,1.,1.],time=[0.,.02,.04],
+                clearance=[.5,-.1,.5],tilt=[0.,0.,0.])
+            row=dict(source=source,spec=dict(goal=[5.,0.,0.]),elapsed_s=.06,safe_completed=False,
+                contact_events=[],true_object_passages={'barrier_0':{'first_tail_clear_s':.06}})
+            quality=motion_metrics(row)
+            self.assertFalse(quality['safe_prefix_object_passages']['barrier_0'])
+
 
 if __name__ == '__main__': unittest.main()

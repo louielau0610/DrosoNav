@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "malecns-fusion-nav"
 version = "0.5.0"
-description = "hDeltaK/PFG-inspired direct neural obstacle avoidance on simulated Go2-W"
+description = "Fly-circuit-inspired direct neural obstacle avoidance on simulated Go2-W"
 requires-python = ">=3.12,<3.13"
 dependencies = ["numpy==2.4.6", "mujoco==3.17.0", "torch==2.11.0", "PyYAML>=6,<7"]
 
