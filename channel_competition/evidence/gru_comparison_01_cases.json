@@ -1,0 +1,726 @@
+[
+  {
+    "seed": 97100,
+    "spec": {
+      "name": "gru_conflict_right_nominal",
+      "family": "mixed",
+      "pattern": "nominal",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.8,
+        0.0,
+        0.0
+      ],
+      "length": 8.8,
+      "limits": [
+        -1.5,
+        10.1,
+        -2.8,
+        2.8
+      ],
+      "occlusion": true,
+      "objects": [
+        {
+          "name": "wall_1",
+          "center": [
+            4.4,
+            0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "wall_2",
+          "center": [
+            6.6000000000000005,
+            -0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "crossing",
+          "center": [
+            2.8,
+            1.7
+          ],
+          "half_size": [
+            0.22,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              3.2222222222222223,
+              10.777777777777779
+            ],
+            "offsets": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -3.4
+              ]
+            ],
+            "repeat": false
+          }
+        }
+      ]
+    },
+    "timing_shift_s": 0.0,
+    "evaluation_group": "nominal"
+  },
+  {
+    "seed": 97100,
+    "spec": {
+      "name": "gru_conflict_right_early",
+      "family": "mixed",
+      "pattern": "early",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.8,
+        0.0,
+        0.0
+      ],
+      "length": 8.8,
+      "limits": [
+        -1.5,
+        10.1,
+        -2.8,
+        2.8
+      ],
+      "occlusion": true,
+      "objects": [
+        {
+          "name": "wall_1",
+          "center": [
+            4.4,
+            0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "wall_2",
+          "center": [
+            6.6000000000000005,
+            -0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "crossing",
+          "center": [
+            2.8,
+            1.7
+          ],
+          "half_size": [
+            0.22,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              1.2222222222222223,
+              8.777777777777779
+            ],
+            "offsets": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -3.4
+              ]
+            ],
+            "repeat": false
+          }
+        }
+      ]
+    },
+    "timing_shift_s": -2.0,
+    "evaluation_group": "early"
+  },
+  {
+    "seed": 97100,
+    "spec": {
+      "name": "gru_conflict_right_late",
+      "family": "mixed",
+      "pattern": "late",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.8,
+        0.0,
+        0.0
+      ],
+      "length": 8.8,
+      "limits": [
+        -1.5,
+        10.1,
+        -2.8,
+        2.8
+      ],
+      "occlusion": true,
+      "objects": [
+        {
+          "name": "wall_1",
+          "center": [
+            4.4,
+            0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "wall_2",
+          "center": [
+            6.6000000000000005,
+            -0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "crossing",
+          "center": [
+            2.8,
+            1.7
+          ],
+          "half_size": [
+            0.22,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              5.222222222222222,
+              12.777777777777779
+            ],
+            "offsets": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -3.4
+              ]
+            ],
+            "repeat": false
+          }
+        }
+      ]
+    },
+    "timing_shift_s": 2.0,
+    "evaluation_group": "late"
+  },
+  {
+    "seed": 97100,
+    "spec": {
+      "name": "gru_conflict_right_four_static_transfer",
+      "family": "mixed",
+      "pattern": "four_static_transfer",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        13.2,
+        0.0,
+        0.0
+      ],
+      "length": 13.2,
+      "limits": [
+        -1.5,
+        14.5,
+        -2.8,
+        2.8
+      ],
+      "occlusion": true,
+      "objects": [
+        {
+          "name": "wall_1",
+          "center": [
+            4.4,
+            0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "wall_2",
+          "center": [
+            6.6000000000000005,
+            -0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "wall_3",
+          "center": [
+            8.8,
+            0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "wall_4",
+          "center": [
+            11.0,
+            -0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "crossing",
+          "center": [
+            2.8,
+            1.7
+          ],
+          "half_size": [
+            0.22,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              3.2222222222222223,
+              10.777777777777779
+            ],
+            "offsets": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -3.4
+              ]
+            ],
+            "repeat": false
+          }
+        }
+      ]
+    },
+    "evaluation_group": "four_static_transfer",
+    "timing_shift_s": 0.0
+  },
+  {
+    "seed": 97101,
+    "spec": {
+      "name": "gru_conflict_left_nominal",
+      "family": "mixed",
+      "pattern": "nominal",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.8,
+        0.0,
+        0.0
+      ],
+      "length": 8.8,
+      "limits": [
+        -1.5,
+        10.1,
+        -2.8,
+        2.8
+      ],
+      "occlusion": true,
+      "objects": [
+        {
+          "name": "wall_1",
+          "center": [
+            4.4,
+            -0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "wall_2",
+          "center": [
+            6.6000000000000005,
+            0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "crossing",
+          "center": [
+            2.8,
+            -1.7
+          ],
+          "half_size": [
+            0.22,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              3.2222222222222223,
+              10.777777777777779
+            ],
+            "offsets": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                3.4
+              ]
+            ],
+            "repeat": false
+          }
+        }
+      ]
+    },
+    "timing_shift_s": 0.0,
+    "evaluation_group": "nominal"
+  },
+  {
+    "seed": 97101,
+    "spec": {
+      "name": "gru_conflict_left_early",
+      "family": "mixed",
+      "pattern": "early",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.8,
+        0.0,
+        0.0
+      ],
+      "length": 8.8,
+      "limits": [
+        -1.5,
+        10.1,
+        -2.8,
+        2.8
+      ],
+      "occlusion": true,
+      "objects": [
+        {
+          "name": "wall_1",
+          "center": [
+            4.4,
+            -0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "wall_2",
+          "center": [
+            6.6000000000000005,
+            0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "crossing",
+          "center": [
+            2.8,
+            -1.7
+          ],
+          "half_size": [
+            0.22,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              1.2222222222222223,
+              8.777777777777779
+            ],
+            "offsets": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                3.4
+              ]
+            ],
+            "repeat": false
+          }
+        }
+      ]
+    },
+    "timing_shift_s": -2.0,
+    "evaluation_group": "early"
+  },
+  {
+    "seed": 97101,
+    "spec": {
+      "name": "gru_conflict_left_late",
+      "family": "mixed",
+      "pattern": "late",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.8,
+        0.0,
+        0.0
+      ],
+      "length": 8.8,
+      "limits": [
+        -1.5,
+        10.1,
+        -2.8,
+        2.8
+      ],
+      "occlusion": true,
+      "objects": [
+        {
+          "name": "wall_1",
+          "center": [
+            4.4,
+            -0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "wall_2",
+          "center": [
+            6.6000000000000005,
+            0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "crossing",
+          "center": [
+            2.8,
+            -1.7
+          ],
+          "half_size": [
+            0.22,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              5.222222222222222,
+              12.777777777777779
+            ],
+            "offsets": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                3.4
+              ]
+            ],
+            "repeat": false
+          }
+        }
+      ]
+    },
+    "timing_shift_s": 2.0,
+    "evaluation_group": "late"
+  },
+  {
+    "seed": 97101,
+    "spec": {
+      "name": "gru_conflict_left_four_static_transfer",
+      "family": "mixed",
+      "pattern": "four_static_transfer",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        13.2,
+        0.0,
+        0.0
+      ],
+      "length": 13.2,
+      "limits": [
+        -1.5,
+        14.5,
+        -2.8,
+        2.8
+      ],
+      "occlusion": true,
+      "objects": [
+        {
+          "name": "wall_1",
+          "center": [
+            4.4,
+            -0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "wall_2",
+          "center": [
+            6.6000000000000005,
+            0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "wall_3",
+          "center": [
+            8.8,
+            -0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "wall_4",
+          "center": [
+            11.0,
+            0.95
+          ],
+          "half_size": [
+            0.18,
+            0.9
+          ]
+        },
+        {
+          "name": "crossing",
+          "center": [
+            2.8,
+            -1.7
+          ],
+          "half_size": [
+            0.22,
+            0.28
+          ],
+          "motion": {
+            "times": [
+              0.0,
+              3.2222222222222223,
+              10.777777777777779
+            ],
+            "offsets": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                3.4
+              ]
+            ],
+            "repeat": false
+          }
+        }
+      ]
+    },
+    "evaluation_group": "four_static_transfer",
+    "timing_shift_s": 0.0
+  }
+]

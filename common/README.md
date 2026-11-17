@@ -4,6 +4,8 @@
 
 导航网络直接决定机身前进／后退和转向，身体策略只执行速度请求；本目录不提供人工导航接管。独立 APF／DWA／MPPI 基线仍位于 `channel_competition/classical_navigation.py`，其预测模型也改用足式标定。所有方法共用因果感知、身体执行、到达定义和评价。
 
+2026-11-17 新增普通 GRU 神经对照，经同一 `BioNavigator` 检查点工厂和物理执行器接入本底座，不增加专用感知或动作后处理。配对测试的前进／后退／转向上限均为 0.9／0.25 m/s／1.1 rad/s。碰撞依据 1 kHz 接触记录，包络余量单列；相遇时刻变化仅由环境执行，不提供给策略。`comparison_video.py` 现支持二／三／四方法，共同时钟、1 倍速、完整失败结尾。实验设置与限制见 [GRU 对照](../channel_competition/README.md#普通gru配对学习对照)。
+
 ## 身体与数据边界
 
 复用本地保留的 `rl_sar go2/robot_lab` 预训练策略、Go2 MJCF 和 Menagerie 网格。策略来源、许可证及资源位置见 [sources.json](go2/sources.json)；资源已完整放入 [vendor](go2/vendor)，无需历史归档或联网下载。外部身体预训练费用未知，本轮没有重新训练身体策略。
@@ -68,6 +70,6 @@ python -m common.go2.response_probe --output channel_competition/results/go2_sto
 | [completion.py](go2/completion.py) | `goal_reached`：10 行；`PointArrivalParameters`：17 行；`PointArrival`：22 行；`reached`：33 行；`update`：36 行 |
 | [clearance_audit.py](go2/clearance_audit.py) | `audit`：16 行；CLI：77 行。保存状态上的足式碰撞体距离 |
 | [simulation_video.py](go2/simulation_video.py) | `render`：27 行；`main`：163 行 |
-| [comparison_video.py](go2/comparison_video.py) | `compose`：17 行；CLI：124 行。三／四项足式记录，共同时钟、1 倍速合成；支持标题、副标题与页脚 |
+| [comparison_video.py](go2/comparison_video.py) | `compose`：17 行；CLI：124 行。二／三／四项足式记录，共同时钟、1 倍速合成；支持标题、副标题与页脚 |
 
 `tests/test_go2_platform.py` 核对外部策略的关节／观测维度、足端摩擦和轮足数据拒绝；迁移后的全部 81 项测试通过。接口修改同步三个 README，未来实验继续使用足式底座；硬件执行需另行明确授权。

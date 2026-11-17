@@ -249,7 +249,10 @@ class SplitNavigationNetwork(nn.Module):
 def model_from_checkpoint(payload):
     parameters=checkpoint_parameters(payload)
     architecture=payload.get('architecture','split')
-    if architecture=='spatial_turn_v1':
+    if architecture=='directional_gru_v1':
+        from channel_competition.gru_navigation import DirectionalGRUNetwork
+        model=DirectionalGRUNetwork(parameters)
+    elif architecture=='spatial_turn_v1':
         from channel_competition.spatial_navigation import SpatialTurnNetwork
         model=SpatialTurnNetwork(parameters)
     elif architecture=='fly_circuit_v2':

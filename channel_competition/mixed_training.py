@@ -47,7 +47,7 @@ class MixedSequenceWorlds:
         self.mixed=torch.tensor([i for i,s in enumerate(specs) if s['family']=='mixed'],device=device)
         self.static=torch.tensor([i for i,s in enumerate(specs) if s['family']=='static'],device=device)
         weight=np.ones(count,dtype=np.float32);starts=[]
-        for row in json.loads(Path(focus_episodes).read_text(encoding='utf-8')):
+        for row in json.loads(Path(focus_episodes).read_text(encoding='utf-8')) if focus_episodes else []:
             require_go2_record(row)
             if row['family']!='mixed' or not row['collision']:continue
             case=self.names[row['task']];weight[case]=3.
@@ -67,22 +67,25 @@ class MixedSequenceWorlds:
         world=sample_world(batch,self.device,generator,'motor',calibration)
         rows=torch.arange(batch,device=self.device)
         group=torch.bucketize((rows+.5)/batch,torch.tensor([.125,.25,.75],device=self.device))
+        if not len(self.starts):group=group.clamp_max(2)
         indices=self.mixed[torch.multinomial(self.weights,batch,replacement=True,generator=generator)]
         ordinary=group<2
         indices[ordinary]=self.static[torch.randint(len(self.static),(int(ordinary.sum()),),device=self.device,generator=generator)]
         encounter=group==3
-        chosen=self.starts[torch.randint(len(self.starts),(int(encounter.sum()),),device=self.device,generator=generator)]
-        indices[encounter]=chosen[:,0].long()
+        if encounter.any():
+            chosen=self.starts[torch.randint(len(self.starts),(int(encounter.sum()),),device=self.device,generator=generator)]
+            indices[encounter]=chosen[:,0].long()
         world.update({k:v[indices].clone() for k,v in self.templates.items()})
         world['time_offset']=self.phase_span_s*torch.rand(batch,device=self.device,generator=generator)
         world['initial_velocity']=torch.zeros(batch,2,device=self.device)
         world['initial_lateral']=torch.zeros(batch,device=self.device)
         world['previous_command']=torch.zeros(batch,2,device=self.device)
-        world['time_offset'][encounter]=chosen[:,1]
-        world['pose'][encounter]=chosen[:,2:5]
-        world['initial_velocity'][encounter]=chosen[:,5:7]
-        world['initial_lateral'][encounter]=chosen[:,7]
-        world['previous_command'][encounter]=chosen[:,8:10]
+        if encounter.any():
+            world['time_offset'][encounter]=chosen[:,1]
+            world['pose'][encounter]=chosen[:,2:5]
+            world['initial_velocity'][encounter]=chosen[:,5:7]
+            world['initial_lateral'][encounter]=chosen[:,7]
+            world['previous_command'][encounter]=chosen[:,8:10]
         arrival=group==0
         world['pose'][arrival]=world['goal'][arrival]-world['pose'].new_tensor([.55,0.,0.])
         world['barrier_count'][arrival]=0
@@ -94,7 +97,8 @@ class MixedSequenceWorlds:
 
     def description(self):
         return dict(cases=len(self.cases),mixed_cases=len(self.mixed),static_cases=len(self.static),
-            safe_encounter_starts=len(self.starts),sampling='12.5% arrival, 12.5% static retention, 50% full mixed, 25% pre-contact encounter starts',
+            safe_encounter_starts=len(self.starts),sampling=('12.5% arrival, 12.5% static retention, 50% full mixed, 25% pre-contact encounter starts'
+                if len(self.starts) else '12.5% arrival, 12.5% static retention, 75% full mixed; no historical resets'),
             weights='Contact cases weight 3; other mixed cases weight 1',
             full_start_phase_span_s=self.phase_span_s,
             reuse='Only reset pose, twist, prior command and environmental phase; neural state reset; new on-policy actions and intentions, no old PPO transitions',

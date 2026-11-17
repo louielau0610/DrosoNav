@@ -2,6 +2,56 @@
 
 本目录是项目唯一导航主线。学习网络直接驱动机身速度和转向，拥有完整动作权限；神经回合不依赖公共规划器。2026-11-16 起，全部身体／感知／训练标定／评价／录像接口统一为足式 Go2。当前研究候选仍为 v9 增益 24，导航参数未因底座迁移而更新；轮足历史进度已归档，不能将其成绩写成足式结果。
 
+## 普通GRU配对学习对照
+
+2026-11-17 新增 [DirectionalGRUNetwork](gru_navigation.py#L12)，检查点架构名为 `directional_gru_v1`。它与 v9 共用 `directional_field` 和 `MotionAnticipation`，包含相同的 64 方向场、运动预估、有符号 XY 运动及前后逼近信息；13 维自身／目标观测与这些特征拼成 719 维输入，经 32 维感觉映射进入标准 `GRUCell(32,32)`，直接输出前进／后退和转向。身体、速度上限、定位与对象跟踪、到达及接触评价均沿用足式 Go2。没有给 GRU 未来运动日程、真实位姿或额外动作接管。价值头读取采样前状态和当前感觉特征，并与策略梯度隔离。
+
+这是**从新初始化开始的完整控制器对照**，不拿已有多轮调参／训练的增益 24 权重与新 GRU 比。功能网络仅把运动方向连接初值设为此前选定的 24；此项开发先验明确保留。两者运动编码初值和学习率相同、之后独立学习，因此“共享表示”指代码与可用信息相同，不能声称训练后每个特征数值仍相同。功能网络保留持续意图和制动前探索，GRU 使用普通高斯运动探索、确定性均值部署；它们的探索位置和组织并不等价。本轮能比较整套方法的学习表现，尚不能单独归因于记忆或功能组织。
+
+| 规模 | 功能网络 v9 | 普通 GRU |
+| --- | ---: | ---: |
+| 可训练参数（含价值头） | 23,224 | 33,676 |
+| 部署参数 | 8,181 | 29,449 |
+| 循环状态标量 | 193 | 32 |
+
+入口 [gru_comparison.py](gru_comparison.py) 固定三个配对种子 97121–97123。每个模型先做 16 次相同空场可微预热，再做 32 次 PPO 采样更新，每次 32 个世界、320 步；PPO 轮次、回报、学习率和梯度限制共用现有实现。训练采样为 12.5% 近目标、12.5% 纯静态、75% 完整冲突场景，不借用成熟网络的成功轨迹或历史中途起点。任务、观测、意图、运动探索及优化器各用分离的随机流；同种子不意味着不同物理路径上的可见性噪声逐值相同。每八次更新记录固定部署探测，最终统一使用第 32 次权重，不挑最佳种子或中间权重。
+
+训练任务为两个交替静态墙加一个 0.45 m/s 横穿物体及其镜像，目标长 8.8 m。环境起始相位变化 0–0.5 s；物理测试另将横穿日程提前／推迟 2 s，几何与速度不变。三种时刻、两个镜像、三个训练种子、两个方法共 36 例；首个预先选定种子另做四静态墙迁移的四例。普通任务截止 40 s，四静态迁移截止 55 s，均使用最终训练权重。
+
+成功仍要求真实中心进入 8 cm 标记范围且无实际接触、越界或过度倾斜，不要求停稳。另记远离终点时“一秒净位移不足 6 cm”的总时间和最长连续时间；它包含主动等待，只作运动诊断，不增加失败规则。代理的包络穿透失败与物理接触分别报告。谁更快完成只比较安全完成回合；未完成时不把提前失败写成速度优势。学习图的更新 0 已包含共同的 16 次预热，不是未经学习的初始策略。
+
+6 项针对性检查覆盖共享运动信息、循环概率重放、价值梯度隔离、检查点／身体指令接口、一次实际 PPO 更新、无历史轨迹的采样和时刻偏移。原有 [motion_direction_candidate.pt](models/motion_direction_candidate.pt) 与默认模型不替换。
+
+六份训练和 40 个 MuJoCo 回合均已完成，最终权重保存在 [models/gru_comparison_01](models/gru_comparison_01)。主比较的物理结果如下，每格保留全部三个训练种子和两个镜像；“通过”是尾部越过所有物体且此前无接触、越界或过度倾斜，不代替终点完成。
+
+| 相遇日程 | 功能网络：安全通过／完整成功／接触 | GRU：安全通过／完整成功／接触 |
+| --- | --- | --- |
+| 原日程，6 例／方法 | 6/6；0/6；0/6 | 0/6；0/6；1/6 |
+| 提前 2 s，6 例／方法 | 6/6；0/6；0/6 | 0/6；0/6；1/6 |
+| 推迟 2 s，6 例／方法 | 6/6；0/6；0/6 | 0/6；0/6；0/6，另 1 例越界 |
+| 四静态迁移，仅首种子，2 例／方法 | 1/2；0/2；0/2 | 0/2；0/2；2/2 |
+
+在普通 18 例中，功能网络的最接近终点距离平均 0.437 m，范围 0.244–0.897 m；GRU 平均 6.138 m。功能网络已通过障碍但未在 40 s 内完成 8 cm 到达。GRU 的首个种子存在墙边失败，后两个种子主要在起点附近绕圈：路程约 8 m，最接近终点仍约 7 m。远处一秒净位移不足 6 cm 的平均累计时间为 0.413／2.503 s，但此指标会漏掉持续绕圈，也包含主动等待，不能单独作为“更少停滞”的结论。[全部轨迹图](results/gru_comparison_01/trajectories.png)包含三种日程、两侧镜像及所有种子。
+
+**本轮尚不能回答谁更快学会完整冲突任务。** 所有六份训练的混合任务采样及固定部署探测均没有完整成功；功能网络在 PPO 更新 0（共同预热之后）已经能较多通过第一道静态墙，后续曲线没有建立完整成功。因此物理上的推进差异不能直接解释为 PPO 学得更快。GRU 的代理失败率下降，但后两个种子最后出现无效绕行；“不失败”与“学会完成”必须分开。[学习曲线](results/gru_comparison_01/learning.png)保留这些负结果。没有安全完成样本，完成时间保持缺失，双方普通任务的截止惩罚时间均为 40 s。
+
+功能网络在相遇时刻变化后仍能通过此组障碍，但不能据此断言动态预测更强：全部接触事件发生在静态墙；两者都没有碰到移动物体。功能网络的 18 例中，仅 9 例最近接近时物体仍在移动，提前组的最近接近全部发生在物体停止之后。各例保存最近接近时刻、物体速度和机器人速度。此批属于开发对照，参数量、状态规模、运动连接初值、探索组织及独立学习后的前端权重仍有差别；下一步需要先建立双方可获得完整成功的短冲突课程，再用统一探索或针对功能组织的替代结构逐步辨别来源。
+
+相同的是起点数量、每次最大采样长度及优化器预算，不是有效转移数量：失败后冻结导致功能网络累计 1,066,121 条有效训练转移、GRU 为 819,003 条。六份训练合计 192 次 PPO 采样更新、96 次预热更新、1,248 个实际优化器步骤；分配 2,260,992 条训练转移，其中有效 1,885,124 条。固定探测另有 960 回合、307,200 步容量，不进入训练。训练 worker 墙钟相加 3,149.38 s，存在并行和资源争用，不能当作公平计算速度测量。40 个物理回合合计 1,800 s 仿真（导航 1,660 s，身体初始化 140 s）、521.12 s worker 墙钟。两次离线几何审计、两段渲染及一次合成共 86.86 s 渲染墙钟，无新增物理回放；没有外部导航权重复用或身体重训，费用未知。
+
+[同场景对比视频](results/gru_comparison_01/video/comparison.mp4)选用预先确定的首个种子 97121、正常日程正向例，并非挑选最佳结果。25 fps、1280×1080、42.96 s，共同时钟和 1 倍速；完整保留两个未完成结尾，包络余量与实际接触分开。已查看中间及结尾画面并核对编码帧。场景见 [gru_comparison_01_cases.json](evidence/gru_comparison_01_cases.json)，分项数据、预算和原始记录索引见 [完整证据](evidence/gru_comparison_01.json)。
+
+```powershell
+python -m channel_competition.gru_comparison prepare --output channel_competition/results/gru_reproduce
+foreach ($method in 'bio','gru') {
+    foreach ($trialSeed in 97121,97122,97123) {
+        python -m channel_competition.gru_comparison train --output channel_competition/results/gru_reproduce --method $method --seed $trialSeed
+    }
+}
+python -m channel_competition.gru_comparison evaluate --output channel_competition/results/gru_reproduce --workers 3
+python -m channel_competition.gru_comparison report --output channel_competition/results/gru_reproduce
+```
+
 ## 终点标记到达与代理余量修复
 
 2026-11-17 按用户新口径取消停稳要求。当前把“位姿与终点十字重合”落实为机器人中心进入标记圆，半径取现有十字半长 0.08 m；不是整个保守包络擦到终点即到达。速度、朝向、持续停稳均不作为门槛，流畅性沿用已有运动诊断，不另加阈值。共同判据 `common/go2/completion.py::goal_reached` 用于物理评价、PPO 代理和可微回放，录像显示同一标记范围。可微训练的 `settle`／`terminal_motion` 权重改为 0，数值仅保留诊断。
@@ -653,14 +703,16 @@ flowchart LR
 
 | 文件 | 入口与职责 |
 | --- | --- |
-| [bio_navigation.py](bio_navigation.py) | `BioParameters`：1`?9 ?行；`checkpoint_parameters`：3`?3 ?行；`encode_observation`：4`?9 ?行；`SplitNavigationNetwork`：10`?6 ?行；`step`：15`?2 ?行；`budget`：23`?6 ?行；`model_from_checkpoint`：24`?9 ?行；`neural_motor_command`：27`?2 ?行；`BioNavigator`：277 行／构造：28`?1 ?行／`observation`：29`?9 ?行／`command`：31`?8 ?行／`budget`：347 行。检查点工厂、v5–v`?9 ?保持／重选部署及显式采样诊断 |
+| [bio_navigation.py](bio_navigation.py) | `BioParameters`：19 行；`checkpoint_parameters`：33 行；`encode_observation`：49 行；`SplitNavigationNetwork`：106 行／`step`：152 行／`budget`：236 行；`model_from_checkpoint`：249 行；`neural_motor_command`：275 行；`BioNavigator`：280 行／构造：284 行／`observation`：302 行／`command`：321 行／`budget`：350 行。检查点工厂含 GRU，v5–v9 保持／重选部署及显式采样诊断 |
+| [gru_navigation.py](gru_navigation.py) | `DirectionalGRUNetwork`：12 行／构造：15 行／`initial`：34 行／`features`：37 行／`dynamics`：45 行／`policy`：51 行／`decode`：57 行／`step`：60 行／`budget`：66 行。共享方向与运动编码、普通 GRU 状态和直接动作读出 |
+| [gru_comparison.py](gru_comparison.py) | `cases`：22 行；`prepare`：54 行；`train_pair_member`：76 行；`physical_job`：131 行；`evaluate`：164 行；`report`：199 行；`learning_figure`：257 行；`trajectory_figure`：279 行；CLI：315 行。三种子配对训练、相遇时刻探测、物理分项结果与学习／轨迹图；可按已完成的方法及种子分批评价 |
 | [fly_navigation.py](fly_navigation.py) | `positive_parameter`：1`?7 ?行；`GoalComparator`：2`?2 ?行／`confidence`：3`?9 ?行／`forward`：4`?3 ?行；`MotionEvidence`：6`?2 ?行／`forward`：8`?4 ?行；`FlyNavigationNetwork`：10`?7 ?行；`initial`：16`?0 ?行；`features`：16`?5 ?行；`dynamics`：20`?2 ?行；`decode`：25`?1 ?行；`policy`：25`?7 ?行；`step`：26`?3 ?行；`budget`：26`?9 ?行。目标／障碍／反馈投射、快慢状态、前后运动群体与读出 |
 | [fly_navigation.py](fly_navigation.py) 持续意图与竞争 | `FlyIntentNetwork`：280 行／构造：28`?9 ?行／`initial`：30`?9 ?行／`intention_distribution`：31`?2 ?行／`project_intent`：32`?5 ?行／`dynamics`：33`?3 ?行／`policy`：36`?3 ?行／`budget`：36`?9 ?行；`FlyIntentCompetitionNetwork`：377 行／构造：38`?5 ?行／`features`：38`?9 ?行／`project_intent`：395 行。v3 联合采样与选择前价值头；v`?4 ?目标投射竞争 |
 | [fly_navigation.py](fly_navigation.py) 持续局部目标 | `FlyLocalGoalNetwork`：407 行／构造：41`?9 ?行／`features`：43`?5 ?行／`project_intent`：44`?1 ?行／`local_surface`：48`?4 ?行／`motion_goal_logits`：48`?7 ?行／`dynamics`：49`?0 ?行／`policy`：49`?5 ?行／`motor_command`：50`?1 ?行／`motor_log_prob`：51`?1 ?行／`step`：52`?7 ?行／`budget`：53`?3 ?行。学习局部方向、统一速度／转向目标、制动前探索及动作变换密度 |
 | [fly_navigation.py](fly_navigation.py) 动态响应试验 | `MotionAnticipation`：54`?0 ?行；`FlyPredictiveNavigationNetwork`：60`?1 ?行／`features`：60`?9 ?行；`FlyForecastNavigationNetwork`：63`?3 ?行；`FlyIntendedMotionNetwork`：69`?1 ?行／`expected_speed`：70`?0 ?行；`FlyMotionDirectionNetwork`：70`?9 ?行／`features`：72`?4 ?行／`motion_goal_logits`：73`?3 ?行。因果运动预估、噪声选择、有符号速度到局部目标的竞争；紧凑混合任务仍失败 |
 | [spatial_navigation.py](spatial_navigation.py) | `directional_field`：1`?5 ?行；`SpatialTurnNetwork`：7`?7 ?行；`initial`：10`?1 ?行；`features`：10`?4 ?行；`dynamics`：12`?2 ?行；`decode`：14`?2 ?行；`policy`：14`?8 ?行；`step`：15`?4 ?行；`budget`：16`?0 ?行。共用方向编码及可选几何运动字段；保留旧空间候选 |
-| [spatial_training.py](spatial_training.py) | `random_streams`：32 行；`NavigationProxy`：38 行；`barriers_passed`：68 行；`observation`：76 行；`step`：99 行；`metrics`：136 行；`advantages`：164 行；`collect`：181 行；`ppo_update`：244 行；`training_world`：306 行；`static_sequence_world`：324 行；`single_obstacle_world`：365 行；`intention_world`：391 行；`train`：445 行；`main`：541 行 |
-| [mixed_training.py](mixed_training.py) | `MixedSequenceWorlds`：1`?5 ?行；`sample`：6`?4 ?行；`description`：9`?3 ?行。显式混合场景、完整回合与安全会遇起点采样；环境运动相位不进入神经输入，全部 PPO 动作重新采样 |
+| [spatial_training.py](spatial_training.py) | `random_streams`：33 行；`NavigationProxy`：39 行；`barriers_passed`：69 行；`observation`：77 行；`step`：100 行；`metrics`：137 行；`advantages`：165 行；`collect`：182 行；`ppo_update`：245 行；`training_world`：307 行；`static_sequence_world`：325 行；`single_obstacle_world`：366 行；`intention_world`：392 行；`train`：446 行；`main`：542 行。共享循环 PPO，支持 GRU 架构及相同运动编码学习率 |
+| [mixed_training.py](mixed_training.py) | `MixedSequenceWorlds`：16 行／构造：17 行；`sample`：66 行；`description`：98 行。显式混合场景、完整回合及可选安全会遇起点；无历史记录时采样完整任务，环境运动相位不进入神经输入，全部 PPO 动作重新采样 |
 | [intention_probe.py](intention_probe.py) | `behavior`：2`?0 ?行；`probe`：5`?0 ?行；`exploration_study`：9`?6 ?行；`focused_metrics`：12`?8 ?行；`focused_probe`：167 行；CLI：22`?7 ?行。部署语义按检查点区分，显式 `conditional_mean`／`motor_only`；固定任务与驱动对照、首次失败前汇总和环境扰动核对，不更新参数 |
 | [bio_training.py](bio_training.py) | `sample_world`：28 行；`body_response_features`：151 行；`moving_objects`：159 行；`clearance`：182 行；`proxy_failure`：211 行；`surface_visibility`：221 行；`safety_risk`：259 行；`rollout`：265 行；`fit_response`：409 行；`train`：450 行；`main`：529 行 |
 | [bio_simulation.py](bio_simulation.py) | `protocol`：22 行；`navigate`：32 行 |

@@ -1,4 +1,4 @@
-"""Synchronize three or four recorded MuJoCo videos at 1x simulation time."""
+"""Synchronize two to four recorded MuJoCo videos at 1x simulation time."""
 import argparse
 import json
 from pathlib import Path
@@ -36,10 +36,10 @@ def compose(manifest, output, font_path, title='五静态障碍：神经网络�
         panels.append(dict(item=item,row=row,a=a,audit=audit,cap=cap,frame=None,
             frame_count=int(cap.get(cv2.CAP_PROP_FRAME_COUNT)),boundary=boundary,
             first_contact=min(contacts) if contacts else None))
-    assert len(panels) in (3,4),'Comparison requires three or four methods'
-    three_columns=len(panels)==3
-    panel_width,panel_height=(640,960) if three_columns else (960,480)
-    positions=[(j*640,80) if three_columns else ((j%2)*960,80+(j//2)*480)
+    assert len(panels) in (2,3,4),'Comparison requires two to four methods'
+    columns=len(panels)<=3
+    panel_width,panel_height=(640,960) if columns else (960,480)
+    positions=[(j*640,80) if columns else ((j%2)*960,80+(j//2)*480)
                for j in range(len(panels))]
     frames=max(panel['frame_count'] for panel in panels)
     start_time=float(panels[0]['a']['video_time'][0])
@@ -50,16 +50,16 @@ def compose(manifest, output, font_path, title='五静态障碍：神经网络�
     try:
         for number in range(frames):
             t=min(deadline,start_time+number/25.)
-            canvas=np.zeros((1080,1920,3),dtype=np.uint8);canvas[:]=(17,23,31)
+            canvas=np.zeros((1080,640*len(panels) if columns else 1920,3),dtype=np.uint8);canvas[:]=(17,23,31)
             for j,panel in enumerate(panels):
                 # The original end banner spans both cameras; use our own status
                 # when splitting the cameras into separate rows.
-                if not three_columns or number<len(panel['a']['video_time']):
+                if not columns or number<len(panel['a']['video_time']):
                     ok,frame=panel['cap'].read()
                     if ok:panel['frame']=frame
                 x,y=positions[j]
                 # Identical overview and follow cameras, with no time rescaling.
-                if three_columns:
+                if columns:
                     for camera in range(2):
                         scene=cv2.resize(panel['frame'][64:544,camera*640:(camera+1)*640],
                                          (544,408),interpolation=cv2.INTER_AREA)
@@ -89,16 +89,16 @@ def compose(manifest, output, font_path, title='五静态障碍：神经网络�
                 else:status='运行中'
                 draw.rectangle((x+1,y,x+panel_width-2,y+panel_height-2),outline=colours[j],width=2)
                 draw.text((x+13,y+5),item['label'],font=fonts[27],fill=colours[j])
-                status_position=(x+14,y+42) if three_columns else (x+535,y+11)
+                status_position=(x+14,y+42) if columns else (x+535,y+11)
                 draw.text(status_position,status,font=fonts[19],fill=(235,239,244))
-                metric_y=y+(892 if three_columns else 410)
+                metric_y=y+(892 if columns else 410)
                 draw.text((x+14,metric_y),f'实速 {a["true_speed_mps"][index]:.3f} m/s　尾部越过 {passed}/{len(row["true_object_passages"])}　距目标 {distance:.3f} m',
                           font=fonts[21],fill=(235,240,246))
                 flags='有接触' if contact else '无接触'
                 if np.any(panel['boundary'][:index+1]<0.):flags+='／曾越界'
                 if np.any(a['tilt'][:index+1]>.35):flags+='／曾过度倾斜'
                 draw.text((x+14,metric_y+33),f'{flags}　碰撞体距 {gap:.3f} m　保守包络距 {a["clearance"][index]:.3f} m',
-                          font=fonts[19 if three_columns else 21],fill=(242,154,130) if contact else (189,211,202))
+                          font=fonts[19 if columns else 21],fill=(242,154,130) if contact else (189,211,202))
             draw.text((22,1049),footer,
                       font=fonts[19],fill=(179,190,207))
             result=np.asarray(picture)
@@ -114,7 +114,7 @@ def compose(manifest, output, font_path, title='五静态障碍：神经网络�
         playback_speed=1.,shared_simulation_clock=True,start_time_s=start_time,
         ended_panels='Hold final recorded frame, explicitly labelled; never independently rescale time',
         physics_reexecuted=False,render_wall_seconds=time.perf_counter()-started,
-        computation_latency_injected=False,layout='three_columns' if three_columns else 'two_by_two',
+        computation_latency_injected=False,layout=('two_columns' if len(panels)==2 else 'three_columns') if columns else 'two_by_two',
         final_still_seconds=2.,title=title,subtitle=subtitle,footer=footer,methods=[panel['item']['label'] for panel in panels])
     save_json(output.with_suffix('.json'),metadata)
     print(output.resolve(),flush=True)
@@ -123,7 +123,7 @@ def compose(manifest, output, font_path, title='五静态障碍：神经网络�
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--manifest',type=Path,required=True,help='Three or four items with source NPZ, rendered video, audit NPZ and label')
+    parser.add_argument('--manifest',type=Path,required=True,help='Two to four items with source NPZ, rendered video, audit NPZ and label')
     parser.add_argument('--title',default='五静态障碍：神经网络与人工基线')
     parser.add_argument('--subtitle',default='同场景／身体／感知　10 Hz 仿真决策　速度上限 0.9 m/s　1 倍仿真速度')
     parser.add_argument('--footer',default='已看开发场景；未注入计算延迟；结束画面保持。人工基线独立运行，在线 A* 仅使用已观测障碍。')

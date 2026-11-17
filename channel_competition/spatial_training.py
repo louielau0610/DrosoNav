@@ -20,6 +20,7 @@ from common.go2.completion import ARRIVAL_MODE, GOAL_MARKER_RADIUS_M, goal_reach
 from channel_competition.bio_navigation import encode_observation, model_from_checkpoint, neural_motor_command
 from channel_competition.bio_training import sample_world, moving_objects, surface_visibility, clearance, proxy_failure, rollout, SUBTASKS, body_response_features
 from channel_competition.spatial_navigation import SpatialTurnNetwork
+from channel_competition.gru_navigation import DirectionalGRUNetwork
 from channel_competition.fly_navigation import FlyNavigationNetwork,FlyIntentNetwork,FlyIntentCompetitionNetwork,FlyLocalGoalNetwork,FlyPredictiveNavigationNetwork,FlyIntendedMotionNetwork,FlyMotionDirectionNetwork
 
 
@@ -449,14 +450,14 @@ def train(folder,updates=60,batch=128,steps=384,warmup=0,seed=89101,device='cuda
     calibration_path=Path(response_calibration) if response_calibration else Path(__file__).with_name('models')/'response.json'
     calibration=load_response(calibration_path)
     network={'fly_circuit_v9':FlyMotionDirectionNetwork,'fly_circuit_v8':FlyIntendedMotionNetwork,'fly_circuit_v6':FlyPredictiveNavigationNetwork,'fly_circuit_v5':FlyLocalGoalNetwork,'fly_circuit_v4':FlyIntentCompetitionNetwork,'fly_circuit_v3':FlyIntentNetwork,'fly_circuit_v2':FlyNavigationNetwork,
-             'spatial_turn_v1':SpatialTurnNetwork}[architecture]
+             'spatial_turn_v1':SpatialTurnNetwork,'directional_gru_v1':DirectionalGRUNetwork}[architecture]
     model=(model_from_checkpoint(torch.load(resume,map_location='cpu',weights_only=True)) if resume else network()).to(device)
     mixed_worlds=None
     if phase=='mixed_sequence':
         from channel_competition.mixed_training import MixedSequenceWorlds
         mixed_worlds=MixedSequenceWorlds(cases_file,focus_episodes,device,mixed_phase_span)
     def optimizer_for(rate):
-        if isinstance(model,FlyPredictiveNavigationNetwork):
+        if hasattr(model,'anticipation'):
             return torch.optim.Adam([dict(params=[p for name,p in model.named_parameters() if not name.startswith('anticipation.')],lr=rate),
                                      dict(params=model.anticipation.parameters(),lr=.003)])
         return torch.optim.Adam(model.parameters(),lr=rate)
@@ -469,7 +470,7 @@ def train(folder,updates=60,batch=128,steps=384,warmup=0,seed=89101,device='cuda
             if phase=='static_sequence' else 'Barrier half-height .6 + difficulty*(original-.6)')+'; difficulty .45 to 1 over updates-20; final 20 updates full geometry when enabled',
         recurrent_window=32,ppo_epochs=3,sequence_batch=256,discount=.999,gae_lambda=1.,
         warmup_learning_rate=.0015,ppo_learning_rate=.0003,
-        anticipation_learning_rate=.003 if isinstance(model,FlyPredictiveNavigationNetwork) else None,
+        anticipation_learning_rate=.003 if hasattr(model,'anticipation') else None,
         value_gradient='Detached actor activity; value head updates cannot change policy encoders or recurrence',
         exploration=('Sample learned persistent intention and motor exploration; v5 noise precedes goal amplitude/braking and PPO includes the transform Jacobian; entropy regularizes upstream noise; critic sees pre-choice state'
                      if isinstance(model,FlyIntentNetwork) else 'Independent motor latent Gaussian every neural update'),
@@ -490,7 +491,7 @@ def train(folder,updates=60,batch=128,steps=384,warmup=0,seed=89101,device='cuda
         scope='Exploration using synthetic planar training; physical outcomes evaluated separately',currency_cost=None)
     save_json(folder/'protocol.json',protocol)
     source=folder/'source';source.mkdir()
-    for name in ('fly_navigation.py','spatial_navigation.py','spatial_training.py','bio_training.py','bio_navigation.py','mixed_training.py'):
+    for name in ('fly_navigation.py','gru_navigation.py','spatial_navigation.py','spatial_training.py','bio_training.py','bio_navigation.py','mixed_training.py'):
         shutil.copy2(Path(__file__).with_name(name),source/name)
     history=[];started=time.perf_counter();transitions=0;active_transitions=0;optimizer_steps=0
     if mixed_worlds is not None:
@@ -548,7 +549,7 @@ def main():
     parser.add_argument('--seed',type=int,default=89101)
     parser.add_argument('--device',choices=('cpu','cuda'),default='cuda')
     parser.add_argument('--resume',type=Path)
-    parser.add_argument('--architecture',choices=('fly_circuit_v9','fly_circuit_v8','fly_circuit_v6','fly_circuit_v5','fly_circuit_v4','fly_circuit_v3','fly_circuit_v2','spatial_turn_v1'),default='fly_circuit_v3',
+    parser.add_argument('--architecture',choices=('directional_gru_v1','fly_circuit_v9','fly_circuit_v8','fly_circuit_v6','fly_circuit_v5','fly_circuit_v4','fly_circuit_v3','fly_circuit_v2','spatial_turn_v1'),default='fly_circuit_v3',
                         help='New run architecture; --resume instead uses the architecture saved in its checkpoint')
     parser.add_argument('--phase',choices=('motor','avoid','full','turning','turning_pair','fly','arrival_fixed','single_fixed','static_sequence','mixed_sequence'),default='arrival_fixed')
     parser.add_argument('--opening-curriculum',action='store_true')
