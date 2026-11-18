@@ -38,7 +38,7 @@ class ClassicalComparisonTests(unittest.TestCase):
                half_size=np.array([.2,.4]),yaw=.1,step=7) for i in range(10)})
         boxes,identities=tracked_boxes(tracks,np.zeros(3))
         self.assertEqual(identities,[str(i) for i in range(8)])
-        self.assertEqual(boxes.shape,(8,5))
+        self.assertEqual(boxes.shape,(8,8))
         np.testing.assert_allclose(boxes[:,0],np.arange(1.,9.))
 
     def test_observed_route_bypasses_a_wall_and_projects_progress(self):

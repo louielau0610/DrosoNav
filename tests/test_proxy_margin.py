@@ -55,6 +55,7 @@ class ProxyMarginTests(unittest.TestCase):
 
     def test_estimated_arrival_neither_ends_early_nor_vetoes_true_arrival(self):
         world=self.world();world['actors'].zero_()
+        world['success_mode']='goal_marker_overlap'
         env=NavigationProxy(world,self.generator,noise=False)
         env.observation(self.p);env.observed_arrival[:]=True
         _,done,_=env.step(torch.zeros(2,2))
@@ -71,11 +72,11 @@ class ProxyMarginTests(unittest.TestCase):
             latency_ms=np.ones(2),time=np.array([0.,.02]))
         course=SimpleNamespace(goal=np.array([.5,0.,0.]),limits=[-2.,3.,-3.,3.])
         contact=SimpleNamespace(collided=False,contact_steps=0)
-        row=episode_metrics(a,course,contact,False,.04,30.)
+        row=episode_metrics(a,course,contact,False,.04,30.,success_mode='goal_marker_overlap')
         self.assertTrue(row['safe_completed']);self.assertTrue(row['clearance_margin_warning'])
         self.assertFalse(row['legacy_buffered_safe_completed']);self.assertFalse(row['safety_violation'])
         contact.collided=True;contact.contact_steps=1
-        row=episode_metrics(a,course,contact,True,.04,30.)
+        row=episode_metrics(a,course,contact,True,.04,30.,success_mode='goal_marker_overlap')
         self.assertFalse(row['safe_completed']);self.assertTrue(row['safety_violation'])
 
 

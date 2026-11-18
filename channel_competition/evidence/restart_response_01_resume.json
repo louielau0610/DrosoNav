@@ -1,0 +1,174 @@
+{
+  "packet": "channel_competition/evidence/restart_response_01_replay.npz",
+  "report": "channel_competition/evidence/restart_response_01.json",
+  "episode_count": 8,
+  "cases": {
+    "recovered_26p2": {
+      "v21": {
+        "prefix": "recovered_26p2/v21/",
+        "environment_seed": 100122,
+        "intent_seed": null,
+        "decisions": 286,
+        "safe": false,
+        "source": "channel_competition/results/restart_response_01/parent/ep01/bio_direct_restart_5s3d_left_onset_26p2_s100122.npz",
+        "object_names": [
+          "restart_1",
+          "restart_2",
+          "restart_3",
+          "wall_1",
+          "wall_2",
+          "wall_3",
+          "wall_4",
+          "wall_5"
+        ]
+      },
+      "v27": {
+        "prefix": "recovered_26p2/v27/",
+        "environment_seed": 100122,
+        "intent_seed": null,
+        "decisions": 296,
+        "safe": true,
+        "source": "channel_competition/results/restart_response_01/onset_training/ep01/bio_direct_restart_5s3d_left_onset_26p2_s100122.npz",
+        "object_names": [
+          "restart_1",
+          "restart_2",
+          "restart_3",
+          "wall_1",
+          "wall_2",
+          "wall_3",
+          "wall_4",
+          "wall_5"
+        ]
+      }
+    },
+    "missed_22p2": {
+      "v21": {
+        "prefix": "missed_22p2/v21/",
+        "environment_seed": 116001,
+        "intent_seed": 116101,
+        "decisions": 246,
+        "safe": false,
+        "source": "channel_competition/results/restart_response_01/parent/ep03/bio_direct_restart_5s3d_left_onset_22p2_s116001.npz",
+        "object_names": [
+          "restart_1",
+          "restart_2",
+          "restart_3",
+          "wall_1",
+          "wall_2",
+          "wall_3",
+          "wall_4",
+          "wall_5"
+        ]
+      },
+      "v27": {
+        "prefix": "missed_22p2/v27/",
+        "environment_seed": 116001,
+        "intent_seed": 116101,
+        "decisions": 246,
+        "safe": false,
+        "source": "channel_competition/results/restart_response_01/onset_training/ep03/bio_direct_restart_5s3d_left_onset_22p2_s116001.npz",
+        "object_names": [
+          "restart_1",
+          "restart_2",
+          "restart_3",
+          "wall_1",
+          "wall_2",
+          "wall_3",
+          "wall_4",
+          "wall_5"
+        ]
+      }
+    },
+    "original_27": {
+      "v21": {
+        "prefix": "original_27/v21/",
+        "environment_seed": 100122,
+        "intent_seed": null,
+        "decisions": 294,
+        "safe": false,
+        "source": "channel_competition/results/version_audit_01/comparison/ep10/bio_direct_restart_5s3d_left_s100122.npz",
+        "object_names": [
+          "restart_1",
+          "restart_2",
+          "restart_3",
+          "wall_1",
+          "wall_2",
+          "wall_3",
+          "wall_4",
+          "wall_5"
+        ]
+      },
+      "v27": {
+        "prefix": "original_27/v27/",
+        "environment_seed": 100122,
+        "intent_seed": null,
+        "decisions": 294,
+        "safe": true,
+        "source": "channel_competition/results/restart_response_01/eval_onset/ep14/bio_direct_restart_5s3d_left_s100122.npz",
+        "object_names": [
+          "restart_1",
+          "restart_2",
+          "restart_3",
+          "wall_1",
+          "wall_2",
+          "wall_3",
+          "wall_4",
+          "wall_5"
+        ]
+      }
+    },
+    "new_crossing": {
+      "v21": {
+        "prefix": "new_crossing/v21/",
+        "environment_seed": 116703,
+        "intent_seed": 116803,
+        "decisions": 427,
+        "safe": true,
+        "source": "channel_competition/results/restart_response_01/onset_confirmation/ep03/bio_direct_interleaved_5s3d_left_s116703.npz",
+        "object_names": [
+          "crossing_1",
+          "crossing_2",
+          "crossing_3",
+          "wall_1",
+          "wall_2",
+          "wall_3",
+          "wall_4",
+          "wall_5"
+        ]
+      },
+      "v27": {
+        "prefix": "new_crossing/v27/",
+        "environment_seed": 116703,
+        "intent_seed": 116803,
+        "decisions": 329,
+        "safe": false,
+        "source": "channel_competition/results/restart_response_01/onset_confirmation/ep07/bio_direct_interleaved_5s3d_left_s116703.npz",
+        "object_names": [
+          "crossing_1",
+          "crossing_2",
+          "crossing_3",
+          "wall_1",
+          "wall_2",
+          "wall_3",
+          "wall_4",
+          "wall_5"
+        ]
+      }
+    }
+  },
+  "models": {
+    "v21": "channel_competition/models/population_readout_01/bounded.pt",
+    "v27": "channel_competition/models/restart_response_01/v27.pt"
+  },
+  "sensors": {
+    "time_s": "Recorded decision time",
+    "observation": "13 float32 ego features",
+    "objects": "8 slots by 12 float32 fields in the recorded decision order",
+    "observed_pose": "x, y, yaw at decision time",
+    "sensor_replay": "Arrival tick, measured gyro, landmark tick, two landmark bearings, estimated x and y, world vx and vy",
+    "detections": "Arrival tick, sample tick, relative x, relative y, radius, relative yaw. Ticks are 20 ms.",
+    "labels": "The separate slot_label and detection_label arrays index simulator object names for scoring and offline inspection. Use the causal detections or decision features to build a tracker.",
+    "command": "Recorded forward m/s and yaw rad/s in deployment sampling"
+  },
+  "next_step": "Compare recent motion of individually associated detections on these four pairs before a new physical course. Use the five unused seeds in recruitment_fit.confirmation only as a subsequent paired check."
+}

@@ -1,0 +1,5336 @@
+{
+  "scope": "One paired development seed; goal arrival is not a success criterion. Task definition and curriculum changed together, so this is not an isolated structural or curriculum effect.",
+  "protocol": {
+    "seed": 97121,
+    "methods": [
+      "bio",
+      "gru"
+    ],
+    "updates": 16,
+    "batch": 32,
+    "steps": 320,
+    "probe_every": 4,
+    "device": "cuda",
+    "phase_span_s": 0.5,
+    "success_mode": "obstacle_clearance",
+    "previous": "channel_competition\\results\\gru_curriculum_01",
+    "initialization": "Each method continues its own final 16-update short-conflict controller; optimizer reset equally, no old PPO samples reused.",
+    "curriculum": "Updates 1-8: 32 single-wall starts. Updates 9-16: 16 single-wall and 16 mixed starts. Both mirrors sampled; no empty arrival resets.",
+    "task": "Tail clears initial obstacle-region exit and every current object without proxy penetration or map crossing. Goal only supplies task direction/progress; no distance/speed/stop requirement.",
+    "changes": "User changed the task definition. Completion reward/termination now use obstacle traversal; near-goal potential removed. One bounded curriculum adjustment, shared 32 s deadline, unchanged geometry/networks/exploration/body.",
+    "selection": "Fixed final update 16, one paired seed. Existing 16-update negative results retained separately; not an isolated curriculum or structure claim.",
+    "physical": "Final controllers on both short-conflict mirrors; closest-encounter actor speed recorded.",
+    "exploration_ablation": "Deferred until both controllers learn complete obstacle traversal.",
+    "currency_cost": null
+  },
+  "runs": [
+    {
+      "method": "bio",
+      "costs": {
+        "new_optimizer_steps": 96,
+        "proxy_transitions": 163840,
+        "active_proxy_transitions": 63682,
+        "wall_seconds": 468.61670740001136,
+        "reused_motor_warmup_updates": 16,
+        "inherited_conflict_ppo_updates": 16,
+        "new_warmup_updates": 0,
+        "currency_cost": null
+      },
+      "budget": {
+        "architecture": "fly_circuit_v9",
+        "parameters": {
+          "units": 32,
+          "hidden": 64,
+          "step_s": 0.1,
+          "object_slots": 8,
+          "forward_limit_mps": 0.9,
+          "reverse_limit_mps": 0.25,
+          "turn_limit_rps": 1.1,
+          "multiscale_goal": true,
+          "raw_tracks": true,
+          "activation": "rectified",
+          "circuit_version": 3
+        },
+        "trainable_parameters": 23224,
+        "deployment_parameters": 8181,
+        "dynamic_scalars": 193,
+        "directional_columns": 64,
+        "authority": "Direct neural forward/reverse/yaw; no planner, action veto or terminal takeover",
+        "biology": "PFL shifted comparison, LPLC1 motion-sensitive slowing, transient/sustained steering; convergence and release are robot hypotheses",
+        "perception": "Causal tracked surfaces with geometric motion proxies, not measured visual flow or a real LiDAR frontend",
+        "learning": "Signed anticipated object motion competes in the learned local goal population; inherited neural motor authority"
+      },
+      "probes": [
+        {
+          "ppo_update": 0,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5,
+          "proxy_avoidance_fraction": 0.5,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.4244275093078613,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2399280071258545,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 3.608926773071289,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3242
+        },
+        {
+          "ppo_update": 4,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5,
+          "proxy_avoidance_fraction": 0.5,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.3596181869506836,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2404375076293945,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 3.4787991046905518,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3235
+        },
+        {
+          "ppo_update": 8,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5,
+          "proxy_avoidance_fraction": 0.5,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.371598243713379,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2411158084869385,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 3.5020806789398193,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3241
+        },
+        {
+          "ppo_update": 12,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5,
+          "proxy_avoidance_fraction": 0.5,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.405613660812378,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.24209463596344,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 3.5691328048706055,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3231
+        },
+        {
+          "ppo_update": 16,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5,
+          "proxy_avoidance_fraction": 0.5,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.3846311569213867,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2433193922042847,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 3.5259435176849365,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3180
+        }
+      ],
+      "learning": [
+        {
+          "update": 1,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 1.0,
+          "proxy_avoidance_fraction": 1.0,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.0,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.0,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.0,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 1.2445461750030518,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2445461750030518,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 4542,
+          "optimizer_steps": 6,
+          "actor_loss": 0.03548061839925746,
+          "value_loss": 184.48650614420572,
+          "last_approximate_kl": 0.000529829878360033,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.19613681733608246,
+          "maximum_value_gradient_norm": 21.55567169189453
+        },
+        {
+          "update": 2,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 1.0,
+          "proxy_avoidance_fraction": 1.0,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.0,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.0,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.0,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 1.2307357788085938,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2307357788085938,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 4718,
+          "optimizer_steps": 6,
+          "actor_loss": 0.05146175320260227,
+          "value_loss": 180.5604680379232,
+          "last_approximate_kl": 0.000155947869643569,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.24364693462848663,
+          "maximum_value_gradient_norm": 24.97212028503418
+        },
+        {
+          "update": 3,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 1.0,
+          "proxy_avoidance_fraction": 1.0,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.0,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.0,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.0,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 1.2412264347076416,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2412264347076416,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 4606,
+          "optimizer_steps": 6,
+          "actor_loss": -0.02671233005821705,
+          "value_loss": 181.7125498453776,
+          "last_approximate_kl": 4.8166206397581846e-05,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.19643165171146393,
+          "maximum_value_gradient_norm": 28.740528106689453
+        },
+        {
+          "update": 4,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 1.0,
+          "proxy_avoidance_fraction": 1.0,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.0,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.0,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.0,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 1.2474513053894043,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2474513053894043,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 4549,
+          "optimizer_steps": 6,
+          "actor_loss": 0.026915332263646025,
+          "value_loss": 177.2312494913737,
+          "last_approximate_kl": 7.836522127036005e-05,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.17876873910427094,
+          "maximum_value_gradient_norm": 31.414384841918945
+        },
+        {
+          "update": 5,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 1.0,
+          "proxy_avoidance_fraction": 1.0,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.0,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.0,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.0,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 1.2422155141830444,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2422155141830444,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 4615,
+          "optimizer_steps": 6,
+          "actor_loss": 0.022188787659009297,
+          "value_loss": 174.07611338297525,
+          "last_approximate_kl": 5.204834451433271e-05,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.4948013424873352,
+          "maximum_value_gradient_norm": 34.80854797363281
+        },
+        {
+          "update": 6,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 1.0,
+          "proxy_avoidance_fraction": 1.0,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.0,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.0,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.0,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 1.2504549026489258,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2504549026489258,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 4724,
+          "optimizer_steps": 6,
+          "actor_loss": -0.05181949182103077,
+          "value_loss": 171.1481475830078,
+          "last_approximate_kl": 0.00016299413982778788,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.4128086566925049,
+          "maximum_value_gradient_norm": 36.54356384277344
+        },
+        {
+          "update": 7,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 1.0,
+          "proxy_avoidance_fraction": 1.0,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.0,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.0,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.0,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 1.2502201795578003,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2502201795578003,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 4605,
+          "optimizer_steps": 6,
+          "actor_loss": -0.027202052840342123,
+          "value_loss": 168.52605183919272,
+          "last_approximate_kl": 2.7095142286270857e-05,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.18180598318576813,
+          "maximum_value_gradient_norm": 38.993831634521484
+        },
+        {
+          "update": 8,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 1.0,
+          "proxy_avoidance_fraction": 1.0,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.0,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.0,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.0,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 1.2411490678787231,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2411490678787231,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 4563,
+          "optimizer_steps": 6,
+          "actor_loss": -0.025915559536466997,
+          "value_loss": 165.1142120361328,
+          "last_approximate_kl": 1.3718547961616423e-05,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.2961868643760681,
+          "maximum_value_gradient_norm": 40.96006774902344
+        },
+        {
+          "update": 9,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5,
+          "proxy_avoidance_fraction": 0.5,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.4329404830932617,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2430332899093628,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 3.622847557067871,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3376,
+          "optimizer_steps": 6,
+          "actor_loss": -0.009100312987963358,
+          "value_loss": 132.70489501953125,
+          "last_approximate_kl": 0.000855663267429918,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.8754187226295471,
+          "maximum_value_gradient_norm": 25.925718307495117
+        },
+        {
+          "update": 10,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5,
+          "proxy_avoidance_fraction": 0.5,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.472911834716797,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2390457391738892,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 3.706778049468994,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3334,
+          "optimizer_steps": 6,
+          "actor_loss": 0.0050478363409638405,
+          "value_loss": 129.3206583658854,
+          "last_approximate_kl": 0.0012562127085402608,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.5235547423362732,
+          "maximum_value_gradient_norm": 28.623130798339844
+        },
+        {
+          "update": 11,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5,
+          "proxy_avoidance_fraction": 0.5,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.4386234283447266,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2433271408081055,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 3.6339197158813477,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3403,
+          "optimizer_steps": 6,
+          "actor_loss": -0.08437018531064193,
+          "value_loss": 130.92957560221353,
+          "last_approximate_kl": 0.00021165878570172936,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.39876464009284973,
+          "maximum_value_gradient_norm": 40.231590270996094
+        },
+        {
+          "update": 12,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5,
+          "proxy_avoidance_fraction": 0.5,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.454277276992798,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2342909574508667,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 3.6742634773254395,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3348,
+          "optimizer_steps": 6,
+          "actor_loss": -0.052091777635117374,
+          "value_loss": 129.2556470235189,
+          "last_approximate_kl": 0.0002083504805341363,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.6261097192764282,
+          "maximum_value_gradient_norm": 33.35352325439453
+        },
+        {
+          "update": 13,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5,
+          "proxy_avoidance_fraction": 0.5,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.5035951137542725,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.240852952003479,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 3.7663369178771973,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3371,
+          "optimizer_steps": 6,
+          "actor_loss": 0.0575702745312204,
+          "value_loss": 124.44289271036784,
+          "last_approximate_kl": 0.0009536972502246499,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.532508134841919,
+          "maximum_value_gradient_norm": 22.630311965942383
+        },
+        {
+          "update": 14,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5,
+          "proxy_avoidance_fraction": 0.5,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.467373847961426,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2402818202972412,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 3.6944658756256104,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3291,
+          "optimizer_steps": 6,
+          "actor_loss": -0.05686998708794514,
+          "value_loss": 125.90820058186848,
+          "last_approximate_kl": 0.0008045549620874226,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.6228395104408264,
+          "maximum_value_gradient_norm": 29.231557846069336
+        },
+        {
+          "update": 15,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5,
+          "proxy_avoidance_fraction": 0.5,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.4389302730560303,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.2347519397735596,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 3.643108367919922,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3340,
+          "optimizer_steps": 6,
+          "actor_loss": -0.06053905406345924,
+          "value_loss": 124.38621648152669,
+          "last_approximate_kl": 0.0006424153107218444,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.5485872626304626,
+          "maximum_value_gradient_norm": 29.926319122314453
+        },
+        {
+          "update": 16,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5,
+          "proxy_avoidance_fraction": 0.5,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.4622087478637695,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 1.0,
+              "proxy_avoidance_fraction": 1.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.0,
+              "clearance_margin_warning_fraction": 0.0,
+              "mean_final_distance_m": 1.248897671699524,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 3.6755199432373047,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3297,
+          "optimizer_steps": 6,
+          "actor_loss": 0.07979833396772544,
+          "value_loss": 121.1499417622884,
+          "last_approximate_kl": 0.0012642842484638095,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 1.0928974151611328,
+          "maximum_value_gradient_norm": 24.036657333374023
+        }
+      ],
+      "training_passage_counts": {
+        "static_retention": {
+          "starts": 384,
+          "safe_passages": 384
+        },
+        "mixed_full": {
+          "starts": 128,
+          "safe_passages": 0
+        }
+      }
+    },
+    {
+      "method": "gru",
+      "costs": {
+        "new_optimizer_steps": 96,
+        "proxy_transitions": 163840,
+        "active_proxy_transitions": 51890,
+        "wall_seconds": 249.56719939998584,
+        "reused_motor_warmup_updates": 16,
+        "inherited_conflict_ppo_updates": 16,
+        "new_warmup_updates": 0,
+        "currency_cost": null
+      },
+      "budget": {
+        "architecture": "directional_gru_v1",
+        "parameters": {
+          "units": 32,
+          "hidden": 64,
+          "step_s": 0.1,
+          "object_slots": 8,
+          "forward_limit_mps": 0.9,
+          "reverse_limit_mps": 0.25,
+          "turn_limit_rps": 1.1,
+          "multiscale_goal": true,
+          "raw_tracks": true,
+          "activation": "rectified",
+          "circuit_version": 3
+        },
+        "trainable_parameters": 33676,
+        "deployment_parameters": 29449,
+        "dynamic_scalars": 32,
+        "directional_columns": 64,
+        "authority": "Direct GRU forward/reverse/yaw; no planner, action veto or terminal takeover",
+        "learning": "Same PPO interface; Gaussian motor exploration, deterministic mean deployment",
+        "perception": "Same directional_field and MotionAnticipation as fly_circuit_v9, including signed motion; no schedules or truth"
+      },
+      "probes": [
+        {
+          "ppo_update": 0,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.0,
+          "proxy_avoidance_fraction": 0.0,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 1.0,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 1.0,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 1.0,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.7406773567199707,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 2.5446109771728516,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 2.9367434978485107,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 2093
+        },
+        {
+          "ppo_update": 4,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.1875,
+          "proxy_avoidance_fraction": 0.1875,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.8125,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.8125,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.8125,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.5496439933776855,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 0.375,
+              "proxy_avoidance_fraction": 0.375,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.625,
+              "clearance_margin_warning_fraction": 0.625,
+              "mean_final_distance_m": 2.1662538051605225,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 2.9330339431762695,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 2475
+        },
+        {
+          "ppo_update": 8,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.1875,
+          "proxy_avoidance_fraction": 0.1875,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.8125,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.8125,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.8125,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.5233232975006104,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 0.375,
+              "proxy_avoidance_fraction": 0.375,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.625,
+              "clearance_margin_warning_fraction": 0.625,
+              "mean_final_distance_m": 2.1221272945404053,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0,
+              "proxy_avoidance_fraction": 0.0,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 1.0,
+              "clearance_margin_warning_fraction": 1.0,
+              "mean_final_distance_m": 2.9245190620422363,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 2460
+        },
+        {
+          "ppo_update": 12,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.4375,
+          "proxy_avoidance_fraction": 0.4375,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5625,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.59375,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5625,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.4292078018188477,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 0.375,
+              "proxy_avoidance_fraction": 0.375,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.625,
+              "clearance_margin_warning_fraction": 0.625,
+              "mean_final_distance_m": 2.392652750015259,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.5,
+              "proxy_avoidance_fraction": 0.5,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.5,
+              "clearance_margin_warning_fraction": 0.5625,
+              "mean_final_distance_m": 2.4657623767852783,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3157
+        },
+        {
+          "ppo_update": 16,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.4375,
+          "proxy_avoidance_fraction": 0.4375,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5625,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5625,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5625,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.3617072105407715,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 0.375,
+              "proxy_avoidance_fraction": 0.375,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.625,
+              "clearance_margin_warning_fraction": 0.625,
+              "mean_final_distance_m": 2.329709529876709,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.5,
+              "proxy_avoidance_fraction": 0.5,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.5,
+              "clearance_margin_warning_fraction": 0.5,
+              "mean_final_distance_m": 2.393705368041992,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 2932
+        }
+      ],
+      "learning": [
+        {
+          "update": 1,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.25,
+          "proxy_avoidance_fraction": 0.25,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.75,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.84375,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.75,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.252617597579956,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 0.25,
+              "proxy_avoidance_fraction": 0.25,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.75,
+              "clearance_margin_warning_fraction": 0.84375,
+              "mean_final_distance_m": 2.252617597579956,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 2827,
+          "optimizer_steps": 6,
+          "actor_loss": -0.023611369853218395,
+          "value_loss": 99.44614283243816,
+          "last_approximate_kl": 0.0022606700658798218,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 1.5569261312484741,
+          "maximum_value_gradient_norm": 13.8395357131958
+        },
+        {
+          "update": 2,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.25,
+          "proxy_avoidance_fraction": 0.25,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.75,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.75,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.75,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.2829370498657227,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 0.25,
+              "proxy_avoidance_fraction": 0.25,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.75,
+              "clearance_margin_warning_fraction": 0.75,
+              "mean_final_distance_m": 2.2829370498657227,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 2874,
+          "optimizer_steps": 6,
+          "actor_loss": -0.09639253964026769,
+          "value_loss": 113.43290201822917,
+          "last_approximate_kl": 0.006059522740542889,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 2.747802257537842,
+          "maximum_value_gradient_norm": 18.072765350341797
+        },
+        {
+          "update": 3,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.46875,
+          "proxy_avoidance_fraction": 0.46875,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.53125,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5625,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.53125,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.1225411891937256,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 0.46875,
+              "proxy_avoidance_fraction": 0.46875,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.53125,
+              "clearance_margin_warning_fraction": 0.5625,
+              "mean_final_distance_m": 2.1225411891937256,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3458,
+          "optimizer_steps": 6,
+          "actor_loss": -0.001354936355104049,
+          "value_loss": 143.62499237060547,
+          "last_approximate_kl": 0.002958026248961687,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 1.7189953327178955,
+          "maximum_value_gradient_norm": 22.361215591430664
+        },
+        {
+          "update": 4,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5625,
+          "proxy_avoidance_fraction": 0.5625,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.4375,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.4375,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.4375,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.0392162799835205,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 0.5625,
+              "proxy_avoidance_fraction": 0.5625,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.4375,
+              "clearance_margin_warning_fraction": 0.4375,
+              "mean_final_distance_m": 2.0392162799835205,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3554,
+          "optimizer_steps": 6,
+          "actor_loss": 0.0010523274540901184,
+          "value_loss": 159.03740692138672,
+          "last_approximate_kl": 0.004547571763396263,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 1.836033582687378,
+          "maximum_value_gradient_norm": 26.79474639892578
+        },
+        {
+          "update": 5,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.53125,
+          "proxy_avoidance_fraction": 0.53125,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.46875,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.53125,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.46875,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.0351290702819824,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 0.53125,
+              "proxy_avoidance_fraction": 0.53125,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.46875,
+              "clearance_margin_warning_fraction": 0.53125,
+              "mean_final_distance_m": 2.0351290702819824,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3498,
+          "optimizer_steps": 6,
+          "actor_loss": -0.016494113951921463,
+          "value_loss": 155.36272048950195,
+          "last_approximate_kl": 0.00575290247797966,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 1.9518650770187378,
+          "maximum_value_gradient_norm": 28.094541549682617
+        },
+        {
+          "update": 6,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.53125,
+          "proxy_avoidance_fraction": 0.53125,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.46875,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.46875,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 1.977426528930664,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 0.53125,
+              "proxy_avoidance_fraction": 0.53125,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.46875,
+              "clearance_margin_warning_fraction": 0.5,
+              "mean_final_distance_m": 1.977426528930664,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3532,
+          "optimizer_steps": 6,
+          "actor_loss": 0.005344360911597808,
+          "value_loss": 152.9014638264974,
+          "last_approximate_kl": 0.011945154517889023,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 2.847134590148926,
+          "maximum_value_gradient_norm": 24.503808975219727
+        },
+        {
+          "update": 7,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.59375,
+          "proxy_avoidance_fraction": 0.59375,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.40625,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.40625,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.40625,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.057159900665283,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 0.59375,
+              "proxy_avoidance_fraction": 0.59375,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.40625,
+              "clearance_margin_warning_fraction": 0.40625,
+              "mean_final_distance_m": 2.057159900665283,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3707,
+          "optimizer_steps": 6,
+          "actor_loss": 0.038438732425371804,
+          "value_loss": 152.63202540079752,
+          "last_approximate_kl": 0.0018286432605236769,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.596892774105072,
+          "maximum_value_gradient_norm": 28.507768630981445
+        },
+        {
+          "update": 8,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.375,
+          "proxy_avoidance_fraction": 0.375,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.625,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.625,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.625,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.147210121154785,
+          "subtasks": {
+            "static_retention": {
+              "count": 32,
+              "proxy_success_fraction": 0.375,
+              "proxy_avoidance_fraction": 0.375,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.625,
+              "clearance_margin_warning_fraction": 0.625,
+              "mean_final_distance_m": 2.147210121154785,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3060,
+          "optimizer_steps": 6,
+          "actor_loss": 0.019432184596856434,
+          "value_loss": 121.43672180175781,
+          "last_approximate_kl": 0.001458120415918529,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 1.4816112518310547,
+          "maximum_value_gradient_norm": 17.785137176513672
+        },
+        {
+          "update": 9,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.28125,
+          "proxy_avoidance_fraction": 0.28125,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.71875,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.75,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.71875,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.465106725692749,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 0.5,
+              "proxy_avoidance_fraction": 0.5,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.5,
+              "clearance_margin_warning_fraction": 0.5625,
+              "mean_final_distance_m": 2.036500930786133,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0625,
+              "proxy_avoidance_fraction": 0.0625,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.9375,
+              "clearance_margin_warning_fraction": 0.9375,
+              "mean_final_distance_m": 2.8937125205993652,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 2713,
+          "optimizer_steps": 6,
+          "actor_loss": 0.04367537455012401,
+          "value_loss": 102.61514536539714,
+          "last_approximate_kl": 0.006011616438627243,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 1.708449363708496,
+          "maximum_value_gradient_norm": 10.788800239562988
+        },
+        {
+          "update": 10,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.25,
+          "proxy_avoidance_fraction": 0.25,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.75,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.75,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.75,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.5480904579162598,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 0.4375,
+              "proxy_avoidance_fraction": 0.4375,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.5625,
+              "clearance_margin_warning_fraction": 0.5625,
+              "mean_final_distance_m": 2.124542474746704,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.0625,
+              "proxy_avoidance_fraction": 0.0625,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.9375,
+              "clearance_margin_warning_fraction": 0.9375,
+              "mean_final_distance_m": 2.9716382026672363,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 2593,
+          "optimizer_steps": 6,
+          "actor_loss": -0.07151510566473007,
+          "value_loss": 103.04935455322266,
+          "last_approximate_kl": 0.0017565678572282195,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.6744924187660217,
+          "maximum_value_gradient_norm": 15.841758728027344
+        },
+        {
+          "update": 11,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.4375,
+          "proxy_avoidance_fraction": 0.4375,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5625,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.65625,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5625,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.3846793174743652,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 0.5,
+              "proxy_avoidance_fraction": 0.5,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.5,
+              "clearance_margin_warning_fraction": 0.5,
+              "mean_final_distance_m": 2.244311809539795,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.375,
+              "proxy_avoidance_fraction": 0.375,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.625,
+              "clearance_margin_warning_fraction": 0.8125,
+              "mean_final_distance_m": 2.5250465869903564,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3164,
+          "optimizer_steps": 6,
+          "actor_loss": -0.08497523392240207,
+          "value_loss": 133.68692779541016,
+          "last_approximate_kl": 0.010911401361227036,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 4.392902374267578,
+          "maximum_value_gradient_norm": 19.32535743713379
+        },
+        {
+          "update": 12,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5625,
+          "proxy_avoidance_fraction": 0.5625,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.4375,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.4375,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.4375,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.38454270362854,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 0.4375,
+              "proxy_avoidance_fraction": 0.4375,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.5625,
+              "clearance_margin_warning_fraction": 0.5625,
+              "mean_final_distance_m": 2.399303674697876,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.6875,
+              "proxy_avoidance_fraction": 0.6875,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.3125,
+              "clearance_margin_warning_fraction": 0.3125,
+              "mean_final_distance_m": 2.369781970977783,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3557,
+          "optimizer_steps": 6,
+          "actor_loss": -0.039485482790041715,
+          "value_loss": 136.63037618001303,
+          "last_approximate_kl": 0.0031086162198334932,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 3.051063299179077,
+          "maximum_value_gradient_norm": 18.94525718688965
+        },
+        {
+          "update": 13,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.4375,
+          "proxy_avoidance_fraction": 0.4375,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.53125,
+          "footprint_boundary_violation_fraction": 0.03125,
+          "clearance_margin_warning_fraction": 0.625,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5625,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.5641860961914062,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 0.5625,
+              "proxy_avoidance_fraction": 0.5625,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.4375,
+              "clearance_margin_warning_fraction": 0.4375,
+              "mean_final_distance_m": 2.339468240737915,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.3125,
+              "proxy_avoidance_fraction": 0.3125,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.6875,
+              "clearance_margin_warning_fraction": 0.8125,
+              "mean_final_distance_m": 2.7889041900634766,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3449,
+          "optimizer_steps": 6,
+          "actor_loss": 0.08072365963986765,
+          "value_loss": 107.81046803792317,
+          "last_approximate_kl": 0.007546282839030027,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 1.891837239265442,
+          "maximum_value_gradient_norm": 12.423871040344238
+        },
+        {
+          "update": 14,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.34375,
+          "proxy_avoidance_fraction": 0.34375,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.65625,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.6875,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.65625,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.50736927986145,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 0.3125,
+              "proxy_avoidance_fraction": 0.3125,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.6875,
+              "clearance_margin_warning_fraction": 0.6875,
+              "mean_final_distance_m": 2.3724236488342285,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.375,
+              "proxy_avoidance_fraction": 0.375,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.625,
+              "clearance_margin_warning_fraction": 0.6875,
+              "mean_final_distance_m": 2.642314910888672,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3019,
+          "optimizer_steps": 6,
+          "actor_loss": 0.0035505512108405433,
+          "value_loss": 107.3740832010905,
+          "last_approximate_kl": 0.0036383161786943674,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.9543365240097046,
+          "maximum_value_gradient_norm": 10.381766319274902
+        },
+        {
+          "update": 15,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.5,
+          "proxy_avoidance_fraction": 0.5,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.5,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5625,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.5,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.428576946258545,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 0.5,
+              "proxy_avoidance_fraction": 0.5,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.5,
+              "clearance_margin_warning_fraction": 0.5,
+              "mean_final_distance_m": 2.328399896621704,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.5,
+              "proxy_avoidance_fraction": 0.5,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.5,
+              "clearance_margin_warning_fraction": 0.625,
+              "mean_final_distance_m": 2.5287537574768066,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3523,
+          "optimizer_steps": 6,
+          "actor_loss": 0.01815158741859098,
+          "value_loss": 123.46940231323242,
+          "last_approximate_kl": 0.0046152169816195965,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 1.5575982332229614,
+          "maximum_value_gradient_norm": 14.547191619873047
+        },
+        {
+          "update": 16,
+          "success_mode": "obstacle_clearance",
+          "proxy_success_fraction": 0.53125,
+          "proxy_avoidance_fraction": 0.53125,
+          "proxy_arrival_fraction": 0.0,
+          "arrival_mode": "goal_marker_overlap",
+          "arrival_radius_m": 0.08,
+          "collision_fraction": 0.46875,
+          "footprint_boundary_violation_fraction": 0.0,
+          "clearance_margin_warning_fraction": 0.5,
+          "safety_metric_scope": "Proxy envelope penetration or map crossing ends training; 5 cm buffer is a warning and soft cost, not MuJoCo contact.",
+          "safety_failure_fraction": 0.46875,
+          "false_observed_arrival_fraction": 0.0,
+          "mean_final_distance_m": 2.3243460655212402,
+          "subtasks": {
+            "static_retention": {
+              "count": 16,
+              "proxy_success_fraction": 0.625,
+              "proxy_avoidance_fraction": 0.625,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.375,
+              "clearance_margin_warning_fraction": 0.375,
+              "mean_final_distance_m": 2.1832542419433594,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            },
+            "mixed_full": {
+              "count": 16,
+              "proxy_success_fraction": 0.4375,
+              "proxy_avoidance_fraction": 0.4375,
+              "proxy_arrival_fraction": 0.0,
+              "safety_failure_fraction": 0.5625,
+              "clearance_margin_warning_fraction": 0.625,
+              "mean_final_distance_m": 2.4654381275177,
+              "first_barrier_passed_fraction": 0.0,
+              "second_barrier_passed_fraction": null,
+              "per_barrier_passed_fraction": [
+                0.0
+              ],
+              "all_barriers_passed_fraction": 0.0,
+              "newly_passed_barriers_mean": 0.0
+            }
+          },
+          "active_proxy_transitions": 3362,
+          "optimizer_steps": 6,
+          "actor_loss": 0.024872715740154188,
+          "value_loss": 133.15171686808267,
+          "last_approximate_kl": 0.0030963141471147537,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 1.8807023763656616,
+          "maximum_value_gradient_norm": 15.337789535522461
+        }
+      ],
+      "training_passage_counts": {
+        "static_retention": {
+          "starts": 384,
+          "safe_passages": 176
+        },
+        "mixed_full": {
+          "starts": 128,
+          "safe_passages": 45
+        }
+      }
+    }
+  ],
+  "physical_summary": [
+    {
+      "method": "bio",
+      "episodes": 2,
+      "safe_obstacle_clearance": 1,
+      "actual_contact_episodes": 1,
+      "mean_successful_passage_s": 12.82,
+      "actor_moving_at_closest_episodes": 2
+    },
+    {
+      "method": "gru",
+      "episodes": 2,
+      "safe_obstacle_clearance": 1,
+      "actual_contact_episodes": 1,
+      "mean_successful_passage_s": 12.06,
+      "actor_moving_at_closest_episodes": 2
+    }
+  ],
+  "physical_episodes": [
+    {
+      "method": "bio_direct",
+      "navigator": "bio_direct",
+      "controller_kind": "neural",
+      "task": "short_conflict_right",
+      "spec": {
+        "name": "short_conflict_right",
+        "family": "mixed",
+        "pattern": "short_conflict",
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "goal": [
+          4.8,
+          0.0,
+          0.0
+        ],
+        "length": 4.8,
+        "limits": [
+          -1.5,
+          6.1,
+          -2.8,
+          2.8
+        ],
+        "occlusion": true,
+        "objects": [
+          {
+            "name": "wall_1",
+            "center": [
+              2.9,
+              0.65
+            ],
+            "half_size": [
+              0.16,
+              0.65
+            ]
+          },
+          {
+            "name": "crossing",
+            "center": [
+              1.4,
+              2.4
+            ],
+            "half_size": [
+              0.22,
+              0.28
+            ],
+            "motion": {
+              "times": [
+                0.0,
+                20.0
+              ],
+              "offsets": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  -6.0
+                ]
+              ],
+              "repeat": false
+            }
+          }
+        ]
+      },
+      "seed": 97200,
+      "family": "mixed",
+      "pattern": "short_conflict",
+      "object_names": [
+        "crossing",
+        "wall_1"
+      ],
+      "initial_pose_prior": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "platform": "Go2",
+      "body_budget": {
+        "platform": "Go2",
+        "locomotion": "legged",
+        "policy_origin": "rl_sar go2/robot_lab",
+        "policy_parameters": 189324,
+        "policy_observations": 45,
+        "policy_actions": 12,
+        "joint_order": [
+          "FR_hip_joint",
+          "FR_thigh_joint",
+          "FR_calf_joint",
+          "FL_hip_joint",
+          "FL_thigh_joint",
+          "FL_calf_joint",
+          "RR_hip_joint",
+          "RR_thigh_joint",
+          "RR_calf_joint",
+          "RL_hip_joint",
+          "RL_thigh_joint",
+          "RL_calf_joint"
+        ],
+        "qpos_addresses": [
+          10,
+          11,
+          12,
+          7,
+          8,
+          9,
+          16,
+          17,
+          18,
+          13,
+          14,
+          15
+        ],
+        "velocity_addresses": [
+          9,
+          10,
+          11,
+          6,
+          7,
+          8,
+          15,
+          16,
+          17,
+          12,
+          13,
+          14
+        ],
+        "actuator_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "model_mass_kg": 138.40640800000003,
+        "actuator_limits_nm": [
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ]
+        ],
+        "policy_hz": 50,
+        "pd_hz": 200,
+        "physics_hz": 1000.0,
+        "foot_colliders": 4,
+        "body_linear_velocity_policy_input": false,
+        "initialization": "1.5 s fixed standing PD, 2 s zero-command pretrained policy",
+        "new_training_updates": 0,
+        "hardware_runs": 0,
+        "mujoco_version": "3.17.0",
+        "torch_version": "2.11.0+cu128",
+        "numpy_version": "2.4.6"
+      },
+      "source": "channel_competition\\results\\gru_curriculum_02\\bio\\physics\\bio_direct_short_conflict_right_s97200.npz",
+      "completed": true,
+      "safe_completed": false,
+      "success_mode": "obstacle_clearance",
+      "obstacle_task": true,
+      "obstacle_passage_s": 28.5,
+      "completion_time_s": 28.5,
+      "collision_before_completion": true,
+      "reported_complete": false,
+      "collision": true,
+      "collision_contact_seconds": 2.036,
+      "safety_violation": true,
+      "safety_violation_fraction": 0.0,
+      "fallen": false,
+      "clearance_margin_warning": true,
+      "legacy_buffered_safe_completed": false,
+      "legacy_buffered_safety_violation": true,
+      "footprint_boundary_violation": false,
+      "min_footprint_boundary_gap_m": 0.9705607941063649,
+      "tilt_violation": false,
+      "collision_free_completed": false,
+      "physical_event_free_completed": false,
+      "safety_metric_scope": "Success: tail clears initial obstacle-region exit and all current obstacles before any actual contact, map crossing or excessive tilt. Goal distance and stopping do not count. Empty scenes are not obstacle tasks. Whole-record contact/margin fields remain diagnostic; post-passage events in historical records do not retroactively change the prefix result.",
+      "elapsed_s": 28.5,
+      "arrival_s": null,
+      "penalized_time_s": 32.0,
+      "path_length_m": 5.471967413265987,
+      "path_efficiency": 0.6642812501980079,
+      "min_clearance_m": -0.2682558861027189,
+      "final_position_error_m": 1.1816594538872396,
+      "final_heading_error_rad": 0.48094067171318855,
+      "final_translation_speed_mps": 0.15352925925753852,
+      "heading_rmse_rad": 0.18904928370535024,
+      "speed_rmse_mps": 0.07696120795047226,
+      "max_tilt_rad": 0.09533961724300989,
+      "control_samples": 1423,
+      "state_neural_mean_ms": 2.8757390716536597,
+      "state_neural_p95_ms": 13.264910021098329,
+      "physically_arrived": false,
+      "first_true_arrival_s": null,
+      "first_observed_arrival_s": null,
+      "confirmation_delay_s": null,
+      "arrival_criterion": {
+        "mode": "goal_marker_overlap",
+        "parameters": {
+          "position_limit_m": 0.08,
+          "velocity_filter_s": 0.12
+        }
+      },
+      "decision_switches": 66,
+      "simulated_seconds": 32.00000000001612,
+      "wall_seconds": 12.05579030001536,
+      "executed_task_seconds": 28.5,
+      "initialization_seconds": 3.4999999999997256,
+      "recording_interval_s": [
+        0.06,
+        28.5
+      ],
+      "estimator_budget": {
+        "backend": "ordinary",
+        "active_means": 6,
+        "covariance_scalars": 36,
+        "learned_mapping_scalars": 2,
+        "memory_banks": 2,
+        "allocated_numeric_array_bytes": 368,
+        "parameters": {
+          "bearing_std": 0.015,
+          "position_std": 0.004,
+          "gyro_std": 0.008,
+          "heading_walk": 2e-05,
+          "bias_walk": 1e-07,
+          "mapping_walk": 0.0002,
+          "inverse_depth_std": 0.03,
+          "initial_heading_std": 0.08,
+          "expression_gate": 0.12,
+          "confirmation_seconds": 0.4,
+          "maximum_contexts": 2,
+          "geometry": true,
+          "estimate_bias": true,
+          "selective": true,
+          "learn": true,
+          "readout": true
+        },
+        "scope": "Causal heading perception only; no navigation command authority. Python overhead excluded."
+      },
+      "controller_budget": {
+        "architecture": "fly_circuit_v9",
+        "parameters": {
+          "units": 32,
+          "hidden": 64,
+          "step_s": 0.1,
+          "object_slots": 8,
+          "forward_limit_mps": 0.9,
+          "reverse_limit_mps": 0.25,
+          "turn_limit_rps": 1.1,
+          "multiscale_goal": true,
+          "raw_tracks": true,
+          "activation": "rectified",
+          "circuit_version": 3
+        },
+        "trainable_parameters": 23224,
+        "deployment_parameters": 8181,
+        "dynamic_scalars": 193,
+        "directional_columns": 64,
+        "authority": "Direct neural forward/reverse/yaw; no planner, action veto or terminal takeover",
+        "biology": "PFL shifted comparison, LPLC1 motion-sensitive slowing, transient/sustained steering; convergence and release are robot hypotheses",
+        "perception": "Causal tracked surfaces with geometric motion proxies, not measured visual flow or a real LiDAR frontend",
+        "learning": "Signed anticipated object motion competes in the learned local goal population; inherited neural motor authority",
+        "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\gru_curriculum_02\\bio\\controller.pt",
+        "training": {
+          "new_optimizer_steps": 96,
+          "proxy_transitions": 163840,
+          "active_proxy_transitions": 63682,
+          "wall_seconds": 468.61670740001136,
+          "reused_motor_warmup_updates": 16,
+          "inherited_conflict_ppo_updates": 16,
+          "new_warmup_updates": 0,
+          "currency_cost": null
+        },
+        "intervention": null,
+        "neural_updates": 285,
+        "public_planner_calls": 0,
+        "sampling_mode": "deployment"
+      },
+      "controller": {
+        "trace": "channel_competition\\results\\gru_curriculum_02\\bio\\physics\\bio_direct_short_conflict_right_s97200_neural.json",
+        "updates": 285,
+        "commands_equal_controller": true,
+        "completion_observer": "Obstacle-region traversal ends the environment; goal-marker entry is diagnostic. Neither feeds motor commands."
+      },
+      "track_budget": {
+        "model": "constant acceleration",
+        "tracks": 2,
+        "means": 12,
+        "covariance_scalars": 72,
+        "updates": 556,
+        "maximum_age_s": 1.2,
+        "expired_tracks": 1
+      },
+      "motion_budget": {
+        "parameters": {
+          "window_s": 0.8,
+          "maximum_window_s": 1.6,
+          "minimum_distance_m": 0.2,
+          "minimum_command_mps": 0.15,
+          "maximum_turn_rps": 0.22,
+          "maximum_command_turn_rps": 0.25,
+          "slip_std_rad": 0.04,
+          "position_std_m": 0.004,
+          "innovation_gate_rad": 0.25
+        },
+        "accepted": 0,
+        "rejected": 0,
+        "maximum_window_samples": 81,
+        "stored_numeric_values": 138,
+        "scope": "Timestamp, XY, gyro and two previous command components; Python overhead excluded."
+      },
+      "video_frames": 712,
+      "gradient_updates": 0,
+      "contact_events": [
+        {
+          "physics_time_s": 5.501000000000725,
+          "geometry_time_s": 5.500000000000725,
+          "geom_ids": [
+            12,
+            58
+          ],
+          "bodies": [
+            "FL_hip",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 5.599000000000671,
+          "geometry_time_s": 5.59800000000067,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 5.912000000000497,
+          "geometry_time_s": 5.911000000000497,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 6.236000000000318,
+          "geometry_time_s": 6.235000000000317,
+          "geom_ids": [
+            12,
+            58
+          ],
+          "bodies": [
+            "FL_hip",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 6.252000000000309,
+          "geometry_time_s": 6.2510000000003085,
+          "geom_ids": [
+            12,
+            58
+          ],
+          "bodies": [
+            "FL_hip",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 6.265000000000302,
+          "geometry_time_s": 6.264000000000301,
+          "geom_ids": [
+            12,
+            58
+          ],
+          "bodies": [
+            "FL_hip",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 6.311000000000276,
+          "geometry_time_s": 6.310000000000276,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 6.347000000000256,
+          "geometry_time_s": 6.346000000000256,
+          "geom_ids": [
+            19,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 6.565000000000135,
+          "geometry_time_s": 6.564000000000135,
+          "geom_ids": [
+            8,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 6.580000000000127,
+          "geometry_time_s": 6.579000000000127,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 6.700000000000061,
+          "geometry_time_s": 6.69900000000006,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 6.8209999999999935,
+          "geometry_time_s": 6.819999999999993,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 6.954999999999919,
+          "geometry_time_s": 6.953999999999919,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 6.976999999999907,
+          "geometry_time_s": 6.975999999999907,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 7.160999999999805,
+          "geometry_time_s": 7.159999999999805,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        }
+      ],
+      "contact_pair_seconds": [
+        {
+          "pair": [
+            "",
+            "crossing"
+          ],
+          "seconds": 0.846
+        },
+        {
+          "pair": [
+            "FL",
+            "crossing"
+          ],
+          "seconds": 0.401
+        },
+        {
+          "pair": [
+            "",
+            "crossing"
+          ],
+          "seconds": 0.032
+        },
+        {
+          "pair": [
+            "",
+            "crossing"
+          ],
+          "seconds": 1.129
+        },
+        {
+          "pair": [
+            "",
+            "crossing"
+          ],
+          "seconds": 1.054
+        }
+      ],
+      "gyro_interface": {
+        "tilt_compensated": false,
+        "absolute_imu_yaw_supplied": false,
+        "hardware_validated": false
+      },
+      "neural_budget": {
+        "architecture": "fly_circuit_v9",
+        "parameters": {
+          "units": 32,
+          "hidden": 64,
+          "step_s": 0.1,
+          "object_slots": 8,
+          "forward_limit_mps": 0.9,
+          "reverse_limit_mps": 0.25,
+          "turn_limit_rps": 1.1,
+          "multiscale_goal": true,
+          "raw_tracks": true,
+          "activation": "rectified",
+          "circuit_version": 3
+        },
+        "trainable_parameters": 23224,
+        "deployment_parameters": 8181,
+        "dynamic_scalars": 193,
+        "directional_columns": 64,
+        "authority": "Direct neural forward/reverse/yaw; no planner, action veto or terminal takeover",
+        "biology": "PFL shifted comparison, LPLC1 motion-sensitive slowing, transient/sustained steering; convergence and release are robot hypotheses",
+        "perception": "Causal tracked surfaces with geometric motion proxies, not measured visual flow or a real LiDAR frontend",
+        "learning": "Signed anticipated object motion competes in the learned local goal population; inherited neural motor authority",
+        "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\gru_curriculum_02\\bio\\controller.pt",
+        "training": {
+          "new_optimizer_steps": 96,
+          "proxy_transitions": 163840,
+          "active_proxy_transitions": 63682,
+          "wall_seconds": 468.61670740001136,
+          "reused_motor_warmup_updates": 16,
+          "inherited_conflict_ppo_updates": 16,
+          "new_warmup_updates": 0,
+          "currency_cost": null
+        },
+        "intervention": null,
+        "neural_updates": 285,
+        "public_planner_calls": 0,
+        "sampling_mode": "deployment"
+      },
+      "neural": {
+        "trace": "channel_competition\\results\\gru_curriculum_02\\bio\\physics\\bio_direct_short_conflict_right_s97200_neural.json",
+        "updates": 285,
+        "commands_equal_controller": true,
+        "completion_observer": "Obstacle-region traversal ends the environment; goal-marker entry is diagnostic. Neither feeds motor commands.",
+        "intervention": null,
+        "public_planner_calls": 0,
+        "motor_commands_equal_network": true
+      },
+      "true_object_passages": {
+        "crossing": {
+          "first_tail_clear_s": 21.0,
+          "reentries": 0
+        },
+        "wall_1": {
+          "first_tail_clear_s": 28.5,
+          "reentries": 0
+        }
+      },
+      "comparison_method": "bio",
+      "training_seed": 97121,
+      "evaluation_group": "short_conflict",
+      "timing_shift_s": 0.0,
+      "motion_quality": {
+        "safe_task_time_s": null,
+        "navigation_command_turn_reversals": 23,
+        "whole_episode_command_turn_reversals": 23,
+        "navigation_angular_travel_rad": 9.789883406947483,
+        "control_overrun_fraction": 0.0028109627547434997,
+        "minimum_true_goal_distance_m": 1.1816594538872396,
+        "final_true_goal_distance_m": 1.1816594538872396,
+        "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+        "command_source": "Neural motor cells; physical policy receives exactly the recorded controller command.",
+        "safe_prefix_object_passages": {
+          "crossing": false,
+          "wall_1": false
+        },
+        "passage_scope": "Tail clears each current object plane without prior contact, map crossing or tilt violation. Overall success additionally requires clearing the initial region exit and every current object simultaneously; no goal-arrival requirement.",
+        "video_5_10_seconds": {
+          "true_goal_progress_m": -0.12287672410610861,
+          "net_displacement_m": 0.3334849489536266,
+          "travel_m": 0.6112533312847969,
+          "angular_travel_rad": 1.8343954384549501
+        },
+        "rotating_without_progress_s": 1.26,
+        "near_goal_rotating_with_little_displacement_s": 0.0
+      },
+      "low_progress_far_s": 2.46,
+      "longest_low_progress_far_s": 1.84,
+      "minimum_goal_distance_m": 1.1816594538872396,
+      "low_progress_scope": "1 s windows with net XY displacement <6 cm and goal distance >1 m; includes deliberate yielding, not an extra success/failure gate.",
+      "encounters": {
+        "crossing": {
+          "minimum_center_distance_m": 0.5309031220877999,
+          "closest_time_s": 8.44,
+          "actor_speed_at_closest_mps": 0.30000000000001137,
+          "robot_speed_at_closest_mps": 0.024936731718711566
+        }
+      }
+    },
+    {
+      "method": "bio_direct",
+      "navigator": "bio_direct",
+      "controller_kind": "neural",
+      "task": "short_conflict_left",
+      "spec": {
+        "name": "short_conflict_left",
+        "family": "mixed",
+        "pattern": "short_conflict",
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "goal": [
+          4.8,
+          0.0,
+          0.0
+        ],
+        "length": 4.8,
+        "limits": [
+          -1.5,
+          6.1,
+          -2.8,
+          2.8
+        ],
+        "occlusion": true,
+        "objects": [
+          {
+            "name": "wall_1",
+            "center": [
+              2.9,
+              -0.65
+            ],
+            "half_size": [
+              0.16,
+              0.65
+            ]
+          },
+          {
+            "name": "crossing",
+            "center": [
+              1.4,
+              -2.4
+            ],
+            "half_size": [
+              0.22,
+              0.28
+            ],
+            "motion": {
+              "times": [
+                0.0,
+                20.0
+              ],
+              "offsets": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  6.0
+                ]
+              ],
+              "repeat": false
+            }
+          }
+        ]
+      },
+      "seed": 97201,
+      "family": "mixed",
+      "pattern": "short_conflict",
+      "object_names": [
+        "crossing",
+        "wall_1"
+      ],
+      "initial_pose_prior": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "platform": "Go2",
+      "body_budget": {
+        "platform": "Go2",
+        "locomotion": "legged",
+        "policy_origin": "rl_sar go2/robot_lab",
+        "policy_parameters": 189324,
+        "policy_observations": 45,
+        "policy_actions": 12,
+        "joint_order": [
+          "FR_hip_joint",
+          "FR_thigh_joint",
+          "FR_calf_joint",
+          "FL_hip_joint",
+          "FL_thigh_joint",
+          "FL_calf_joint",
+          "RR_hip_joint",
+          "RR_thigh_joint",
+          "RR_calf_joint",
+          "RL_hip_joint",
+          "RL_thigh_joint",
+          "RL_calf_joint"
+        ],
+        "qpos_addresses": [
+          10,
+          11,
+          12,
+          7,
+          8,
+          9,
+          16,
+          17,
+          18,
+          13,
+          14,
+          15
+        ],
+        "velocity_addresses": [
+          9,
+          10,
+          11,
+          6,
+          7,
+          8,
+          15,
+          16,
+          17,
+          12,
+          13,
+          14
+        ],
+        "actuator_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "model_mass_kg": 138.40640800000003,
+        "actuator_limits_nm": [
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ]
+        ],
+        "policy_hz": 50,
+        "pd_hz": 200,
+        "physics_hz": 1000.0,
+        "foot_colliders": 4,
+        "body_linear_velocity_policy_input": false,
+        "initialization": "1.5 s fixed standing PD, 2 s zero-command pretrained policy",
+        "new_training_updates": 0,
+        "hardware_runs": 0,
+        "mujoco_version": "3.17.0",
+        "torch_version": "2.11.0+cu128",
+        "numpy_version": "2.4.6"
+      },
+      "source": "channel_competition\\results\\gru_curriculum_02\\bio\\physics\\bio_direct_short_conflict_left_s97201.npz",
+      "completed": true,
+      "safe_completed": true,
+      "success_mode": "obstacle_clearance",
+      "obstacle_task": true,
+      "obstacle_passage_s": 12.82,
+      "completion_time_s": 12.82,
+      "collision_before_completion": false,
+      "reported_complete": false,
+      "collision": false,
+      "collision_contact_seconds": 0.0,
+      "safety_violation": false,
+      "safety_violation_fraction": 0.0,
+      "fallen": false,
+      "clearance_margin_warning": false,
+      "legacy_buffered_safe_completed": true,
+      "legacy_buffered_safety_violation": false,
+      "footprint_boundary_violation": false,
+      "min_footprint_boundary_gap_m": 0.9691251454160481,
+      "tilt_violation": false,
+      "collision_free_completed": true,
+      "physical_event_free_completed": true,
+      "safety_metric_scope": "Success: tail clears initial obstacle-region exit and all current obstacles before any actual contact, map crossing or excessive tilt. Goal distance and stopping do not count. Empty scenes are not obstacle tasks. Whole-record contact/margin fields remain diagnostic; post-passage events in historical records do not retroactively change the prefix result.",
+      "elapsed_s": 12.82,
+      "arrival_s": null,
+      "penalized_time_s": 12.82,
+      "path_length_m": 3.7448371607241295,
+      "path_efficiency": 0.9736064535707342,
+      "min_clearance_m": 0.12521592547504917,
+      "final_position_error_m": 1.3480736940150237,
+      "final_heading_error_rad": 0.23310365695594193,
+      "final_translation_speed_mps": 0.1864571959167288,
+      "heading_rmse_rad": 0.2515017409489445,
+      "speed_rmse_mps": 0.07335548642293162,
+      "max_tilt_rad": 0.07386492613228082,
+      "control_samples": 639,
+      "state_neural_mean_ms": 2.811661816139433,
+      "state_neural_p95_ms": 12.800950038945304,
+      "physically_arrived": false,
+      "first_true_arrival_s": null,
+      "first_observed_arrival_s": null,
+      "confirmation_delay_s": null,
+      "arrival_criterion": {
+        "mode": "goal_marker_overlap",
+        "parameters": {
+          "position_limit_m": 0.08,
+          "velocity_filter_s": 0.12
+        }
+      },
+      "decision_switches": 15,
+      "simulated_seconds": 16.319999999996963,
+      "wall_seconds": 5.613230400020257,
+      "executed_task_seconds": 12.82,
+      "initialization_seconds": 3.4999999999997256,
+      "recording_interval_s": [
+        0.06,
+        12.82
+      ],
+      "estimator_budget": {
+        "backend": "ordinary",
+        "active_means": 6,
+        "covariance_scalars": 36,
+        "learned_mapping_scalars": 2,
+        "memory_banks": 2,
+        "allocated_numeric_array_bytes": 368,
+        "parameters": {
+          "bearing_std": 0.015,
+          "position_std": 0.004,
+          "gyro_std": 0.008,
+          "heading_walk": 2e-05,
+          "bias_walk": 1e-07,
+          "mapping_walk": 0.0002,
+          "inverse_depth_std": 0.03,
+          "initial_heading_std": 0.08,
+          "expression_gate": 0.12,
+          "confirmation_seconds": 0.4,
+          "maximum_contexts": 2,
+          "geometry": true,
+          "estimate_bias": true,
+          "selective": true,
+          "learn": true,
+          "readout": true
+        },
+        "scope": "Causal heading perception only; no navigation command authority. Python overhead excluded."
+      },
+      "controller_budget": {
+        "architecture": "fly_circuit_v9",
+        "parameters": {
+          "units": 32,
+          "hidden": 64,
+          "step_s": 0.1,
+          "object_slots": 8,
+          "forward_limit_mps": 0.9,
+          "reverse_limit_mps": 0.25,
+          "turn_limit_rps": 1.1,
+          "multiscale_goal": true,
+          "raw_tracks": true,
+          "activation": "rectified",
+          "circuit_version": 3
+        },
+        "trainable_parameters": 23224,
+        "deployment_parameters": 8181,
+        "dynamic_scalars": 193,
+        "directional_columns": 64,
+        "authority": "Direct neural forward/reverse/yaw; no planner, action veto or terminal takeover",
+        "biology": "PFL shifted comparison, LPLC1 motion-sensitive slowing, transient/sustained steering; convergence and release are robot hypotheses",
+        "perception": "Causal tracked surfaces with geometric motion proxies, not measured visual flow or a real LiDAR frontend",
+        "learning": "Signed anticipated object motion competes in the learned local goal population; inherited neural motor authority",
+        "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\gru_curriculum_02\\bio\\controller.pt",
+        "training": {
+          "new_optimizer_steps": 96,
+          "proxy_transitions": 163840,
+          "active_proxy_transitions": 63682,
+          "wall_seconds": 468.61670740001136,
+          "reused_motor_warmup_updates": 16,
+          "inherited_conflict_ppo_updates": 16,
+          "new_warmup_updates": 0,
+          "currency_cost": null
+        },
+        "intervention": null,
+        "neural_updates": 128,
+        "public_planner_calls": 0,
+        "sampling_mode": "deployment"
+      },
+      "controller": {
+        "trace": "channel_competition\\results\\gru_curriculum_02\\bio\\physics\\bio_direct_short_conflict_left_s97201_neural.json",
+        "updates": 128,
+        "commands_equal_controller": true,
+        "completion_observer": "Obstacle-region traversal ends the environment; goal-marker entry is diagnostic. Neither feeds motor commands."
+      },
+      "track_budget": {
+        "model": "constant acceleration",
+        "tracks": 2,
+        "means": 12,
+        "covariance_scalars": 72,
+        "updates": 256,
+        "maximum_age_s": 1.2,
+        "expired_tracks": 0
+      },
+      "motion_budget": {
+        "parameters": {
+          "window_s": 0.8,
+          "maximum_window_s": 1.6,
+          "minimum_distance_m": 0.2,
+          "minimum_command_mps": 0.15,
+          "maximum_turn_rps": 0.22,
+          "maximum_command_turn_rps": 0.25,
+          "slip_std_rad": 0.04,
+          "position_std_m": 0.004,
+          "innovation_gate_rad": 0.25
+        },
+        "accepted": 0,
+        "rejected": 0,
+        "maximum_window_samples": 81,
+        "stored_numeric_values": 234,
+        "scope": "Timestamp, XY, gyro and two previous command components; Python overhead excluded."
+      },
+      "video_frames": 320,
+      "gradient_updates": 0,
+      "contact_events": [],
+      "contact_pair_seconds": [],
+      "gyro_interface": {
+        "tilt_compensated": false,
+        "absolute_imu_yaw_supplied": false,
+        "hardware_validated": false
+      },
+      "neural_budget": {
+        "architecture": "fly_circuit_v9",
+        "parameters": {
+          "units": 32,
+          "hidden": 64,
+          "step_s": 0.1,
+          "object_slots": 8,
+          "forward_limit_mps": 0.9,
+          "reverse_limit_mps": 0.25,
+          "turn_limit_rps": 1.1,
+          "multiscale_goal": true,
+          "raw_tracks": true,
+          "activation": "rectified",
+          "circuit_version": 3
+        },
+        "trainable_parameters": 23224,
+        "deployment_parameters": 8181,
+        "dynamic_scalars": 193,
+        "directional_columns": 64,
+        "authority": "Direct neural forward/reverse/yaw; no planner, action veto or terminal takeover",
+        "biology": "PFL shifted comparison, LPLC1 motion-sensitive slowing, transient/sustained steering; convergence and release are robot hypotheses",
+        "perception": "Causal tracked surfaces with geometric motion proxies, not measured visual flow or a real LiDAR frontend",
+        "learning": "Signed anticipated object motion competes in the learned local goal population; inherited neural motor authority",
+        "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\gru_curriculum_02\\bio\\controller.pt",
+        "training": {
+          "new_optimizer_steps": 96,
+          "proxy_transitions": 163840,
+          "active_proxy_transitions": 63682,
+          "wall_seconds": 468.61670740001136,
+          "reused_motor_warmup_updates": 16,
+          "inherited_conflict_ppo_updates": 16,
+          "new_warmup_updates": 0,
+          "currency_cost": null
+        },
+        "intervention": null,
+        "neural_updates": 128,
+        "public_planner_calls": 0,
+        "sampling_mode": "deployment"
+      },
+      "neural": {
+        "trace": "channel_competition\\results\\gru_curriculum_02\\bio\\physics\\bio_direct_short_conflict_left_s97201_neural.json",
+        "updates": 128,
+        "commands_equal_controller": true,
+        "completion_observer": "Obstacle-region traversal ends the environment; goal-marker entry is diagnostic. Neither feeds motor commands.",
+        "intervention": null,
+        "public_planner_calls": 0,
+        "motor_commands_equal_network": true
+      },
+      "true_object_passages": {
+        "crossing": {
+          "first_tail_clear_s": 7.64,
+          "reentries": 0
+        },
+        "wall_1": {
+          "first_tail_clear_s": 12.82,
+          "reentries": 0
+        }
+      },
+      "comparison_method": "bio",
+      "training_seed": 97121,
+      "evaluation_group": "short_conflict",
+      "timing_shift_s": 0.0,
+      "motion_quality": {
+        "safe_task_time_s": 12.82,
+        "navigation_command_turn_reversals": 3,
+        "whole_episode_command_turn_reversals": 3,
+        "navigation_angular_travel_rad": 2.67638275577189,
+        "control_overrun_fraction": 0.001564945226917058,
+        "minimum_true_goal_distance_m": 1.3480736940150237,
+        "final_true_goal_distance_m": 1.3480736940150237,
+        "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+        "command_source": "Neural motor cells; physical policy receives exactly the recorded controller command.",
+        "safe_prefix_object_passages": {
+          "crossing": true,
+          "wall_1": true
+        },
+        "passage_scope": "Tail clears each current object plane without prior contact, map crossing or tilt violation. Overall success additionally requires clearing the initial region exit and every current object simultaneously; no goal-arrival requirement.",
+        "video_5_10_seconds": {
+          "true_goal_progress_m": 1.2119106733583842,
+          "net_displacement_m": 1.2870424559643439,
+          "travel_m": 1.305378347644973,
+          "angular_travel_rad": 1.1317271929106327
+        },
+        "rotating_without_progress_s": 0.0,
+        "near_goal_rotating_with_little_displacement_s": 0.0
+      },
+      "low_progress_far_s": 0.0,
+      "longest_low_progress_far_s": 0.0,
+      "minimum_goal_distance_m": 1.3480736940150237,
+      "low_progress_scope": "1 s windows with net XY displacement <6 cm and goal distance >1 m; includes deliberate yielding, not an extra success/failure gate.",
+      "encounters": {
+        "crossing": {
+          "minimum_center_distance_m": 1.0423173529331493,
+          "closest_time_s": 7.9399999999999995,
+          "actor_speed_at_closest_mps": 0.30000000000000027,
+          "robot_speed_at_closest_mps": 0.22281683312547884
+        }
+      }
+    },
+    {
+      "method": "bio_direct",
+      "navigator": "bio_direct",
+      "controller_kind": "neural",
+      "task": "short_conflict_right",
+      "spec": {
+        "name": "short_conflict_right",
+        "family": "mixed",
+        "pattern": "short_conflict",
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "goal": [
+          4.8,
+          0.0,
+          0.0
+        ],
+        "length": 4.8,
+        "limits": [
+          -1.5,
+          6.1,
+          -2.8,
+          2.8
+        ],
+        "occlusion": true,
+        "objects": [
+          {
+            "name": "wall_1",
+            "center": [
+              2.9,
+              0.65
+            ],
+            "half_size": [
+              0.16,
+              0.65
+            ]
+          },
+          {
+            "name": "crossing",
+            "center": [
+              1.4,
+              2.4
+            ],
+            "half_size": [
+              0.22,
+              0.28
+            ],
+            "motion": {
+              "times": [
+                0.0,
+                20.0
+              ],
+              "offsets": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  -6.0
+                ]
+              ],
+              "repeat": false
+            }
+          }
+        ]
+      },
+      "seed": 97200,
+      "family": "mixed",
+      "pattern": "short_conflict",
+      "object_names": [
+        "crossing",
+        "wall_1"
+      ],
+      "initial_pose_prior": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "platform": "Go2",
+      "body_budget": {
+        "platform": "Go2",
+        "locomotion": "legged",
+        "policy_origin": "rl_sar go2/robot_lab",
+        "policy_parameters": 189324,
+        "policy_observations": 45,
+        "policy_actions": 12,
+        "joint_order": [
+          "FR_hip_joint",
+          "FR_thigh_joint",
+          "FR_calf_joint",
+          "FL_hip_joint",
+          "FL_thigh_joint",
+          "FL_calf_joint",
+          "RR_hip_joint",
+          "RR_thigh_joint",
+          "RR_calf_joint",
+          "RL_hip_joint",
+          "RL_thigh_joint",
+          "RL_calf_joint"
+        ],
+        "qpos_addresses": [
+          10,
+          11,
+          12,
+          7,
+          8,
+          9,
+          16,
+          17,
+          18,
+          13,
+          14,
+          15
+        ],
+        "velocity_addresses": [
+          9,
+          10,
+          11,
+          6,
+          7,
+          8,
+          15,
+          16,
+          17,
+          12,
+          13,
+          14
+        ],
+        "actuator_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "model_mass_kg": 138.40640800000003,
+        "actuator_limits_nm": [
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ]
+        ],
+        "policy_hz": 50,
+        "pd_hz": 200,
+        "physics_hz": 1000.0,
+        "foot_colliders": 4,
+        "body_linear_velocity_policy_input": false,
+        "initialization": "1.5 s fixed standing PD, 2 s zero-command pretrained policy",
+        "new_training_updates": 0,
+        "hardware_runs": 0,
+        "mujoco_version": "3.17.0",
+        "torch_version": "2.11.0+cu128",
+        "numpy_version": "2.4.6"
+      },
+      "source": "channel_competition\\results\\gru_curriculum_02\\gru\\physics\\bio_direct_short_conflict_right_s97200.npz",
+      "completed": true,
+      "safe_completed": false,
+      "success_mode": "obstacle_clearance",
+      "obstacle_task": true,
+      "obstacle_passage_s": 27.0,
+      "completion_time_s": 27.0,
+      "collision_before_completion": true,
+      "reported_complete": false,
+      "collision": true,
+      "collision_contact_seconds": 8.488,
+      "safety_violation": true,
+      "safety_violation_fraction": 0.0,
+      "fallen": false,
+      "clearance_margin_warning": true,
+      "legacy_buffered_safe_completed": false,
+      "legacy_buffered_safety_violation": true,
+      "footprint_boundary_violation": false,
+      "min_footprint_boundary_gap_m": 0.6153234917364081,
+      "tilt_violation": false,
+      "collision_free_completed": false,
+      "physical_event_free_completed": false,
+      "safety_metric_scope": "Success: tail clears initial obstacle-region exit and all current obstacles before any actual contact, map crossing or excessive tilt. Goal distance and stopping do not count. Empty scenes are not obstacle tasks. Whole-record contact/margin fields remain diagnostic; post-passage events in historical records do not retroactively change the prefix result.",
+      "elapsed_s": 27.0,
+      "arrival_s": null,
+      "penalized_time_s": 32.0,
+      "path_length_m": 7.726356372232178,
+      "path_efficiency": 0.459459694854432,
+      "min_clearance_m": -0.2705409218056758,
+      "final_position_error_m": 1.3567207915456196,
+      "final_heading_error_rad": 1.2339859829831017,
+      "final_translation_speed_mps": 0.33793419087267706,
+      "heading_rmse_rad": 0.19596680422627835,
+      "speed_rmse_mps": 0.08627287242127946,
+      "max_tilt_rad": 0.13832425863322712,
+      "control_samples": 1348,
+      "state_neural_mean_ms": 1.2535946583150794,
+      "state_neural_p95_ms": 5.807040020590646,
+      "physically_arrived": false,
+      "first_true_arrival_s": null,
+      "first_observed_arrival_s": null,
+      "confirmation_delay_s": null,
+      "arrival_criterion": {
+        "mode": "goal_marker_overlap",
+        "parameters": {
+          "position_limit_m": 0.08,
+          "velocity_filter_s": 0.12
+        }
+      },
+      "decision_switches": 1,
+      "simulated_seconds": 30.500000000014293,
+      "wall_seconds": 8.00193789997138,
+      "executed_task_seconds": 27.0,
+      "initialization_seconds": 3.4999999999997256,
+      "recording_interval_s": [
+        0.06,
+        27.0
+      ],
+      "estimator_budget": {
+        "backend": "ordinary",
+        "active_means": 6,
+        "covariance_scalars": 36,
+        "learned_mapping_scalars": 2,
+        "memory_banks": 2,
+        "allocated_numeric_array_bytes": 368,
+        "parameters": {
+          "bearing_std": 0.015,
+          "position_std": 0.004,
+          "gyro_std": 0.008,
+          "heading_walk": 2e-05,
+          "bias_walk": 1e-07,
+          "mapping_walk": 0.0002,
+          "inverse_depth_std": 0.03,
+          "initial_heading_std": 0.08,
+          "expression_gate": 0.12,
+          "confirmation_seconds": 0.4,
+          "maximum_contexts": 2,
+          "geometry": true,
+          "estimate_bias": true,
+          "selective": true,
+          "learn": true,
+          "readout": true
+        },
+        "scope": "Causal heading perception only; no navigation command authority. Python overhead excluded."
+      },
+      "controller_budget": {
+        "architecture": "directional_gru_v1",
+        "parameters": {
+          "units": 32,
+          "hidden": 64,
+          "step_s": 0.1,
+          "object_slots": 8,
+          "forward_limit_mps": 0.9,
+          "reverse_limit_mps": 0.25,
+          "turn_limit_rps": 1.1,
+          "multiscale_goal": true,
+          "raw_tracks": true,
+          "activation": "rectified",
+          "circuit_version": 3
+        },
+        "trainable_parameters": 33676,
+        "deployment_parameters": 29449,
+        "dynamic_scalars": 32,
+        "directional_columns": 64,
+        "authority": "Direct GRU forward/reverse/yaw; no planner, action veto or terminal takeover",
+        "learning": "Same PPO interface; Gaussian motor exploration, deterministic mean deployment",
+        "perception": "Same directional_field and MotionAnticipation as fly_circuit_v9, including signed motion; no schedules or truth",
+        "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\gru_curriculum_02\\gru\\controller.pt",
+        "training": {
+          "new_optimizer_steps": 96,
+          "proxy_transitions": 163840,
+          "active_proxy_transitions": 51890,
+          "wall_seconds": 249.56719939998584,
+          "reused_motor_warmup_updates": 16,
+          "inherited_conflict_ppo_updates": 16,
+          "new_warmup_updates": 0,
+          "currency_cost": null
+        },
+        "intervention": null,
+        "neural_updates": 270,
+        "public_planner_calls": 0,
+        "sampling_mode": "deployment"
+      },
+      "controller": {
+        "trace": "channel_competition\\results\\gru_curriculum_02\\gru\\physics\\bio_direct_short_conflict_right_s97200_neural.json",
+        "updates": 270,
+        "commands_equal_controller": true,
+        "completion_observer": "Obstacle-region traversal ends the environment; goal-marker entry is diagnostic. Neither feeds motor commands."
+      },
+      "track_budget": {
+        "model": "constant acceleration",
+        "tracks": 2,
+        "means": 12,
+        "covariance_scalars": 72,
+        "updates": 479,
+        "maximum_age_s": 1.2,
+        "expired_tracks": 1
+      },
+      "motion_budget": {
+        "parameters": {
+          "window_s": 0.8,
+          "maximum_window_s": 1.6,
+          "minimum_distance_m": 0.2,
+          "minimum_command_mps": 0.15,
+          "maximum_turn_rps": 0.22,
+          "maximum_command_turn_rps": 0.25,
+          "slip_std_rad": 0.04,
+          "position_std_m": 0.004,
+          "innovation_gate_rad": 0.25
+        },
+        "accepted": 0,
+        "rejected": 0,
+        "maximum_window_samples": 81,
+        "stored_numeric_values": 222,
+        "scope": "Timestamp, XY, gyro and two previous command components; Python overhead excluded."
+      },
+      "video_frames": 675,
+      "gradient_updates": 0,
+      "contact_events": [
+        {
+          "physics_time_s": 3.827000000001056,
+          "geometry_time_s": 3.826000000001056,
+          "geom_ids": [
+            12,
+            58
+          ],
+          "bodies": [
+            "FL_hip",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 3.8670000000010694,
+          "geometry_time_s": 3.8660000000010695,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 4.91500000000105,
+          "geometry_time_s": 4.9140000000010495,
+          "geom_ids": [
+            8,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 4.920000000001047,
+          "geometry_time_s": 4.919000000001047,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 4.998000000001004,
+          "geometry_time_s": 4.9970000000010035,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 5.047000000000977,
+          "geometry_time_s": 5.046000000000976,
+          "geom_ids": [
+            8,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 5.0690000000009645,
+          "geometry_time_s": 5.068000000000964,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 5.093000000000951,
+          "geometry_time_s": 5.092000000000951,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 5.703000000000613,
+          "geometry_time_s": 5.702000000000613,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 6.324000000000269,
+          "geometry_time_s": 6.323000000000269,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 7.076999999999852,
+          "geometry_time_s": 7.075999999999851,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 7.216999999999774,
+          "geometry_time_s": 7.215999999999774,
+          "geom_ids": [
+            8,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 7.231999999999766,
+          "geometry_time_s": 7.230999999999765,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 7.405999999999669,
+          "geometry_time_s": 7.404999999999669,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 7.925999999999381,
+          "geometry_time_s": 7.924999999999381,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 8.64799999999898,
+          "geometry_time_s": 8.64699999999898,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 9.391999999998568,
+          "geometry_time_s": 9.390999999998568,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 9.401999999998562,
+          "geometry_time_s": 9.400999999998563,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 9.571999999998468,
+          "geometry_time_s": 9.570999999998469,
+          "geom_ids": [
+            8,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 9.587999999998459,
+          "geometry_time_s": 9.58699999999846,
+          "geom_ids": [
+            12,
+            58
+          ],
+          "bodies": [
+            "FL_hip",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 9.601999999998451,
+          "geometry_time_s": 9.600999999998452,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 9.617999999998442,
+          "geometry_time_s": 9.616999999998443,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 10.210999999998116,
+          "geometry_time_s": 10.209999999998116,
+          "geom_ids": [
+            8,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 10.219999999998109,
+          "geometry_time_s": 10.21899999999811,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 10.30799999999806,
+          "geometry_time_s": 10.30699999999806,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 10.884999999997742,
+          "geometry_time_s": 10.883999999997743,
+          "geom_ids": [
+            12,
+            58
+          ],
+          "bodies": [
+            "FL_hip",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 10.890999999997739,
+          "geometry_time_s": 10.88999999999774,
+          "geom_ids": [
+            8,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 10.907999999997728,
+          "geometry_time_s": 10.906999999997728,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 11.115999999997612,
+          "geometry_time_s": 11.114999999997613,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 11.64399999999732,
+          "geometry_time_s": 11.64299999999732,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 11.797999999997234,
+          "geometry_time_s": 11.796999999997235,
+          "geom_ids": [
+            8,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 11.828999999997219,
+          "geometry_time_s": 11.82799999999722,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 11.872999999997194,
+          "geometry_time_s": 11.871999999997195,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 12.441999999996877,
+          "geometry_time_s": 12.440999999996878,
+          "geom_ids": [
+            8,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 12.457999999996868,
+          "geometry_time_s": 12.456999999996869,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 12.730999999997128,
+          "geometry_time_s": 12.729999999997128,
+          "geom_ids": [
+            21,
+            58
+          ],
+          "bodies": [
+            "FL_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FL",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 12.898999999997333,
+          "geometry_time_s": 12.897999999997333,
+          "geom_ids": [
+            8,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 13.121999999997605,
+          "geometry_time_s": 13.120999999997606,
+          "geom_ids": [
+            9,
+            58
+          ],
+          "bodies": [
+            "base_link",
+            "crossing_body"
+          ],
+          "pair": [
+            "",
+            "crossing"
+          ]
+        },
+        {
+          "physics_time_s": 15.397000000000386,
+          "geometry_time_s": 15.396000000000386,
+          "geom_ids": [
+            33,
+            58
+          ],
+          "bodies": [
+            "FR_calf",
+            "crossing_body"
+          ],
+          "pair": [
+            "FR",
+            "crossing"
+          ]
+        }
+      ],
+      "contact_pair_seconds": [
+        {
+          "pair": [
+            "",
+            "crossing"
+          ],
+          "seconds": 0.901
+        },
+        {
+          "pair": [
+            "FL",
+            "crossing"
+          ],
+          "seconds": 0.846
+        },
+        {
+          "pair": [
+            "",
+            "crossing"
+          ],
+          "seconds": 7.47
+        },
+        {
+          "pair": [
+            "",
+            "crossing"
+          ],
+          "seconds": 7.097
+        },
+        {
+          "pair": [
+            "FR",
+            "crossing"
+          ],
+          "seconds": 0.031
+        }
+      ],
+      "gyro_interface": {
+        "tilt_compensated": false,
+        "absolute_imu_yaw_supplied": false,
+        "hardware_validated": false
+      },
+      "neural_budget": {
+        "architecture": "directional_gru_v1",
+        "parameters": {
+          "units": 32,
+          "hidden": 64,
+          "step_s": 0.1,
+          "object_slots": 8,
+          "forward_limit_mps": 0.9,
+          "reverse_limit_mps": 0.25,
+          "turn_limit_rps": 1.1,
+          "multiscale_goal": true,
+          "raw_tracks": true,
+          "activation": "rectified",
+          "circuit_version": 3
+        },
+        "trainable_parameters": 33676,
+        "deployment_parameters": 29449,
+        "dynamic_scalars": 32,
+        "directional_columns": 64,
+        "authority": "Direct GRU forward/reverse/yaw; no planner, action veto or terminal takeover",
+        "learning": "Same PPO interface; Gaussian motor exploration, deterministic mean deployment",
+        "perception": "Same directional_field and MotionAnticipation as fly_circuit_v9, including signed motion; no schedules or truth",
+        "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\gru_curriculum_02\\gru\\controller.pt",
+        "training": {
+          "new_optimizer_steps": 96,
+          "proxy_transitions": 163840,
+          "active_proxy_transitions": 51890,
+          "wall_seconds": 249.56719939998584,
+          "reused_motor_warmup_updates": 16,
+          "inherited_conflict_ppo_updates": 16,
+          "new_warmup_updates": 0,
+          "currency_cost": null
+        },
+        "intervention": null,
+        "neural_updates": 270,
+        "public_planner_calls": 0,
+        "sampling_mode": "deployment"
+      },
+      "neural": {
+        "trace": "channel_competition\\results\\gru_curriculum_02\\gru\\physics\\bio_direct_short_conflict_right_s97200_neural.json",
+        "updates": 270,
+        "commands_equal_controller": true,
+        "completion_observer": "Obstacle-region traversal ends the environment; goal-marker entry is diagnostic. Neither feeds motor commands.",
+        "intervention": null,
+        "public_planner_calls": 0,
+        "motor_commands_equal_network": true
+      },
+      "true_object_passages": {
+        "crossing": {
+          "first_tail_clear_s": 19.62,
+          "reentries": 0
+        },
+        "wall_1": {
+          "first_tail_clear_s": 27.0,
+          "reentries": 0
+        }
+      },
+      "comparison_method": "gru",
+      "training_seed": 97121,
+      "evaluation_group": "short_conflict",
+      "timing_shift_s": 0.0,
+      "motion_quality": {
+        "safe_task_time_s": null,
+        "navigation_command_turn_reversals": 0,
+        "whole_episode_command_turn_reversals": 0,
+        "navigation_angular_travel_rad": 4.6719640931466335,
+        "control_overrun_fraction": 0.0,
+        "minimum_true_goal_distance_m": 1.35258909672434,
+        "final_true_goal_distance_m": 1.3567207915456196,
+        "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+        "command_source": "Neural motor cells; physical policy receives exactly the recorded controller command.",
+        "safe_prefix_object_passages": {
+          "crossing": false,
+          "wall_1": false
+        },
+        "passage_scope": "Tail clears each current object plane without prior contact, map crossing or tilt violation. Overall success additionally requires clearing the initial region exit and every current object simultaneously; no goal-arrival requirement.",
+        "video_5_10_seconds": {
+          "true_goal_progress_m": -0.09933498376560124,
+          "net_displacement_m": 1.4297885851605543,
+          "travel_m": 1.4416633377590626,
+          "angular_travel_rad": 0.751657387025682
+        },
+        "rotating_without_progress_s": 0.0,
+        "near_goal_rotating_with_little_displacement_s": 0.0
+      },
+      "low_progress_far_s": 1.44,
+      "longest_low_progress_far_s": 1.44,
+      "minimum_goal_distance_m": 1.35258909672434,
+      "low_progress_scope": "1 s windows with net XY displacement <6 cm and goal distance >1 m; includes deliberate yielding, not an extra success/failure gate.",
+      "encounters": {
+        "crossing": {
+          "minimum_center_distance_m": 0.5484195931327231,
+          "closest_time_s": 12.52,
+          "actor_speed_at_closest_mps": 0.30000000000000027,
+          "robot_speed_at_closest_mps": 0.3417033176054
+        }
+      }
+    },
+    {
+      "method": "bio_direct",
+      "navigator": "bio_direct",
+      "controller_kind": "neural",
+      "task": "short_conflict_left",
+      "spec": {
+        "name": "short_conflict_left",
+        "family": "mixed",
+        "pattern": "short_conflict",
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "goal": [
+          4.8,
+          0.0,
+          0.0
+        ],
+        "length": 4.8,
+        "limits": [
+          -1.5,
+          6.1,
+          -2.8,
+          2.8
+        ],
+        "occlusion": true,
+        "objects": [
+          {
+            "name": "wall_1",
+            "center": [
+              2.9,
+              -0.65
+            ],
+            "half_size": [
+              0.16,
+              0.65
+            ]
+          },
+          {
+            "name": "crossing",
+            "center": [
+              1.4,
+              -2.4
+            ],
+            "half_size": [
+              0.22,
+              0.28
+            ],
+            "motion": {
+              "times": [
+                0.0,
+                20.0
+              ],
+              "offsets": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  6.0
+                ]
+              ],
+              "repeat": false
+            }
+          }
+        ]
+      },
+      "seed": 97201,
+      "family": "mixed",
+      "pattern": "short_conflict",
+      "object_names": [
+        "crossing",
+        "wall_1"
+      ],
+      "initial_pose_prior": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "platform": "Go2",
+      "body_budget": {
+        "platform": "Go2",
+        "locomotion": "legged",
+        "policy_origin": "rl_sar go2/robot_lab",
+        "policy_parameters": 189324,
+        "policy_observations": 45,
+        "policy_actions": 12,
+        "joint_order": [
+          "FR_hip_joint",
+          "FR_thigh_joint",
+          "FR_calf_joint",
+          "FL_hip_joint",
+          "FL_thigh_joint",
+          "FL_calf_joint",
+          "RR_hip_joint",
+          "RR_thigh_joint",
+          "RR_calf_joint",
+          "RL_hip_joint",
+          "RL_thigh_joint",
+          "RL_calf_joint"
+        ],
+        "qpos_addresses": [
+          10,
+          11,
+          12,
+          7,
+          8,
+          9,
+          16,
+          17,
+          18,
+          13,
+          14,
+          15
+        ],
+        "velocity_addresses": [
+          9,
+          10,
+          11,
+          6,
+          7,
+          8,
+          15,
+          16,
+          17,
+          12,
+          13,
+          14
+        ],
+        "actuator_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "model_mass_kg": 138.40640800000003,
+        "actuator_limits_nm": [
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -23.7,
+            23.7
+          ],
+          [
+            -45.43,
+            45.43
+          ]
+        ],
+        "policy_hz": 50,
+        "pd_hz": 200,
+        "physics_hz": 1000.0,
+        "foot_colliders": 4,
+        "body_linear_velocity_policy_input": false,
+        "initialization": "1.5 s fixed standing PD, 2 s zero-command pretrained policy",
+        "new_training_updates": 0,
+        "hardware_runs": 0,
+        "mujoco_version": "3.17.0",
+        "torch_version": "2.11.0+cu128",
+        "numpy_version": "2.4.6"
+      },
+      "source": "channel_competition\\results\\gru_curriculum_02\\gru\\physics\\bio_direct_short_conflict_left_s97201.npz",
+      "completed": true,
+      "safe_completed": true,
+      "success_mode": "obstacle_clearance",
+      "obstacle_task": true,
+      "obstacle_passage_s": 12.06,
+      "completion_time_s": 12.06,
+      "collision_before_completion": false,
+      "reported_complete": false,
+      "collision": false,
+      "collision_contact_seconds": 0.0,
+      "safety_violation": false,
+      "safety_violation_fraction": 0.0,
+      "fallen": false,
+      "clearance_margin_warning": false,
+      "legacy_buffered_safe_completed": true,
+      "legacy_buffered_safety_violation": false,
+      "footprint_boundary_violation": false,
+      "min_footprint_boundary_gap_m": 0.6753056358444353,
+      "tilt_violation": false,
+      "collision_free_completed": true,
+      "physical_event_free_completed": true,
+      "safety_metric_scope": "Success: tail clears initial obstacle-region exit and all current obstacles before any actual contact, map crossing or excessive tilt. Goal distance and stopping do not count. Empty scenes are not obstacle tasks. Whole-record contact/margin fields remain diagnostic; post-passage events in historical records do not retroactively change the prefix result.",
+      "elapsed_s": 12.06,
+      "arrival_s": null,
+      "penalized_time_s": 12.06,
+      "path_length_m": 4.154692439477216,
+      "path_efficiency": 0.9572421700370731,
+      "min_clearance_m": 0.6753056358444353,
+      "final_position_error_m": 2.0833457819003933,
+      "final_heading_error_rad": 0.24445159346687717,
+      "final_translation_speed_mps": 0.3563247289616325,
+      "heading_rmse_rad": 0.1119162049602929,
+      "speed_rmse_mps": 0.07625954072504774,
+      "max_tilt_rad": 0.07443354082632897,
+      "control_samples": 601,
+      "state_neural_mean_ms": 0.8681504162975251,
+      "state_neural_p95_ms": 3.46099998569116,
+      "physically_arrived": false,
+      "first_true_arrival_s": null,
+      "first_observed_arrival_s": null,
+      "confirmation_delay_s": null,
+      "arrival_criterion": {
+        "mode": "goal_marker_overlap",
+        "parameters": {
+          "position_limit_m": 0.08,
+          "velocity_filter_s": 0.12
+        }
+      },
+      "decision_switches": 1,
+      "simulated_seconds": 15.559999999996815,
+      "wall_seconds": 2.4938606999930926,
+      "executed_task_seconds": 12.06,
+      "initialization_seconds": 3.4999999999997256,
+      "recording_interval_s": [
+        0.06,
+        12.06
+      ],
+      "estimator_budget": {
+        "backend": "ordinary",
+        "active_means": 6,
+        "covariance_scalars": 36,
+        "learned_mapping_scalars": 2,
+        "memory_banks": 2,
+        "allocated_numeric_array_bytes": 368,
+        "parameters": {
+          "bearing_std": 0.015,
+          "position_std": 0.004,
+          "gyro_std": 0.008,
+          "heading_walk": 2e-05,
+          "bias_walk": 1e-07,
+          "mapping_walk": 0.0002,
+          "inverse_depth_std": 0.03,
+          "initial_heading_std": 0.08,
+          "expression_gate": 0.12,
+          "confirmation_seconds": 0.4,
+          "maximum_contexts": 2,
+          "geometry": true,
+          "estimate_bias": true,
+          "selective": true,
+          "learn": true,
+          "readout": true
+        },
+        "scope": "Causal heading perception only; no navigation command authority. Python overhead excluded."
+      },
+      "controller_budget": {
+        "architecture": "directional_gru_v1",
+        "parameters": {
+          "units": 32,
+          "hidden": 64,
+          "step_s": 0.1,
+          "object_slots": 8,
+          "forward_limit_mps": 0.9,
+          "reverse_limit_mps": 0.25,
+          "turn_limit_rps": 1.1,
+          "multiscale_goal": true,
+          "raw_tracks": true,
+          "activation": "rectified",
+          "circuit_version": 3
+        },
+        "trainable_parameters": 33676,
+        "deployment_parameters": 29449,
+        "dynamic_scalars": 32,
+        "directional_columns": 64,
+        "authority": "Direct GRU forward/reverse/yaw; no planner, action veto or terminal takeover",
+        "learning": "Same PPO interface; Gaussian motor exploration, deterministic mean deployment",
+        "perception": "Same directional_field and MotionAnticipation as fly_circuit_v9, including signed motion; no schedules or truth",
+        "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\gru_curriculum_02\\gru\\controller.pt",
+        "training": {
+          "new_optimizer_steps": 96,
+          "proxy_transitions": 163840,
+          "active_proxy_transitions": 51890,
+          "wall_seconds": 249.56719939998584,
+          "reused_motor_warmup_updates": 16,
+          "inherited_conflict_ppo_updates": 16,
+          "new_warmup_updates": 0,
+          "currency_cost": null
+        },
+        "intervention": null,
+        "neural_updates": 121,
+        "public_planner_calls": 0,
+        "sampling_mode": "deployment"
+      },
+      "controller": {
+        "trace": "channel_competition\\results\\gru_curriculum_02\\gru\\physics\\bio_direct_short_conflict_left_s97201_neural.json",
+        "updates": 121,
+        "commands_equal_controller": true,
+        "completion_observer": "Obstacle-region traversal ends the environment; goal-marker entry is diagnostic. Neither feeds motor commands."
+      },
+      "track_budget": {
+        "model": "constant acceleration",
+        "tracks": 2,
+        "means": 12,
+        "covariance_scalars": 72,
+        "updates": 240,
+        "maximum_age_s": 1.2,
+        "expired_tracks": 0
+      },
+      "motion_budget": {
+        "parameters": {
+          "window_s": 0.8,
+          "maximum_window_s": 1.6,
+          "minimum_distance_m": 0.2,
+          "minimum_command_mps": 0.15,
+          "maximum_turn_rps": 0.22,
+          "maximum_command_turn_rps": 0.25,
+          "slip_std_rad": 0.04,
+          "position_std_m": 0.004,
+          "innovation_gate_rad": 0.25
+        },
+        "accepted": 0,
+        "rejected": 0,
+        "maximum_window_samples": 81,
+        "stored_numeric_values": 6,
+        "scope": "Timestamp, XY, gyro and two previous command components; Python overhead excluded."
+      },
+      "video_frames": 301,
+      "gradient_updates": 0,
+      "contact_events": [],
+      "contact_pair_seconds": [],
+      "gyro_interface": {
+        "tilt_compensated": false,
+        "absolute_imu_yaw_supplied": false,
+        "hardware_validated": false
+      },
+      "neural_budget": {
+        "architecture": "directional_gru_v1",
+        "parameters": {
+          "units": 32,
+          "hidden": 64,
+          "step_s": 0.1,
+          "object_slots": 8,
+          "forward_limit_mps": 0.9,
+          "reverse_limit_mps": 0.25,
+          "turn_limit_rps": 1.1,
+          "multiscale_goal": true,
+          "raw_tracks": true,
+          "activation": "rectified",
+          "circuit_version": 3
+        },
+        "trainable_parameters": 33676,
+        "deployment_parameters": 29449,
+        "dynamic_scalars": 32,
+        "directional_columns": 64,
+        "authority": "Direct GRU forward/reverse/yaw; no planner, action veto or terminal takeover",
+        "learning": "Same PPO interface; Gaussian motor exploration, deterministic mean deployment",
+        "perception": "Same directional_field and MotionAnticipation as fly_circuit_v9, including signed motion; no schedules or truth",
+        "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\gru_curriculum_02\\gru\\controller.pt",
+        "training": {
+          "new_optimizer_steps": 96,
+          "proxy_transitions": 163840,
+          "active_proxy_transitions": 51890,
+          "wall_seconds": 249.56719939998584,
+          "reused_motor_warmup_updates": 16,
+          "inherited_conflict_ppo_updates": 16,
+          "new_warmup_updates": 0,
+          "currency_cost": null
+        },
+        "intervention": null,
+        "neural_updates": 121,
+        "public_planner_calls": 0,
+        "sampling_mode": "deployment"
+      },
+      "neural": {
+        "trace": "channel_competition\\results\\gru_curriculum_02\\gru\\physics\\bio_direct_short_conflict_left_s97201_neural.json",
+        "updates": 121,
+        "commands_equal_controller": true,
+        "completion_observer": "Obstacle-region traversal ends the environment; goal-marker entry is diagnostic. Neither feeds motor commands.",
+        "intervention": null,
+        "public_planner_calls": 0,
+        "motor_commands_equal_network": true
+      },
+      "true_object_passages": {
+        "crossing": {
+          "first_tail_clear_s": 7.66,
+          "reentries": 0
+        },
+        "wall_1": {
+          "first_tail_clear_s": 12.06,
+          "reentries": 0
+        }
+      },
+      "comparison_method": "gru",
+      "training_seed": 97121,
+      "evaluation_group": "short_conflict",
+      "timing_shift_s": 0.0,
+      "motion_quality": {
+        "safe_task_time_s": 12.06,
+        "navigation_command_turn_reversals": 0,
+        "whole_episode_command_turn_reversals": 0,
+        "navigation_angular_travel_rad": 2.0397422526350097,
+        "control_overrun_fraction": 0.0016638935108153079,
+        "minimum_true_goal_distance_m": 2.0833457819003933,
+        "final_true_goal_distance_m": 2.0833457819003933,
+        "scope": "Per-episode description, not a success substitute. Reversals ignore rates <= 0.1 rad/s; unsafe/incomplete time is missing.",
+        "command_source": "Neural motor cells; physical policy receives exactly the recorded controller command.",
+        "safe_prefix_object_passages": {
+          "crossing": true,
+          "wall_1": true
+        },
+        "passage_scope": "Tail clears each current object plane without prior contact, map crossing or tilt violation. Overall success additionally requires clearing the initial region exit and every current object simultaneously; no goal-arrival requirement.",
+        "video_5_10_seconds": {
+          "true_goal_progress_m": 1.0613549169301004,
+          "net_displacement_m": 1.716231313059235,
+          "travel_m": 1.7428376259848375,
+          "angular_travel_rad": 0.7469832170869224
+        },
+        "rotating_without_progress_s": 0.0,
+        "near_goal_rotating_with_little_displacement_s": 0.0
+      },
+      "low_progress_far_s": 0.0,
+      "longest_low_progress_far_s": 0.0,
+      "minimum_goal_distance_m": 2.0833457819003933,
+      "low_progress_scope": "1 s windows with net XY displacement <6 cm and goal distance >1 m; includes deliberate yielding, not an extra success/failure gate.",
+      "encounters": {
+        "crossing": {
+          "minimum_center_distance_m": 1.8052866927078932,
+          "closest_time_s": 8.02,
+          "actor_speed_at_closest_mps": 0.30000000000001137,
+          "robot_speed_at_closest_mps": 0.35226868627427277
+        }
+      }
+    }
+  ],
+  "before_training_physical_relabel": [
+    {
+      "method": "bio",
+      "task": "short_conflict_right",
+      "source": "channel_competition\\results\\gru_curriculum_01\\bio\\physics\\bio_direct_short_conflict_right_s97200.npz",
+      "reevaluated_deadline_s": 32.0,
+      "source_full_elapsed_s": 39.0,
+      "scope": "No new physics. Original whole-record contact duration retained; safe completion uses the first passage prefix.",
+      "completed": true,
+      "safe_completed": false,
+      "success_mode": "obstacle_clearance",
+      "obstacle_task": true,
+      "obstacle_passage_s": 25.76,
+      "completion_time_s": 25.76,
+      "collision_before_completion": true,
+      "reported_complete": true,
+      "collision": true,
+      "collision_contact_seconds": 1.712,
+      "safety_violation": true,
+      "safety_violation_fraction": 0.0,
+      "fallen": false,
+      "clearance_margin_warning": true,
+      "legacy_buffered_safe_completed": false,
+      "legacy_buffered_safety_violation": true,
+      "footprint_boundary_violation": false,
+      "min_footprint_boundary_gap_m": 0.9705927937762109,
+      "tilt_violation": false,
+      "collision_free_completed": false,
+      "physical_event_free_completed": false,
+      "safety_metric_scope": "Success: tail clears initial obstacle-region exit and all current obstacles before any actual contact, map crossing or excessive tilt. Goal distance and stopping do not count. Empty scenes are not obstacle tasks. Whole-record contact/margin fields remain diagnostic; post-passage events in historical records do not retroactively change the prefix result.",
+      "elapsed_s": 32.0,
+      "arrival_s": null,
+      "penalized_time_s": 32.0,
+      "path_length_m": 5.428039597965595,
+      "path_efficiency": 0.6678824197289266,
+      "min_clearance_m": -0.2687534815439696,
+      "final_position_error_m": 0.3300046185377899,
+      "final_heading_error_rad": 0.698849976505552,
+      "final_translation_speed_mps": 0.02804133605580792,
+      "heading_rmse_rad": 0.15532310919166292,
+      "speed_rmse_mps": 0.07583078317023019,
+      "max_tilt_rad": 0.08616868244259294,
+      "control_samples": 1598,
+      "state_neural_mean_ms": 1.477950313131445,
+      "state_neural_p95_ms": 6.734564990620128
+    },
+    {
+      "method": "bio",
+      "task": "short_conflict_left",
+      "source": "channel_competition\\results\\gru_curriculum_01\\bio\\physics\\bio_direct_short_conflict_left_s97201.npz",
+      "reevaluated_deadline_s": 32.0,
+      "source_full_elapsed_s": 64.0,
+      "scope": "No new physics. Original whole-record contact duration retained; safe completion uses the first passage prefix.",
+      "completed": true,
+      "safe_completed": true,
+      "success_mode": "obstacle_clearance",
+      "obstacle_task": true,
+      "obstacle_passage_s": 13.34,
+      "completion_time_s": 13.34,
+      "collision_before_completion": false,
+      "reported_complete": false,
+      "collision": false,
+      "collision_contact_seconds": 0.0,
+      "safety_violation": false,
+      "safety_violation_fraction": 0.0,
+      "fallen": false,
+      "clearance_margin_warning": false,
+      "legacy_buffered_safe_completed": true,
+      "legacy_buffered_safety_violation": false,
+      "footprint_boundary_violation": false,
+      "min_footprint_boundary_gap_m": 0.9286999441902166,
+      "tilt_violation": false,
+      "collision_free_completed": true,
+      "physical_event_free_completed": true,
+      "safety_metric_scope": "Success: tail clears initial obstacle-region exit and all current obstacles before any actual contact, map crossing or excessive tilt. Goal distance and stopping do not count. Empty scenes are not obstacle tasks. Whole-record contact/margin fields remain diagnostic; post-passage events in historical records do not retroactively change the prefix result.",
+      "elapsed_s": 32.0,
+      "arrival_s": null,
+      "penalized_time_s": 13.34,
+      "path_length_m": 3.7556091296163405,
+      "path_efficiency": 0.9731746600003188,
+      "min_clearance_m": 0.05008852200097785,
+      "final_position_error_m": 0.16481608119178986,
+      "final_heading_error_rad": 1.296659847656209,
+      "final_translation_speed_mps": 0.009300414997590151,
+      "heading_rmse_rad": 0.22960077742077672,
+      "speed_rmse_mps": 0.05871407172926519,
+      "max_tilt_rad": 0.07428517046902149,
+      "control_samples": 1598,
+      "state_neural_mean_ms": 1.481983104959079,
+      "state_neural_p95_ms": 6.7159600235754615
+    },
+    {
+      "method": "gru",
+      "task": "short_conflict_right",
+      "source": "channel_competition\\results\\gru_curriculum_01\\gru\\physics\\bio_direct_short_conflict_right_s97200.npz",
+      "reevaluated_deadline_s": 32.0,
+      "source_full_elapsed_s": 64.0,
+      "scope": "No new physics. Original whole-record contact duration retained; safe completion uses the first passage prefix.",
+      "completed": false,
+      "safe_completed": false,
+      "success_mode": "obstacle_clearance",
+      "obstacle_task": true,
+      "obstacle_passage_s": null,
+      "completion_time_s": null,
+      "collision_before_completion": true,
+      "reported_complete": false,
+      "collision": true,
+      "collision_contact_seconds": 0.17500000000000002,
+      "safety_violation": true,
+      "safety_violation_fraction": 0.0,
+      "fallen": false,
+      "clearance_margin_warning": true,
+      "legacy_buffered_safe_completed": false,
+      "legacy_buffered_safety_violation": true,
+      "footprint_boundary_violation": false,
+      "min_footprint_boundary_gap_m": 0.9702440156266766,
+      "tilt_violation": false,
+      "collision_free_completed": false,
+      "physical_event_free_completed": false,
+      "safety_metric_scope": "Success: tail clears initial obstacle-region exit and all current obstacles before any actual contact, map crossing or excessive tilt. Goal distance and stopping do not count. Empty scenes are not obstacle tasks. Whole-record contact/margin fields remain diagnostic; post-passage events in historical records do not retroactively change the prefix result.",
+      "elapsed_s": 32.0,
+      "arrival_s": null,
+      "penalized_time_s": 32.0,
+      "path_length_m": 2.6404496005742435,
+      "path_efficiency": null,
+      "min_clearance_m": -0.26352773173661737,
+      "final_position_error_m": 2.3242037849720054,
+      "final_heading_error_rad": 0.19245322122973407,
+      "final_translation_speed_mps": 2.6019473267459544e-05,
+      "heading_rmse_rad": 0.24400824870497592,
+      "speed_rmse_mps": 0.04128228487969992,
+      "max_tilt_rad": 0.07359229506292676,
+      "control_samples": 1598,
+      "state_neural_mean_ms": 0.7993354822989223,
+      "state_neural_p95_ms": 3.3871749968966465
+    },
+    {
+      "method": "gru",
+      "task": "short_conflict_left",
+      "source": "channel_competition\\results\\gru_curriculum_01\\gru\\physics\\bio_direct_short_conflict_left_s97201.npz",
+      "reevaluated_deadline_s": 32.0,
+      "source_full_elapsed_s": 64.0,
+      "scope": "No new physics. Original whole-record contact duration retained; safe completion uses the first passage prefix.",
+      "completed": false,
+      "safe_completed": false,
+      "success_mode": "obstacle_clearance",
+      "obstacle_task": true,
+      "obstacle_passage_s": null,
+      "completion_time_s": null,
+      "collision_before_completion": true,
+      "reported_complete": false,
+      "collision": true,
+      "collision_contact_seconds": 0.23800000000000002,
+      "safety_violation": true,
+      "safety_violation_fraction": 0.35294117647058826,
+      "fallen": false,
+      "clearance_margin_warning": true,
+      "legacy_buffered_safe_completed": false,
+      "legacy_buffered_safety_violation": true,
+      "footprint_boundary_violation": true,
+      "min_footprint_boundary_gap_m": -0.39782472469736074,
+      "tilt_violation": false,
+      "collision_free_completed": false,
+      "physical_event_free_completed": false,
+      "safety_metric_scope": "Success: tail clears initial obstacle-region exit and all current obstacles before any actual contact, map crossing or excessive tilt. Goal distance and stopping do not count. Empty scenes are not obstacle tasks. Whole-record contact/margin fields remain diagnostic; post-passage events in historical records do not retroactively change the prefix result.",
+      "elapsed_s": 32.0,
+      "arrival_s": null,
+      "penalized_time_s": 32.0,
+      "path_length_m": 5.4542617871982575,
+      "path_efficiency": null,
+      "min_clearance_m": -0.39782472469736074,
+      "final_position_error_m": 3.1248047988197514,
+      "final_heading_error_rad": 1.3017963519635507,
+      "final_translation_speed_mps": 0.09839272695035303,
+      "heading_rmse_rad": 0.31329307547693086,
+      "speed_rmse_mps": 0.06214647239329317,
+      "max_tilt_rad": 0.08752200756204917,
+      "control_samples": 1598,
+      "state_neural_mean_ms": 0.7312221531491045,
+      "state_neural_p95_ms": 3.1519449607003476
+    }
+  ],
+  "legacy_training_passage_lower_bounds": [
+    {
+      "method": "bio",
+      "counts": {
+        "static_retention": {
+          "starts": 64,
+          "safe_passage_lower_bound": 64
+        },
+        "mixed_full": {
+          "starts": 384,
+          "safe_passage_lower_bound": 1
+        }
+      },
+      "scope": "Historical counters require an additional 5 cm tail passage margin. In these cases the static wall is beyond the fixed-x crossing actor, so passing that wall safely is a lower bound on new region-clear successes. No old PPO samples reused."
+    },
+    {
+      "method": "gru",
+      "counts": {
+        "static_retention": {
+          "starts": 64,
+          "safe_passage_lower_bound": 3
+        },
+        "mixed_full": {
+          "starts": 384,
+          "safe_passage_lower_bound": 0
+        }
+      },
+      "scope": "Historical counters require an additional 5 cm tail passage margin. In these cases the static wall is beyond the fixed-x crossing actor, so passing that wall safely is a lower bound on new region-clear successes. No old PPO samples reused."
+    }
+  ],
+  "historical_stage": {
+    "evidence": "channel_competition\\evidence\\gru_curriculum_01.json",
+    "superseded_goal_protocol": true,
+    "costs": {
+      "new_optimizer_steps": 288,
+      "allocated_training_transitions": 655360,
+      "active_training_transitions": 102594,
+      "summed_training_wall_seconds": 697.6575115000014,
+      "physical_episodes": 8,
+      "physical_simulated_seconds": 579.000000000005,
+      "physical_worker_wall_seconds": 114.22839780000504,
+      "fixed_probe_episodes": 320,
+      "fixed_probe_capacity_transitions": 204800,
+      "proxy_deadline_episodes": 4,
+      "proxy_deadline_capacity_transitions": 3200,
+      "proxy_deadline_active_transitions": 1875,
+      "proxy_deadline_summed_wall_seconds": 37.92374860000564,
+      "new_body_training_updates": 0,
+      "new_body_calibration_trials": 0,
+      "currency_cost": null,
+      "initial_failure_probe_capacity_transitions": 2560,
+      "initial_failure_probe_wall_seconds": null
+    }
+  },
+  "costs": {
+    "new_optimizer_steps": 192,
+    "allocated_training_transitions": 327680,
+    "active_training_transitions": 115572,
+    "summed_training_wall_seconds": 718.1839067999972,
+    "physical_episodes": 4,
+    "physical_simulated_seconds": 94.3800000000242,
+    "physical_worker_wall_seconds": 28.16481930000009,
+    "fixed_probe_episodes": 320,
+    "fixed_probe_capacity_transitions": 102400,
+    "relabel_physical_reexecutions": 0,
+    "new_body_training_updates": 0,
+    "new_body_calibration_trials": 0,
+    "currency_cost": null
+  }
+}

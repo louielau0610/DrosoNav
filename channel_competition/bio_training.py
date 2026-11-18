@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 from common.go2.response import load_response
 from common.go2.base import require_go2_record
-from common.go2.completion import ARRIVAL_MODE, GOAL_MARKER_RADIUS_M, goal_reached
+from common.go2.completion import ARRIVAL_MODE, GOAL_MARKER_RADIUS_M, goal_reached, obstacle_region_cleared
 import shutil
 import time
 import numpy as np
@@ -276,6 +276,9 @@ def rollout(model, world, steps, generator, noise=True, gradient_window=32):
     finished=torch.zeros(batch,dtype=torch.bool,device=device)
     reported=finished.clone();failed=finished.clone()
     true_arrival=finished.clone()
+    avoidance_success=finished.clone();succeeded=finished.clone()
+    success_mode=world.get('success_mode','obstacle_clearance')
+    initial_actor_centers=moving_objects(world,0.)[:,:,:2].clone()
     previous_xy=pose[:,:2]
     previous_sensed_xy=pose[:,:2]
     measured_world_velocity=torch.zeros(batch,2,device=device)
@@ -340,7 +343,8 @@ def rollout(model, world, steps, generator, noise=True, gradient_window=32):
         pose=torch.where(finished[:,None],pose,next_pose)
         xy=pose[:,:2]
         distance=torch.sqrt((xy-world['goal'][:,:2]).square().sum(-1)+1e-6)
-        gaps=clearance(pose,moving_objects(world,(k+1)*dt),world['limits'])
+        current_actors=moving_objects(world,(k+1)*dt)
+        gaps=clearance(pose,current_actors,world['limits'])
         active=(~finished).float()
         active_transitions+=(~finished).sum()
         minimum=torch.minimum(minimum,torch.where(finished,minimum,gaps.min(-1).values.detach()))
@@ -368,11 +372,16 @@ def rollout(model, world, steps, generator, noise=True, gradient_window=32):
         passed_barriers|=past&(~finished[:,None])&(~unsafe[:,None])
         failed=failed|unsafe
         true_arrival=true_arrival|((~finished)&(~unsafe)&goal_reached(pose.detach(),world['goal']))
+        cleared=(~finished)&(~unsafe)&obstacle_region_cleared(pose.detach(),world['pose'],world['goal'],
+            current_actors[:,:,:2],current_actors[:,:,8:10],current_actors[:,:,10],
+            initial_actor_centers,current_actors[:,:,7]>0)
+        avoidance_success|=cleared
+        succeeded|=true_arrival if success_mode=='goal_marker_overlap' else cleared
         terminal_speed_sq=torch.where(finished,terminal_speed_sq,motion)
         reported=reported|((~finished)&(~unsafe)&observed_arrival)
         # A failed proxy episode cannot pass through a wall and keep collecting
         # goal progress. This is training termination, never an online veto.
-        finished=finished|true_arrival|unsafe
+        finished=finished|succeeded|unsafe
         previous=command
     final=torch.sqrt((pose[:,:2]-world['goal'][:,:2]).square().sum(-1)+1e-6)
     parts={key:value/steps for key,value in totals.items()}
@@ -380,10 +389,14 @@ def rollout(model, world, steps, generator, noise=True, gradient_window=32):
     parts['precision']=(final/(.08+final)).mean()
     parts['peak_risk']=peak_risk.mean()
     parts['terminal_motion']=(terminal_speed_sq*torch.exp(-final.square()/.04)).mean()
-    loss=sum(LOSS_WEIGHTS[key]*value for key,value in parts.items())
+    weights=LOSS_WEIGHTS if success_mode=='goal_marker_overlap' else dict(LOSS_WEIGHTS,precision=0.)
+    loss=sum(weights[key]*value for key,value in parts.items())
     metrics={k:float(v.detach()) for k,v in parts.items()}
     arrived=true_arrival&(~failed)
+    avoided=avoidance_success&(~failed);succeeded=succeeded&(~failed)
     metrics.update(loss=float(loss.detach()),collision_fraction=float((object_minimum<0).float().mean()),
+        success_mode=success_mode,proxy_success_fraction=float(succeeded.float().mean()),
+        proxy_avoidance_fraction=float(avoided.float().mean()),
         arrival_mode=ARRIVAL_MODE,arrival_radius_m=GOAL_MARKER_RADIUS_M,
         footprint_boundary_violation_fraction=float((boundary_minimum<0).float().mean()),
         clearance_margin_warning_fraction=float((minimum<.05).float().mean()),
@@ -393,10 +406,12 @@ def rollout(model, world, steps, generator, noise=True, gradient_window=32):
         false_observed_arrival_fraction=float((reported&~true_arrival).float().mean()),
         active_proxy_transitions=int(active_transitions))
     metrics['subtasks']={}
-    for index,name in enumerate(SUBTASKS):
+    for index,name in enumerate(world.get('subtask_names',SUBTASKS)):
         selected=world['subtask']==index
         if selected.any():
             item=dict(count=int(selected.sum()),proxy_arrival_fraction=float(arrived[selected].float().mean()),
+                proxy_success_fraction=float(succeeded[selected].float().mean()),
+                proxy_avoidance_fraction=float(avoided[selected].float().mean()),
                 safety_failure_fraction=float(failed[selected].float().mean()),
                 mean_final_distance_m=float(final[selected].detach().mean()))
             if index>=2:
@@ -479,8 +494,8 @@ def train(folder, epochs=240, batch=48, seed=71601, resume=None, phase=None, ste
         curriculum='motor/avoid/full: 80/130/200 steps, full learning rate x0.2; explicit turning/turning_pair: 320 steps at requested rate. Pair phase uses three quarters mirrored two-barrier tasks, split into full and middle starts.',
         checkpoint_selection='last scheduled update; no physical validation selection',
         biological_status='split attractor inspired; learned encoders/readout and robot losses are engineering extensions',
-        calibration=calibration,arrival_mode=ARRIVAL_MODE,arrival_radius_m=GOAL_MARKER_RADIUS_M,
-        learning_rate=learning_rate,loss_weights=LOSS_WEIGHTS,
+        calibration=calibration,success_mode='obstacle_clearance',arrival_mode=ARRIVAL_MODE,arrival_radius_m=GOAL_MARKER_RADIUS_M,
+        learning_rate=learning_rate,loss_weights=dict(LOSS_WEIGHTS,precision=0.),
         gradient_window_steps=gradient_window,
         gradient_scope='Truncated backpropagation; recurrent/body forward states persist across windows. Non-finite gradients stop before optimizer mutation.',
         safety_objective='Same 0.25m soft margin and worst-gap reduction for obstacles and boundaries; peak risk includes both.',
@@ -488,7 +503,7 @@ def train(folder, epochs=240, batch=48, seed=71601, resume=None, phase=None, ste
         training_distribution=('Three quarters mirrored two-barrier passages, half with sidewalls, half from varied-heading middle starts; quarter near-goal'
                                if phase=='turning_pair' else 'Half static alternating passages with 2-4 bars, including 2-bar/2-wall corridors and free starts between barriers; quarter near-goal and quarter ordinary full layouts'
                                if phase=='turning' else '0-4 rectangular obstacles, random travel directions, mirrored/alternating offsets and motion axes; thin walls beyond some goals; quarter near-goal starts'),
-        termination='first observed point arrival or first footprint clearance <0.05m; failed samples freeze and retain failure distance, never benefit from post-collision progress; true arrival/false observation remain separate; no dwell',
+        termination='safe obstacle-region clearance or proxy penetration/map crossing; empty worlds never count as avoidance success; marker entry is diagnostic. The 5 cm margin is soft, not a failure threshold.',
         training_sensing='40ms XY delay interpolated at 100ms neural steps; velocity from positions with 120ms filter; heading current with noise; range/occlusion from rectangle surface samples using aged object states and proxy pose',
         currency_cost=None)
     save_json(folder/'protocol.json',protocol)
@@ -513,7 +528,7 @@ def train(folder, epochs=240, batch=48, seed=71601, resume=None, phase=None, ste
         if (epoch+1)%10==0 or epoch==0 or epoch+1==epochs:
             elapsed=time.perf_counter()-started
             print(epoch+1,current,'loss',round(metrics['loss'],4),'distance',round(metrics['mean_final_distance_m'],3),
-                  'safe_by_task',{k:round(v['proxy_arrival_fraction'],3) for k,v in metrics['subtasks'].items()},
+                  'safe_by_task',{k:round(v['proxy_success_fraction'],3) for k,v in metrics['subtasks'].items()},
                   'wall_s',round(elapsed,1),flush=True)
             save_json(folder/'learning.json',history)
             training=dict(gradient_updates=inherited_updates+epoch+1,new_gradient_updates=epoch+1,

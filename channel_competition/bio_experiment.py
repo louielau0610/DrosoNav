@@ -42,11 +42,13 @@ def snapshot(folder):
 
 
 def execute(folder, checkpoint=DEFAULT_CHECKPOINT, case_set='reviewed', workers=2, limit=None,
-            deadline=60., intervention=None, cases_file=None,sampling_mode='deployment'):
+            deadline=60., intervention=None, cases_file=None,sampling_mode='deployment',
+            heading_cue='landmarks',align_start=False):
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=False)
     model = folder/'controller.pt'; shutil.copy2(checkpoint, model)
-    plan = protocol()
-    plan.update(deadline_s=deadline, bio_checkpoint=str(model.resolve()),sampling_mode=sampling_mode)
+    plan = protocol(heading_cue)
+    plan.update(deadline_s=deadline, bio_checkpoint=str(model.resolve()),sampling_mode=sampling_mode,
+                align_start_after_warmup=align_start)
     selected = (turning_cases() if case_set=='turning' else exploration_cases() if case_set=='exploration' else
                 [cases(False)[0], cases(True)[1]] if case_set=='reviewed' else cases(case_set=='prior-validation'))
     if cases_file is not None:
@@ -58,9 +60,10 @@ def execute(folder, checkpoint=DEFAULT_CHECKPOINT, case_set='reviewed', workers=
                      if case_set in ('exploration', 'turning', 'custom-development') else
                      'Previously viewed conditions with current sensory interfaces; reproduction.'),
         case_set=case_set, workers=workers, plan=plan, cases=selected,
-        primary='Robot center enters the goal-marker disk once; radius comes from plan.completion. No speed, heading or dwell requirement. Motion fluency remains descriptive, without an added cutoff.',
+        primary=('Tail clears the initial obstacle-region exit and all current objects. Goal distance, speed and stopping do not count.' if plan['success_mode']=='obstacle_clearance' else
+            'Robot center enters the goal-marker disk once; radius comes from plan.completion. No speed, heading or dwell requirement.'),
         safety_reporting='safe_completed and physical_event_free_completed exclude actual contact, map crossing and excessive tilt. The 5 cm envelope buffer is a warning; old buffered labels use legacy_buffered_* names.',
-        stopping='End on true marker entry, physical fall or deadline. Observed entry is diagnostic only; neither evaluation truth nor success labels enter the controller.',
+        stopping='End on the configured task completion event, physical fall or deadline. Evaluation truth and success labels never enter the controller.',
         model_selection='Checkpoint copied before execution; no training or retuning during this batch.',
         sampling='v5 deployment retains hold/reselect intention and omits motor exploration; older architectures use conditional means. Explicit modes sample intention and/or motor residual with separate generators. Same seed does not imply identical observations or visibility-dependent sensory draws.',
         intervention=intervention,
@@ -109,9 +112,12 @@ def main():
     parser.add_argument('--deadline', type=float, default=60.)
     parser.add_argument('--intervention', choices=('no_gate', 'no_recurrence'))
     parser.add_argument('--sampling-mode',choices=('deployment','conditional_mean','intent_only','motor_only','joint'),default='deployment')
+    parser.add_argument('--heading-cue',choices=('landmarks','object_axis'),default='landmarks',
+                        help='Explicit heading perception profile; object_axis uses delayed relative box orientations, not world axes.')
+    parser.add_argument('--align-start',action='store_true',help='Reset physical XY/yaw to the declared start after body warmup.')
     args = parser.parse_args()
     execute(args.output, args.checkpoint, args.case_set, args.workers, args.limit, args.deadline,
-            args.intervention, args.cases_file,args.sampling_mode)
+            args.intervention, args.cases_file,args.sampling_mode,args.heading_cue,args.align_start)
 
 
 if __name__=='__main__': main()

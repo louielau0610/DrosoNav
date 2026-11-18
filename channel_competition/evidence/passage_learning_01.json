@@ -1,0 +1,594 @@
+{
+  "protocol": {
+    "source": "channel_competition\\models\\complex_repair_candidate.pt",
+    "architecture": "fly_circuit_v19",
+    "change": "Training-only value context, route-normalized progress and equal total loss weight per episode.",
+    "actor": "Same v15 directional populations, persistent renewal intent, PFL comparison, fast/sustained states, braking and full motor authority.",
+    "training": "Eight fresh physical collections of eight static tasks; first collection fits only the critic. Then current-policy PPO plus 24 critic fits per collection.",
+    "learning_rate_scale": 0.2,
+    "critic_steps": 24,
+    "critic_warmup_collections": 1,
+    "training_seed": 112101,
+    "curriculum": "Two-wall prefixes, four-wall density, five alternating walls and eight slanted walls, each with its mirror. Balanced mixed-difficulty practice.",
+    "reward": "2*distance progress/max(initial goal distance,1m) -.01 per .1s -.005 command change squared; +12 safe passage, -8 contact, -8 tilt, -8 first map crossing.",
+    "evaluation": "Four fixed development tasks after learning; two existing v15 slanted records reused, only two density reference episodes are new.",
+    "selection": "Prefer more safe passages; if tied prefer lower sum of passage times with each failure assigned the 110 s deadline.",
+    "limits": "Editable development only. Weighted credit is a learning design change; negative advantage on a successful episode alone is not proof of an invalid PPO estimator.",
+    "speed_limit_mps": 0.9,
+    "deadline_s": 90.0,
+    "currency_cost": null
+  },
+  "groups": {
+    "reference_v15": [
+      {
+        "task": "new_density_mirror",
+        "seed": 98303,
+        "safe_completed": true,
+        "collision_free_completed": true,
+        "collision": false,
+        "map_crossing": false,
+        "tilt": false,
+        "passage_s": 30.78,
+        "elapsed_s": 30.78,
+        "source": "channel_competition\\results\\passage_learning_01\\reference_density\\episode_02\\bio_direct_new_density_mirror_s98303.npz"
+      },
+      {
+        "task": "new_density",
+        "seed": 98302,
+        "safe_completed": true,
+        "collision_free_completed": true,
+        "collision": false,
+        "map_crossing": false,
+        "tilt": false,
+        "passage_s": 52.28,
+        "elapsed_s": 52.28,
+        "source": "channel_competition\\results\\passage_learning_01\\reference_density\\episode_01\\bio_direct_new_density_s98302.npz"
+      },
+      {
+        "task": "slanted_8s_right",
+        "seed": 100151,
+        "safe_completed": true,
+        "collision_free_completed": true,
+        "collision": false,
+        "map_crossing": false,
+        "tilt": false,
+        "passage_s": 43.82000000000001,
+        "elapsed_s": 43.82,
+        "source": "channel_competition\\results\\complex_repair_01\\final\\slanted_8s_right\\bio_direct_slanted_8s_right_s100151.npz"
+      },
+      {
+        "task": "slanted_8s_left",
+        "seed": 100152,
+        "safe_completed": true,
+        "collision_free_completed": true,
+        "collision": false,
+        "map_crossing": false,
+        "tilt": false,
+        "passage_s": 65.39999999999999,
+        "elapsed_s": 65.4,
+        "source": "channel_competition\\results\\complex_repair_01\\final\\slanted_8s_left\\bio_direct_slanted_8s_left_s100152.npz"
+      }
+    ],
+    "trained": [
+      {
+        "task": "new_density_mirror",
+        "seed": 98303,
+        "safe_completed": true,
+        "collision_free_completed": true,
+        "collision": false,
+        "map_crossing": false,
+        "tilt": false,
+        "passage_s": 28.28,
+        "elapsed_s": 28.28,
+        "source": "channel_competition\\results\\passage_learning_01\\trained\\episode_02\\bio_direct_new_density_mirror_s98303.npz"
+      },
+      {
+        "task": "new_density",
+        "seed": 98302,
+        "safe_completed": true,
+        "collision_free_completed": true,
+        "collision": false,
+        "map_crossing": false,
+        "tilt": false,
+        "passage_s": 32.34,
+        "elapsed_s": 32.34,
+        "source": "channel_competition\\results\\passage_learning_01\\trained\\episode_01\\bio_direct_new_density_s98302.npz"
+      },
+      {
+        "task": "slanted_8s_right",
+        "seed": 100151,
+        "safe_completed": true,
+        "collision_free_completed": true,
+        "collision": false,
+        "map_crossing": false,
+        "tilt": false,
+        "passage_s": 43.92,
+        "elapsed_s": 43.92,
+        "source": "channel_competition\\results\\passage_learning_01\\trained\\episode_03\\bio_direct_slanted_8s_right_s100151.npz"
+      },
+      {
+        "task": "slanted_8s_left",
+        "seed": 100152,
+        "safe_completed": true,
+        "collision_free_completed": true,
+        "collision": false,
+        "map_crossing": false,
+        "tilt": false,
+        "passage_s": 75.44,
+        "elapsed_s": 75.44,
+        "source": "channel_competition\\results\\passage_learning_01\\trained\\episode_04\\bio_direct_slanted_8s_left_s100152.npz"
+      }
+    ],
+    "refined": [
+      {
+        "task": "new_density_mirror",
+        "seed": 98303,
+        "safe_completed": true,
+        "collision_free_completed": true,
+        "collision": false,
+        "map_crossing": false,
+        "tilt": false,
+        "passage_s": 31.46,
+        "elapsed_s": 31.46,
+        "source": "channel_competition\\results\\passage_learning_01\\refined\\episode_02\\bio_direct_new_density_mirror_s98303.npz"
+      },
+      {
+        "task": "slanted_8s_right",
+        "seed": 100151,
+        "safe_completed": true,
+        "collision_free_completed": true,
+        "collision": false,
+        "map_crossing": false,
+        "tilt": false,
+        "passage_s": 43.940000000000005,
+        "elapsed_s": 43.94,
+        "source": "channel_competition\\results\\passage_learning_01\\refined\\episode_03\\bio_direct_slanted_8s_right_s100151.npz"
+      },
+      {
+        "task": "new_density",
+        "seed": 98302,
+        "safe_completed": true,
+        "collision_free_completed": true,
+        "collision": false,
+        "map_crossing": false,
+        "tilt": false,
+        "passage_s": 71.16,
+        "elapsed_s": 71.16,
+        "source": "channel_competition\\results\\passage_learning_01\\refined\\episode_01\\bio_direct_new_density_s98302.npz"
+      },
+      {
+        "task": "slanted_8s_left",
+        "seed": 100152,
+        "safe_completed": true,
+        "collision_free_completed": true,
+        "collision": false,
+        "map_crossing": false,
+        "tilt": false,
+        "passage_s": 66.16,
+        "elapsed_s": 66.16,
+        "source": "channel_competition\\results\\passage_learning_01\\refined\\episode_04\\bio_direct_slanted_8s_left_s100152.npz"
+      }
+    ]
+  },
+  "training": {
+    "training": {
+      "costs": {
+        "collection_updates": 8,
+        "new_optimizer_steps": 211,
+        "actor_optimizer_steps": 19,
+        "additional_value_optimizer_steps": 192,
+        "active_physical_transitions": 20983,
+        "physical_episodes": 64,
+        "simulated_seconds": 2322.5999999997757,
+        "worker_wall_seconds": 1252.3913685998414,
+        "wall_seconds": 528.9627651000046,
+        "source": "channel_competition\\results\\passage_learning_01\\initial.pt",
+        "currency_cost": null
+      },
+      "history": [
+        {
+          "update": 1,
+          "maximum_command_replay_error": 5.587935447692871e-06,
+          "maximum_batched_command_difference": 1.5147030353546143e-05,
+          "single_sample_replay_checks": 2,
+          "active_transitions": 2742,
+          "collection_successes": 8,
+          "collection_contacts": 0,
+          "optimizer_steps": 0,
+          "critic_only": true,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 16.1528377532959,
+            "explained_variance": -2.9619641304016113
+          },
+          "value_fit_after": {
+            "mse": 8.759971618652344,
+            "explained_variance": -1.0048291683197021
+          },
+          "simulated_seconds": 302.21999999994324,
+          "worker_wall_seconds": 181.27930419996846
+        },
+        {
+          "update": 2,
+          "maximum_command_replay_error": 5.424022674560547e-06,
+          "maximum_batched_command_difference": 1.1324882507324219e-05,
+          "single_sample_replay_checks": 1,
+          "active_transitions": 2408,
+          "collection_successes": 8,
+          "collection_contacts": 0,
+          "optimizer_steps": 1,
+          "actor_loss": -1.1851081893610171e-07,
+          "value_loss": 8.289920806884766,
+          "last_approximate_kl": 0.13856807351112366,
+          "stopped_on_kl": true,
+          "maximum_gradient_norm": 3.0785739421844482,
+          "maximum_value_gradient_norm": 3.026369571685791,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 8.13382339477539,
+            "explained_variance": -1.46616792678833
+          },
+          "value_fit_after": {
+            "mse": 4.838956832885742,
+            "explained_variance": -0.5149557590484619
+          },
+          "simulated_seconds": 268.8999999999737,
+          "worker_wall_seconds": 153.1488235000288
+        },
+        {
+          "update": 3,
+          "maximum_command_replay_error": 6.3925981521606445e-06,
+          "maximum_batched_command_difference": 1.5169382095336914e-05,
+          "single_sample_replay_checks": 2,
+          "active_transitions": 2297,
+          "collection_successes": 8,
+          "collection_contacts": 0,
+          "optimizer_steps": 3,
+          "actor_loss": -0.0003830221442816158,
+          "value_loss": 4.17177677154541,
+          "last_approximate_kl": 0.000283105211565271,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 6.672335147857666,
+          "maximum_value_gradient_norm": 0.8741397857666016,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 4.044779300689697,
+            "explained_variance": -0.4210401773452759
+          },
+          "value_fit_after": {
+            "mse": 3.2032365798950195,
+            "explained_variance": -0.12542378902435303
+          },
+          "simulated_seconds": 257.73999999999734,
+          "worker_wall_seconds": 134.60332139994716
+        },
+        {
+          "update": 4,
+          "maximum_command_replay_error": 7.510185241699219e-06,
+          "maximum_batched_command_difference": 8.392333984375e-05,
+          "single_sample_replay_checks": 6,
+          "active_transitions": 2756,
+          "collection_successes": 7,
+          "collection_contacts": 0,
+          "optimizer_steps": 3,
+          "actor_loss": -0.0003835630292693774,
+          "value_loss": 24.159993489583332,
+          "last_approximate_kl": 0.004090636502951384,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 2.416027784347534,
+          "maximum_value_gradient_norm": 5.851762771606445,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 23.98253631591797,
+            "explained_variance": 0.06845033168792725
+          },
+          "value_fit_after": {
+            "mse": 20.675432205200195,
+            "explained_variance": 0.1228068470954895
+          },
+          "simulated_seconds": 303.68000000012074,
+          "worker_wall_seconds": 167.53304719988955
+        },
+        {
+          "update": 5,
+          "maximum_command_replay_error": 7.033348083496094e-06,
+          "maximum_batched_command_difference": 2.396106719970703e-05,
+          "single_sample_replay_checks": 1,
+          "active_transitions": 2490,
+          "collection_successes": 8,
+          "collection_contacts": 0,
+          "optimizer_steps": 3,
+          "actor_loss": -0.0004942462546750533,
+          "value_loss": 4.833391030629476,
+          "last_approximate_kl": 0.003612329950556159,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.928144097328186,
+          "maximum_value_gradient_norm": 3.6297178268432617,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 4.8298726081848145,
+            "explained_variance": 0.021853506565093994
+          },
+          "value_fit_after": {
+            "mse": 3.853531837463379,
+            "explained_variance": 0.014547288417816162
+          },
+          "simulated_seconds": 276.9999999999499,
+          "worker_wall_seconds": 147.69544019992463
+        },
+        {
+          "update": 6,
+          "maximum_command_replay_error": 8.106231689453125e-06,
+          "maximum_batched_command_difference": 2.1532177925109863e-05,
+          "single_sample_replay_checks": 1,
+          "active_transitions": 2799,
+          "collection_successes": 8,
+          "collection_contacts": 0,
+          "optimizer_steps": 3,
+          "actor_loss": -0.0003662362287381408,
+          "value_loss": 4.025593121846517,
+          "last_approximate_kl": 0.00040367082692682743,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 2.1023621559143066,
+          "maximum_value_gradient_norm": 1.3417776823043823,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 4.013853073120117,
+            "explained_variance": 0.07569420337677002
+          },
+          "value_fit_after": {
+            "mse": 3.7389020919799805,
+            "explained_variance": 0.11259973049163818
+          },
+          "simulated_seconds": 307.9799999999469,
+          "worker_wall_seconds": 137.22345819999464
+        },
+        {
+          "update": 7,
+          "maximum_command_replay_error": 9.924173355102539e-06,
+          "maximum_batched_command_difference": 4.336237907409668e-05,
+          "single_sample_replay_checks": 3,
+          "active_transitions": 2671,
+          "collection_successes": 8,
+          "collection_contacts": 0,
+          "optimizer_steps": 3,
+          "actor_loss": -2.2813469210329156e-05,
+          "value_loss": 3.8998456796010337,
+          "last_approximate_kl": 9.240436338586733e-05,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 4.2176432609558105,
+          "maximum_value_gradient_norm": 0.8389688730239868,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 3.897982120513916,
+            "explained_variance": 0.152094304561615
+          },
+          "value_fit_after": {
+            "mse": 3.8105721473693848,
+            "explained_variance": 0.16016638278961182
+          },
+          "simulated_seconds": 295.11999999991247,
+          "worker_wall_seconds": 164.3856169001083
+        },
+        {
+          "update": 8,
+          "maximum_command_replay_error": 8.799135684967041e-06,
+          "maximum_batched_command_difference": 1.5273690223693848e-05,
+          "single_sample_replay_checks": 3,
+          "active_transitions": 2820,
+          "collection_successes": 8,
+          "collection_contacts": 0,
+          "optimizer_steps": 3,
+          "actor_loss": -0.0002607359880733758,
+          "value_loss": 4.027777353922526,
+          "last_approximate_kl": 8.280973270302638e-05,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 1.773362398147583,
+          "maximum_value_gradient_norm": 0.8043292164802551,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 4.024094581604004,
+            "explained_variance": 0.0911628007888794
+          },
+          "value_fit_after": {
+            "mse": 3.817261219024658,
+            "explained_variance": 0.13088756799697876
+          },
+          "simulated_seconds": 309.9599999999315,
+          "worker_wall_seconds": 166.52235699997982
+        }
+      ]
+    },
+    "refinement": {
+      "costs": {
+        "collection_updates": 4,
+        "new_optimizer_steps": 109,
+        "actor_optimizer_steps": 9,
+        "rejected_optimizer_attempts": 4,
+        "additional_value_optimizer_steps": 96,
+        "active_physical_transitions": 10388,
+        "physical_episodes": 32,
+        "simulated_seconds": 1150.6799999999428,
+        "worker_wall_seconds": 614.9856470000232,
+        "wall_seconds": 254.99173049995443,
+        "source": "channel_competition\\results\\passage_learning_01\\training\\controller.pt",
+        "currency_cost": null
+      },
+      "history": [
+        {
+          "update": 1,
+          "maximum_command_replay_error": 8.113682270050049e-06,
+          "maximum_batched_command_difference": 1.5906989574432373e-05,
+          "single_sample_replay_checks": 1,
+          "active_transitions": 2327,
+          "collection_successes": 8,
+          "collection_contacts": 0,
+          "optimizer_steps": 3,
+          "optimizer_attempts": 3,
+          "rejected_optimizer_attempts": 0,
+          "actor_loss": -0.0006413499553445945,
+          "value_loss": 2.8899399439493814,
+          "last_approximate_kl": 0.0005614749388769269,
+          "maximum_proposed_kl": 0.0005614749388769269,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 2.321577310562134,
+          "maximum_value_gradient_norm": 1.8093339204788208,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 2.79396915435791,
+            "explained_variance": 0.04103666543960571
+          },
+          "value_fit_after": {
+            "mse": 2.5547056198120117,
+            "explained_variance": 0.09009850025177002
+          },
+          "simulated_seconds": 260.67999999999915,
+          "worker_wall_seconds": 154.04668059997493
+        },
+        {
+          "update": 2,
+          "maximum_command_replay_error": 9.328126907348633e-06,
+          "maximum_batched_command_difference": 3.910064697265625e-05,
+          "single_sample_replay_checks": 12,
+          "active_transitions": 3293,
+          "collection_successes": 8,
+          "collection_contacts": 0,
+          "optimizer_steps": 3,
+          "optimizer_attempts": 3,
+          "rejected_optimizer_attempts": 0,
+          "actor_loss": -0.0001161346056809028,
+          "value_loss": 6.663774490356445,
+          "last_approximate_kl": 0.001969489734619856,
+          "maximum_proposed_kl": 0.001969489734619856,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 1.8003488779067993,
+          "maximum_value_gradient_norm": 3.053677797317505,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 6.651554584503174,
+            "explained_variance": 0.16335874795913696
+          },
+          "value_fit_after": {
+            "mse": 5.703554153442383,
+            "explained_variance": 0.20606786012649536
+          },
+          "simulated_seconds": 357.2999999999627,
+          "worker_wall_seconds": 178.15795030002482
+        },
+        {
+          "update": 3,
+          "maximum_command_replay_error": 4.157423973083496e-06,
+          "maximum_batched_command_difference": 1.2129545211791992e-05,
+          "single_sample_replay_checks": 1,
+          "active_transitions": 2356,
+          "collection_successes": 8,
+          "collection_contacts": 0,
+          "optimizer_steps": 3,
+          "optimizer_attempts": 3,
+          "rejected_optimizer_attempts": 0,
+          "actor_loss": -0.00020129653179405219,
+          "value_loss": 2.7876532872517905,
+          "last_approximate_kl": 0.0002359161153435707,
+          "maximum_proposed_kl": 0.0002359161153435707,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.7739322781562805,
+          "maximum_value_gradient_norm": 2.1540019512176514,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 2.7677996158599854,
+            "explained_variance": 0.06202155351638794
+          },
+          "value_fit_after": {
+            "mse": 2.494297742843628,
+            "explained_variance": 0.053015947341918945
+          },
+          "simulated_seconds": 263.4800000000164,
+          "worker_wall_seconds": 137.78058909997344
+        },
+        {
+          "update": 4,
+          "maximum_command_replay_error": 8.955597877502441e-06,
+          "maximum_batched_command_difference": 1.4066696166992188e-05,
+          "single_sample_replay_checks": 1,
+          "active_transitions": 2412,
+          "collection_successes": 8,
+          "collection_contacts": 0,
+          "optimizer_steps": 0,
+          "optimizer_attempts": 4,
+          "rejected_optimizer_attempts": 4,
+          "actor_loss": null,
+          "value_loss": null,
+          "last_approximate_kl": 5.682829762321262e-10,
+          "maximum_proposed_kl": 0.054989490658044815,
+          "stopped_on_kl": true,
+          "maximum_gradient_norm": 0.0,
+          "maximum_value_gradient_norm": 0.0,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 3.087951898574829,
+            "explained_variance": 0.11312156915664673
+          },
+          "value_fit_after": {
+            "mse": 3.0045697689056396,
+            "explained_variance": 0.13498449325561523
+          },
+          "simulated_seconds": 269.21999999996456,
+          "worker_wall_seconds": 145.00042700004997
+        }
+      ]
+    }
+  },
+  "selection": {
+    "selected_stage": "trained",
+    "selected_checkpoint": "channel_competition\\models\\passage_learning_01\\trained.pt",
+    "default_replaced": false,
+    "usage": "Static development candidate; retain v15 as the earlier mixed-scene reference.",
+    "scope": "Four already-viewed development cases; no generalization or baseline-superiority claim."
+  },
+  "optimizer_repair": {
+    "observed": "Initial stage collection 2 retained an update whose next replay KL was 0.138568, above 0.03.",
+    "change": "Refinement checks KL after every update; rejects and restores both model and Adam state, retrying at half rates up to three times.",
+    "scope": "Four fresh refinement collections start from the eight-collection weights with a new Adam optimizer; not a matched ablation."
+  },
+  "validation": {
+    "targeted_unique_tests": 15,
+    "coverage": "Actor inheritance, pre-choice value/gradient isolation, task-normalized credit, unequal episode weights, critic fitting, recurrent PPO, Adam rollback, old motor density and temporal network contracts.",
+    "policy_validation": "Four fixed-seed development courses; no new baseline training, held-out suite or formal ablation."
+  },
+  "costs": {
+    "new_physical_episodes": 106,
+    "reused_reference_episodes": 2,
+    "new_optimizer_steps": 320,
+    "actor_optimizer_steps": 28,
+    "additional_value_optimizer_steps": 288,
+    "rejected_optimizer_attempts": 4,
+    "simulated_seconds": 3984.0399999996566,
+    "worker_wall_seconds": 2164.776909499953,
+    "currency_cost": null,
+    "render_wall_seconds": 92.31707769993227,
+    "render_physical_reexecutions": 0
+  },
+  "video": {
+    "manifest": "channel_competition\\results\\passage_learning_01\\video\\manifest.json",
+    "output": "channel_competition\\results\\passage_learning_01\\video\\comparison.mp4",
+    "fps": 25,
+    "frames": 1382,
+    "playback_speed": 1.0,
+    "shared_simulation_clock": true,
+    "start_time_s": 0.06,
+    "ended_panels": "Hold final recorded frame, explicitly labelled; never independently rescale time",
+    "physics_reexecuted": false,
+    "render_wall_seconds": 50.85672409995459,
+    "computation_latency_injected": false,
+    "layout": "two_columns",
+    "final_still_seconds": 2.0,
+    "title": "四墙密集绕行：学习修正前后",
+    "subtitle": "同场景、同种子、足式 Go2、1 倍仿真时间｜前进上限 0.9 m/s",
+    "footer": "已看开发任务；仅评价无碰撞通过障碍区，终点不计分。此例视频须结合四任务完整结果阅读。",
+    "methods": [
+      "训练前 v15",
+      "学习修正后 v19"
+    ],
+    "scope": "Preselected original new_density case; all four outcomes reported separately."
+  }
+}

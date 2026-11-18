@@ -12,21 +12,26 @@ from common.go2.landmark_sensing import LandmarkBearings
 from common.go2.dynamic_sensing import ObstacleDetections, ObstacleTracks
 from common.go2.heading import HeadingEstimator, HeadingParameters
 from common.go2.motion_heading import MotionHeading, CourseParameters
-from common.go2.completion import ARRIVAL_MODE, PointArrival, PointArrivalParameters
-from common.go2.geometry import FOOTPRINT
+from common.go2.completion import (ARRIVAL_MODE, OBSTACLE_SUCCESS_MODE, PointArrival, PointArrivalParameters,
+    obstacle_region_cleared, obstacle_tail_clearances)
 from common.go2.world import DynamicCourse, MovingWorld
 from channel_competition.bio_navigation import BioNavigator
 from channel_competition.evaluation import episode_metrics
 
 
-def protocol():
-    return dict(platform='Go2', locomotion='legged', arrival_mode=ARRIVAL_MODE, deadline_s=60.,
+def protocol(heading_cue='landmarks'):
+    plan=dict(platform='Go2', locomotion='legged', arrival_mode=ARRIVAL_MODE, deadline_s=60.,
+        success_mode=OBSTACLE_SUCCESS_MODE,
         estimator=asdict(HeadingParameters(initial_heading_std=.08, mapping_walk=2e-4)),
         motion_heading=asdict(CourseParameters()), track_jerk_std=.35, track_maximum_age_s=1.2,
         completion=asdict(PointArrivalParameters()),
         static_obstacle_detections=True, expire_unobserved_tracks=True,
         inputs='Delayed XY, gyro and identified landmark/obstacle detections; no actor schedules or evaluation truth.',
         authority='Only the selected neural network generates navigation commands. Perception estimates state; evaluation ends episodes.')
+    if heading_cue=='object_axis':
+        plan.update(heading_cue='object_axis',use_course_heading=False)
+        plan['estimator'].update(geometry=False,mapping_walk=0.,maximum_contexts=1)
+    return plan
 
 
 def navigate(job):
@@ -37,7 +42,8 @@ def navigate(job):
     label = ('bio_direct' if intervention is None else 'bio_'+intervention) if controller_kind=='neural' else controller_kind
     course = DynamicCourse(spec)
     base = Go2Base(obstacles=course.obstacles+course.actors)
-    base.set_friction(.8); base.prepare(seed, course.start)
+    base.set_friction(.8)
+    initial_state = base.prepare(seed, course.start, align_after_warmup=plan.get('align_start_after_warmup',False))
     initialization_seconds = float(base.data.time)
     world = MovingWorld(base, course)
     localization, cues = Localization(SensorConfig(), seed), LandmarkBearings(seed)
@@ -50,7 +56,7 @@ def navigate(job):
     nav_map = SimpleNamespace(goal=course.goal.copy(), limits=list(course.limits))
     if controller_kind=='neural':
         navigator = BioNavigator(nav_map, plan['bio_checkpoint'], intervention,
-                                 plan.get('sampling_mode','deployment'),seed)
+                                 plan.get('sampling_mode','deployment'),seed,intent_seed=plan.get('intent_seed'))
     else:
         from channel_competition.classical_navigation import ClassicalNavigator
         navigator=ClassicalNavigator(nav_map,controller_kind,seed,plan.get('baseline_parameters'),
@@ -62,12 +68,16 @@ def navigate(job):
         'completion_blocked', 'completion_distance_m', 'completion_speed_mps', 'goal_distance_m',
         'course_used', 'course_updates', 'true_speed_mps', 'true_arrival', 'object_centers')
     log = {key: [] for key in keys}
-    sensor_log, obstacle_log, history = [], [], {}
+    sensor_log, obstacle_log, orientation_log, history = [], [], [], {}
     video_qpos, video_time, video_mocap = [], [], []
     command = np.zeros(2)
     reported = False
     object_names = [o['name'] for o in course.objects]
     object_indices = {name: j for j, name in enumerate(object_names)}
+    half_sizes = np.asarray([o['half_size'] for o in course.objects]).reshape(-1,2)
+    object_yaws = np.asarray([o['yaw'] for o in course.objects])
+    initial_centers = course.object_centers(0.)
+    success_mode = plan.get('success_mode',OBSTACLE_SUCCESS_MODE)
     for step in range(round(plan['deadline_s']/DT)):
         t = step*DT
         pose, true_gyro = sensor_reading(base)
@@ -78,10 +88,21 @@ def navigate(job):
         gyro_noise = .006+rng.normal(0., .008)
         gyro = true_gyro+gyro_noise
         tick = time.perf_counter()
-        estimator.update(gyro, packets, step,
+        # A box's orientation is already part of the delayed detection packet.
+        # Its changing egocentric axis constrains relative rotation without
+        # knowing that object's world orientation. Initial references inherit
+        # the uncertain heading prior; no absolute heading is injected.
+        heading_packets=packets
+        if plan.get('heading_cue','landmarks')=='object_axis':
+            heading_packets=[dict(step=frame['step'],observations=[
+                dict(identity=d['identity'],bearing=d['relative_yaw']) for d in frame['detections']])
+                for frame in detections]
+        estimator.update(gyro, heading_packets, step,
             position=localized['pose'][:2] if localized is not None else None,
             velocity=localization.velocity_world)
-        motion.update(estimator, gyro, localized['pose'][:2] if localized is not None else None, command, step)
+        if plan.get('use_course_heading',True):
+            motion.update(estimator, gyro, localized['pose'][:2] if localized is not None else None, command, step)
+        else:motion.last=dict(course_used=False)
         observed = np.r_[localized['pose'][:2] if localized is not None else [0., 0.], estimator.heading]
         history[step] = (observed.copy(), float(estimator.covariance[0, 0]))
         history.pop(step-100, None)
@@ -91,6 +112,7 @@ def navigate(job):
             for detection in frame['detections']:
                 obstacle_log.append([step, frame['step'], object_indices[detection['identity']],
                     *detection['relative'], detection['radius']])
+                orientation_log.append([step,frame['step'],object_indices[detection['identity']],detection['relative_yaw']])
         frame = packets[-1] if packets else None
         bearings = {o['identity']: o['bearing'] for o in frame['observations']} if frame else {}
         sensor_log.append([step, gyro, frame['step'] if frame else -1,
@@ -112,8 +134,12 @@ def navigate(job):
         truth = base.measure()
         actual = np.array([truth['x_m'], truth['y_m'], truth['yaw_rad']])
         reached = completion.reached(actual, course.goal)
+        passed_region = bool(obstacle_region_cleared(actual,course.start,course.goal,
+            course.object_centers((step+1)*DT),half_sizes,object_yaws,initial_centers))
+        task_complete = passed_region if success_mode==OBSTACLE_SUCCESS_MODE else reached
         fallen = truth['height_m'] < .22 or truth['tilt_rad'] > .7
-        if video and (step%2 == 0 or reached or fallen):
+        contact_stop = plan.get('stop_on_contact',False) and world.collided
+        if video and (step%2 == 0 or task_complete or fallen or contact_stop):
             video_qpos.append(base.data.qpos.copy()); video_time.append((step+1)*DT)
             video_mocap.append(base.data.mocap_pos.copy())
         values = dict(time=t, pose=actual, true_twist=[truth['vx_mps'], truth['yaw_rate_rps']],
@@ -134,12 +160,13 @@ def navigate(job):
             true_speed_mps=truth['speed_mps'], true_arrival=reached)
         for key in keys:
             log[key].append(values[key])
-        if fallen or reached:
+        if fallen or task_complete or contact_stop:
             break
     a = {key: np.asarray(value) for key, value in log.items()}
     source = folder/f'{label}_{spec["name"]}_s{seed}.npz'
     np.savez_compressed(source, **a, object_names=np.asarray(object_names),
         sensor_replay=np.asarray(sensor_log), obstacle_replay=np.asarray(obstacle_log).reshape(-1, 6),
+        orientation_replay=np.asarray(orientation_log).reshape(-1,4),
         video_qpos=np.asarray(video_qpos), video_time=np.asarray(video_time), video_mocap=np.asarray(video_mocap),
         **estimator.snapshot())
     elapsed = (step+1)*DT
@@ -151,37 +178,42 @@ def navigate(job):
     save_json(trace_path, navigator.trace)
     control_record=dict(trace=str(trace_path),updates=len(navigator.trace),
         commands_equal_controller=bool(np.array_equal(a['desired'],a['command'])),
-        completion_observer='True marker entry ends the environment; observed entry is diagnostic. Neither feeds motor commands.')
+        completion_observer='Obstacle-region traversal ends the environment; goal-marker entry is diagnostic. Neither feeds motor commands.' if success_mode==OBSTACLE_SUCCESS_MODE else 'Legacy goal-marker termination for explicit historical reproduction.')
     controller_budget=navigator.budget()
     row = dict(method=label, navigator=label, controller_kind=controller_kind, task=spec['name'], spec=spec, seed=seed,
         family=spec.get('family', 'legacy'), pattern=spec.get('pattern', 'legacy'),
         object_names=object_names, initial_pose_prior=course.start.tolist(),
-        platform='Go2', body_budget=base.audit(), source=str(source), **episode_metrics(a, course, world, reported, elapsed, plan['deadline_s']),
+        platform='Go2', body_budget=base.audit(), source=str(source), **episode_metrics(a, course, world, reported, elapsed, plan['deadline_s'],success_mode),
         physically_arrived=bool(len(arrived)), first_true_arrival_s=first_arrival,
         first_observed_arrival_s=first_observed,
         confirmation_delay_s=first_observed-first_arrival if reported and first_arrival is not None else None,
         arrival_criterion=dict(mode=ARRIVAL_MODE, parameters=completion.parameters()),
         decision_switches=navigator.switches, simulated_seconds=float(base.data.time),
+        stop_on_contact=plan.get('stop_on_contact',False),
+        align_start_after_warmup=plan.get('align_start_after_warmup',False),
+        actual_initial_pose=[initial_state['x_m'],initial_state['y_m'],initial_state['yaw_rad']],
         wall_seconds=time.perf_counter()-started, executed_task_seconds=elapsed,
         initialization_seconds=initialization_seconds,
         recording_interval_s=[float(video_time[0]), float(video_time[-1])] if video_time else None,
         estimator_budget=estimator.budget(), controller_budget=controller_budget,controller=control_record,
+        heading_cue=plan.get('heading_cue','landmarks'),use_course_heading=plan.get('use_course_heading',True),
+        landmark_observations_used=plan.get('heading_cue','landmarks')=='landmarks',
         track_budget=tracks.budget(), motion_budget=motion.budget(),
         video_frames=len(video_qpos), gradient_updates=0, contact_events=world.contact_events,
         contact_pair_seconds=[dict(pair=[base.model.geom(g).name for g in pair],
             seconds=count*base.model.opt.timestep) for pair, count in world.pair_steps.items()],
-        gyro_interface=dict(tilt_compensated=False, absolute_imu_yaw_supplied=False, hardware_validated=False))
+        gyro_interface=dict(tilt_compensated=False, absolute_imu_yaw_supplied=False, hardware_validated=False),
+        orientation_interface=dict(source='Existing delayed egocentric box orientation detections',
+            world_orientation_supplied=False,added_orientation_noise_rad=0.,
+            assumption='Detected object axes remain approximately fixed while translating; no privileged static/dynamic labels.'))
     if controller_kind=='neural':
         row['neural_budget']=controller_budget
         row['neural']=dict(control_record,intervention=intervention,public_planner_calls=0,
                            motor_commands_equal_network=control_record['commands_equal_controller'])
-    direction = course.goal[:2]-course.start[:2]
-    direction /= np.linalg.norm(direction)
-    relative_heading = a['pose'][:, 2]-np.arctan2(direction[1], direction[0])
-    rear = a['pose'][:, :2]@direction-FOOTPRINT[0]*abs(np.cos(relative_heading))-FOOTPRINT[1]*abs(np.sin(relative_heading))
+    tail_gaps = obstacle_tail_clearances(a['pose'],course.start,course.goal,a['object_centers'],half_sizes,object_yaws)
     row['true_object_passages'] = {}
     for j, obj in enumerate(course.objects):
-        passed = rear > a['object_centers'][:, j]@direction+np.asarray(obj['half_size'])@abs(direction)
+        passed = tail_gaps[:,j] > 0.
         first = np.flatnonzero(passed)
         row['true_object_passages'][obj['name']] = dict(
             first_tail_clear_s=float(a['time'][first[0]]+DT) if len(first) else None,

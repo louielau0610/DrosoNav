@@ -47,16 +47,28 @@ class BaselineParameters:
     mppi_forward_std: float = .35
     mppi_turn_std: float = .75
     mppi_knot_steps: int = 4
+    mppi_predict_motion: bool = True
+    mppi_goal_weight: float = 1.
+    mppi_obstacle_weight: float = 1.
     route_guidance: bool = False
     route_resolution_m: float = .15
     route_replan_s: float = .5
 
 
-def tracked_boxes(tracks, pose, slots=8):
-    """Same nearest-eight, last-observation geometry used by the neural adapter."""
+def tracked_boxes(tracks, pose, slots=8, step=None):
+    """Causal nearest-eight [x,y,hx,hy,yaw,vx,vy,age] at observation time."""
     selected=sorted(tracks.tracks.items(),key=lambda item:np.linalg.norm(item[1]['x'][:2]-pose[:2]))[:slots]
-    boxes=np.array([[*v['x'][:2],*v['half_size'],v['yaw']] for _,v in selected]).reshape(-1,5)
+    boxes=np.array([[*v['x'][:2],*v['half_size'],v['yaw'],*v['x'][2:4],
+        max(0.,(step-v['step'])*.02) if step is not None else 0.] for _,v in selected]).reshape(-1,8)
     return boxes,[name for name,_ in selected]
+
+
+def forecast_boxes(boxes, future_s):
+    """Constant-velocity positions at decision time + future_s; yaw stays measured."""
+    predicted=boxes.copy()
+    predicted[:,:2]+=boxes[:,5:7]*(boxes[:,7:8]+future_s)
+    predicted[:,7]=0.
+    return predicted
 
 
 def rectangle_gaps(poses, boxes, limits):
@@ -166,7 +178,7 @@ class ClassicalNavigator:
         if self.response.shape[1]==9:features=np.concatenate((features,curved**2),-1)
         return features@self.response.T
 
-    def rollout(self, pose, twist, commands, boxes):
+    def rollout(self, pose, twist, commands, boxes, predict_motion=False):
         count,horizon,_=commands.shape
         positions=np.empty((count,horizon,3));velocities=np.empty_like(positions)
         gaps=np.empty((count,horizon))
@@ -180,7 +192,8 @@ class ClassicalNavigator:
             current[:,1]+=self.p.step_s*(velocity[:,0]*s+velocity[:,2]*c)
             current[:,2]+=self.p.step_s*velocity[:,1]
             positions[:,t]=current;velocities[:,t]=velocity
-            gaps[:,t]=rectangle_gaps(current,boxes,self.course.limits)
+            future_boxes=forecast_boxes(boxes,(t+1)*self.p.step_s) if predict_motion else boxes
+            gaps[:,t]=rectangle_gaps(current,future_boxes,self.course.limits)
         return positions,velocities,gaps
 
     def apf(self, pose, twist, boxes):
@@ -254,16 +267,17 @@ class ClassicalNavigator:
         obstacle=8.*np.exp(-np.maximum(gaps-margin,-.1)/.18)
         obstacle+=1000.*(gaps<margin)+200.*np.maximum(margin-gaps,0.)
         delta=np.diff(np.concatenate((np.broadcast_to(self.previous,(len(commands),1,2)),commands),1),axis=1)
-        running=2.*(distance-start_distance)+obstacle+.15*np.sum(delta**2,-1)
+        progress=2.*(distance-start_distance)
+        running=self.p.mppi_obstacle_weight*obstacle+.15*np.sum(delta**2,-1)
         # Near the target, predicted translation must fall rather than orbit.
         running+=2.*np.exp(-distance/.4)*(velocities[:,:,0]**2+velocities[:,:,2]**2)
         terminal=10.*(distance[:,-1]-start_distance)
         if self.route is not None:
             remaining,cross=self.route_distance(positions[:,:,:2])
             start_remaining,_=self.route_distance(pose[None,:2])
-            running+=2.*(remaining-start_remaining)-2.*(distance-start_distance)+8.*cross**2
+            progress=2.*(remaining-start_remaining)+8.*cross**2
             terminal=10.*(remaining[:,-1]-start_remaining)+8.*cross[:,-1]**2
-        return self.p.step_s*running.sum(1)+terminal
+        return self.p.step_s*(running+self.p.mppi_goal_weight*progress).sum(1)+self.p.mppi_goal_weight*terminal
 
     def mppi(self, pose, twist, boxes):
         p=self.p;steps=p.mppi_horizon_steps;knots=(steps+p.mppi_knot_steps-1)//p.mppi_knot_steps
@@ -273,7 +287,7 @@ class ClassicalNavigator:
             noise=np.repeat(noise,p.mppi_knot_steps,axis=1)[:,:steps]
             noise[0]=0.
             controls=np.clip(self.sequence[None]+noise,self.lower,self.upper)
-            positions,velocities,gaps=self.rollout(pose,twist,controls,boxes)
+            positions,velocities,gaps=self.rollout(pose,twist,controls,boxes,p.mppi_predict_motion)
             costs=self.trajectory_cost(pose,controls,positions,velocities,gaps)
             # Importance term for the Gaussian knot controls; bounded rollout
             # commands are the actuator adaptation, not a separate safety veto.
@@ -283,14 +297,19 @@ class ClassicalNavigator:
             weights/=weights.sum()
             self.sequence=np.clip(self.sequence+np.einsum('k,kta->ta',weights,noise),self.lower,self.upper)
         command=self.sequence[0].copy()
+        _,_,selected_gaps=self.rollout(pose,twist,self.sequence[None],boxes,p.mppi_predict_motion)
         self.sequence[:-1]=self.sequence[1:];self.sequence[-1]=self.sequence[-2]
         return command,dict(sampled_sequences=p.mppi_samples*p.mppi_iterations,
-            effective_samples=float(1./np.sum(weights**2)),best_sample_cost=float(costs.min()))
+            effective_samples=float(1./np.sum(weights**2)),best_sample_cost=float(costs.min()),
+            prediction_horizon_s=steps*p.step_s,constant_velocity_prediction=p.mppi_predict_motion,
+            selected_predicted_envelope_gap_m=float(selected_gaps.min()))
 
     def command(self, pose, twist, variance, tracks, step):
         if self.last_step is None or (step-self.last_step)*.02>=self.p.step_s-1e-8:
             started=time.perf_counter()
-            boxes,identities=tracked_boxes(tracks,pose,self.p.object_slots)
+            boxes,identities=tracked_boxes(tracks,pose,self.p.object_slots,step)
+            observed_boxes=boxes.copy()
+            if self.method=='mppi':boxes=forecast_boxes(boxes,0.)
             if self.p.route_guidance and self.method!='apf' and (self.last_replan is None or
                     (step-self.last_replan)*.02>=self.p.route_replan_s-1e-8):
                 self.route=observed_route(pose[:2],self.course.goal[:2],boxes,self.course.limits,
@@ -300,6 +319,7 @@ class ClassicalNavigator:
             self.last_step=step;self.updates+=1
             self.trace.append(dict(time_s=step*.02,observed_pose=pose.tolist(),measured_twist=twist.tolist(),
                 heading_variance=float(variance),object_identities=identities,boxes=boxes.tolist(),
+                observed_boxes=observed_boxes.tolist(),box_columns=['x','y','half_x','half_y','yaw','vx','vy','age_s'],
                 route=self.route.tolist() if self.route is not None else None,
                 command=self.previous.tolist(),decision_ms=(time.perf_counter()-started)*1000,**diagnostics))
         old_mode=self.mode;v,w=self.previous
@@ -310,9 +330,11 @@ class ClassicalNavigator:
 
     def budget(self):
         guided=self.p.route_guidance and self.method!='apf'
-        return dict(architecture=('Online A* + ' if guided else '')+self.method.upper(),
+        dynamic=self.method=='mppi' and self.p.mppi_predict_motion
+        return dict(architecture=('Online A* + ' if guided else '')+('Dynamic MPPI' if dynamic else self.method.upper()),
             parameters=asdict(self.p),controller_updates=self.updates,route_updates=self.route_updates,
             trainable_parameters=0,new_optimizer_steps=0,calibration=self.calibration,reference=REFERENCES[self.method],
             authority='Independent hand-designed baseline; no neural policy or scene-truth input',
-            obstacle_model='Observed tracked rectangles held stationary within each short prediction horizon',
+            obstacle_model=('Causal position/velocity/size tracks; age compensated to now, then constant velocity at each matching future robot time; measured yaw held fixed'
+                if dynamic else 'Tracked rectangles held stationary within each prediction horizon; MPPI compensates observation age to now'),
             implementation='Project adaptation; not the original authors software or a full navigation stack')

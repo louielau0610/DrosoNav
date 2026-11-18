@@ -12,7 +12,7 @@ from common.go2.base import scene_xml, require_go2_record
 from common.go2.world import DynamicCourse
 from common.go2.localization import DT
 from common.go2.geometry import footprint_boundary_clearance
-from common.go2.completion import ARRIVAL_MODE, GOAL_MARKER_RADIUS_M
+from common.go2.completion import ARRIVAL_MODE, OBSTACLE_SUCCESS_MODE, GOAL_MARKER_RADIUS_M
 
 
 def line(scene, start, end, color, width=2.):
@@ -34,8 +34,12 @@ def render(source, output, label=None, clearance_audit=None):
         raise ValueError('Episode has no recorded joint configurations')
     budget=row.get('controller_budget',row.get('neural_budget',{}))
     architecture=budget.get('architecture','hDeltaK/PFG')
-    neural=row.get('controller_kind','neural')=='neural'
-    authority='Neural controller | no public planner' if neural else 'Independent classical baseline'
+    controller_kind=row.get('controller_kind','neural')
+    authority={'neural':'Neural controller | no public planner',
+               'sea_nav':'SEA-Nav policy + native CBF'}.get(controller_kind,'Independent classical baseline')
+    command_columns=list(row.get('command_columns', ('forward','yaw')))
+    yaw_column=command_columns.index('yaw')
+    command_interface=' / '.join(command_columns)
     unsafe=np.flatnonzero((a['clearance']<.05)|(a['tilt']>.35))
     event_times=[float(a['time'][unsafe[0]]+DT)] if len(unsafe) else []
     contact_times=[event['physics_time_s'] for event in row['contact_events']]
@@ -62,6 +66,9 @@ def render(source, output, label=None, clearance_audit=None):
     arrival_text = (f'Arrival: robot center within {radius:.2f} m goal marker | No speed, heading or dwell requirement'
         if row['arrival_criterion']['mode']==ARRIVAL_MODE else
         f'Historical arrival: position < {radius:.2f} m and speed < {parameters["speed_limit_mps"]:.2f} m/s')
+    avoidance_task = row.get('success_mode')==OBSTACLE_SUCCESS_MODE
+    if avoidance_task:
+        arrival_text = 'Success: safely clear the obstacle region | Goal distance and stopping are irrelevant'
     model = mujoco.MjModel.from_xml_string(scene_xml(obstacles=course.obstacles+course.actors))
     data = mujoco.MjData(model)
     model.vis.global_.offwidth, model.vis.global_.offheight = 640, 480
@@ -88,7 +95,7 @@ def render(source, output, label=None, clearance_audit=None):
                 renderer.update_scene(data, camera)
                 for j in range(4):
                     line(renderer.scene, boundary[j], boundary[(j+1)%4], [.3, .55, 1., 1.], 2.)
-                for j, point in enumerate(course.landmarks.values()):
+                for j, point in enumerate(course.landmarks.values() if row.get('landmark_observations_used',row.get('heading_cue','landmarks')=='landmarks') else ()):
                     colour = [.25, .7, 1., 1.] if a['visible'][index, j] else [.8, .3, .3, 1.]
                     line(renderer.scene, np.r_[qpos[:2], .3], np.r_[point, .3], colour)
                 goal = np.r_[course.goal[:2], .02]
@@ -115,17 +122,21 @@ def render(source, output, label=None, clearance_audit=None):
             if audited is not None:
                 audit_index = int(np.argmin(abs(audited['time']-t)))
                 collider_text = f'Collider gap {audited["collider_gap"][audit_index]:.3f} m'
+            command_text=f'Command forward {a["command"][index,0]:+.3f} m/s'
+            if 'lateral' in command_columns:
+                command_text+=f'   lateral {a["command"][index,command_columns.index("lateral")]:+.3f} m/s'
+            command_text+=f'   yaw / actual {a["command"][index,yaw_column]:+.3f} / {a["true_twist"][index,1]:+.3f} rad/s'
             texts = [
                 (f'MuJoCo Go2 | {label or row["method"]} | {row["task"]} | seed {row["seed"]}', 27),
                 (f't = {t:.2f} s   {modes[int(a["mode"][index])]}   {status}', 53),
-                (f'True position error {distance:.4f} m   True translation speed {a["true_speed_mps"][index]:.4f} m/s   {collider_text}', 575),
+                (f'True translation speed {a["true_speed_mps"][index]:.4f} m/s   {collider_text}', 575),
                 (arrival_text, 604),
-                (f'{architecture} -> forward / yaw command | {authority} | Recorded physical states', 632),
+                (f'{architecture} -> {command_interface} | {authority} | Recorded physical states', 632),
                 (f'Observed position {a["completion_distance_m"][index]:.4f} m   Observed speed {a["completion_speed_mps"][index]:.4f} m/s', 660),
                 (f'Conservative footprint gap {a["clearance"][index]:.3f} m ({margin} buffer); map-boundary gap {boundary_gap[index]:.3f} m', 688),
-                (f'Command forward {a["command"][index,0]:+.3f} m/s   Command yaw / actual yaw rate {a["command"][index,1]:+.3f} / {a["true_twist"][index,1]:+.3f} rad/s', 716),
+                (command_text, 716),
                 (f'Tail passages without prior contact: {sum(p<=t for p in contact_free_passages)}/{len(passages)} | '+
-                    'Blue: limits | Green: arrival tolerance | Yellow: goal', 744)]
+                    'Blue: limits | Yellow: direction reference', 744)]
             for text, y in texts:
                 cv2.putText(frame, text, (18, y), cv2.FONT_HERSHEY_SIMPLEX, .60, (235, 240, 245), 1, cv2.LINE_AA)
             writer.append_data(frame)
@@ -133,7 +144,9 @@ def render(source, output, label=None, clearance_audit=None):
                 imageio.imwrite(output.with_suffix('.png'), frame)
         final = frame.copy()
         cv2.rectangle(final, (80, 180), (1200, 250), (22, 29, 38), -1)
-        if row['completed'] and first_contact is None and first_boundary is None and first_tilt is None:
+        if avoidance_task and row['safe_completed']:
+            message = f'SAFE OBSTACLE PASSAGE | {row["obstacle_passage_s"]:.2f} s | no goal-arrival requirement'
+        elif not avoidance_task and row['completed'] and first_contact is None and first_boundary is None and first_tilt is None:
             end_label = 'environment end' if row['arrival_criterion']['mode']==ARRIVAL_MODE else 'observed end'
             message = f'ARRIVED | first physical {row["first_true_arrival_s"]:.2f} s | {end_label} {row["elapsed_s"]:.2f} s'
         elif first_contact is not None or first_boundary is not None or first_tilt is not None:

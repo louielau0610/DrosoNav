@@ -6,11 +6,13 @@ from torch import nn
 from torch.nn import functional as F
 from channel_competition.bio_navigation import BioParameters
 from channel_competition.spatial_navigation import directional_field
-from channel_competition.fly_navigation import MotionAnticipation, FlyNavigationNetwork
+from channel_competition.fly_navigation import (MotionAnticipation,FlyNavigationNetwork,
+    body_directional_field,frontal_motion_context,positive_parameter)
 
 
 class DirectionalGRUNetwork(nn.Module):
     architecture='directional_gru_v1'
+    recurrent_state_names=('gru_hidden',)
 
     def __init__(self,parameters=None):
         super().__init__()
@@ -72,3 +74,36 @@ class DirectionalGRUNetwork(nn.Module):
             authority='Direct GRU forward/reverse/yaw; no planner, action veto or terminal takeover',
             learning='Same PPO interface; Gaussian motor exploration, deterministic mean deployment',
             perception='Same directional_field and MotionAnticipation as fly_circuit_v9, including signed motion; no schedules or truth')
+
+
+class BodyAwareGRUNetwork(DirectionalGRUNetwork):
+    """Ordinary GRU with the v17 sensory information, without circuit recurrence."""
+    architecture='directional_gru_v2'
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        self.sensory=nn.Sequential(nn.Linear(13+8*64+64+128+2+2*64,self.p.units),nn.Tanh())
+        self.raw_body_extent=positive_parameter(.35,2)
+        self.raw_motion_normalization=positive_parameter(1.)
+        self.raw_motion_near_width=positive_parameter(.25)
+        self.raw_body_motion_mix=nn.Parameter(torch.logit(torch.tensor(.25)))
+
+    def features(self,ego,objects):
+        extent=F.softplus(self.raw_body_extent)
+        field=directional_field(ego,objects,self.directions,include_motion=True)
+        body=body_directional_field(ego,objects,self.directions,extent,boundaries=True)
+        context=frontal_motion_context(ego,objects,self.p.raw_tracks,extent,F.softplus(self.raw_motion_near_width))
+        local,brake,neural=self.anticipation(ego,objects,self.directions,self.p.raw_tracks,
+            signed_context=context,body_extent=extent,body_mix=self.raw_body_motion_mix.sigmoid())
+        gain=1./(1.+F.softplus(self.raw_motion_normalization)*neural['anticipated_activity'])
+        velocity=neural['anticipated_velocity_columns']*gain[:,None]
+        encoded=torch.cat((ego,field.flatten(1),F.softplus(self.anticipation.raw_local_gain)*local,
+            velocity.flatten(1),F.softplus(self.anticipation.raw_brake_gain)*brake,body[:,[0,4]].flatten(1)),-1)
+        neural.update(directional_field=field,local_body_field=body,motion_context=context,
+                      normalized_velocity_columns=velocity,motion_population_gain=gain)
+        return self.sensory(encoded),neural
+
+    def budget(self):
+        result=super().budget()
+        result['perception']='Shared raw and body/map directional fields, frontal context, population-normalized signed motion and turning-body approach as fly_circuit_v17; independently learnable shared frontend'
+        return result

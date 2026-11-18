@@ -21,6 +21,7 @@ class CourseParameters:
     slip_std_rad: float = .04
     position_std_m: float = .004
     innovation_gate_rad: float = .25
+    turn_gate: str = 'instantaneous'
 
 
 class MotionHeading:
@@ -45,9 +46,16 @@ class MotionHeading:
         distance = np.linalg.norm(displacement)
         rates = np.array([s[2] for s in samples])
         commands = np.array([s[3] for s in samples[1:]])
+        bias = estimator.x[1]
+        integral = np.r_[0., np.cumsum((rates[:-1]-bias)*DT)]
+        # Legged gait can have large instantaneous yaw-rate oscillations with
+        # little net rotation. Bound the entire integrated heading excursion,
+        # not just the end-to-end turn, so a real turn-and-return still counts.
+        gently_turning = (np.ptp(integral) <= self.p.maximum_turn_rps*elapsed
+            if self.p.turn_gate == 'excursion' else np.abs(rates).max() <= self.p.maximum_turn_rps)
         motion_eligible = (commands[:, 0].min() >= self.p.minimum_command_mps
             and np.abs(commands[:, 1]).max() <= self.p.maximum_command_turn_rps
-            and np.abs(rates).max() <= self.p.maximum_turn_rps)
+            and gently_turning)
         # Slow forward approaches need more than .8 s to travel 20 cm. Keep
         # the same displacement/noise contract and extend only a valid segment.
         if motion_eligible and distance < self.p.minimum_distance_m and elapsed < self.p.maximum_window_s:
@@ -55,8 +63,6 @@ class MotionHeading:
         self.window = [self.window[-1]]
         if not motion_eligible or distance < self.p.minimum_distance_m:
             return self.last
-        bias = estimator.x[1]
-        integral = np.r_[0., np.cumsum((rates[:-1]-bias)*DT)]
         # A constant-speed arc's chord points along its mean heading. The
         # trapezoid weights avoid counting the endpoints as full intervals.
         weights = np.ones(len(integral)); weights[[0, -1]] = .5

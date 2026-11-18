@@ -1,0 +1,518 @@
+{
+  "success": "Tail clears initial region exit and every current obstacle before any actual contact, boundary or tilt event; no goal requirement.",
+  "source": "evidence/gru_comparison_01.json",
+  "scope": "Offline relabelling of existing development recordings. Historical training was goal-terminated; weights and behaviour unchanged.",
+  "rows": [
+    {
+      "method": "gru",
+      "training_seed": 97121,
+      "task": "gru_conflict_right_nominal",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97121\\physics\\bio_direct_gru_conflict_right_nominal_s97100.npz",
+      "evaluation_group": "nominal",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97121,
+      "task": "gru_conflict_right_nominal",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97121\\physics\\bio_direct_gru_conflict_right_nominal_s97100.npz",
+      "evaluation_group": "nominal",
+      "safe_completed": true,
+      "obstacle_passage_s": 32.6,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97121,
+      "task": "gru_conflict_right_early",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97121\\physics\\bio_direct_gru_conflict_right_early_s97100.npz",
+      "evaluation_group": "early",
+      "safe_completed": true,
+      "obstacle_passage_s": 30.12,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97121,
+      "task": "gru_conflict_right_late",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97121\\physics\\bio_direct_gru_conflict_right_late_s97100.npz",
+      "evaluation_group": "late",
+      "safe_completed": true,
+      "obstacle_passage_s": 34.34,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97121,
+      "task": "gru_conflict_right_four_static_transfer",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97121\\physics\\bio_direct_gru_conflict_right_four_static_transfer_s97100.npz",
+      "evaluation_group": "four_static_transfer",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97121,
+      "task": "gru_conflict_left_nominal",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97121\\physics\\bio_direct_gru_conflict_left_nominal_s97101.npz",
+      "evaluation_group": "nominal",
+      "safe_completed": true,
+      "obstacle_passage_s": 33.900000000000006,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97121,
+      "task": "gru_conflict_left_early",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97121\\physics\\bio_direct_gru_conflict_left_early_s97101.npz",
+      "evaluation_group": "early",
+      "safe_completed": true,
+      "obstacle_passage_s": 32.720000000000006,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97121,
+      "task": "gru_conflict_left_late",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97121\\physics\\bio_direct_gru_conflict_left_late_s97101.npz",
+      "evaluation_group": "late",
+      "safe_completed": true,
+      "obstacle_passage_s": 37.64,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97121,
+      "task": "gru_conflict_left_four_static_transfer",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97121\\physics\\bio_direct_gru_conflict_left_four_static_transfer_s97101.npz",
+      "evaluation_group": "four_static_transfer",
+      "safe_completed": true,
+      "obstacle_passage_s": 54.300000000000004,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97121,
+      "task": "gru_conflict_right_early",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97121\\physics\\bio_direct_gru_conflict_right_early_s97100.npz",
+      "evaluation_group": "early",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97121,
+      "task": "gru_conflict_right_late",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97121\\physics\\bio_direct_gru_conflict_right_late_s97100.npz",
+      "evaluation_group": "late",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97121,
+      "task": "gru_conflict_right_four_static_transfer",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97121\\physics\\bio_direct_gru_conflict_right_four_static_transfer_s97100.npz",
+      "evaluation_group": "four_static_transfer",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": true,
+      "whole_record_contact": true
+    },
+    {
+      "method": "gru",
+      "training_seed": 97121,
+      "task": "gru_conflict_left_nominal",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97121\\physics\\bio_direct_gru_conflict_left_nominal_s97101.npz",
+      "evaluation_group": "nominal",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": true,
+      "whole_record_contact": true
+    },
+    {
+      "method": "gru",
+      "training_seed": 97121,
+      "task": "gru_conflict_left_early",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97121\\physics\\bio_direct_gru_conflict_left_early_s97101.npz",
+      "evaluation_group": "early",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": true,
+      "whole_record_contact": true
+    },
+    {
+      "method": "gru",
+      "training_seed": 97121,
+      "task": "gru_conflict_left_late",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97121\\physics\\bio_direct_gru_conflict_left_late_s97101.npz",
+      "evaluation_group": "late",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97121,
+      "task": "gru_conflict_left_four_static_transfer",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97121\\physics\\bio_direct_gru_conflict_left_four_static_transfer_s97101.npz",
+      "evaluation_group": "four_static_transfer",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": true,
+      "whole_record_contact": true
+    },
+    {
+      "method": "gru",
+      "training_seed": 97122,
+      "task": "gru_conflict_right_nominal",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97122\\physics\\bio_direct_gru_conflict_right_nominal_s97100.npz",
+      "evaluation_group": "nominal",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97122,
+      "task": "gru_conflict_right_early",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97122\\physics\\bio_direct_gru_conflict_right_early_s97100.npz",
+      "evaluation_group": "early",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97122,
+      "task": "gru_conflict_right_late",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97122\\physics\\bio_direct_gru_conflict_right_late_s97100.npz",
+      "evaluation_group": "late",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97122,
+      "task": "gru_conflict_left_nominal",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97122\\physics\\bio_direct_gru_conflict_left_nominal_s97101.npz",
+      "evaluation_group": "nominal",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97122,
+      "task": "gru_conflict_left_early",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97122\\physics\\bio_direct_gru_conflict_left_early_s97101.npz",
+      "evaluation_group": "early",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97122,
+      "task": "gru_conflict_left_late",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97122\\physics\\bio_direct_gru_conflict_left_late_s97101.npz",
+      "evaluation_group": "late",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97123,
+      "task": "gru_conflict_right_nominal",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97123\\physics\\bio_direct_gru_conflict_right_nominal_s97100.npz",
+      "evaluation_group": "nominal",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97123,
+      "task": "gru_conflict_right_early",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97123\\physics\\bio_direct_gru_conflict_right_early_s97100.npz",
+      "evaluation_group": "early",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97123,
+      "task": "gru_conflict_right_late",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97123\\physics\\bio_direct_gru_conflict_right_late_s97100.npz",
+      "evaluation_group": "late",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97123,
+      "task": "gru_conflict_left_nominal",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97123\\physics\\bio_direct_gru_conflict_left_nominal_s97101.npz",
+      "evaluation_group": "nominal",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97123,
+      "task": "gru_conflict_left_early",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97123\\physics\\bio_direct_gru_conflict_left_early_s97101.npz",
+      "evaluation_group": "early",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "gru",
+      "training_seed": 97123,
+      "task": "gru_conflict_left_late",
+      "source": "channel_competition\\results\\gru_comparison_01\\gru_s97123\\physics\\bio_direct_gru_conflict_left_late_s97101.npz",
+      "evaluation_group": "late",
+      "safe_completed": false,
+      "obstacle_passage_s": null,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97122,
+      "task": "gru_conflict_right_nominal",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97122\\physics\\bio_direct_gru_conflict_right_nominal_s97100.npz",
+      "evaluation_group": "nominal",
+      "safe_completed": true,
+      "obstacle_passage_s": 32.74,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97122,
+      "task": "gru_conflict_right_early",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97122\\physics\\bio_direct_gru_conflict_right_early_s97100.npz",
+      "evaluation_group": "early",
+      "safe_completed": true,
+      "obstacle_passage_s": 31.740000000000002,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97122,
+      "task": "gru_conflict_right_late",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97122\\physics\\bio_direct_gru_conflict_right_late_s97100.npz",
+      "evaluation_group": "late",
+      "safe_completed": true,
+      "obstacle_passage_s": 34.580000000000005,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97122,
+      "task": "gru_conflict_left_nominal",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97122\\physics\\bio_direct_gru_conflict_left_nominal_s97101.npz",
+      "evaluation_group": "nominal",
+      "safe_completed": true,
+      "obstacle_passage_s": 36.260000000000005,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97122,
+      "task": "gru_conflict_left_early",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97122\\physics\\bio_direct_gru_conflict_left_early_s97101.npz",
+      "evaluation_group": "early",
+      "safe_completed": true,
+      "obstacle_passage_s": 32.7,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97122,
+      "task": "gru_conflict_left_late",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97122\\physics\\bio_direct_gru_conflict_left_late_s97101.npz",
+      "evaluation_group": "late",
+      "safe_completed": true,
+      "obstacle_passage_s": 36.7,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97123,
+      "task": "gru_conflict_right_nominal",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97123\\physics\\bio_direct_gru_conflict_right_nominal_s97100.npz",
+      "evaluation_group": "nominal",
+      "safe_completed": true,
+      "obstacle_passage_s": 32.6,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97123,
+      "task": "gru_conflict_right_early",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97123\\physics\\bio_direct_gru_conflict_right_early_s97100.npz",
+      "evaluation_group": "early",
+      "safe_completed": true,
+      "obstacle_passage_s": 31.64,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97123,
+      "task": "gru_conflict_right_late",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97123\\physics\\bio_direct_gru_conflict_right_late_s97100.npz",
+      "evaluation_group": "late",
+      "safe_completed": true,
+      "obstacle_passage_s": 34.56,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97123,
+      "task": "gru_conflict_left_nominal",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97123\\physics\\bio_direct_gru_conflict_left_nominal_s97101.npz",
+      "evaluation_group": "nominal",
+      "safe_completed": true,
+      "obstacle_passage_s": 34.580000000000005,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97123,
+      "task": "gru_conflict_left_early",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97123\\physics\\bio_direct_gru_conflict_left_early_s97101.npz",
+      "evaluation_group": "early",
+      "safe_completed": true,
+      "obstacle_passage_s": 33.540000000000006,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    },
+    {
+      "method": "bio",
+      "training_seed": 97123,
+      "task": "gru_conflict_left_late",
+      "source": "channel_competition\\results\\gru_comparison_01\\bio_s97123\\physics\\bio_direct_gru_conflict_left_late_s97101.npz",
+      "evaluation_group": "late",
+      "safe_completed": true,
+      "obstacle_passage_s": 37.32000000000001,
+      "contact_before_completion": false,
+      "whole_record_contact": false
+    }
+  ],
+  "summary": [
+    {
+      "group": "early",
+      "method": "bio",
+      "episodes": 6,
+      "safe_obstacle_passage": 6,
+      "contact": 0,
+      "mean_passage_s": 32.076666666666675
+    },
+    {
+      "group": "early",
+      "method": "gru",
+      "episodes": 6,
+      "safe_obstacle_passage": 0,
+      "contact": 1,
+      "mean_passage_s": null
+    },
+    {
+      "group": "four_static_transfer",
+      "method": "bio",
+      "episodes": 2,
+      "safe_obstacle_passage": 1,
+      "contact": 0,
+      "mean_passage_s": 54.300000000000004
+    },
+    {
+      "group": "four_static_transfer",
+      "method": "gru",
+      "episodes": 2,
+      "safe_obstacle_passage": 0,
+      "contact": 2,
+      "mean_passage_s": null
+    },
+    {
+      "group": "late",
+      "method": "bio",
+      "episodes": 6,
+      "safe_obstacle_passage": 6,
+      "contact": 0,
+      "mean_passage_s": 35.85666666666666
+    },
+    {
+      "group": "late",
+      "method": "gru",
+      "episodes": 6,
+      "safe_obstacle_passage": 0,
+      "contact": 0,
+      "mean_passage_s": null
+    },
+    {
+      "group": "nominal",
+      "method": "bio",
+      "episodes": 6,
+      "safe_obstacle_passage": 6,
+      "contact": 0,
+      "mean_passage_s": 33.78
+    },
+    {
+      "group": "nominal",
+      "method": "gru",
+      "episodes": 6,
+      "safe_obstacle_passage": 0,
+      "contact": 1,
+      "mean_passage_s": null
+    }
+  ],
+  "costs": {
+    "new_physical_episodes": 0,
+    "optimizer_steps": 0,
+    "currency_cost": null
+  }
+}

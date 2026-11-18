@@ -1,0 +1,90 @@
+{
+  "approach": {
+    "records": [
+      {
+        "task": "restart_5s3d_right",
+        "source": "channel_competition\\results\\retention_01\\teachers\\ep05\\bio_direct_restart_5s3d_right_s1130014.npz",
+        "passage_s": 25.62,
+        "maximum": 0.12873179242132737
+      },
+      {
+        "task": "restart_5s3d_left",
+        "source": "channel_competition\\results\\retention_01\\teachers\\ep06\\bio_direct_restart_5s3d_left_s1130015.npz",
+        "passage_s": 25.080000000000002,
+        "maximum": 0.13457924903989235
+      },
+      {
+        "task": "new_density",
+        "source": "channel_competition\\results\\retention_01\\teachers\\ep09\\bio_direct_new_density_s1130211.npz",
+        "passage_s": 27.86,
+        "maximum": 0.014943628788888047
+      },
+      {
+        "task": "new_density_mirror",
+        "source": "channel_competition\\results\\retention_01\\teachers\\ep11\\bio_direct_new_density_mirror_s1130212.npz",
+        "passage_s": 26.32,
+        "maximum": 0.04133472601655117
+      },
+      {
+        "task": "new_density_mirror",
+        "source": "channel_competition\\results\\retention_01\\teachers\\ep14\\bio_direct_new_density_mirror_s1130213.npz",
+        "passage_s": 27.44,
+        "maximum": 0.010412683191327914
+      },
+      {
+        "task": "slanted_8s_right",
+        "source": "channel_competition\\results\\retention_01\\teachers\\ep15\\bio_direct_slanted_8s_right_s1130214.npz",
+        "passage_s": 53.18,
+        "maximum": 0.015158096667395423
+      },
+      {
+        "task": "slanted_8s_left",
+        "source": "channel_competition\\results\\retention_01\\teachers\\ep16\\bio_direct_slanted_8s_left_s1130216.npz",
+        "passage_s": 48.800000000000004,
+        "maximum": 0.02756324750072652
+      },
+      {
+        "task": "new_density",
+        "source": "channel_competition\\results\\retention_01\\teacher_extra\\ep04\\bio_direct_new_density_s1131210.npz",
+        "passage_s": 29.54,
+        "maximum": 0.016483285438494207
+      }
+    ],
+    "approach_floor": 0.13457924903989235,
+    "approach_tau_s": 0.3,
+    "static_training_guards": [
+      {
+        "task": "new_density",
+        "seed": 1131210,
+        "intent_seed": 1131310,
+        "source": "channel_competition\\results\\retention_01\\teacher_extra\\ep03\\bio_direct_new_density_s1131210.npz",
+        "max_activity": 0.02638057235331994,
+        "active_steps": 0
+      },
+      {
+        "task": "new_density",
+        "seed": 1140210,
+        "intent_seed": 1140310,
+        "source": "channel_competition\\results\\retention_01\\confirmation\\ep02\\bio_direct_new_density_s1140210.npz",
+        "max_activity": 0.013469155318005932,
+        "active_steps": 0
+      }
+    ],
+    "rule": "Maximum filtered v21 approach activity replayed from six prior static demonstrations and two successful ordinary restart demonstrations which finished before the third obstacle began moving. Full gain at twice the floor."
+  },
+  "steady_motion_training_demos": [
+    {
+      "source": "channel_competition\\results\\retention_01\\teacher_extra\\ep01\\bio_direct_interleaved_5s3d_right_s1131012.npz",
+      "n": 110,
+      "minimum": -0.08016559106513366,
+      "maximum": 0.1292358799260378
+    },
+    {
+      "source": "channel_competition\\results\\retention_01\\teacher_extra\\ep02\\bio_direct_interleaved_5s3d_left_s1131013.npz",
+      "n": 130,
+      "minimum": -0.30667040157901726,
+      "maximum": 0.15885841836695613
+    }
+  ],
+  "provenance": "Sufficient statistics from eight archived v21 sensory replays and two held-aside static checks. The two additional continuous-traffic replays preserve the largest motion contrasts at eligible training states. All measurements use fixed v21 sensory weights. Source files identify the original optional full histories."
+}

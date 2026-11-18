@@ -249,21 +249,28 @@ class SplitNavigationNetwork(nn.Module):
 def model_from_checkpoint(payload):
     parameters=checkpoint_parameters(payload)
     architecture=payload.get('architecture','split')
-    if architecture=='directional_gru_v1':
-        from channel_competition.gru_navigation import DirectionalGRUNetwork
-        model=DirectionalGRUNetwork(parameters)
+    if architecture in ('directional_gru_v1','directional_gru_v2'):
+        from channel_competition.gru_navigation import DirectionalGRUNetwork,BodyAwareGRUNetwork
+        model=(BodyAwareGRUNetwork if architecture=='directional_gru_v2' else DirectionalGRUNetwork)(parameters)
     elif architecture=='spatial_turn_v1':
         from channel_competition.spatial_navigation import SpatialTurnNetwork
         model=SpatialTurnNetwork(parameters)
     elif architecture=='fly_circuit_v2':
         from channel_competition.fly_navigation import FlyNavigationNetwork
         model=FlyNavigationNetwork(parameters)
-    elif architecture in ('fly_circuit_v3','fly_circuit_v4','fly_circuit_v5','fly_circuit_v6','fly_circuit_v7','fly_circuit_v8','fly_circuit_v9'):
-        from channel_competition.fly_navigation import FlyIntentNetwork,FlyIntentCompetitionNetwork,FlyLocalGoalNetwork,FlyPredictiveNavigationNetwork,FlyForecastNavigationNetwork,FlyIntendedMotionNetwork,FlyMotionDirectionNetwork
+    elif architecture in ('fly_circuit_v3','fly_circuit_v4','fly_circuit_v5','fly_circuit_v6','fly_circuit_v7','fly_circuit_v8','fly_circuit_v9','fly_circuit_v10','fly_circuit_v11','fly_circuit_v12','fly_circuit_v13','fly_circuit_v14','fly_circuit_v15','fly_circuit_v16','fly_circuit_v17','fly_circuit_v18','fly_circuit_v19','fly_circuit_v20','fly_circuit_v21','fly_circuit_v22','fly_circuit_v23','fly_circuit_v24','fly_circuit_v25'):
+        from channel_competition.fly_navigation import FlyIntentNetwork,FlyIntentCompetitionNetwork,FlyLocalGoalNetwork,FlyPredictiveNavigationNetwork,FlyForecastNavigationNetwork,FlyIntendedMotionNetwork,FlyMotionDirectionNetwork,FlyBodyFieldNetwork,FlyNormalizedMotionNetwork,FlyBoundaryFieldNetwork,FlyFrontalMotionNetwork,FlyTurningBodyNetwork,FlyAdaptiveBodyNetwork,FlyTemporalRiskNetwork,FlyGoalMemoryNetwork,FlyTopographicMotionNetwork,FlyContextValueNetwork,FlyPopulationReadoutNetwork,FlyBoundedPopulationNetwork,FlyIntentFeedbackNetwork,FlyPassageFeedbackNetwork
+        from channel_competition.fly_navigation import FlyMotionConsolidationNetwork,FlyProgressRevisionNetwork
         model={'fly_circuit_v3':FlyIntentNetwork,'fly_circuit_v4':FlyIntentCompetitionNetwork,
                'fly_circuit_v5':FlyLocalGoalNetwork,'fly_circuit_v6':FlyPredictiveNavigationNetwork,
                'fly_circuit_v7':FlyForecastNavigationNetwork,'fly_circuit_v8':FlyIntendedMotionNetwork,
-               'fly_circuit_v9':FlyMotionDirectionNetwork}[architecture](parameters)
+               'fly_circuit_v9':FlyMotionDirectionNetwork,'fly_circuit_v10':FlyBodyFieldNetwork,
+               'fly_circuit_v11':FlyNormalizedMotionNetwork,'fly_circuit_v12':FlyGoalMemoryNetwork,
+               'fly_circuit_v13':FlyTopographicMotionNetwork,'fly_circuit_v14':FlyBoundaryFieldNetwork,
+               'fly_circuit_v15':FlyFrontalMotionNetwork,'fly_circuit_v16':FlyTurningBodyNetwork,'fly_circuit_v17':FlyAdaptiveBodyNetwork,'fly_circuit_v18':FlyTemporalRiskNetwork,'fly_circuit_v19':FlyContextValueNetwork,'fly_circuit_v20':FlyPopulationReadoutNetwork,'fly_circuit_v21':FlyBoundedPopulationNetwork,'fly_circuit_v22':FlyIntentFeedbackNetwork,'fly_circuit_v23':FlyPassageFeedbackNetwork,'fly_circuit_v24':FlyMotionConsolidationNetwork,'fly_circuit_v25':FlyProgressRevisionNetwork}[architecture](parameters)
+    elif architecture in ('fly_circuit_v26','fly_circuit_v27','fly_circuit_v28'):
+        from channel_competition.restart_network import FlyApproachResponseNetwork,FlyMotionOnsetNetwork,FlySelectiveOnsetNetwork
+        model={cls.architecture:cls for cls in (FlyApproachResponseNetwork,FlyMotionOnsetNetwork,FlySelectiveOnsetNetwork)}[architecture](parameters)
     elif architecture=='split':
         model=SplitNavigationNetwork(parameters)
     else:
@@ -281,7 +288,7 @@ class BioNavigator:
     """Simulation adapter. All conditional labels below are reporting only."""
     direct_motor = True
 
-    def __init__(self, course, checkpoint, intervention=None, sampling_mode='deployment', sampling_seed=0):
+    def __init__(self, course, checkpoint, intervention=None, sampling_mode='deployment', sampling_seed=0,intent_seed=None):
         torch.set_num_threads(1)
         payload = torch.load(checkpoint, map_location='cpu', weights_only=True)
         self.model = model_from_checkpoint(payload).eval()
@@ -289,9 +296,9 @@ class BioNavigator:
         self.course, self.checkpoint, self.intervention = course, str(checkpoint), intervention
         self.state = self.model.initial(1)
         self.sampling_mode=sampling_mode
-        self.intent_generator=torch.Generator().manual_seed(sampling_seed+100003)
+        self.intent_generator=torch.Generator().manual_seed(sampling_seed+100003 if intent_seed is None else intent_seed)
         self.motor_generator=torch.Generator().manual_seed(sampling_seed+200003)
-        if sampling_mode!='deployment' and self.model.architecture not in ('fly_circuit_v3','fly_circuit_v4','fly_circuit_v5','fly_circuit_v6','fly_circuit_v7','fly_circuit_v8','fly_circuit_v9'):
+        if sampling_mode!='deployment' and not (sampling_mode=='motor_only' and self.model.architecture.startswith('directional_gru')) and not hasattr(self.model,'intention_distribution'):
             raise ValueError('Intention sampling diagnostics require a fly intention checkpoint')
         self.previous = np.zeros(2)
         self.last_step = None
@@ -327,12 +334,18 @@ class BioNavigator:
                 command, self.state, neural = self.model.step(ego, objects, self.state, dt, self.intervention,**options)
             else:
                 sample_intent=self.sampling_mode in ('intent_only','joint')
-                mean,_,self.state,neural=self.model.policy(ego,objects,self.state,dt,with_value=False,
+                options={} if self.model.architecture.startswith('directional_gru') else dict(
                     sample_intent=sample_intent,renewal=sample_intent,generator=self.intent_generator)
+                mean,_,self.state,neural=self.model.policy(ego,objects,self.state,dt,with_value=False,**options)
                 residual=self.model.log_std.exp()*torch.randn(mean.shape,generator=self.motor_generator)
                 if self.sampling_mode in ('intent_only','conditional_mean'):residual.zero_()
                 command=neural_motor_command(self.model,mean+residual,neural)
                 neural['motor_residual']=residual
+                if self.model.architecture.startswith('directional_gru'):neural['motor_logits']=mean+residual
+                motor_logp=(self.model.motor_log_prob(mean,neural,neural['motor_logits'])
+                    if hasattr(self.model,'motor_log_prob') else
+                    torch.distributions.Normal(mean,self.model.log_std.exp()).log_prob(neural['motor_logits']).sum(-1))
+                neural['behavior_log_prob']=motor_logp+neural.get('intent_log_prob',0.)
             self.previous = command[0].numpy().copy()
             self.last_step = step
             self.updates += 1

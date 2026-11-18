@@ -40,12 +40,13 @@ class GoalComparator(nn.Module):
         """Learnable attenuation of uncertain goal bearings, a robot prior."""
         return torch.exp(-F.softplus(self.raw_goal_uncertainty)*ego[:,8].square())
 
-    def forward(self, ego):
+    def forward(self, ego, direction=None):
         goal=.1*torch.sinh(3.*ego[:,:2])
         distance=goal.norm(dim=-1,keepdim=True)
         amplitude=distance/(distance+F.softplus(self.raw_distance))
         directional_amplitude=amplitude*self.confidence(ego)[:,None]
-        goal_columns=(goal/(distance+1e-6))@self.directions.T*directional_amplitude
+        if direction is None:direction=goal/(distance+1e-6)
+        goal_columns=direction@self.directions.T*directional_amplitude
         heading=F.softplus(self.raw_heading)*self.shifted_heading
         columns=F.elu(heading[None]+F.softplus(self.raw_goal)*goal_columns[:,None])+1.
         population=columns.mean(-1)
@@ -309,15 +310,25 @@ class FlyIntentNetwork(FlyNavigationNetwork):
     def initial(self,batch,device=None):
         return (*super().initial(batch,device),torch.zeros(batch,1,device=device))
 
-    def intention_distribution(self,features,state,dt=None):
+    def intention_context(self,features,state):
         n=self.p.units
-        fast,_,sustained,previous=state
-        context=torch.cat((features[:,0,:n]-features[:,1,:n],
+        sustained=state[2]
+        return torch.cat((features[:,0,:n]-features[:,1,:n],
             sustained[:,0]-sustained[:,1],features[:,0,2*n:3*n],
             features[:,1,2*n:3*n],features[:,0,4*n:4*n+2]),-1)
-        target=self.intent_target(context).tanh()
+
+    def intent_proposal(self,context,features,state,dt):
+        return self.intent_target(context).tanh()
+
+    def intent_retention(self,context,state,dt):
         tau=.15+1.85*self.intent_timescale(context).sigmoid()
-        retention=torch.exp(-(self.p.step_s if dt is None else dt)/tau)
+        return torch.exp(-(self.p.step_s if dt is None else dt)/tau)
+
+    def intention_distribution(self,features,state,dt=None):
+        previous=state[3]
+        context=self.intention_context(features,state)
+        target=self.intent_proposal(context,features,state,dt)
+        retention=self.intent_retention(context,state,dt)
         mean=retention*previous+(1.-retention)*target
         scale=self.intent_log_std.exp()*(1.-retention.square()).sqrt()
         return torch.distributions.Normal(mean,scale),target,1.-retention
@@ -329,6 +340,11 @@ class FlyIntentNetwork(FlyNavigationNetwork):
         driven=torch.cat((features[:,:,:n]+gains[0]*bilateral,
                           features[:,:,n:2*n]+gains[1]*bilateral,features[:,:,2*n:4*n+8]),-1)
         return driven,dict(intent_projection=gains[None,:,None]*bilateral.squeeze(-1)[:,None])
+
+    def value_context(self,features,state):
+        """Causal pre-choice context; value gradients never change the actor."""
+        return torch.cat((*state[:3],features[:,:,:4*self.p.units+8],
+            state[3][:,None].expand(-1,2,-1)),-1).detach()
 
     def dynamics(self,features,state,dt=None,with_value=True,intent=None,sample_intent=False,generator=None,refresh=None,renewal=False):
         distribution,target,update=self.intention_distribution(features,state,dt)
@@ -349,11 +365,9 @@ class FlyIntentNetwork(FlyNavigationNetwork):
                 intent=intent+distribution.scale*torch.randn(intent.shape,device=intent.device,generator=generator)
         if refresh is None:
             log_prob=distribution.log_prob(intent).sum(-1);entropy=distribution.entropy().sum(-1)
-        n=self.p.units
         driven,projection=self.project_intent(features,intent)
         mean,_,updated,neural=super().dynamics(driven,state[:3],dt,with_value=False)
-        value_input=torch.cat((*state[:3],features[:,:,:4*n+8],state[3][:,None].expand(-1,2,-1)),-1).detach()
-        value=self.critic(value_input).mean(1).squeeze(-1) if with_value else None
+        value=self.critic(self.value_context(features,state)).mean(1).squeeze(-1) if with_value else None
         neural.update(intent=intent,intent_mean=distribution.mean,intent_target=target,
                       intent_update=update,intent_log_prob=log_prob,intent_entropy=entropy,
                       **projection)
@@ -464,22 +478,28 @@ class FlyLocalGoalNetwork(FlyIntentNetwork):
         population=torch.softmax(logits,-1)
         vector=population@self.directions
         local_direction=F.normalize(vector,dim=-1,eps=1e-6)
-        local_ego=torch.cat((torch.asinh(local_direction*distance/.1)/3.,ego[:,2:]),-1)
-        goal,advance,pfl2,_=self.goal(local_ego)
+        goal,advance,pfl2,alignment=self.local_goal_readout(population,ego,distance)
         front_back=original[:,0,4*n:4*n+2]
         goal=goal/(1.+F.softplus(self.raw_goal_shunt)*front_back.mean(-1,keepdim=True))
         projected=torch.cat([F.softplus(self.raw_goal_drive[i])*goal[:,:,None] for i in range(2)],-1)
         drives=original[:,:,:2*n]-old_goal+projected
         # The same local direction governs forward drive and heading error.
         common=torch.stack((front_back[:,0],front_back[:,1],advance,pfl2,
-                            ego[:,4],local_direction[:,0]*self.goal.confidence(ego)),-1)
+                            ego[:,4],alignment),-1)
         driven=torch.cat((drives,original[:,:,2*n:4*n],common[:,None].expand(-1,2,-1),original[:,:,-2:]),-1)
         effective=torch.stack([g.mean(-1) for g in projected.split(n,-1)],1)
         prior=torch.stack([g.mean(-1) for g in old_goal.split(n,-1)],1)
         return driven,dict(local_goal_direction=local_direction,local_goal_population=population,
+            local_goal_resultant=vector,
             local_motion_logits=logits-prior_logits,
             local_goal_hazard=goal_hazard,effective_goal_projection=effective,
             local_goal_projection_delta=effective-prior)
+
+    def local_goal_readout(self,population,ego,distance):
+        direction=F.normalize(population@self.directions,dim=-1,eps=1e-6)
+        local_ego=torch.cat((torch.asinh(direction*distance/.1)/3.,ego[:,2:]),-1)
+        goal,advance,pfl2,_=self.goal(local_ego)
+        return goal,advance,pfl2,direction[:,0]*self.goal.confidence(ego)
 
     def local_surface(self,ranges,hit,features):
         return hit*torch.exp(-5.*ranges/F.softplus(self.raw_local_range))
@@ -537,6 +557,36 @@ class FlyLocalGoalNetwork(FlyIntentNetwork):
         return result
 
 
+def turning_relative_projection(projected, speed, yaw_rate, lag):
+    """Constant-twist sensory transport, not candidate-action optimization."""
+    theta=yaw_rate[:,None]*lag
+    x=speed[:,None]*lag*torch.sinc(theta/torch.pi)
+    y=speed[:,None]*lag*(theta/2.)*torch.sinc(theta/(2.*torch.pi)).square()
+    delta=projected-torch.stack((x,y),-1)[:,None]
+    c,s=theta.cos()[:,None],theta.sin()[:,None]
+    relative=torch.stack((delta[...,0]*c+delta[...,1]*s,-delta[...,0]*s+delta[...,1]*c),-1)
+    return relative,theta
+
+
+def body_directional_field(ego,objects,directions,extent,boundaries=False):
+    """Shared body-sized sensory geometry for functional and GRU controllers."""
+    angle=.5*torch.atan2(objects[...,10],objects[...,11]+(objects[...,7]==0))
+    c,s=angle.cos().abs(),angle.sin().abs()
+    padding=torch.stack((c*extent[0]+s*extent[1],s*extent[0]+c*extent[1]),-1)
+    receptive=torch.cat((objects[...,:8],objects[...,8:10]+padding,objects[...,10:]),-1)
+    if boundaries:
+        c,s=ego[:,3].abs(),ego[:,2].abs()
+        x=c*extent[0]+s*extent[1];y=s*extent[0]+c*extent[1]
+        ego=torch.cat((ego[:,:9],ego[:,9:]-torch.stack((y/3.,y/3.,x/10.,x/10.),-1)),-1)
+    return directional_field(ego,receptive,directions)
+
+
+def frontal_motion_context(ego,objects,raw_tracks,extent,width):
+    age=objects[...,5]*2. if raw_tracks else torch.zeros_like(objects[...,5])
+    forward=objects[...,0]*4.+objects[...,2]*1.2*age
+    return torch.sigmoid((forward-extent[0])/width)
+
+
 class MotionAnticipation(nn.Module):
     """Causal velocity projections into learned spatial and approach populations.
 
@@ -554,7 +604,7 @@ class MotionAnticipation(nn.Module):
         self.raw_local_gain=positive_parameter(1.)
         self.raw_brake_gain=positive_parameter(1.)
 
-    def forward(self,ego,objects,directions,raw_tracks=True,expected_speed=None):
+    def forward(self,ego,objects,directions,raw_tracks=True,expected_speed=None,signed_context=None,body_extent=None,body_mix=None):
         velocity=objects[...,2:4]*1.2
         speed2=velocity.square().sum(-1)
         reliability=objects[...,7]*torch.exp(-.3*objects[...,5]*2.-.3*objects[...,6])
@@ -577,10 +627,13 @@ class MotionAnticipation(nn.Module):
         radial=torch.exp(-(along-length[:,:,None]).clamp_min(0.)/F.softplus(self.raw_range))
         angular=torch.exp(-.5*(across/(breadth[:,:,None]+width[1])).square())
         columns=radial*angular*torch.sigmoid(along/width[0])
+        temporal_columns=torch.stack((columns[:,:,:2].amax(2),columns[:,:,2:].amax(2)),2)
+        temporal_local=1.-torch.exp(-(temporal_columns*moving[...,None,None]).sum(1))
         columns=columns.amax(2)*moving[...,None]
         local=1.-torch.exp(-columns.sum(1))
         signed_velocity=velocity/(speed2[...,None]+F.softplus(self.raw_speed_scale).square()).sqrt()
-        velocity_columns=torch.einsum('bod,boc->bcd',columns,signed_velocity)
+        signed_columns=columns if signed_context is None else columns*signed_context[...,None]
+        velocity_columns=torch.einsum('bod,boc->bcd',signed_columns,signed_velocity)
         # Relative sensory prediction supplies a compact approach population.
         # Its learned inhibition acts upstream of the existing motor decoder.
         speed=ego[:,4]*.75 if expected_speed is None else expected_speed
@@ -589,13 +642,30 @@ class MotionAnticipation(nn.Module):
         extent=torch.stack((half[...,0]*c.abs()+half[...,1]*s.abs(),
                             half[...,0]*s.abs()+half[...,1]*c.abs()),-1)
         overlap=torch.exp(-.5*(relative/(extent[:,:,None]+width)).square().sum(-1))
+        extra={}
+        if body_extent is not None:
+            relative,theta=turning_relative_projection(projected,speed,ego[:,5]*1.1,lag)
+            orientation=angle[:,:,None]-theta[:,None]
+            c_future,s_future=orientation.cos().abs(),orientation.sin().abs()
+            extent=torch.stack((half[...,0,None]*c_future+half[...,1,None]*s_future,
+                                half[...,0,None]*s_future+half[...,1,None]*c_future),-1)
+            body_overlap=torch.exp(-.5*(relative/(extent+body_extent+width)).square().sum(-1))
+            mix=1. if body_mix is None else body_mix
+            overlap=body_overlap if body_mix is None else overlap+mix*(body_overlap-overlap)
         proximity=(overlap*torch.exp(-lag/3.)).amax(-1)*moving
+        if body_extent is not None:
+            # Near-body approach also reaches direction competition: stopping
+            # is not the only possible response to traffic approaching a flank.
+            local=1.-torch.exp(-(columns*(1.+mix*proximity[...,None])).sum(1))
+            extra=dict(anticipated_body_risk=proximity)
         front=torch.sigmoid(center[...,0]/width[0])
         directional=torch.stack((front,1.-front),-1)
         brake=1.-torch.exp(-(proximity[...,None]*directional).sum(1))
         return local,brake,dict(anticipated_columns=local,anticipated_brake=brake,
+            anticipated_temporal_columns=temporal_local,
+            anticipated_activity=columns.sum(1),
             anticipated_velocity_columns=velocity_columns,
-            motion_reliability=moving,prediction_horizon_s=lag[-1].expand(ego.shape[0]))
+            motion_reliability=moving,prediction_horizon_s=lag[-1].expand(ego.shape[0]),**extra)
 
 
 class FlyPredictiveNavigationNetwork(FlyLocalGoalNetwork):
@@ -608,7 +678,8 @@ class FlyPredictiveNavigationNetwork(FlyLocalGoalNetwork):
 
     def features(self,ego,objects):
         features,neural=super().features(ego,objects)
-        local,brake,diagnostics=self.anticipation(ego,objects,self.directions,self.p.raw_tracks,self.expected_speed(ego))
+        context=self.motion_context(ego,objects)
+        local,brake,diagnostics=self.anticipation(ego,objects,self.directions,self.p.raw_tracks,self.expected_speed(ego),context,self.motion_body_extent(),self.motion_body_mix())
         n=self.p.units
         additional=F.softplus(self.anticipation.raw_brake_gain)*brake
         features=torch.cat((features[:,:,:4*n],features[:,:,4*n:4*n+2]+additional[:,None],
@@ -616,7 +687,17 @@ class FlyPredictiveNavigationNetwork(FlyLocalGoalNetwork):
         neural.update(diagnostics)
         neural['directional_brake']=neural['directional_brake']+additional
         neural['braking_drive']=neural['directional_brake'].mean(-1)
+        if context is not None:neural['motion_context']=context
         return features,neural
+
+    def motion_context(self,ego,objects):
+        return None
+
+    def motion_body_extent(self):
+        return None
+
+    def motion_body_mix(self):
+        return None
 
     def expected_speed(self,ego):
         return None
@@ -739,4 +820,592 @@ class FlyMotionDirectionNetwork(FlyPredictiveNavigationNetwork):
     def budget(self):
         result=super().budget()
         result['learning']='Signed anticipated object motion competes in the learned local goal population; inherited neural motor authority'
+        return result
+
+
+class FlyBodyFieldNetwork(FlyMotionDirectionNetwork):
+    """Body-sized receptive fields inform local-goal population competition.
+
+    Tracked surface extents are expanded by a learned body-frame receptive
+    extent before encoding the local goal's sensory field. This addresses
+    center rays clearing a wall while the robot's side still overlaps it.
+    The original motion evidence, PFL comparison, bilateral recurrence and
+    motor authority remain; the field never masks directions or commands.
+    Body scaling is a robot adaptation, not a measured biological connection.
+    """
+    architecture='fly_circuit_v10'
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        from common.go2.geometry import FOOTPRINT
+        extent=torch.as_tensor(FOOTPRINT,dtype=torch.float32)
+        self.raw_body_extent=nn.Parameter(torch.log(torch.expm1(extent)))
+
+    def features(self,ego,objects):
+        features,neural=super().features(ego,objects)
+        field=self.body_field(ego,objects)
+        cache=6*self.p.units+8+13
+        features=torch.cat((features[:,:,:cache],field[:,0,None].expand(-1,2,-1),
+            field[:,4,None].expand(-1,2,-1),features[:,:,cache+128:]),-1)
+        neural['local_body_field']=field
+        return features,neural
+
+    def body_field(self,ego,objects):
+        return body_directional_field(ego,objects,self.directions,F.softplus(self.raw_body_extent))
+
+    def budget(self):
+        result=super().budget()
+        result['learning']='Body-sized learned receptive field for local-goal competition; signed motion, renewal intent, PFL-like comparison and fast/sustained neural motor authority retained'
+        return result
+
+
+class FlyNormalizedMotionNetwork(FlyBodyFieldNetwork):
+    """Divisive population gain keeps multiple motion sources in balance.
+
+    The signed motion sum and its unsigned activity share a learned shunt.
+    Adding moving objects cannot arbitrarily amplify the directional bias
+    relative to the already bounded hazard and intention populations. This
+    is a neural organization hypothesis; it adds no planner or action veto.
+    """
+    architecture='fly_circuit_v11'
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        self.raw_motion_normalization=positive_parameter(1.)
+
+    def features(self,ego,objects):
+        features,neural=super().features(ego,objects)
+        activity=neural['anticipated_activity']
+        gain=1./(1.+F.softplus(self.raw_motion_normalization)*activity)
+        velocity=neural['anticipated_velocity_columns']*gain[:,None]
+        features=torch.cat((features[:,:,:-128],velocity.flatten(1)[:,None].expand(-1,2,-1)),-1)
+        neural.update(motion_population_gain=gain,normalized_velocity_columns=velocity)
+        return features,neural
+
+    def budget(self):
+        result=super().budget()
+        result['learning']='Divisive signed-motion population gain and learned body-sized local field; renewal intention, PFL-like comparison and fast/sustained neural motor authority retained'
+        return result
+
+
+class FlyBoundaryFieldNetwork(FlyNormalizedMotionNetwork):
+    """The same learned body receptive extent applies to known map edges.
+
+    This only changes soft sensory competition. It does not mask directions,
+    veto commands or turn conservative geometric margin into physical contact.
+    """
+    architecture='fly_circuit_v14'
+
+    def body_field(self,ego,objects):
+        return body_directional_field(ego,objects,self.directions,F.softplus(self.raw_body_extent),boundaries=True)
+
+    def budget(self):
+        result=super().budget()
+        result['learning']='Shared body-sized receptive fields for objects and map edges; soft neural competition and full motor authority'
+        return result
+
+
+class FlyFrontalMotionNetwork(FlyBoundaryFieldNetwork):
+    """Frontal relevance gates motion-based side selection, not dynamic sensing.
+
+    Traffic already beside the body must not impose the same trailing-side
+    bias as traffic ahead. A trainable soft receptive gate modulates the signed
+    projection; geometric and approaching-motion inhibition remain intact.
+    This robot hypothesis retains intention and bilateral recurrent control.
+    """
+    architecture='fly_circuit_v15'
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        self.raw_motion_near_width=positive_parameter(.25)
+
+    def motion_context(self,ego,objects):
+        return frontal_motion_context(ego,objects,self.p.raw_tracks,F.softplus(self.raw_body_extent),F.softplus(self.raw_motion_near_width))
+
+    def budget(self):
+        result=super().budget()
+        result['learning']='Trainable frontal context of signed motion selection; dynamic braking, body fields, renewal intention and bilateral fast/sustained motor control retained'
+        return result
+
+
+class FlyTurningBodyNetwork(FlyFrontalMotionNetwork):
+    """Body-relative approach under measured self-turning enters soft populations."""
+    architecture='fly_circuit_v16'
+
+    def motion_body_extent(self):
+        return F.softplus(self.raw_body_extent)
+
+    def budget(self):
+        result=super().budget()
+        result['learning']='Turning body-relative motion prediction reaches local direction and neural braking; no action veto or planner'
+        return result
+
+
+class FlyAdaptiveBodyNetwork(FlyTurningBodyNetwork):
+    """Learn how strongly the new body approach augments established motion cues."""
+    architecture='fly_circuit_v17'
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        self.raw_body_motion_mix=nn.Parameter(torch.logit(torch.tensor(.25)))
+
+    def motion_body_mix(self):
+        return self.raw_body_motion_mix.sigmoid()
+
+
+class FlyTemporalRiskNetwork(FlyFrontalMotionNetwork):
+    """Near and later sensory occupancy separately reaches fast/sustained drives.
+
+    The inherited v15 forecast and braking stay unchanged. Two temporal sensory
+    populations preserve ordering previously lost by max pooling. Their local
+    direction competitions share all existing weights and the sampled intention.
+    A learned soft mixture routes near evidence to fast steering/advance and
+    later evidence to the sustained steering drive. No action rollout or mask.
+    This temporal routing is a robot hypothesis, not an anatomical reconstruction.
+    """
+    architecture='fly_circuit_v18'
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        self.raw_temporal_mix=nn.Parameter(torch.tensor(0.))
+
+    def features(self,ego,objects):
+        features,neural=super().features(ego,objects)
+        temporal=neural['anticipated_temporal_columns'].flatten(1)
+        return torch.cat((features,temporal[:,None].expand(-1,2,-1)),-1),neural
+
+    def project_intent(self,features,intent):
+        base=features[:,:,:-128]
+        temporal=features[:,0,-128:].reshape(-1,2,64)
+        driven,neural=super().project_intent(base,intent)
+        projections=[];directions=[]
+        for index in range(2):
+            # Preserve the final signed-velocity channels and all current
+            # geometry; replace only the anticipated unsigned local field.
+            current=torch.cat((base[:,:,:-192],temporal[:,index,None].expand(-1,2,-1),
+                               base[:,:,-128:]),-1)
+            projected,record=super().project_intent(current,intent)
+            projections.append(projected);directions.append(record['local_goal_direction'])
+        n=self.p.units;mix=self.raw_temporal_mix.sigmoid()
+        delta=torch.cat((projections[0][:,:,:n]-driven[:,:,:n],
+                         projections[1][:,:,n:2*n]-driven[:,:,n:2*n],
+                         torch.zeros_like(driven[:,:,2*n:4*n]),
+                         projections[0][:,:,4*n:]-driven[:,:,4*n:]),-1)
+        neural.update(temporal_mix=mix.expand(features.shape[0]),
+                      temporal_local_directions=torch.stack(directions,1),
+                      temporal_fast_drive_delta=mix*delta[:,:,:n].mean(-1),
+                      temporal_sustained_drive_delta=mix*delta[:,:,n:2*n].mean(-1))
+        return driven+mix*delta,neural
+
+    def budget(self):
+        result=super().budget()
+        result['learning']='Near/later direction competition feeds fast/sustained neural drives with one learned mixture; v15 braking and full motor authority retained'
+        return result
+
+
+class FlyContextValueNetwork(FlyFrontalMotionNetwork):
+    """The v15 actor with a richer training-only, pre-choice value context.
+
+    Goal displacement, body-sized surfaces and motion populations already reach
+    the actor but were discarded before its value head. Retain them for return
+    estimation. No new policy input, state, motor connection or action rule.
+    """
+    architecture='fly_circuit_v19'
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        old=self.critic[0]
+        self.critic[0]=nn.Linear(old.in_features+333,old.out_features)
+        with torch.no_grad():
+            self.critic[0].weight.zero_()
+            self.critic[0].weight[:,:old.in_features].copy_(old.weight)
+            self.critic[0].bias.copy_(old.bias)
+
+    def value_context(self,features,state):
+        original=super().value_context(features,state)
+        offset=6*self.p.units+8
+        cached=features[:,:,offset:offset+333]
+        return torch.cat((original,cached),-1).detach()
+
+    def budget(self):
+        result=super().budget()
+        result['learning']='Unchanged v15 actor; training-only critic retains causal goal, surface and motion context'
+        return result
+
+
+class FlyPopulationReadoutNetwork(FlyContextValueNetwork):
+    """Preserve directional agreement through PFL and travel readout.
+
+    The first harmonic of the goal population is a graded neural projection,
+    not a unit bearing. Competing directions may cancel without the remaining
+    tiny vector being amplified into a full-strength forward/reverse command.
+    Existing intention, obstacle drive and recurrence retain decision authority.
+    This robot readout hypothesis adds no parameters, memory or action rules.
+    """
+    architecture='fly_circuit_v20'
+
+    def local_goal_readout(self,population,ego,distance):
+        vector=population@self.directions
+        goal,advance,pfl2,_=self.goal(ego,direction=vector)
+        return goal,advance,pfl2,vector[:,0]*self.goal.confidence(ego)
+
+    def budget(self):
+        result=super().budget()
+        result['learning']='Graded population projection into PFL/travel; no unit-vector amplification; full neural authority and v19 causal critic retained'
+        return result
+
+
+class FlyBoundedPopulationNetwork(FlyContextValueNetwork):
+    """A learned background term bounds divisive population normalization.
+
+    Strong directional agreement retains the inherited bearing drive. Near
+    cancellation, background activity prevents unbounded gain. No decision
+    threshold, direction latch, route search or extra recurrent state is used.
+    """
+    architecture='fly_circuit_v21'
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        self.raw_population_floor=positive_parameter(.2)
+
+    def local_goal_readout(self,population,ego,distance):
+        vector=population@self.directions
+        floor=F.softplus(self.raw_population_floor)
+        scale=torch.sqrt(1.+floor.square())/torch.sqrt(vector.square().sum(-1,keepdim=True)+floor.square())
+        projection=vector*scale
+        goal,advance,pfl2,_=self.goal(ego,direction=projection)
+        return goal,advance,pfl2,projection[:,0]*self.goal.confidence(ego)
+
+    def budget(self):
+        result=super().budget()
+        result['learning']='Learned background activity bounds population normalization before PFL/travel; inherited biological organization and full neural authority'
+        return result
+
+
+class FlyIntentFeedbackNetwork(FlyBoundedPopulationNetwork):
+    """Return pre-choice population/body feedback to the intention circuit.
+
+    Both proposal and renewal time scale learn how the preceding choice agrees
+    with current directional activity and measured motion. Signed interactions
+    permit persistence/revision to depend on conflict and forward progress.
+    They are neural inputs, never a forced side change or an action override.
+    New synapses start at zero; no new recurrent state or privileged input.
+    """
+    architecture='fly_circuit_v22'
+    intent_feedback_names=('previous_intent','resultant_forward','resultant_lateral',
+        'signed_conflict','body_forward','body_yaw_rate','goal_forward','signed_goal_forward')
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        for name in ('intent_target','intent_timescale'):
+            old=getattr(self,name)
+            head=nn.Linear(old.in_features+len(self.intent_feedback_names),1)
+            with torch.no_grad():
+                head.weight.zero_();head.weight[:,:old.in_features].copy_(old.weight)
+                head.bias.copy_(old.bias)
+            setattr(self,name,head)
+
+    def intent_feedback(self,features,state):
+        # The OLD intention is projected with current causal observations,
+        # before this step's refresh event or new candidate has been sampled.
+        previous=state[3].tanh()
+        _,projection=self.project_intent(features,state[3])
+        vector=projection['local_goal_resultant']
+        conflict=1.-vector.norm(dim=-1,keepdim=True)
+        offset=6*self.p.units+8
+        ego=features[:,0,offset:offset+13]
+        goal=.1*torch.sinh(3.*ego[:,:2])
+        direction=goal/(goal.norm(dim=-1,keepdim=True)+1e-6)
+        progress=ego[:,4:5]*direction[:,:1]
+        return torch.cat((previous,vector,previous*conflict,ego[:,4:6],
+                          progress,previous*progress),-1)
+
+    def intention_context(self,features,state):
+        return torch.cat((super().intention_context(features,state),
+                          self.intent_feedback(features,state)),-1)
+
+    def next_progress(self,features,previous,dt):
+        offset=6*self.p.units+8
+        distance=(.1*torch.sinh(3.*features[:,0,offset:offset+2])).norm(dim=-1,keepdim=True)
+        interval=self.p.step_s if dt is None else dt
+        speed=torch.where(previous[:,:1]>=0.,(previous[:,:1]-distance)/interval,0.)
+        retention=math.exp(-interval/2.)
+        smooth=retention*previous[:,1:2]+(1.-retention)*speed
+        return torch.cat((distance,smooth),-1)
+
+    def dynamics(self,features,state,dt=None,with_value=True,**options):
+        mean,value,updated,neural=super().dynamics(features,state,dt,with_value,**options)
+        neural['intent_feedback']=self.intent_feedback(features,state)
+        return mean,value,updated,neural
+
+    def budget(self):
+        result=super().budget()
+        result['learning']='Pre-choice intention/population/body feedback to learned proposal and renewal; bounded PFL readout, inherited recurrence and full neural authority'
+        return result
+
+
+class FlyPassageFeedbackNetwork(FlyIntentFeedbackNetwork):
+    """Use sensed net progress to adapt intention and its premotor expression."""
+    architecture='fly_circuit_v23'
+    recurrent_state_names=('fast','adaptation','sustained','intent','passage_progress')
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        self.proposal_feedback=nn.Linear(11,1,bias=False)
+        self.premotor_feedback=nn.Linear(10,2,bias=False)
+        nn.init.zeros_(self.proposal_feedback.weight)
+        nn.init.zeros_(self.premotor_feedback.weight)
+
+    def initial(self,batch,device=None):
+        state=super().initial(batch,device)
+        progress=state[3].new_zeros(batch,2)
+        progress[:,0]=-1.  # No previous sensed goal range at reset.
+        return (*state,progress)
+
+    def motion_activity(self,features):
+        return features[:,0,-128:].reshape(-1,2,64).norm(dim=1).amax(-1,keepdim=True).tanh()
+
+    def proposal_correction(self,inputs,state):
+        return self.proposal_feedback(inputs).tanh()
+
+    def premotor_correction(self,inputs,state):
+        return self.premotor_feedback(inputs).tanh()
+
+    def intent_proposal(self,context,features,state,dt):
+        base=super().intent_proposal(context,features,state,dt)
+        speed=(self.next_progress(features,state[4],dt)[:,1:2]/self.p.forward_limit_mps).tanh()
+        inputs=torch.cat((context[:,-8:],speed,speed*state[3].tanh(),self.motion_activity(features)),-1)
+        correction=self.proposal_correction(inputs,state)
+        # A signed convex correction can undo an already saturated proposal.
+        return (1.-correction.abs())*base+correction
+
+    def dynamics(self,features,state,dt=None,with_value=True,**options):
+        mean,value,updated,neural=super().dynamics(features,state,dt,with_value,**options)
+        progress=self.next_progress(features,state[4],dt)
+        speed=(progress[:,1:2]/self.p.forward_limit_mps).tanh()
+        intent=neural['intent'].tanh()
+        vector=neural['local_goal_resultant']
+        motion=self.motion_activity(features)
+        inputs=torch.cat((vector,intent,speed,intent*speed,neural['local_goal_hazard'],
+                          motion,motion*vector,motion*intent),-1)
+        correction=self.premotor_correction(inputs,state)
+        mean=mean+correction
+        neural.update(passage_progress=progress,premotor_correction=correction,
+                      travel_intent=mean[:,0],turn_intent=mean[:,1])
+        return mean,value,(*updated,progress),neural
+
+    def budget(self):
+        result=super().budget()
+        result['dynamic_scalars']+=2
+        result['learning']='Sensed progress and population feedback into proposal and premotor drives; one recurrent navigation circuit'
+        return result
+
+
+class FlyMotionConsolidationNetwork(FlyPassageFeedbackNetwork):
+    """Condition learned feedback synapses on sensed track motion and the preceding choice."""
+    architecture='fly_circuit_v24'
+    recurrent_state_names=(*FlyPassageFeedbackNetwork.recurrent_state_names,'tracked_motion')
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        self.intent_revision=nn.Linear(self.intent_target.in_features,2)
+        nn.init.zeros_(self.intent_revision.weight)
+        nn.init.zeros_(self.intent_revision.bias)
+        self.revision_gain=nn.Parameter(torch.zeros(2))
+        self.register_buffer('motion_range',torch.tensor([0.,1.]))
+
+    def initial(self,batch,device=None):
+        state=super().initial(batch,device)
+        return (*state,torch.zeros_like(state[3]))
+
+    def features(self,ego,objects):
+        features,neural=super().features(ego,objects)
+        # Invert the velocity scale of encode_observation. Absent tracks have zero activity.
+        speed=1.2*(objects[:,:,2:4].norm(dim=-1)*objects[:,:,7]).amax(-1)
+        return torch.cat((features,speed[:,None,None].expand(-1,2,1)),-1),neural
+
+    def motion_gain(self,state):
+        low,high=self.motion_range.unbind()
+        fraction=((state[5]-low)/(high-low)).clamp(0.,1.)
+        return fraction.square()*(3.-2.*fraction)
+
+    def prior_choice_gain(self,state):
+        return (1.-self.motion_gain(state))*state[3].tanh().abs()
+
+    def proposal_correction(self,inputs,state):
+        return self.motion_gain(state)*super().proposal_correction(inputs,state)
+
+    def premotor_correction(self,inputs,state):
+        return self.motion_gain(state)*super().premotor_correction(inputs,state)
+
+    def intent_proposal(self,context,features,state,dt):
+        current=super().intent_proposal(context,features,state,dt)
+        revised=(self.intent_target(context)+self.intent_revision(context)[:,:1]).tanh()
+        gain=self.prior_choice_gain(state)*self.revision_gain[0].clamp(0.,1.)
+        return torch.lerp(current,revised,gain)
+
+    def intent_retention(self,context,state,dt):
+        current=super().intent_retention(context,state,dt)
+        revised=self.intent_timescale(context)+self.intent_revision(context)[:,1:]
+        tau=.15+1.85*revised.sigmoid()
+        retention=torch.exp(-(self.p.step_s if dt is None else dt)/tau)
+        gain=self.prior_choice_gain(state)*self.revision_gain[1].clamp(0.,1.)
+        return torch.lerp(current,retention,gain)
+
+    def dynamics(self,features,state,dt=None,with_value=True,**options):
+        memory=math.exp(-(self.p.step_s if dt is None else dt))
+        speed=memory*state[5]+(1.-memory)*features[:,0,-1:]
+        prechoice=(*state[:5],speed)
+        mean,value,updated,neural=super().dynamics(features[:,:,:-1],prechoice,dt,with_value,**options)
+        neural.update(tracked_motion=speed,motion_feedback_gain=self.motion_gain(prechoice))
+        return mean,value,(*updated,speed),neural
+
+    def budget(self):
+        result=super().budget()
+        result['dynamic_scalars']+=1
+        result['learning']='One action circuit; measured track motion regulates passage feedback and previous intention regulates proposal/renewal revision'
+        return result
+
+
+class FlyProgressRevisionNetwork(FlyIntentFeedbackNetwork):
+    """A learned recurrent feedback strength can revise intention during sustained low progress."""
+    architecture='fly_circuit_v25'
+    recurrent_state_names=('fast','adaptation','sustained','intent','revision_memory')
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        self.revision_strength=nn.Parameter(torch.zeros(()))
+        self.register_buffer('activity_floor',torch.tensor(.5))
+
+    def initial(self,batch,device=None):
+        state=super().initial(batch,device)
+        memory=state[3].new_zeros(batch,3)
+        memory[:,0]=-1.
+        return (*state,memory)
+
+    def revision_memory(self,features,previous,dt):
+        progress=self.next_progress(features,previous,dt)
+        weak=(1.-progress[:,1:2]/(.2*self.p.forward_limit_mps)).clamp(0.,1.)
+        retention=math.exp(-(self.p.step_s if dt is None else dt)/3.)
+        activity=retention*previous[:,2:3]+(1.-retention)*weak
+        return torch.cat((progress,activity),-1)
+
+    def intent_proposal(self,context,features,state,dt):
+        base=super().intent_proposal(context,features,state,dt)
+        activity=((state[4][:,2:3]-self.activity_floor)/(1.-self.activity_floor)).clamp(0.,1.)
+        correction=self.revision_strength.clamp(-1.,1.)*activity*state[3].tanh()
+        return (1.-correction.abs())*base+correction
+
+    def dynamics(self,features,state,dt=None,with_value=True,**options):
+        memory=self.revision_memory(features,state[4],dt)
+        mean,value,updated,neural=super().dynamics(features,(*state[:4],memory),dt,with_value,**options)
+        neural['revision_memory']=memory
+        return mean,value,(*updated,memory),neural
+
+    def budget(self):
+        result=super().budget()
+        result['dynamic_scalars']+=3
+        result['learning']='Sustained sensed low progress modulates a single trained feedback synapse on the previous intention'
+        return result
+
+
+class FlyGoalMemoryNetwork(FlyNormalizedMotionNetwork):
+    """A hazard-updated directional memory precedes PFL-like goal comparison.
+
+    The state stores a world-frame direction, not a waypoint or a motor command.
+    Causal heading rotates it into the current body frame. Learned sensory
+    release accelerates revision when that remembered direction becomes risky.
+    This is a robot hypothesis about functional organization, not anatomy.
+    """
+    architecture='fly_circuit_v12'
+    recurrent_state_names=('fast','adaptation','sustained','intent','local_goal_memory')
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        self.raw_goal_memory_tau=positive_parameter(.6)
+        self.raw_goal_memory_release=positive_parameter(2.)
+        old=self.critic[0]
+        self.critic[0]=nn.Linear(old.in_features+2,old.out_features)
+        with torch.no_grad():
+            self.critic[0].weight.zero_()
+            self.critic[0].weight[:,:old.in_features].copy_(old.weight)
+            self.critic[0].bias.copy_(old.bias)
+
+    def initial(self,batch,device=None):
+        return (*super().initial(batch,device),torch.zeros(batch,2,device=device))
+
+    def project_intent(self,features,intent):
+        base=features[:,:,:-3];previous=features[:,0,-3:-1];dt=features[:,0,-1:]
+        driven,neural=super().project_intent(base,intent)
+        n=self.p.units;cache=base[:,0,6*n+8:6*n+8+141]
+        ego,ranges,hit=torch.split(cache,[13,64,64],-1)
+        c,s=ego[:,3],ego[:,2]
+        proposed=neural['local_goal_direction']
+        world=torch.stack((c*proposed[:,0]-s*proposed[:,1],s*proposed[:,0]+c*proposed[:,1]),-1)
+        prior_body=torch.stack((c*previous[:,0]+s*previous[:,1],-s*previous[:,0]+c*previous[:,1]),-1)
+        activity=torch.softmax(F.softplus(self.raw_local_goal)*(prior_body@self.directions.T),-1)
+        risk=(activity*self.local_surface(ranges,hit,base)).sum(-1,keepdim=True)
+        retention=torch.exp(-dt*(1.+F.softplus(self.raw_goal_memory_release)*risk)/F.softplus(self.raw_goal_memory_tau))
+        memory=F.normalize(retention*previous+(1.-retention)*world,dim=-1,eps=1e-6)
+        local=torch.stack((c*memory[:,0]+s*memory[:,1],-s*memory[:,0]+c*memory[:,1]),-1)
+        distance=(.1*torch.sinh(3.*ego[:,:2])).norm(dim=-1,keepdim=True)
+        old_goal,_,_,_=self.goal(torch.cat((torch.asinh(proposed*distance/.1)/3.,ego[:,2:]),-1))
+        new_goal,advance,pfl2,_=self.goal(torch.cat((torch.asinh(local*distance/.1)/3.,ego[:,2:]),-1))
+        front_back=driven[:,0,4*n:4*n+2]
+        shunt=1.+F.softplus(self.raw_goal_shunt)*front_back.mean(-1,keepdim=True)
+        old_projection=torch.cat([F.softplus(self.raw_goal_drive[i])*(old_goal/shunt)[:,:,None] for i in range(2)],-1)
+        new_projection=torch.cat([F.softplus(self.raw_goal_drive[i])*(new_goal/shunt)[:,:,None] for i in range(2)],-1)
+        drives=driven[:,:,:2*n]-old_projection+new_projection
+        common=torch.stack((front_back[:,0],front_back[:,1],advance,pfl2,ego[:,4],local[:,0]*self.goal.confidence(ego)),-1)
+        driven=torch.cat((drives,driven[:,:,2*n:4*n],common[:,None].expand(-1,2,-1),driven[:,:,-2:]),-1)
+        effective=torch.stack([g.mean(-1) for g in new_projection.split(n,-1)],1)
+        neural['local_goal_projection_delta']=neural['local_goal_projection_delta']+effective-neural['effective_goal_projection']
+        neural.update(proposed_local_goal_direction=proposed,local_goal_direction=local,
+            local_goal_memory=memory,local_goal_retention=retention,
+            remembered_direction_risk=risk,effective_goal_projection=effective)
+        return driven,neural
+
+    def dynamics(self,features,state,dt=None,with_value=True,**options):
+        n=self.p.units
+        extra=torch.cat((state[4],features.new_full((len(features),1),self.p.step_s if dt is None else dt)),-1)
+        extended=torch.cat((features,extra[:,None].expand(-1,2,-1)),-1)
+        mean,_,updated,neural=super().dynamics(extended,state[:4],dt,with_value=False,**options)
+        context=torch.cat((*state[:3],features[:,:,:4*n+8],
+            state[3][:,None].expand(-1,2,-1),state[4][:,None].expand(-1,2,-1)),-1).detach()
+        value=self.critic(context).mean(1).squeeze(-1) if with_value else None
+        return mean,value,(*updated,neural['local_goal_memory']),neural
+
+    def budget(self):
+        result=super().budget();result['dynamic_scalars']+=2
+        result['learning']='Hazard-updated world-direction neural memory before PFL comparison; normalized motion, body-sized sensory fields, renewal intention and bilateral fast/sustained motor authority retained'
+        return result
+
+
+class FlyTopographicMotionNetwork(FlyNormalizedMotionNetwork):
+    """Local opponent motion projections retain where conflicting traffic is.
+
+    Signed tangential activity excites the neighboring trailing-side columns
+    and inhibits leading-side columns through a circular receptive kernel.
+    Opposing objects at different bearings no longer disappear into one global
+    signed sum. Kernel width and gain learn; target, geometry and persistent
+    intention still compete in the same population. No action is prescribed.
+    """
+    architecture='fly_circuit_v13'
+
+    def __init__(self,parameters=None):
+        super().__init__(parameters)
+        self.raw_motion_spread=positive_parameter(.6)
+
+    def motion_goal_logits(self,logits,features,direction,lateral,goal_activity):
+        velocity=features[:,0,-128:].reshape(-1,2,64)
+        x,y=self.directions.unbind(-1)
+        tangent=x*velocity[:,1]-y*velocity[:,0]
+        similarity=self.directions@self.directions.T
+        kernel=torch.softmax((similarity-1.)/F.softplus(self.raw_motion_spread).square(),-1)
+        opponent=y[:,None]*x[None]-x[:,None]*y[None]
+        return logits+F.softplus(self.raw_motion_goal)*(tangent@(kernel*opponent))
+
+    def budget(self):
+        result=super().budget()
+        result['learning']='Topographic opponent motion projections with divisive gain, body-sized local fields, persistent intention, PFL-like comparison and fast/sustained neural motor authority'
         return result

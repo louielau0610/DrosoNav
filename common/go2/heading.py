@@ -1,7 +1,12 @@
 """Causal heading, gyro bias and landmark geometry estimation for neural navigation.
 
 This ordinary sensory filter is not the biological navigation network. It uses
-only delayed bearing/position observations; no absolute simulation heading.
+only delayed relative-angle/position observations; no absolute simulation
+heading. With geometry=False and mapping_walk=0, a nonrotating object's measured
+egocentric axis is a translation-invariant angular reference. Its unknown world
+angle is initialized from the uncertain heading prior, never supplied by the
+environment. This explicit mode does not assume that a point bearing is such
+an axis and must not be used for rotating objects without further modelling.
 """
 from dataclasses import dataclass, asdict
 import numpy as np

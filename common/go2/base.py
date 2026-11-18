@@ -130,7 +130,7 @@ class Go2Base:
         # ComputeOutput's diagnostic torque array is NOT the commanded torque.
         self.data.ctrl[self.aids] = self.last_raw_tau
 
-    def prepare(self, seed=0, start_pose=None):
+    def prepare(self, seed=0, start_pose=None, align_after_warmup=False):
         rng = np.random.default_rng(seed)
         self.data.qpos[self.qadr] = self.base_config["default_dof_pos"]
         self.data.qpos[self.qadr[:12]] += rng.normal(0, 0.002, 12)
@@ -150,8 +150,37 @@ class Go2Base:
         state = self.measure()
         if state["tilt_rad"] > 0.5 or state["height_m"] < 0.22:
             raise RuntimeError(f"standing initialization failed: {state}")
+        if align_after_warmup:
+            self.align_start_pose([x,y,yaw])
+            state = self.measure()
         self.inference_ms.clear()
         return state
+
+    def align_start_pose(self, pose):
+        """Set the task's XY/yaw after settling, preserving body-relative state.
+
+        This is an environment reset before sensor collection, not an absolute
+        heading observation supplied to the navigator. Both position samples
+        are transformed so MuJoCo transports free-joint velocity consistently.
+        """
+        mujoco.mj_forward(self.model,self.data)
+        rot = self.data.xmat[self.base_id].reshape(3,3)
+        delta = pose[2]-np.arctan2(rot[1,0],rot[0,0])
+        c,s = np.cos(delta),np.sin(delta)
+        rotation = np.array([[c,-s],[s,c]])
+        quaternion = np.array([np.cos(delta/2),0.,0.,np.sin(delta/2)])
+        origin = self.data.qpos[:2].copy()
+        positions = [self.data.qpos.copy(),self.data.qpos.copy()]
+        mujoco.mj_integratePos(self.model,positions[1],self.data.qvel,1e-4)
+        for qpos in positions:
+            qpos[:2] = np.asarray(pose[:2])+rotation@(qpos[:2]-origin)
+            result = np.empty(4)
+            mujoco.mju_mulQuat(result,quaternion,qpos[3:7])
+            qpos[3:7] = result
+        self.data.qpos[:] = positions[0]
+        mujoco.mj_differentiatePos(self.model,self.data.qvel,1e-4,*positions)
+        self.data.qacc_warmstart[:] = 0.
+        mujoco.mj_forward(self.model,self.data)
 
     def step(self, command, delay_steps=0, noise_std=0.0, rng=None, target_adapter=None, step_observer=None):
         # Delay/noise experiments should be explicit; not silently applied here.

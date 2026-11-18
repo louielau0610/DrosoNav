@@ -12,8 +12,8 @@ from torch import nn
 from common.experiment import save_json
 from common.go2.response import load_response
 from channel_competition.bio_navigation import BioParameters
-from channel_competition.fly_navigation import FlyMotionDirectionNetwork,positive_parameter
-from channel_competition.gru_navigation import DirectionalGRUNetwork
+from channel_competition.fly_navigation import FlyMotionDirectionNetwork,FlyAdaptiveBodyNetwork,positive_parameter
+from channel_competition.gru_navigation import DirectionalGRUNetwork,BodyAwareGRUNetwork
 from channel_competition.bio_training import sample_world,rollout
 from channel_competition.spatial_training import collect,ppo_update,random_streams
 from channel_competition.mixed_training import MixedSequenceWorlds
@@ -51,13 +51,14 @@ def cases():
     return training,evaluation
 
 
-def prepare(folder):
+def prepare(folder,success_mode='obstacle_clearance'):
     from channel_competition.bio_experiment import snapshot
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=False)
     training,evaluation=cases()
     save_json(folder/'training_cases.json',training);save_json(folder/'evaluation_cases.json',evaluation)
     calibration=load_response();save_json(folder/'response.json',calibration)
     protocol=dict(seeds=[97121,97122,97123],methods=['bio','gru'],warmup=16,updates=32,batch=32,steps=320,
+        success_mode=success_mode,
         probe_every=8,device='cuda',parameters=asdict(BioParameters(object_slots=8,forward_limit_mps=.9)),
         phase_span_s=.5,initial_motion_gain=24.,
         initialization='Both freshly initialized; no navigation checkpoint or historical trajectories copied. Circuit motion gain 24 is a disclosed initialization chosen in prior development.',
@@ -73,48 +74,72 @@ def prepare(folder):
     return protocol
 
 
-def train_pair_member(folder,method,seed):
+def train_pair_member(folder,method,seed,resume_ppo=False):
     folder=Path(folder);plan=json.loads((folder/'protocol.json').read_text(encoding='utf-8'))
-    target=folder/f'{method}_s{seed}';target.mkdir(exist_ok=False)
+    target=folder/f'{method}_s{seed}';target.mkdir(exist_ok=resume_ppo)
     torch.set_num_threads(2);torch.manual_seed(seed)
     device=plan['device'];p=BioParameters(**plan['parameters'])
-    model=(FlyMotionDirectionNetwork(p) if method=='bio' else DirectionalGRUNetwork(p)).to(device)
+    shared_body=plan.get('shared_body_motion',False)
+    model=((FlyAdaptiveBodyNetwork(p) if method=='bio' else BodyAwareGRUNetwork(p)) if shared_body else
+        (FlyMotionDirectionNetwork(p) if method=='bio' else DirectionalGRUNetwork(p))).to(device)
+    if shared_body and method=='gru':
+        reference=FlyAdaptiveBodyNetwork(p)
+        common={k:v for k,v in reference.state_dict().items() if k in model.state_dict() and
+            (k.startswith('anticipation.') or k in ('raw_body_extent','raw_motion_normalization','raw_motion_near_width','raw_body_motion_mix'))}
+        model.load_state_dict(common,strict=False)
     if method=='bio':
         with torch.no_grad():model.raw_motion_goal.copy_(positive_parameter(plan['initial_motion_gain']).to(device))
-    worlds=MixedSequenceWorlds(folder/'training_cases.json',None,device,plan['phase_span_s'])
+    if plan.get('curriculum')=='short_avoidance':
+        from channel_competition.gru_curriculum import AvoidanceCurriculum
+        worlds=AvoidanceCurriculum(folder/'training_cases.json',None,device,plan['phase_span_s'])
+    else:worlds=MixedSequenceWorlds(folder/'training_cases.json',None,device,plan['phase_span_s'])
     calibration=load_response(folder/'response.json')
     def gen(offset):return torch.Generator(device=device).manual_seed(seed+offset)
     def optimizer(rate):
         return torch.optim.Adam([dict(params=[v for k,v in model.named_parameters() if not k.startswith('anticipation.')],lr=rate),
                                  dict(params=model.anticipation.parameters(),lr=.003)])
-    history=[];probes=[];began=time.perf_counter();updates=0;transitions=0;active=0
+    history=[];probes=[];began=time.perf_counter();updates=0;transitions=0;active=0;previous_wall=0.
+    if resume_ppo:
+        checkpoint=torch.load(target/'before_ppo.pt',map_location=device,weights_only=False)
+        model.load_state_dict(checkpoint['model'])
+        history=json.loads((target/'learning.json').read_text(encoding='utf-8'))
+        if any(row['stage']=='ppo' for row in history):
+            raise ValueError('Warmup resume is only for runs interrupted before their first PPO update.')
+        cost=checkpoint['training'];updates=cost['new_optimizer_steps'];transitions=cost['proxy_transitions']
+        active=cost['active_proxy_transitions'];previous_wall=cost['wall_seconds']
     def save(name):
         costs=dict(seed=seed,method=method,new_optimizer_steps=updates,proxy_transitions=transitions,
-            active_proxy_transitions=active,wall_seconds=time.perf_counter()-began,physical_episodes=0,
+            active_proxy_transitions=active,wall_seconds=previous_wall+time.perf_counter()-began,physical_episodes=0,
             initialization='fresh; no transferred navigation weights',currency_cost=None)
         torch.save(dict(architecture=model.architecture,parameters=asdict(p),model=model.state_dict(),training=costs),target/name)
         save_json(target/'learning.json',history);save_json(target/'probes.json',probes)
         save_json(target/'completion.json',costs)
     def probe(update):
         world=worlds.sample(32,gen(9000),calibration)
+        world['success_mode']=plan.get('success_mode','goal_marker_overlap')
         _,metrics=collect(model,world,plan['steps'],gen(9100),stochastic=False,streams=random_streams(seed+9200,device))
         probes.append(dict(ppo_update=update,**metrics))
-        print(method,seed,'probe',update,'arrival',round(metrics['proxy_arrival_fraction'],3),
-              'conflict',round(metrics['subtasks']['mixed_full']['proxy_arrival_fraction'],3),
+        print(method,seed,'probe',update,'success',round(metrics['proxy_success_fraction'],3),
+              'conflict',round(metrics['subtasks']['mixed_full']['proxy_success_fraction'],3),
               'wall_s',round(time.perf_counter()-began,1),flush=True)
-    save_json(target/'budget.json',model.budget());save('initial.pt')
+    save_json(target/'budget.json',model.budget())
+    if not resume_ppo:save('initial.pt')
     opt=optimizer(.0015)
-    for i in range(plan['warmup']):
+    for i in range(0 if resume_ppo else plan['warmup']):
         world=sample_world(plan['batch'],device,gen(1000+i),'motor',calibration)
+        world['success_mode']=plan.get('success_mode','goal_marker_overlap')
         opt.zero_grad(set_to_none=True)
         loss,metrics=rollout(model,world,96,gen(2000+i),gradient_window=32)
         loss.backward();nn.utils.clip_grad_norm_(model.parameters(),5.,error_if_nonfinite=True)
         opt.step();updates+=1;transitions+=plan['batch']*96;active+=metrics['active_proxy_transitions']
         history.append(dict(stage='warmup',update=i+1,**metrics))
         if (i+1)%4==0:print(method,seed,'warmup',i+1,'arrival',round(metrics['proxy_arrival_fraction'],3),flush=True)
-    save('before_ppo.pt');probe(0);opt=optimizer(.0003)
+    if not resume_ppo:save('before_ppo.pt')
+    probe(0);opt=optimizer(.0003)
     for i in range(plan['updates']):
-        world=worlds.sample(plan['batch'],gen(3000+i),calibration)
+        options=dict(mixed_fraction=0. if i<4 else .5) if plan.get('curriculum')=='short_avoidance' else {}
+        world=worlds.sample(plan['batch'],gen(3000+i),calibration,**options)
+        world['success_mode']=plan.get('success_mode','goal_marker_overlap')
         data,metrics=collect(model,world,plan['steps'],gen(4000+i),intent_exploration='renewal',
                              streams=random_streams(seed+5000+i,device))
         learning=ppo_update(model,opt,data,gen(6000+i))
@@ -179,6 +204,7 @@ def evaluate(folder,workers=3,method_filter=None,seed_filter=None):
                 raise RuntimeError(f'{method} seed {seed} has not finished the specified training budget')
             target=checkpoint.parent/'physics';target.mkdir(exist_ok=True)
             physical=protocol();physical.update(bio_checkpoint=str(checkpoint.resolve()),deadline_s=40.,sampling_mode='deployment')
+            physical['success_mode']=plan.get('success_mode','goal_marker_overlap')
             for case in probes:
                 if case['evaluation_group']=='four_static_transfer' and seed!=plan['seeds'][0]:continue
                 if (method,seed,case['spec']['name']) in completed:continue
@@ -205,12 +231,13 @@ def report(folder):
             target=folder/f'{method}_s{seed}'
             learning=json.loads((target/'learning.json').read_text(encoding='utf-8'))
             probes=json.loads((target/'probes.json').read_text(encoding='utf-8'))
-            successes=[p['ppo_update'] for p in probes if p['subtasks']['mixed_full']['proxy_arrival_fraction']>0]
+            metric='proxy_success_fraction' if 'proxy_success_fraction' in probes[0] else 'proxy_arrival_fraction'
+            successes=[p['ppo_update'] for p in probes if p['subtasks']['mixed_full'][metric]>0]
             runs.append(dict(method=method,seed=seed,budget=json.loads((target/'budget.json').read_text(encoding='utf-8')),
                 costs=json.loads((target/'completion.json').read_text(encoding='utf-8')),
                 first_probe_with_conflict_success=successes[0] if successes else None,
                 deployment_probes=probes,training_conflict_successes=sum(
-                    p['subtasks']['mixed_full']['proxy_arrival_fraction']*p['subtasks']['mixed_full']['count']
+                    p['subtasks']['mixed_full'][metric]*p['subtasks']['mixed_full']['count']
                     for p in learning if p['stage']=='ppo'),
                 scope='Probe 0 follows 16 common warmup updates; later probes are fixed, not checkpoint selection.'))
         for group in ('nominal','early','late','four_static_transfer'):
@@ -262,7 +289,8 @@ def learning_figure(runs,output):
     for method,label,colour in (('bio','Functional circuit','#168c94'),('gru','GRU','#bd5a28')):
         selected=[r for r in runs if r['method']==method]
         x=[p['ppo_update'] for p in selected[0]['deployment_probes']]
-        curves=[np.array([[p['subtasks']['mixed_full']['proxy_arrival_fraction'],
+        metric='proxy_success_fraction' if 'proxy_success_fraction' in selected[0]['deployment_probes'][0] else 'proxy_arrival_fraction'
+        curves=[np.array([[p['subtasks']['mixed_full'][metric],
             p['subtasks']['mixed_full']['safety_failure_fraction'],
             p['subtasks']['mixed_full']['mean_final_distance_m']] for p in r['deployment_probes']]) for r in selected]
         values=np.stack(curves)
@@ -318,9 +346,12 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--method',choices=('bio','gru'));parser.add_argument('--seed',type=int)
     parser.add_argument('--workers',type=int,default=3)
+    parser.add_argument('--resume-ppo',action='store_true',help='Reuse saved warmup after an interruption before PPO update one.')
+    parser.add_argument('--success-mode',choices=('obstacle_clearance','goal_marker_overlap'),default='obstacle_clearance',
+        help='New runs use avoidance; marker mode is only for explicit historical reproduction.')
     args=parser.parse_args()
-    if args.phase=='prepare':prepare(args.output)
-    elif args.phase=='train':train_pair_member(args.output,args.method,args.seed)
+    if args.phase=='prepare':prepare(args.output,args.success_mode)
+    elif args.phase=='train':train_pair_member(args.output,args.method,args.seed,args.resume_ppo)
     elif args.phase=='evaluate':evaluate(args.output,args.workers,args.method,args.seed)
     else:report(args.output)
 

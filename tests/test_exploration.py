@@ -21,7 +21,8 @@ class ExplorationTests(unittest.TestCase):
         self.assertAlmostEqual(course.clearance(np.zeros(3),course.centers(0.)),.93)
 
     def test_buffer_warning_is_separate_from_contact_and_boundary(self):
-        course=DynamicCourse(dict(goal=[8.,0.,0.],objects=[]))
+        course=DynamicCourse(dict(goal=[8.,0.,0.],objects=[
+            dict(name='wall',center=[4.,1.],half_size=[.2,.3])]))
         a=dict(true_arrival=np.array([True,True]),clearance=np.array([.03,.02]),
             tilt=np.zeros(2),height=np.full(2,.4),pose=np.array([[8.,0.,0.],[8.,0.,0.]]),
             true_speed_mps=np.zeros(2),heading_error=np.zeros(2),speed_error=np.zeros(2),

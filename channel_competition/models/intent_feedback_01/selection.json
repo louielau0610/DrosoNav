@@ -1,0 +1,29 @@
+{
+  "selected": "reference",
+  "checkpoint": "channel_competition\\models\\population_readout_01\\bounded.pt",
+  "scores": {
+    "reference": {
+      "fixed": [
+        4,
+        145.86
+      ],
+      "repeated": [
+        4,
+        115.04
+      ]
+    },
+    "trained": {
+      "fixed": [
+        4,
+        145.26
+      ],
+      "repeated": [
+        3,
+        195.5
+      ]
+    }
+  },
+  "rule": "Fixed four-case candidate improvement is provisional. Adopt only if the additional four paired cases also do not reduce safe completions or increase total capped passage time; otherwise retain v21.",
+  "scope": "Eight paired known static development executions per model, four original and four extra intention streams. No formal superiority claim.",
+  "default_navigation_file_replaced": false
+}

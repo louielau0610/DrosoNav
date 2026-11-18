@@ -1,0 +1,10 @@
+{
+  "source": "channel_competition\\models\\complex_repair_candidate.pt",
+  "selected_stage": "reference_v15",
+  "roles": "Named development candidates, including regressions. The original reference is retained.",
+  "required_runtime": {
+    "heading_cue": "object_axis",
+    "align_start": true,
+    "forward_limit_mps": 0.9
+  }
+}

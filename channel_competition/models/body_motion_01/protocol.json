@@ -1,0 +1,98 @@
+{
+  "protocol": {
+    "seeds": [
+      111721
+    ],
+    "methods": [
+      "bio",
+      "gru"
+    ],
+    "warmup": 8,
+    "updates": 24,
+    "batch": 32,
+    "steps": 400,
+    "probe_every": 8,
+    "device": "cuda",
+    "parameters": {
+      "units": 32,
+      "hidden": 64,
+      "step_s": 0.1,
+      "object_slots": 8,
+      "forward_limit_mps": 0.9,
+      "reverse_limit_mps": 0.25,
+      "turn_limit_rps": 1.1,
+      "multiscale_goal": true,
+      "raw_tracks": true,
+      "activation": "rectified",
+      "circuit_version": 3
+    },
+    "success_mode": "obstacle_clearance",
+    "shared_body_motion": true,
+    "curriculum": "short_avoidance",
+    "initial_motion_gain": 24.0,
+    "phase_span_s": 0.5,
+    "initialization": "Fresh v17 functional network and GRU v2; identical initial shared sensory parameters. No trained navigation weights transferred. Motion-to-goal gain 24 is prior development initialization.",
+    "sensory": "Shared directional, body/map extent, frontal motion context, normalized signed velocity and turning-body approach code. Both frontends learn independently.",
+    "reset_sampling": "First four PPO updates: only one-wall tasks. Then 50% one-wall and 50% four short mixed tasks. Same indexed task/noise streams and body response.",
+    "exploration": "Functional network retains renewal intention and upstream motor noise; ordinary GRU uses Gaussian motor noise. This remains a full-controller learning comparison.",
+    "stopping": "One preselected seed; fixed final update 24. No best-checkpoint or best-seed selection.",
+    "physical": "Both final controllers on the same six short tasks, object-axis heading cue and aligned start, deadline 60 s. Development only.",
+    "scope": "Step 3 paired learning; no step-4 mechanism or generalization experiment.",
+    "currency_cost": null
+  },
+  "costs": {
+    "bio": {
+      "seed": 111721,
+      "method": "bio",
+      "new_optimizer_steps": 152,
+      "proxy_transitions": 331776,
+      "active_proxy_transitions": 149910,
+      "wall_seconds": 1205.240609499975,
+      "physical_episodes": 0,
+      "initialization": "fresh; no transferred navigation weights",
+      "currency_cost": null
+    },
+    "gru": {
+      "seed": 111721,
+      "method": "gru",
+      "new_optimizer_steps": 152,
+      "proxy_transitions": 331776,
+      "active_proxy_transitions": 127208,
+      "wall_seconds": 630.7941795000224,
+      "physical_episodes": 0,
+      "initialization": "fresh; no transferred navigation weights",
+      "currency_cost": null
+    }
+  },
+  "physical": {
+    "bio": {
+      "static": {
+        "episodes": 2,
+        "safe": 2,
+        "collision_free": 2,
+        "contacts": 0
+      },
+      "mixed": {
+        "episodes": 4,
+        "safe": 1,
+        "collision_free": 1,
+        "contacts": 3
+      }
+    },
+    "gru": {
+      "static": {
+        "episodes": 2,
+        "safe": 2,
+        "collision_free": 2,
+        "contacts": 0
+      },
+      "mixed": {
+        "episodes": 4,
+        "safe": 0,
+        "collision_free": 0,
+        "contacts": 4
+      }
+    }
+  },
+  "selection": "Fixed final paired controllers, not replacements for mature v15; no architecture advantage established."
+}

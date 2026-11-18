@@ -227,6 +227,7 @@ class DirectNeuralTests(unittest.TestCase):
     def test_proxy_arrival_no_longer_requires_zero_lateral_translation(self):
         generator=torch.Generator().manual_seed(9)
         world=sample_world(1,'cpu',generator,'motor')
+        world['success_mode']='goal_marker_overlap'
         world['pose']=torch.zeros(1,3);world['goal']=torch.zeros(1,3)
         world['limits']=torch.tensor([[-2.,2.,-2.,2.]])
         world['body_response']=torch.zeros(1,3,8)

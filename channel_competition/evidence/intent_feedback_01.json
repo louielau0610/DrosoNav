@@ -1,0 +1,2040 @@
+{
+  "protocol": {
+    "source": "channel_competition\\models\\population_readout_01\\bounded.pt",
+    "architecture": "fly_circuit_v22",
+    "change": "Eight pre-choice intention/population/body signals enter proposal and renewal heads via 16 zero-initialized synapses.",
+    "feedback": [
+      "previous_intent",
+      "resultant_forward",
+      "resultant_lateral",
+      "signed_conflict",
+      "body_forward",
+      "body_yaw_rate",
+      "goal_forward",
+      "signed_goal_forward"
+    ],
+    "progress_input": "Measured forward body velocity projected onto the current sensed goal bearing; no true position, future state or completion label.",
+    "retained": "PFL comparator, bounded directional population readout, fast/sustained neural organization, braking, motor exploration, physical reward, causal sensing and frozen legged-Go2 body.",
+    "training": "32 fresh physical episodes: four collections of eight, each with four short two-wall courses and four original full courses. Intent target/timescale and critic only; motor and intention noise scales remain fixed.",
+    "stages": "First two collections at inherited rate scale .2, first collection critic-only. Inspect proposal changes before choosing the rate/epochs of the remaining two collections.",
+    "deadline_s": 90.0,
+    "speed_limit_mps": 0.9,
+    "critic_steps": 24,
+    "max_backtracks": 3,
+    "evaluation": "Four original fixed cases; then a small paired intention-seed check if the fixed-case result supports adoption. No new baseline training.",
+    "selection": "Prefer safe completion count, then smaller sum of passage times with 110 s assigned to failures; retain v21 unless the candidate improves.",
+    "perception": "Existing object_axis heading cue and aligned start; no added axis angle noise, no object rotation.",
+    "interpretation": "Previously seen static development geometry; no claim of generalization or structural superiority. Different paths do not imply identical sensory observations even with equal environment seeds.",
+    "currency_cost": null
+  },
+  "stage_b_decision": {
+    "evidence": "training_a/learning_effect.json and learning.json",
+    "first_stage_mean_absolute_target_change": 0.003126,
+    "first_stage_final_kl": 7.870649824326392e-06,
+    "decision": "Keep the remaining 16 physical episodes. Raise only intent-head LR from .0001 to .001 and PPO epochs from 3 to 12. Keep critic LR .0003, 24 value fits per collection, and KL rollback at .03.",
+    "new_optimizer_for_second_stage": true,
+    "reason": "Original three accepted head updates changed proposals only slightly; the first stage did not demonstrate an absence of learnable feedback."
+  },
+  "diagnosis": {
+    "states": [
+      {
+        "source": "timeout",
+        "checkpoint": "channel_competition\\results\\population_readout_01\\bounded_training\\collection_02.pt",
+        "trace": "channel_competition\\results\\population_readout_01\\bounded_training\\update_02\\episode_06\\bio_direct_new_density_s1124115_neural.json",
+        "time_s": 20.04,
+        "replay_error": 0.0,
+        "previous_intent": 1.78566312789917,
+        "target": [
+          0.973216712474823
+        ],
+        "update": [
+          0.04891479015350342
+        ],
+        "target_logit_parts": [
+          1.831607460975647,
+          -0.023094946518540382,
+          0.01626073569059372,
+          0.2780398726463318,
+          0.00792381539940834
+        ],
+        "target_bias": 0.03908407315611839,
+        "observed_forward_mps": 0.23888364434242249,
+        "outputs": [
+          {
+            "intent": 1.78566312789917,
+            "command_mean": [
+              -0.09262431412935257,
+              0.08951815962791443
+            ],
+            "resultant": [
+              -0.06387872248888016,
+              -0.08006517589092255
+            ],
+            "brake": [
+              1.1890158653259277,
+              0.693327784538269
+            ]
+          },
+          {
+            "intent": -1.0,
+            "command_mean": [
+              -0.20503032207489014,
+              0.002071316121146083
+            ],
+            "resultant": [
+              -0.5983144640922546,
+              -0.3119070529937744
+            ],
+            "brake": [
+              1.248609185218811,
+              0.7529211640357971
+            ]
+          },
+          {
+            "intent": 0.0,
+            "command_mean": [
+              -0.20084889233112335,
+              0.036077454686164856
+            ],
+            "resultant": [
+              -0.428442120552063,
+              -0.2107364535331726
+            ],
+            "brake": [
+              1.245240569114685,
+              0.7495525479316711
+            ]
+          },
+          {
+            "intent": 1.0,
+            "command_mean": [
+              -0.15792232751846313,
+              0.05917052924633026
+            ],
+            "resultant": [
+              -0.1467730551958084,
+              -0.10234326124191284
+            ],
+            "brake": [
+              1.2150084972381592,
+              0.71932053565979
+            ]
+          }
+        ]
+      },
+      {
+        "source": "timeout",
+        "checkpoint": "channel_competition\\results\\population_readout_01\\bounded_training\\collection_02.pt",
+        "trace": "channel_competition\\results\\population_readout_01\\bounded_training\\update_02\\episode_06\\bio_direct_new_density_s1124115_neural.json",
+        "time_s": 40.04,
+        "replay_error": 0.0,
+        "previous_intent": 2.2781801223754883,
+        "target": [
+          0.9831342697143555
+        ],
+        "update": [
+          0.048824965953826904
+        ],
+        "target_logit_parts": [
+          2.059645175933838,
+          -0.007683665957301855,
+          0.01654396951198578,
+          0.2682514190673828,
+          0.007734222337603569
+        ],
+        "target_bias": 0.03908407315611839,
+        "observed_forward_mps": -0.017183952033519745,
+        "outputs": [
+          {
+            "intent": 2.2781801223754883,
+            "command_mean": [
+              -0.11520281434059143,
+              -0.24438926577568054
+            ],
+            "resultant": [
+              -0.0983823612332344,
+              -0.09849606454372406
+            ],
+            "brake": [
+              1.1813379526138306,
+              0.6870967149734497
+            ]
+          },
+          {
+            "intent": -1.0,
+            "command_mean": [
+              -0.18626374006271362,
+              -0.30086392164230347
+            ],
+            "resultant": [
+              -0.5899487733840942,
+              -0.33390527963638306
+            ],
+            "brake": [
+              1.2275747060775757,
+              0.7333334684371948
+            ]
+          },
+          {
+            "intent": 0.0,
+            "command_mean": [
+              -0.18668295443058014,
+              -0.2712933421134949
+            ],
+            "resultant": [
+              -0.44331789016723633,
+              -0.23525294661521912
+            ],
+            "brake": [
+              1.2250478267669678,
+              0.7308065891265869
+            ]
+          },
+          {
+            "intent": 1.0,
+            "command_mean": [
+              -0.1599453240633011,
+              -0.2568663954734802
+            ],
+            "resultant": [
+              -0.1905863881111145,
+              -0.12635459005832672
+            ],
+            "brake": [
+              1.2039872407913208,
+              0.7097460031509399
+            ]
+          }
+        ]
+      },
+      {
+        "source": "timeout",
+        "checkpoint": "channel_competition\\results\\population_readout_01\\bounded_training\\collection_02.pt",
+        "trace": "channel_competition\\results\\population_readout_01\\bounded_training\\update_02\\episode_06\\bio_direct_new_density_s1124115_neural.json",
+        "time_s": 70.04,
+        "replay_error": 0.0,
+        "previous_intent": 1.4265754222869873,
+        "target": [
+          0.9683935046195984
+        ],
+        "update": [
+          0.048959970474243164
+        ],
+        "target_logit_parts": [
+          1.7006256580352783,
+          0.025821996852755547,
+          0.0173339806497097,
+          0.275483638048172,
+          0.00745629146695137
+        ],
+        "target_bias": 0.03908407315611839,
+        "observed_forward_mps": 0.020421577617526054,
+        "outputs": [
+          {
+            "intent": 1.4265754222869873,
+            "command_mean": [
+              0.10054203122854233,
+              0.25756916403770447
+            ],
+            "resultant": [
+              0.027457674965262413,
+              0.02831871621310711
+            ],
+            "brake": [
+              1.1725667715072632,
+              0.5647547841072083
+            ]
+          },
+          {
+            "intent": -1.0,
+            "command_mean": [
+              -0.20360133051872253,
+              -0.16489699482917786
+            ],
+            "resultant": [
+              -0.42579159140586853,
+              -0.16763336956501007
+            ],
+            "brake": [
+              1.2687934637069702,
+              0.6609812378883362
+            ]
+          },
+          {
+            "intent": 0.0,
+            "command_mean": [
+              -0.2043951004743576,
+              -0.02369273267686367
+            ],
+            "resultant": [
+              -0.2664666771888733,
+              -0.06616685539484024
+            ],
+            "brake": [
+              1.2590727806091309,
+              0.6512607932090759
+            ]
+          },
+          {
+            "intent": 1.0,
+            "command_mean": [
+              -0.03380219265818596,
+              0.2258635312318802
+            ],
+            "resultant": [
+              -0.021306637674570084,
+              0.017461011186242104
+            ],
+            "brake": [
+              1.1911873817443848,
+              0.5833753347396851
+            ]
+          }
+        ]
+      },
+      {
+        "source": "slow",
+        "checkpoint": "channel_competition\\results\\population_readout_01\\bounded_training\\collection_04.pt",
+        "trace": "channel_competition\\results\\population_readout_01\\bounded_training\\update_04\\episode_01\\bio_direct_new_density_s1124310_neural.json",
+        "time_s": 20.04,
+        "replay_error": 0.0,
+        "previous_intent": 1.0341746807098389,
+        "target": [
+          0.9767452478408813
+        ],
+        "update": [
+          0.048842549324035645
+        ],
+        "target_logit_parts": [
+          1.9348894357681274,
+          -0.0417381189763546,
+          0.015731632709503174,
+          0.26515594124794006,
+          0.007694924715906382
+        ],
+        "target_bias": 0.03961539641022682,
+        "observed_forward_mps": 0.001555530121549964,
+        "outputs": [
+          {
+            "intent": 1.0341746807098389,
+            "command_mean": [
+              -0.030675671994686127,
+              -0.27661168575286865
+            ],
+            "resultant": [
+              -0.027214093133807182,
+              -0.13257762789726257
+            ],
+            "brake": [
+              1.0880122184753418,
+              0.6848695278167725
+            ]
+          },
+          {
+            "intent": -1.0,
+            "command_mean": [
+              -0.18243010342121124,
+              -0.2643924057483673
+            ],
+            "resultant": [
+              -0.5526103973388672,
+              -0.3555390536785126
+            ],
+            "brake": [
+              1.1534404754638672,
+              0.7502978444099426
+            ]
+          },
+          {
+            "intent": 0.0,
+            "command_mean": [
+              -0.17262037098407745,
+              -0.27438226342201233
+            ],
+            "resultant": [
+              -0.3481995761394501,
+              -0.2499958872795105
+            ],
+            "brake": [
+              1.1464732885360718,
+              0.7433304786682129
+            ]
+          },
+          {
+            "intent": 1.0,
+            "command_mean": [
+              -0.038391269743442535,
+              -0.2808477282524109
+            ],
+            "resultant": [
+              -0.03371112421154976,
+              -0.13448761403560638
+            ],
+            "brake": [
+              1.0902944803237915,
+              0.6871518492698669
+            ]
+          }
+        ]
+      },
+      {
+        "source": "slow",
+        "checkpoint": "channel_competition\\results\\population_readout_01\\bounded_training\\collection_04.pt",
+        "trace": "channel_competition\\results\\population_readout_01\\bounded_training\\update_04\\episode_01\\bio_direct_new_density_s1124310_neural.json",
+        "time_s": 50.04,
+        "replay_error": 0.0,
+        "previous_intent": 1.5630991458892822,
+        "target": [
+          0.977441668510437
+        ],
+        "update": [
+          0.04887247085571289
+        ],
+        "target_logit_parts": [
+          1.8607540130615234,
+          0.027008308097720146,
+          0.02127782627940178,
+          0.2807048261165619,
+          0.0073663159273564816
+        ],
+        "target_bias": 0.03961539641022682,
+        "observed_forward_mps": -0.03271564468741417,
+        "outputs": [
+          {
+            "intent": 1.5630991458892822,
+            "command_mean": [
+              -0.0746438205242157,
+              -0.29585784673690796
+            ],
+            "resultant": [
+              -0.05553440377116203,
+              -0.11163358390331268
+            ],
+            "brake": [
+              1.263983964920044,
+              0.5369522571563721
+            ]
+          },
+          {
+            "intent": -1.0,
+            "command_mean": [
+              -0.1714521050453186,
+              -0.40995246171951294
+            ],
+            "resultant": [
+              -0.44548162817955017,
+              -0.4253486096858978
+            ],
+            "brake": [
+              1.3142164945602417,
+              0.5871847867965698
+            ]
+          },
+          {
+            "intent": 0.0,
+            "command_mean": [
+              -0.17131930589675903,
+              -0.3875367045402527
+            ],
+            "resultant": [
+              -0.3264877498149872,
+              -0.29573294520378113
+            ],
+            "brake": [
+              1.311135172843933,
+              0.5841035842895508
+            ]
+          },
+          {
+            "intent": 1.0,
+            "command_mean": [
+              -0.12245744466781616,
+              -0.33848366141319275
+            ],
+            "resultant": [
+              -0.11156485974788666,
+              -0.14278918504714966
+            ],
+            "brake": [
+              1.2822166681289673,
+              0.5551849603652954
+            ]
+          }
+        ]
+      },
+      {
+        "source": "slow",
+        "checkpoint": "channel_competition\\results\\population_readout_01\\bounded_training\\collection_04.pt",
+        "trace": "channel_competition\\results\\population_readout_01\\bounded_training\\update_04\\episode_01\\bio_direct_new_density_s1124310_neural.json",
+        "time_s": 55.04,
+        "replay_error": 0.0,
+        "previous_intent": -2.3350069522857666,
+        "target": [
+          -0.9571815729141235
+        ],
+        "update": [
+          0.48548465967178345
+        ],
+        "target_logit_parts": [
+          -2.303617000579834,
+          0.17125079035758972,
+          0.02211763709783554,
+          0.15145429968833923,
+          0.008032816462218761
+        ],
+        "target_bias": 0.03961539641022682,
+        "observed_forward_mps": 0.5051850080490112,
+        "outputs": [
+          {
+            "intent": -2.3350069522857666,
+            "command_mean": [
+              0.7208900451660156,
+              -0.05755450204014778
+            ],
+            "resultant": [
+              0.7307817339897156,
+              0.23098719120025635
+            ],
+            "brake": [
+              0.875861644744873,
+              0.7683194279670715
+            ]
+          },
+          {
+            "intent": -1.0,
+            "command_mean": [
+              0.7193020582199097,
+              -0.04322268068790436
+            ],
+            "resultant": [
+              0.6725803017616272,
+              0.22800636291503906
+            ],
+            "brake": [
+              0.8765189051628113,
+              0.7689766883850098
+            ]
+          },
+          {
+            "intent": 0.0,
+            "command_mean": [
+              0.6507992148399353,
+              0.07602750509977341
+            ],
+            "resultant": [
+              0.3622382879257202,
+              0.21262675523757935
+            ],
+            "brake": [
+              0.8844220042228699,
+              0.7768797874450684
+            ]
+          },
+          {
+            "intent": 1.0,
+            "command_mean": [
+              -0.06291777640581131,
+              0.2753683924674988
+            ],
+            "resultant": [
+              -0.07721135765314102,
+              0.2027028501033783
+            ],
+            "brake": [
+              0.9568870663642883,
+              0.8493449091911316
+            ]
+          }
+        ]
+      },
+      {
+        "source": "mirror",
+        "checkpoint": "channel_competition\\results\\population_readout_01\\bounded_training\\controller.pt",
+        "trace": "channel_competition\\results\\population_readout_01\\bounded_trained\\episode_02\\bio_direct_new_density_mirror_s98303_neural.json",
+        "time_s": 21.04,
+        "replay_error": 0.0,
+        "previous_intent": -0.6990182399749756,
+        "target": [
+          -0.4644594192504883
+        ],
+        "update": [
+          0.4668823480606079
+        ],
+        "target_logit_parts": [
+          -0.6460460424423218,
+          -0.2886234521865845,
+          0.01647505909204483,
+          0.36652326583862305,
+          0.008790919557213783
+        ],
+        "target_bias": 0.03989781066775322,
+        "observed_forward_mps": 0.34433111548423767,
+        "outputs": [
+          {
+            "intent": 0.0026107430458068848,
+            "command_mean": [
+              0.3049752712249756,
+              0.7253098487854004
+            ],
+            "resultant": [
+              0.45170193910598755,
+              0.393331378698349
+            ],
+            "brake": [
+              1.3001768589019775,
+              0.6482964754104614
+            ]
+          },
+          {
+            "intent": -1.0,
+            "command_mean": [
+              0.29505833983421326,
+              0.525001049041748
+            ],
+            "resultant": [
+              0.14455445110797882,
+              -0.05646862834692001
+            ],
+            "brake": [
+              1.2915955781936646,
+              0.639715313911438
+            ]
+          },
+          {
+            "intent": 0.0,
+            "command_mean": [
+              0.3050801455974579,
+              0.7252633571624756
+            ],
+            "resultant": [
+              0.4509337544441223,
+              0.3921704590320587
+            ],
+            "brake": [
+              1.3001413345336914,
+              0.6482609510421753
+            ]
+          },
+          {
+            "intent": 1.0,
+            "command_mean": [
+              0.2867458760738373,
+              0.7311820387840271
+            ],
+            "resultant": [
+              0.5909425616264343,
+              0.6163869500160217
+            ],
+            "brake": [
+              1.305589199066162,
+              0.6537088751792908
+            ]
+          }
+        ]
+      },
+      {
+        "source": "mirror",
+        "checkpoint": "channel_competition\\results\\population_readout_01\\bounded_training\\controller.pt",
+        "trace": "channel_competition\\results\\population_readout_01\\bounded_trained\\episode_02\\bio_direct_new_density_mirror_s98303_neural.json",
+        "time_s": 25.04,
+        "replay_error": 0.0,
+        "previous_intent": -0.382957398891449,
+        "target": [
+          0.9736835360527039
+        ],
+        "update": [
+          0.04881018400192261
+        ],
+        "target_logit_parts": [
+          1.783843994140625,
+          0.1062072142958641,
+          0.017910651862621307,
+          0.20215342938899994,
+          0.008717826567590237
+        ],
+        "target_bias": 0.03989781066775322,
+        "observed_forward_mps": -0.08126481622457504,
+        "outputs": [
+          {
+            "intent": -0.382957398891449,
+            "command_mean": [
+              -0.17159566283226013,
+              -0.14700044691562653
+            ],
+            "resultant": [
+              -0.601648211479187,
+              -0.13934442400932312
+            ],
+            "brake": [
+              1.0266149044036865,
+              0.9834458231925964
+            ]
+          },
+          {
+            "intent": -1.0,
+            "command_mean": [
+              -0.17303840816020966,
+              -0.15484924614429474
+            ],
+            "resultant": [
+              -0.7867128849029541,
+              -0.1864585131406784
+            ],
+            "brake": [
+              1.0285899639129639,
+              0.9854210019111633
+            ]
+          },
+          {
+            "intent": 0.0,
+            "command_mean": [
+              -0.16174712777137756,
+              -0.10924388468265533
+            ],
+            "resultant": [
+              -0.30538690090179443,
+              -0.0634426549077034
+            ],
+            "brake": [
+              1.0154919624328613,
+              0.9723231196403503
+            ]
+          },
+          {
+            "intent": 1.0,
+            "command_mean": [
+              0.6431323289871216,
+              0.21589583158493042
+            ],
+            "resultant": [
+              0.46718889474868774,
+              0.14278361201286316
+            ],
+            "brake": [
+              0.898093044757843,
+              0.8549240827560425
+            ]
+          }
+        ]
+      },
+      {
+        "source": "mirror",
+        "checkpoint": "channel_competition\\results\\population_readout_01\\bounded_training\\controller.pt",
+        "trace": "channel_competition\\results\\population_readout_01\\bounded_trained\\episode_02\\bio_direct_new_density_mirror_s98303_neural.json",
+        "time_s": 29.04,
+        "replay_error": 0.0,
+        "previous_intent": 1.2622833251953125,
+        "target": [
+          0.9958347082138062
+        ],
+        "update": [
+          0.04877138137817383
+        ],
+        "target_logit_parts": [
+          3.0910966396331787,
+          -0.17938673496246338,
+          0.023141993209719658,
+          0.10322149097919464,
+          0.008040704764425755
+        ],
+        "target_bias": 0.03989781066775322,
+        "observed_forward_mps": 0.5903010964393616,
+        "outputs": [
+          {
+            "intent": 1.2622833251953125,
+            "command_mean": [
+              0.7658311724662781,
+              -0.06197967380285263
+            ],
+            "resultant": [
+              0.8234285116195679,
+              -0.003141023451462388
+            ],
+            "brake": [
+              0.7215133905410767,
+              0.8469440937042236
+            ]
+          },
+          {
+            "intent": -1.0,
+            "command_mean": [
+              -0.1684619039297104,
+              -0.2250628024339676
+            ],
+            "resultant": [
+              -0.5666694641113281,
+              -0.13241663575172424
+            ],
+            "brake": [
+              0.8538820147514343,
+              0.9793127179145813
+            ]
+          },
+          {
+            "intent": 0.0,
+            "command_mean": [
+              0.6243056058883667,
+              -0.20310033857822418
+            ],
+            "resultant": [
+              0.21761776506900787,
+              -0.06553927063941956
+            ],
+            "brake": [
+              0.7294148802757263,
+              0.8548455834388733
+            ]
+          },
+          {
+            "intent": 1.0,
+            "command_mean": [
+              0.7644268870353699,
+              -0.06558702886104584
+            ],
+            "resultant": [
+              0.7904895544052124,
+              -0.0072332886047661304
+            ],
+            "brake": [
+              0.7215452194213867,
+              0.8469759225845337
+            ]
+          }
+        ]
+      }
+    ],
+    "limits": "Same saved causal input, pre-choice state and frozen collection weights; alternatives are one neural decision only, not physical counterfactual trajectories. Training records include upstream motor residual, which is restored for exact replay."
+  },
+  "post_training_diagnosis": {
+    "failed_episode": {
+      "task": "new_density",
+      "environment_seed": 98302,
+      "intent_seed": 112702,
+      "source": "channel_competition\\results\\intent_feedback_01\\repeats\\episode_06\\bio_direct_new_density_s98302.npz",
+      "trace": "channel_competition\\results\\intent_feedback_01\\repeats\\episode_06\\bio_direct_new_density_s98302_neural.json"
+    },
+    "saved_states": [
+      {
+        "time_s": 10.040000000000001,
+        "replay_error": 0.0,
+        "proposal_mean": 0.8369454741477966,
+        "refresh_probability": 0.06804746389389038,
+        "proposal_logit": 1.2108873128890991,
+        "timescale_logit": 0.7811704874038696,
+        "proposal_slope": 0.2995222806930542,
+        "refresh_logit_slope": -0.018446780741214752,
+        "added_target_feedback": 0.026279160752892494,
+        "added_timescale_feedback": -0.01260538399219513,
+        "initial_model_on_same_state": {
+          "proposal": 0.6823890209197998,
+          "refresh_probability": 0.07762390375137329
+        }
+      },
+      {
+        "time_s": 30.04,
+        "replay_error": 0.0,
+        "proposal_mean": 0.9872362017631531,
+        "refresh_probability": 0.04889482259750366,
+        "proposal_logit": 2.5239436626434326,
+        "timescale_logit": 5.869187355041504,
+        "proposal_slope": 0.025364696979522705,
+        "refresh_logit_slope": -0.000124220154248178,
+        "added_target_feedback": 0.027141692116856575,
+        "added_timescale_feedback": -0.038360483944416046,
+        "initial_model_on_same_state": {
+          "proposal": 0.971617579460144,
+          "refresh_probability": 0.048879921436309814
+        }
+      },
+      {
+        "time_s": 70.04,
+        "replay_error": 0.0,
+        "proposal_mean": 0.992139995098114,
+        "refresh_probability": 0.048859596252441406,
+        "proposal_logit": 2.7675869464874268,
+        "timescale_logit": 6.202880859375,
+        "proposal_slope": 0.015658259391784668,
+        "refresh_logit_slope": -8.898951637092978e-05,
+        "added_target_feedback": 0.03434787690639496,
+        "added_timescale_feedback": -0.032240647822618484,
+        "initial_model_on_same_state": {
+          "proposal": 0.9790012836456299,
+          "refresh_probability": 0.048857927322387695
+        }
+      }
+    ],
+    "training_failures": [
+      {
+        "stage": "training_a",
+        "collection": "update_01",
+        "task": "prefix_new_density",
+        "seed": 1125010
+      }
+    ],
+    "findings": [
+      "The only failed training episode occurred in the critic-only first collection; the three actor-training collections contained only successes.",
+      "The new deployment failure retains a strongly positive proposal near the maximum time constant. Reselecting repeatedly does not imply changing the proposal side.",
+      "The added feedback is learned but its contribution is small relative to inherited saturated head inputs."
+    ],
+    "limits": "Exact saved-state neural replay, not a causal proof that feedback or motor residuals alone caused the failure. No matched closed-loop motor-noise intervention was run."
+  },
+  "selection": {
+    "selected": "reference",
+    "checkpoint": "channel_competition\\models\\population_readout_01\\bounded.pt",
+    "scores": {
+      "reference": {
+        "fixed": [
+          4,
+          145.86
+        ],
+        "repeated": [
+          4,
+          115.04
+        ]
+      },
+      "trained": {
+        "fixed": [
+          4,
+          145.26
+        ],
+        "repeated": [
+          3,
+          195.5
+        ]
+      }
+    },
+    "rule": "Fixed four-case candidate improvement is provisional. Adopt only if the additional four paired cases also do not reduce safe completions or increase total capped passage time; otherwise retain v21.",
+    "scope": "Eight paired known static development executions per model, four original and four extra intention streams. No formal superiority claim.",
+    "default_navigation_file_replaced": false
+  },
+  "results": {
+    "reference": {
+      "fixed": [
+        {
+          "task": "new_density",
+          "seed": 98302,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 26.66,
+          "elapsed_s": 26.66,
+          "source": "channel_competition\\results\\population_readout_01\\bounded_trained\\episode_01\\bio_direct_new_density_s98302.npz",
+          "intent_seed": null,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 8.52,
+              "reentries": 0
+            },
+            "wall_2": {
+              "first_tail_clear_s": 13.34,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 20.08,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 26.66,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 1.6000000000000023
+        },
+        {
+          "task": "new_density_mirror",
+          "seed": 98303,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 32.24,
+          "elapsed_s": 32.24,
+          "source": "channel_competition\\results\\population_readout_01\\bounded_trained\\episode_02\\bio_direct_new_density_mirror_s98303.npz",
+          "intent_seed": null,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 6.8,
+              "reentries": 0
+            },
+            "wall_2": {
+              "first_tail_clear_s": 12.12,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 20.14,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 32.24,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 5.200000000000002
+        },
+        {
+          "task": "slanted_8s_left",
+          "seed": 100152,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 43.18000000000001,
+          "elapsed_s": 43.18,
+          "source": "channel_competition\\results\\population_readout_01\\bounded_trained\\episode_04\\bio_direct_slanted_8s_left_s100152.npz",
+          "intent_seed": null,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 7.34,
+              "reentries": 0
+            },
+            "wall_2": {
+              "first_tail_clear_s": 11.18,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 17.66,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 22.6,
+              "reentries": 0
+            },
+            "wall_5": {
+              "first_tail_clear_s": 28.64,
+              "reentries": 0
+            },
+            "wall_6": {
+              "first_tail_clear_s": 33.74,
+              "reentries": 0
+            },
+            "wall_7": {
+              "first_tail_clear_s": 39.580000000000005,
+              "reentries": 0
+            },
+            "wall_8": {
+              "first_tail_clear_s": 43.18000000000001,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 0.5999999999999988
+        },
+        {
+          "task": "slanted_8s_right",
+          "seed": 100151,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 43.78,
+          "elapsed_s": 43.78,
+          "source": "channel_competition\\results\\population_readout_01\\bounded_trained\\episode_03\\bio_direct_slanted_8s_right_s100151.npz",
+          "intent_seed": null,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 7.04,
+              "reentries": 0
+            },
+            "wall_2": {
+              "first_tail_clear_s": 11.6,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 17.42,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 22.86,
+              "reentries": 0
+            },
+            "wall_5": {
+              "first_tail_clear_s": 28.72,
+              "reentries": 0
+            },
+            "wall_6": {
+              "first_tail_clear_s": 34.02,
+              "reentries": 0
+            },
+            "wall_7": {
+              "first_tail_clear_s": 39.620000000000005,
+              "reentries": 0
+            },
+            "wall_8": {
+              "first_tail_clear_s": 43.78,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 0.4000000000000048
+        }
+      ],
+      "repeated": [
+        {
+          "task": "new_density_mirror",
+          "seed": 98303,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 25.14,
+          "elapsed_s": 25.14,
+          "source": "channel_competition\\results\\intent_feedback_01\\repeats\\episode_04\\bio_direct_new_density_mirror_s98303.npz",
+          "intent_seed": 112702,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 6.76,
+              "reentries": 0
+            },
+            "wall_2": {
+              "first_tail_clear_s": 12.86,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 18.72,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 25.14,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 0.7000000000000011
+        },
+        {
+          "task": "new_density_mirror",
+          "seed": 98303,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 27.580000000000002,
+          "elapsed_s": 27.580000000000002,
+          "source": "channel_competition\\results\\intent_feedback_01\\repeats\\episode_03\\bio_direct_new_density_mirror_s98303.npz",
+          "intent_seed": 112701,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 7.54,
+              "reentries": 0
+            },
+            "wall_2": {
+              "first_tail_clear_s": 14.16,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 20.72,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 27.580000000000002,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 0.799999999999998
+        },
+        {
+          "task": "new_density",
+          "seed": 98302,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 29.42,
+          "elapsed_s": 29.42,
+          "source": "channel_competition\\results\\intent_feedback_01\\repeats\\episode_01\\bio_direct_new_density_s98302.npz",
+          "intent_seed": 112701,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 8.7,
+              "reentries": 0
+            },
+            "wall_2": {
+              "first_tail_clear_s": 13.06,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 20.02,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 29.42,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 2.400000000000004
+        },
+        {
+          "task": "new_density",
+          "seed": 98302,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 32.900000000000006,
+          "elapsed_s": 32.9,
+          "source": "channel_competition\\results\\intent_feedback_01\\repeats\\episode_02\\bio_direct_new_density_s98302.npz",
+          "intent_seed": 112702,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 9.2,
+              "reentries": 0
+            },
+            "wall_2": {
+              "first_tail_clear_s": 14.3,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 20.6,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 32.900000000000006,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 4.100000000000016
+        }
+      ]
+    },
+    "trained": {
+      "fixed": [
+        {
+          "task": "new_density",
+          "seed": 98302,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 25.64,
+          "elapsed_s": 25.64,
+          "source": "channel_competition\\results\\intent_feedback_01\\trained\\episode_01\\bio_direct_new_density_s98302.npz",
+          "intent_seed": null,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 7.56,
+              "reentries": 0
+            },
+            "wall_2": {
+              "first_tail_clear_s": 12.32,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 19.44,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 25.64,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 0.9000000000000012
+        },
+        {
+          "task": "new_density_mirror",
+          "seed": 98303,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 31.18,
+          "elapsed_s": 31.18,
+          "source": "channel_competition\\results\\intent_feedback_01\\trained\\episode_02\\bio_direct_new_density_mirror_s98303.npz",
+          "intent_seed": null,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 6.859999999999999,
+              "reentries": 0
+            },
+            "wall_2": {
+              "first_tail_clear_s": 11.879999999999999,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 22.12,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 31.18,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 3.900000000000003
+        },
+        {
+          "task": "slanted_8s_right",
+          "seed": 100151,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 43.84,
+          "elapsed_s": 43.84,
+          "source": "channel_competition\\results\\intent_feedback_01\\trained\\episode_03\\bio_direct_slanted_8s_right_s100151.npz",
+          "intent_seed": null,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 6.9799999999999995,
+              "reentries": 0
+            },
+            "wall_2": {
+              "first_tail_clear_s": 11.54,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 17.28,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 22.52,
+              "reentries": 0
+            },
+            "wall_5": {
+              "first_tail_clear_s": 28.34,
+              "reentries": 0
+            },
+            "wall_6": {
+              "first_tail_clear_s": 33.74,
+              "reentries": 0
+            },
+            "wall_7": {
+              "first_tail_clear_s": 39.68000000000001,
+              "reentries": 0
+            },
+            "wall_8": {
+              "first_tail_clear_s": 43.84,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 0.5999999999999899
+        },
+        {
+          "task": "slanted_8s_left",
+          "seed": 100152,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 44.6,
+          "elapsed_s": 44.6,
+          "source": "channel_competition\\results\\intent_feedback_01\\trained\\episode_04\\bio_direct_slanted_8s_left_s100152.npz",
+          "intent_seed": null,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 7.279999999999999,
+              "reentries": 0
+            },
+            "wall_2": {
+              "first_tail_clear_s": 11.16,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 17.38,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 22.3,
+              "reentries": 0
+            },
+            "wall_5": {
+              "first_tail_clear_s": 28.88,
+              "reentries": 0
+            },
+            "wall_6": {
+              "first_tail_clear_s": 34.2,
+              "reentries": 0
+            },
+            "wall_7": {
+              "first_tail_clear_s": 40.800000000000004,
+              "reentries": 0
+            },
+            "wall_8": {
+              "first_tail_clear_s": 44.6,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 0.9999999999999956
+        }
+      ],
+      "repeated": [
+        {
+          "task": "new_density_mirror",
+          "seed": 98303,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 24.66,
+          "elapsed_s": 24.66,
+          "source": "channel_competition\\results\\intent_feedback_01\\repeats\\episode_08\\bio_direct_new_density_mirror_s98303.npz",
+          "intent_seed": 112702,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 6.739999999999999,
+              "reentries": 0
+            },
+            "wall_2": {
+              "first_tail_clear_s": 12.64,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 18.06,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 24.66,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 0
+        },
+        {
+          "task": "new_density_mirror",
+          "seed": 98303,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 27.8,
+          "elapsed_s": 27.8,
+          "source": "channel_competition\\results\\intent_feedback_01\\repeats\\episode_07\\bio_direct_new_density_mirror_s98303.npz",
+          "intent_seed": 112701,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 7.72,
+              "reentries": 1
+            },
+            "wall_2": {
+              "first_tail_clear_s": 13.56,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 20.72,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 27.8,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 1.4000000000000004
+        },
+        {
+          "task": "new_density",
+          "seed": 98302,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 33.040000000000006,
+          "elapsed_s": 33.04,
+          "source": "channel_competition\\results\\intent_feedback_01\\repeats\\episode_05\\bio_direct_new_density_s98302.npz",
+          "intent_seed": 112701,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 14.58,
+              "reentries": 0
+            },
+            "wall_2": {
+              "first_tail_clear_s": 19.58,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": 25.92,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": 33.040000000000006,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 5.500000000000001
+        },
+        {
+          "task": "new_density",
+          "seed": 98302,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 110.0,
+          "source": "channel_competition\\results\\intent_feedback_01\\repeats\\episode_06\\bio_direct_new_density_s98302.npz",
+          "intent_seed": 112702,
+          "passages": {
+            "wall_1": {
+              "first_tail_clear_s": 34.82000000000001,
+              "reentries": 1
+            },
+            "wall_2": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "wall_3": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            },
+            "wall_4": {
+              "first_tail_clear_s": null,
+              "reentries": 0
+            }
+          },
+          "reverse_command_seconds": 67.55999999999985
+        }
+      ]
+    }
+  },
+  "training": {
+    "stages": [
+      {
+        "collection_updates": 2,
+        "new_optimizer_steps": 51,
+        "actor_optimizer_steps": 3,
+        "rejected_optimizer_attempts": 0,
+        "additional_value_optimizer_steps": 48,
+        "active_physical_transitions": 4994,
+        "physical_episodes": 16,
+        "simulated_seconds": 555.3200000000403,
+        "worker_wall_seconds": 164.52591400011443,
+        "wall_seconds": 62.47297130001243,
+        "source": "channel_competition\\results\\intent_feedback_01\\initial.pt",
+        "currency_cost": null
+      },
+      {
+        "collection_updates": 2,
+        "new_optimizer_steps": 72,
+        "actor_optimizer_steps": 24,
+        "rejected_optimizer_attempts": 0,
+        "additional_value_optimizer_steps": 48,
+        "active_physical_transitions": 4188,
+        "physical_episodes": 16,
+        "simulated_seconds": 474.699999999937,
+        "worker_wall_seconds": 128.66753399994923,
+        "wall_seconds": 73.27114769996842,
+        "source": "channel_competition\\results\\intent_feedback_01\\training_a\\controller.pt",
+        "currency_cost": null
+      }
+    ],
+    "histories": {
+      "training_a": [
+        {
+          "update": 1,
+          "maximum_command_replay_error": 3.3080577850341797e-06,
+          "maximum_batched_command_difference": 3.3080577850341797e-06,
+          "single_sample_replay_checks": 0,
+          "active_transitions": 2925,
+          "collection_successes": 7,
+          "collection_contacts": 0,
+          "optimizer_steps": 0,
+          "critic_only": true,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 18.879594802856445,
+            "explained_variance": 0.21782535314559937
+          },
+          "value_fit_after": {
+            "mse": 17.155160903930664,
+            "explained_variance": 0.2584574818611145
+          },
+          "simulated_seconds": 320.5600000000509,
+          "worker_wall_seconds": 100.88167700002668
+        },
+        {
+          "update": 2,
+          "maximum_command_replay_error": 1.9185245037078857e-06,
+          "maximum_batched_command_difference": 1.9185245037078857e-06,
+          "single_sample_replay_checks": 0,
+          "active_transitions": 2069,
+          "collection_successes": 8,
+          "collection_contacts": 0,
+          "optimizer_steps": 3,
+          "optimizer_attempts": 3,
+          "rejected_optimizer_attempts": 0,
+          "actor_loss": -5.04641211591661e-05,
+          "value_loss": 4.526785373687744,
+          "last_approximate_kl": 7.870649824326392e-06,
+          "maximum_proposed_kl": 7.870649824326392e-06,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.05875427648425102,
+          "maximum_value_gradient_norm": 4.6136250495910645,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 4.401185989379883,
+            "explained_variance": -0.1167900562286377
+          },
+          "value_fit_after": {
+            "mse": 2.7127702236175537,
+            "explained_variance": -0.010882258415222168
+          },
+          "simulated_seconds": 234.7599999999894,
+          "worker_wall_seconds": 63.64423700008774
+        }
+      ],
+      "training_b": [
+        {
+          "update": 1,
+          "maximum_command_replay_error": 2.5480985641479492e-06,
+          "maximum_batched_command_difference": 2.5480985641479492e-06,
+          "single_sample_replay_checks": 0,
+          "active_transitions": 2123,
+          "collection_successes": 8,
+          "collection_contacts": 0,
+          "optimizer_steps": 12,
+          "optimizer_attempts": 12,
+          "rejected_optimizer_attempts": 0,
+          "actor_loss": -0.0003650102347213154,
+          "value_loss": 2.955807069937388,
+          "last_approximate_kl": 0.00027710950234904885,
+          "maximum_proposed_kl": 0.0006123683997429907,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.03957049921154976,
+          "maximum_value_gradient_norm": 0.37821558117866516,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 2.876108407974243,
+            "explained_variance": 0.07883787155151367
+          },
+          "value_fit_after": {
+            "mse": 2.737190008163452,
+            "explained_variance": 0.12340062856674194
+          },
+          "simulated_seconds": 240.11999999995916,
+          "worker_wall_seconds": 63.958390600048006
+        },
+        {
+          "update": 2,
+          "maximum_command_replay_error": 2.0563602447509766e-06,
+          "maximum_batched_command_difference": 2.0563602447509766e-06,
+          "single_sample_replay_checks": 0,
+          "active_transitions": 2065,
+          "collection_successes": 8,
+          "collection_contacts": 0,
+          "optimizer_steps": 12,
+          "optimizer_attempts": 12,
+          "rejected_optimizer_attempts": 0,
+          "actor_loss": -0.0017471032915636897,
+          "value_loss": 2.574698328971863,
+          "last_approximate_kl": 0.002456009155139327,
+          "maximum_proposed_kl": 0.002456009155139327,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.061864834278821945,
+          "maximum_value_gradient_norm": 0.38330844044685364,
+          "value_fit_steps": 24,
+          "value_fit_before": {
+            "mse": 2.5468761920928955,
+            "explained_variance": 0.10744357109069824
+          },
+          "value_fit_after": {
+            "mse": 2.4257986545562744,
+            "explained_variance": 0.14933454990386963
+          },
+          "simulated_seconds": 234.57999999997784,
+          "worker_wall_seconds": 64.70914339990122
+        }
+      ]
+    },
+    "effects": {
+      "training_a": {
+        "stage": "training_a",
+        "parameter_max_absolute_changes": {
+          "critic.0.weight": 0.017468281090259552,
+          "critic.0.bias": 0.012308597564697266,
+          "critic.2.weight": 0.009790405631065369,
+          "critic.2.bias": 0.004058867692947388,
+          "intent_target.weight": 0.0002999762073159218,
+          "intent_target.bias": 0.0002999156713485718,
+          "intent_timescale.weight": 0.0003001391887664795,
+          "intent_timescale.bias": 0.0002999305725097656
+        },
+        "frozen_parameters_unchanged": true,
+        "effects": [
+          {
+            "task": "prefix_new_density",
+            "seed": 1125010,
+            "safe": false,
+            "mean_absolute_target_change": 0.0013370796805247664,
+            "maximum_absolute_target_change": 0.00584787130355835,
+            "mean_absolute_renewal_change": 1.6359488654416054e-05
+          },
+          {
+            "task": "slanted_8s_left",
+            "seed": 1125011,
+            "safe": true,
+            "mean_absolute_target_change": 0.0032014865428209305,
+            "maximum_absolute_target_change": 0.013368576765060425,
+            "mean_absolute_renewal_change": 0.00011953931243624538
+          },
+          {
+            "task": "prefix_new_density_mirror",
+            "seed": 1125012,
+            "safe": true,
+            "mean_absolute_target_change": 0.00476179551333189,
+            "maximum_absolute_target_change": 0.011397212743759155,
+            "mean_absolute_renewal_change": 0.00021054701937828213
+          },
+          {
+            "task": "slanted_8s_right",
+            "seed": 1125013,
+            "safe": true,
+            "mean_absolute_target_change": 0.0035032187588512897,
+            "maximum_absolute_target_change": 0.013681799173355103,
+            "mean_absolute_renewal_change": 0.0001432189019396901
+          },
+          {
+            "task": "tail_new_density",
+            "seed": 1125014,
+            "safe": true,
+            "mean_absolute_target_change": 0.002123407553881407,
+            "maximum_absolute_target_change": 0.006232321262359619,
+            "mean_absolute_renewal_change": 0.00010970234870910645
+          },
+          {
+            "task": "new_density_mirror",
+            "seed": 1125015,
+            "safe": true,
+            "mean_absolute_target_change": 0.004252567421644926,
+            "maximum_absolute_target_change": 0.013521373271942139,
+            "mean_absolute_renewal_change": 0.00014900416135787964
+          },
+          {
+            "task": "tail_new_density_mirror",
+            "seed": 1125016,
+            "safe": true,
+            "mean_absolute_target_change": 0.0029462960083037615,
+            "maximum_absolute_target_change": 0.011006712913513184,
+            "mean_absolute_renewal_change": 0.00016641922411508858
+          },
+          {
+            "task": "new_density",
+            "seed": 1125017,
+            "safe": true,
+            "mean_absolute_target_change": 0.0029578248504549265,
+            "maximum_absolute_target_change": 0.014943540096282959,
+            "mean_absolute_renewal_change": 9.817310638027266e-05
+          },
+          {
+            "task": "prefix_new_density_mirror",
+            "seed": 1125110,
+            "safe": true,
+            "mean_absolute_target_change": 0.004125058650970459,
+            "maximum_absolute_target_change": 0.011794328689575195,
+            "mean_absolute_renewal_change": 0.00018411874771118164
+          },
+          {
+            "task": "prefix_new_density",
+            "seed": 1125111,
+            "safe": true,
+            "mean_absolute_target_change": 0.0021068521309643984,
+            "maximum_absolute_target_change": 0.006268620491027832,
+            "mean_absolute_renewal_change": 5.610687003354542e-05
+          },
+          {
+            "task": "slanted_8s_left",
+            "seed": 1125112,
+            "safe": true,
+            "mean_absolute_target_change": 0.0034012175165116787,
+            "maximum_absolute_target_change": 0.01270962506532669,
+            "mean_absolute_renewal_change": 0.0001285089529119432
+          },
+          {
+            "task": "slanted_8s_right",
+            "seed": 1125113,
+            "safe": true,
+            "mean_absolute_target_change": 0.003462845226749778,
+            "maximum_absolute_target_change": 0.013147830963134766,
+            "mean_absolute_renewal_change": 0.0001442517532268539
+          },
+          {
+            "task": "new_density",
+            "seed": 1125114,
+            "safe": true,
+            "mean_absolute_target_change": 0.00297901825979352,
+            "maximum_absolute_target_change": 0.01393178105354309,
+            "mean_absolute_renewal_change": 9.408863843418658e-05
+          },
+          {
+            "task": "tail_new_density_mirror",
+            "seed": 1125115,
+            "safe": true,
+            "mean_absolute_target_change": 0.002796317683532834,
+            "maximum_absolute_target_change": 0.01146608591079712,
+            "mean_absolute_renewal_change": 0.00012057392450515181
+          },
+          {
+            "task": "tail_new_density",
+            "seed": 1125116,
+            "safe": true,
+            "mean_absolute_target_change": 0.002320775529369712,
+            "maximum_absolute_target_change": 0.008526891469955444,
+            "mean_absolute_renewal_change": 0.0001281614531762898
+          },
+          {
+            "task": "new_density_mirror",
+            "seed": 1125117,
+            "safe": true,
+            "mean_absolute_target_change": 0.0037338079418987036,
+            "maximum_absolute_target_change": 0.013997763395309448,
+            "mean_absolute_renewal_change": 0.00019862143381033093
+          }
+        ],
+        "new_synapses": {
+          "intent_target": [
+            [
+              0.00029992812778800726,
+              -0.00029988045571371913,
+              -0.0002998928539454937,
+              0.0002999024873133749,
+              -0.00029992830241099,
+              -0.0002999762073159218,
+              -0.00029993182397447526,
+              0.00029995254590176046
+            ]
+          ],
+          "intent_timescale": [
+            [
+              0.0003000755386892706,
+              0.00029997603269293904,
+              0.00029999209800735116,
+              0.0002999659045599401,
+              0.0002999735879711807,
+              0.0002999411663040519,
+              0.0002999763819389045,
+              -0.00029991555493324995
+            ]
+          ]
+        }
+      },
+      "training_b": {
+        "stage": "training_b",
+        "parameter_max_absolute_changes": {
+          "critic.0.weight": 0.02280391752719879,
+          "critic.0.bias": 0.014870032668113708,
+          "critic.2.weight": 0.013281971216201782,
+          "critic.2.bias": 0.011188775300979614,
+          "intent_target.weight": 0.020832594484090805,
+          "intent_target.bias": 0.0003071315586566925,
+          "intent_timescale.weight": 0.02482832781970501,
+          "intent_timescale.bias": 0.0070122480392456055
+        },
+        "frozen_parameters_unchanged": true,
+        "effects": [
+          {
+            "task": "prefix_new_density",
+            "seed": 1126010,
+            "safe": true,
+            "mean_absolute_target_change": 0.04764138162136078,
+            "maximum_absolute_target_change": 0.18202775716781616,
+            "mean_absolute_renewal_change": 0.0035185704473406076
+          },
+          {
+            "task": "tail_new_density",
+            "seed": 1126011,
+            "safe": true,
+            "mean_absolute_target_change": 0.0476854108273983,
+            "maximum_absolute_target_change": 0.24812579154968262,
+            "mean_absolute_renewal_change": 0.004671425558626652
+          },
+          {
+            "task": "slanted_8s_right",
+            "seed": 1126012,
+            "safe": true,
+            "mean_absolute_target_change": 0.0603974275290966,
+            "maximum_absolute_target_change": 0.38531333208084106,
+            "mean_absolute_renewal_change": 0.007423518691211939
+          },
+          {
+            "task": "slanted_8s_left",
+            "seed": 1126013,
+            "safe": true,
+            "mean_absolute_target_change": 0.06543394178152084,
+            "maximum_absolute_target_change": 0.38991478085517883,
+            "mean_absolute_renewal_change": 0.006794795393943787
+          },
+          {
+            "task": "tail_new_density_mirror",
+            "seed": 1126014,
+            "safe": true,
+            "mean_absolute_target_change": 0.04778134450316429,
+            "maximum_absolute_target_change": 0.2247554212808609,
+            "mean_absolute_renewal_change": 0.007557862438261509
+          },
+          {
+            "task": "new_density_mirror",
+            "seed": 1126015,
+            "safe": true,
+            "mean_absolute_target_change": 0.05513820797204971,
+            "maximum_absolute_target_change": 0.31943169236183167,
+            "mean_absolute_renewal_change": 0.005715284030884504
+          },
+          {
+            "task": "prefix_new_density_mirror",
+            "seed": 1126016,
+            "safe": true,
+            "mean_absolute_target_change": 0.04845268651843071,
+            "maximum_absolute_target_change": 0.15797701478004456,
+            "mean_absolute_renewal_change": 0.004202447831630707
+          },
+          {
+            "task": "new_density",
+            "seed": 1126017,
+            "safe": true,
+            "mean_absolute_target_change": 0.05848439410328865,
+            "maximum_absolute_target_change": 0.3495883345603943,
+            "mean_absolute_renewal_change": 0.004693177994340658
+          },
+          {
+            "task": "prefix_new_density",
+            "seed": 1126110,
+            "safe": true,
+            "mean_absolute_target_change": 0.047304291278123856,
+            "maximum_absolute_target_change": 0.34204432368278503,
+            "mean_absolute_renewal_change": 0.002081915270537138
+          },
+          {
+            "task": "tail_new_density",
+            "seed": 1126111,
+            "safe": true,
+            "mean_absolute_target_change": 0.04817909747362137,
+            "maximum_absolute_target_change": 0.23211520910263062,
+            "mean_absolute_renewal_change": 0.0033352456521242857
+          },
+          {
+            "task": "slanted_8s_left",
+            "seed": 1126112,
+            "safe": true,
+            "mean_absolute_target_change": 0.05853684991598129,
+            "maximum_absolute_target_change": 0.3282395005226135,
+            "mean_absolute_renewal_change": 0.007145495619624853
+          },
+          {
+            "task": "new_density_mirror",
+            "seed": 1126113,
+            "safe": true,
+            "mean_absolute_target_change": 0.05844872072339058,
+            "maximum_absolute_target_change": 0.38478901982307434,
+            "mean_absolute_renewal_change": 0.006138063035905361
+          },
+          {
+            "task": "slanted_8s_right",
+            "seed": 1126114,
+            "safe": true,
+            "mean_absolute_target_change": 0.05938094109296799,
+            "maximum_absolute_target_change": 0.35434430837631226,
+            "mean_absolute_renewal_change": 0.007098114583641291
+          },
+          {
+            "task": "tail_new_density_mirror",
+            "seed": 1126115,
+            "safe": true,
+            "mean_absolute_target_change": 0.051846787333488464,
+            "maximum_absolute_target_change": 0.24061018228530884,
+            "mean_absolute_renewal_change": 0.0053091347217559814
+          },
+          {
+            "task": "prefix_new_density_mirror",
+            "seed": 1126116,
+            "safe": true,
+            "mean_absolute_target_change": 0.04846007749438286,
+            "maximum_absolute_target_change": 0.14823289215564728,
+            "mean_absolute_renewal_change": 0.004945273045450449
+          },
+          {
+            "task": "new_density",
+            "seed": 1126117,
+            "safe": true,
+            "mean_absolute_target_change": 0.060826998203992844,
+            "maximum_absolute_target_change": 0.3789979815483093,
+            "mean_absolute_renewal_change": 0.005897883791476488
+          }
+        ],
+        "new_synapses": {
+          "intent_target": [
+            [
+              0.020991211757063866,
+              0.005516884382814169,
+              -0.0012479247525334358,
+              0.020276080816984177,
+              0.004260483663529158,
+              -0.006569134537130594,
+              0.007313914597034454,
+              0.01966770552098751
+            ]
+          ],
+          "intent_timescale": [
+            [
+              -0.023175152018666267,
+              -0.002930630464106798,
+              0.02326459251344204,
+              -0.02452836185693741,
+              0.020490728318691254,
+              0.02492132969200611,
+              0.01159805990755558,
+              -0.02408469468355179
+            ]
+          ]
+        }
+      }
+    },
+    "safe": 31,
+    "contacts": 0,
+    "timeouts": 1
+  },
+  "costs": {
+    "new_optimizer_steps": 123,
+    "actor_optimizer_steps": 27,
+    "rejected_optimizer_attempts": 0,
+    "additional_value_optimizer_steps": 96,
+    "active_physical_transitions": 9182,
+    "wall_seconds": 135.74411899998086,
+    "new_training_episodes": 32,
+    "new_evaluation_episodes": 12,
+    "reused_reference_episodes": 4,
+    "new_physical_episodes": 44,
+    "simulated_seconds": 1527.8200000002157,
+    "worker_wall_seconds": 420.1097796999966,
+    "currency_cost": null
+  },
+  "validation": {
+    "distinct_tests": 11,
+    "saved_state_replays": 12,
+    "coverage": "Zero-synapse inheritance, pre-choice feedback/value causality, targeted PPO/likelihood and frozen parameters, independent intention stream, inherited bounded readout and passage-learning tests."
+  },
+  "next_step": "Use fresh failed experience for actor updates instead of discarding the critic-warmup collection; examine head saturation before another training round. Motor-noise causality remains untested.",
+  "limitations": "Feedback, targeted learning and course mixture changed together; no structural attribution. Extra intention streams revealed a failure despite four fixed passes. Training noise and deployment differ; no matched motor-noise causal test, mixed regression, other-network training or formal ablation.",
+  "video": {
+    "manifest": "channel_competition\\results\\intent_feedback_01\\video\\manifest.json",
+    "output": "channel_competition\\results\\intent_feedback_01\\video\\comparison.mp4",
+    "fps": 25,
+    "frames": 2824,
+    "playback_speed": 1.0,
+    "shared_simulation_clock": true,
+    "start_time_s": 0.06,
+    "ended_panels": "Hold final recorded frame, explicitly labelled; never independently rescale time",
+    "physics_reexecuted": false,
+    "render_wall_seconds": 62.77013509999961,
+    "computation_latency_injected": false,
+    "layout": "two_columns",
+    "final_still_seconds": 2.0,
+    "title": "四墙连续绕行：本轮训练后的停滞复现",
+    "subtitle": "相同环境种子与意图种子｜足式 Go2｜1 倍共同时间｜上限 0.9 m/s",
+    "footer": "旧 v21 通过；新 v22 无接触但超时，未替换旧模型。已看开发任务，不作为泛化结论。",
+    "methods": [
+      "保留的 v21",
+      "本轮 v22：未采用"
+    ],
+    "all_render_wall_seconds": 115.69694290001644
+  }
+}

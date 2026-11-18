@@ -36,8 +36,8 @@ class GRUComparisonTests(unittest.TestCase):
         self.assertEqual(self.world()['subtask'].max(),2)
 
     def test_checkpoint_replay_and_value_gradient_isolation(self):
-        data,_=collect(self.gru,self.world(),64,torch.Generator().manual_seed(3),streams=random_streams(4))
-        for t in (0,31,32,63):
+        data,_=collect(self.gru,self.world(),65,torch.Generator().manual_seed(3),streams=random_streams(4))
+        for t in (0,31,32,63,64):
             state=tuple(s[t] for s in data['states'])
             mean,_,_,_=self.gru.policy(data['ego'][t],data['objects'][t],state)
             logp=torch.distributions.Normal(mean,self.gru.log_std.exp()).log_prob(data['latent'][t]).sum(-1)

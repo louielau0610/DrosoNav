@@ -1,0 +1,7 @@
+{
+  "selected_stage": "trained",
+  "selected_checkpoint": "channel_competition\\models\\passage_learning_01\\trained.pt",
+  "default_replaced": false,
+  "usage": "Static development candidate; retain v15 as the earlier mixed-scene reference.",
+  "scope": "Four already-viewed development cases; no generalization or baseline-superiority claim."
+}

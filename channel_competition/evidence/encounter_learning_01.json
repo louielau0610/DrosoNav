@@ -1,0 +1,1787 @@
+{
+  "protocol": {
+    "initial": "channel_competition\\models\\complex_repair_candidate.pt",
+    "platform": "legged Go2",
+    "focus": "Only our functional neural controller; no new baseline training or formal ablations.",
+    "extraction": "Six-second pre-contact geometry/phase with normal resets, three cases and exact mirrors; two nearby crossers/two walls, or one oncoming actor/two walls.",
+    "training": "First stage: four fresh physical PPO collections, eight episodes each; six difficult short encounters and two five-static/three-dynamic retention courses per collection.",
+    "authority": "Direction populations, persistent intention, fast/sustained recurrence and neural motor command retained; no planner, teacher or action veto.",
+    "perception": "Existing object_axis cue and aligned start; no new sensing or body calibration.",
+    "evaluation": "Same short cases before/after, then six original focus cases. If improved, the six five-static/three-dynamic retention cases.",
+    "speed_limit_mps": 0.9,
+    "training_seed": 111811,
+    "rate_scale": 0.2,
+    "decision": "If targeted learning does not improve difficult encounters, try one separately recorded time-resolved sensory extension.",
+    "success": "Actual contact-free obstacle traversal; map crossing and tilt separately recorded. Goal arrival irrelevant.",
+    "scope": "Development, including tasks extracted from previously seen failures.",
+    "currency_cost": null
+  },
+  "temporal_design": {
+    "source": "channel_competition\\models\\complex_repair_candidate.pt",
+    "reason": "Targeted v15 PPO improved extracted cases 2/6 to 3/6 but regressed original focus cases 3/6 to 1/6; starting again from retained v15.",
+    "change": "Retain near/later anticipation populations; shared local direction competition feeds fast/advance and sustained drives respectively, mixed with inherited v15 at learned sigmoid gate initially 0.5.",
+    "retained": "Original v15 forecast geometry, signed velocity, braking, neural states, intention, body, reward, speed and perception.",
+    "training": "Fresh full focus encounters plus two long five-static/three-dynamic retention tasks; no old trajectories in PPO.",
+    "scope": "Development candidate; initial no-gradient evaluation separates its immediate effect from subsequent learning. Not a formal mechanism ablation."
+  },
+  "reference_focus": [
+    {
+      "task": "five_mixed_normal_left",
+      "seed": 98412,
+      "safe_completed": false,
+      "collision_free_completed": false,
+      "collision": true,
+      "map_crossing": true,
+      "tilt": false,
+      "passage_s": 54.900000000000006,
+      "elapsed_s": 54.9,
+      "source": "channel_competition\\results\\complex_repair_01\\final\\five_mixed_normal_left\\bio_direct_five_mixed_normal_left_s98412.npz",
+      "first_contact": {
+        "physics_time_s": 26.172000000013554,
+        "geometry_time_s": 26.171000000013553,
+        "geom_ids": [
+          46,
+          60
+        ],
+        "bodies": [
+          "RL_calf",
+          "crossing_2_body"
+        ],
+        "pair": [
+          "RL",
+          "crossing_2"
+        ]
+      }
+    },
+    {
+      "task": "five_mixed_normal_right",
+      "seed": 98411,
+      "safe_completed": true,
+      "collision_free_completed": true,
+      "collision": false,
+      "map_crossing": false,
+      "tilt": false,
+      "passage_s": 37.52,
+      "elapsed_s": 37.52,
+      "source": "channel_competition\\results\\complex_repair_01\\gain_calibration\\r03_c04\\five_mixed_normal_right\\bio_direct_five_mixed_normal_right_s98411.npz",
+      "first_contact": null
+    },
+    {
+      "task": "five_mixed_phase_plus2_left",
+      "seed": 98412,
+      "safe_completed": false,
+      "collision_free_completed": false,
+      "collision": true,
+      "map_crossing": false,
+      "tilt": false,
+      "passage_s": 38.34,
+      "elapsed_s": 38.34,
+      "source": "channel_competition\\results\\complex_repair_01\\final\\five_mixed_phase_plus2_left\\bio_direct_five_mixed_phase_plus2_left_s98412.npz",
+      "first_contact": {
+        "physics_time_s": 26.38100000001381,
+        "geometry_time_s": 26.38000000001381,
+        "geom_ids": [
+          52,
+          60
+        ],
+        "bodies": [
+          "RR_thigh",
+          "crossing_2_body"
+        ],
+        "pair": [
+          "",
+          "crossing_2"
+        ]
+      }
+    },
+    {
+      "task": "five_mixed_phase_plus2_right",
+      "seed": 98411,
+      "safe_completed": true,
+      "collision_free_completed": true,
+      "collision": false,
+      "map_crossing": false,
+      "tilt": false,
+      "passage_s": 35.68000000000001,
+      "elapsed_s": 35.68,
+      "source": "channel_competition\\results\\complex_repair_01\\final\\five_mixed_phase_plus2_right\\bio_direct_five_mixed_phase_plus2_right_s98411.npz",
+      "first_contact": null
+    },
+    {
+      "task": "oncoming_6s2d_left",
+      "seed": 100142,
+      "safe_completed": true,
+      "collision_free_completed": true,
+      "collision": false,
+      "map_crossing": false,
+      "tilt": false,
+      "passage_s": 55.980000000000004,
+      "elapsed_s": 55.980000000000004,
+      "source": "channel_competition\\results\\complex_repair_01\\final\\oncoming_6s2d_left\\bio_direct_oncoming_6s2d_left_s100142.npz",
+      "first_contact": null
+    },
+    {
+      "task": "oncoming_6s2d_right",
+      "seed": 100141,
+      "safe_completed": false,
+      "collision_free_completed": false,
+      "collision": true,
+      "map_crossing": false,
+      "tilt": false,
+      "passage_s": 56.120000000000005,
+      "elapsed_s": 56.120000000000005,
+      "source": "channel_competition\\results\\complex_repair_01\\final\\oncoming_6s2d_right\\bio_direct_oncoming_6s2d_right_s100141.npz",
+      "first_contact": {
+        "physics_time_s": 45.437999999976924,
+        "geometry_time_s": 45.436999999976926,
+        "geom_ids": [
+          44,
+          64
+        ],
+        "bodies": [
+          "RL_thigh",
+          "oncoming_2_body"
+        ],
+        "pair": [
+          "",
+          "oncoming_2"
+        ]
+      }
+    }
+  ],
+  "stages": {
+    "initial_short": {
+      "summary": {
+        "episodes": 6,
+        "safe": 2,
+        "collision_free": 2,
+        "contacts": 4,
+        "map_crossings": 0,
+        "tilts": 0,
+        "physical_seconds": 121.90000000001109,
+        "worker_wall_seconds": 62.70110800000839
+      },
+      "episodes": [
+        {
+          "task": "encounter_five_mixed_phase_plus2_left_mirror",
+          "seed": 111812,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 15.3,
+          "source": "channel_competition\\results\\encounter_learning_01\\initial_short\\encounter_five_mixed_phase_plus2_left_mirror\\bio_direct_encounter_five_mixed_phase_plus2_left_mirror_s111812.npz",
+          "first_contact": {
+            "physics_time_s": 15.287000000000251,
+            "geometry_time_s": 15.286000000000252,
+            "geom_ids": [
+              16,
+              60
+            ],
+            "bodies": [
+              "FL_thigh",
+              "crossing_3_body"
+            ],
+            "pair": [
+              "",
+              "crossing_3"
+            ]
+          }
+        },
+        {
+          "task": "encounter_five_mixed_phase_plus2_left",
+          "seed": 111811,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 15.38,
+          "source": "channel_competition\\results\\encounter_learning_01\\initial_short\\encounter_five_mixed_phase_plus2_left\\bio_direct_encounter_five_mixed_phase_plus2_left_s111811.npz",
+          "first_contact": {
+            "physics_time_s": 15.366000000000348,
+            "geometry_time_s": 15.365000000000348,
+            "geom_ids": [
+              31,
+              60
+            ],
+            "bodies": [
+              "FR_calf",
+              "crossing_3_body"
+            ],
+            "pair": [
+              "",
+              "crossing_3"
+            ]
+          }
+        },
+        {
+          "task": "encounter_five_mixed_normal_left_mirror",
+          "seed": 111802,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 17.78,
+          "source": "channel_competition\\results\\encounter_learning_01\\initial_short\\encounter_five_mixed_normal_left_mirror\\bio_direct_encounter_five_mixed_normal_left_mirror_s111802.npz",
+          "first_contact": {
+            "physics_time_s": 17.780000000003298,
+            "geometry_time_s": 17.779000000003297,
+            "geom_ids": [
+              52,
+              59
+            ],
+            "bodies": [
+              "RR_thigh",
+              "crossing_2_body"
+            ],
+            "pair": [
+              "",
+              "crossing_2"
+            ]
+          }
+        },
+        {
+          "task": "encounter_five_mixed_normal_left",
+          "seed": 111801,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 17.96,
+          "source": "channel_competition\\results\\encounter_learning_01\\initial_short\\encounter_five_mixed_normal_left\\bio_direct_encounter_five_mixed_normal_left_s111801.npz",
+          "first_contact": {
+            "physics_time_s": 17.957000000003514,
+            "geometry_time_s": 17.956000000003513,
+            "geom_ids": [
+              28,
+              60
+            ],
+            "bodies": [
+              "FR_thigh",
+              "crossing_3_body"
+            ],
+            "pair": [
+              "",
+              "crossing_3"
+            ]
+          }
+        },
+        {
+          "task": "encounter_oncoming_6s2d_right_mirror",
+          "seed": 111822,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 16.6,
+          "elapsed_s": 16.6,
+          "source": "channel_competition\\results\\encounter_learning_01\\initial_short\\encounter_oncoming_6s2d_right_mirror\\bio_direct_encounter_oncoming_6s2d_right_mirror_s111822.npz",
+          "first_contact": null
+        },
+        {
+          "task": "encounter_oncoming_6s2d_right",
+          "seed": 111821,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 17.88,
+          "elapsed_s": 17.88,
+          "source": "channel_competition\\results\\encounter_learning_01\\initial_short\\encounter_oncoming_6s2d_right\\bio_direct_encounter_oncoming_6s2d_right_s111821.npz",
+          "first_contact": null
+        }
+      ]
+    },
+    "isolated_initial": {
+      "summary": {
+        "episodes": 2,
+        "safe": 2,
+        "collision_free": 2,
+        "contacts": 0,
+        "map_crossings": 0,
+        "tilts": 0,
+        "physical_seconds": 41.90000000000524,
+        "worker_wall_seconds": 23.269665299972985
+      },
+      "episodes": [
+        {
+          "task": "single_five_mixed_phase_plus2_left",
+          "seed": 111811,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 12.9,
+          "elapsed_s": 12.9,
+          "source": "channel_competition\\results\\encounter_learning_01\\isolated_initial\\episode_02\\bio_direct_single_five_mixed_phase_plus2_left_s111811.npz",
+          "first_contact": null
+        },
+        {
+          "task": "single_five_mixed_normal_left",
+          "seed": 111801,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 22.0,
+          "elapsed_s": 22.0,
+          "source": "channel_competition\\results\\encounter_learning_01\\isolated_initial\\episode_01\\bio_direct_single_five_mixed_normal_left_s111801.npz",
+          "first_contact": null
+        }
+      ]
+    },
+    "phase_bridge_initial": {
+      "summary": {
+        "episodes": 4,
+        "safe": 0,
+        "collision_free": 0,
+        "contacts": 4,
+        "map_crossings": 0,
+        "tilts": 0,
+        "physical_seconds": 80.36000000000628,
+        "worker_wall_seconds": 29.872507499938365
+      },
+      "episodes": [
+        {
+          "task": "encounter_five_mixed_normal_left_phase_late",
+          "seed": 111901,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 18.46,
+          "source": "channel_competition\\results\\encounter_learning_01\\phase_bridge_initial\\encounter_five_mixed_normal_left_phase_late\\bio_direct_encounter_five_mixed_normal_left_phase_late_s111901.npz",
+          "first_contact": {
+            "physics_time_s": 18.451000000004118,
+            "geometry_time_s": 18.450000000004117,
+            "geom_ids": [
+              58,
+              60
+            ],
+            "bodies": [
+              "RR_calf",
+              "crossing_3_body"
+            ],
+            "pair": [
+              "RR",
+              "crossing_3"
+            ]
+          }
+        },
+        {
+          "task": "encounter_five_mixed_phase_plus2_left_phase_early",
+          "seed": 111922,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 14.08,
+          "source": "channel_competition\\results\\encounter_learning_01\\phase_bridge_initial\\episode_04\\bio_direct_encounter_five_mixed_phase_plus2_left_phase_early_s111922.npz",
+          "first_contact": {
+            "physics_time_s": 14.073999999998769,
+            "geometry_time_s": 14.07299999999877,
+            "geom_ids": [
+              28,
+              60
+            ],
+            "bodies": [
+              "FR_thigh",
+              "crossing_3_body"
+            ],
+            "pair": [
+              "",
+              "crossing_3"
+            ]
+          }
+        },
+        {
+          "task": "encounter_five_mixed_phase_plus2_left_phase_late",
+          "seed": 111921,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 16.8,
+          "source": "channel_competition\\results\\encounter_learning_01\\phase_bridge_initial\\episode_03\\bio_direct_encounter_five_mixed_phase_plus2_left_phase_late_s111921.npz",
+          "first_contact": {
+            "physics_time_s": 16.790000000002088,
+            "geometry_time_s": 16.789000000002087,
+            "geom_ids": [
+              28,
+              60
+            ],
+            "bodies": [
+              "FR_thigh",
+              "crossing_3_body"
+            ],
+            "pair": [
+              "",
+              "crossing_3"
+            ]
+          }
+        },
+        {
+          "task": "encounter_five_mixed_normal_left_phase_early",
+          "seed": 111902,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 17.02,
+          "source": "channel_competition\\results\\encounter_learning_01\\phase_bridge_initial\\episode_02\\bio_direct_encounter_five_mixed_normal_left_phase_early_s111902.npz",
+          "first_contact": {
+            "physics_time_s": 17.007000000002353,
+            "geometry_time_s": 17.006000000002352,
+            "geom_ids": [
+              34,
+              60
+            ],
+            "bodies": [
+              "FR_calf",
+              "crossing_3_body"
+            ],
+            "pair": [
+              "FR",
+              "crossing_3"
+            ]
+          }
+        }
+      ]
+    },
+    "temporal_final_focus": {
+      "summary": {
+        "episodes": 6,
+        "safe": 2,
+        "collision_free": 2,
+        "contacts": 4,
+        "map_crossings": 0,
+        "tilts": 0,
+        "physical_seconds": 234.4999999999837,
+        "worker_wall_seconds": 153.4045595000498
+      },
+      "episodes": [
+        {
+          "task": "five_mixed_phase_plus2_left",
+          "seed": 98412,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 25.16,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_final_focus\\five_mixed_phase_plus2_left\\bio_direct_five_mixed_phase_plus2_left_s98412.npz",
+          "first_contact": {
+            "physics_time_s": 25.1450000000123,
+            "geometry_time_s": 25.144000000012298,
+            "geom_ids": [
+              40,
+              60
+            ],
+            "bodies": [
+              "RL_thigh",
+              "crossing_2_body"
+            ],
+            "pair": [
+              "",
+              "crossing_2"
+            ]
+          }
+        },
+        {
+          "task": "five_mixed_normal_left",
+          "seed": 98412,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 27.900000000000002,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_final_focus\\five_mixed_normal_left\\bio_direct_five_mixed_normal_left_s98412.npz",
+          "first_contact": {
+            "physics_time_s": 27.883000000015645,
+            "geometry_time_s": 27.882000000015644,
+            "geom_ids": [
+              52,
+              60
+            ],
+            "bodies": [
+              "RR_thigh",
+              "crossing_2_body"
+            ],
+            "pair": [
+              "",
+              "crossing_2"
+            ]
+          }
+        },
+        {
+          "task": "five_mixed_phase_plus2_right",
+          "seed": 98411,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 30.72,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_final_focus\\five_mixed_phase_plus2_right\\bio_direct_five_mixed_phase_plus2_right_s98411.npz",
+          "first_contact": {
+            "physics_time_s": 30.701000000011266,
+            "geometry_time_s": 30.700000000011265,
+            "geom_ids": [
+              22,
+              63
+            ],
+            "bodies": [
+              "FL_calf",
+              "crossing_5_body"
+            ],
+            "pair": [
+              "FL",
+              "crossing_5"
+            ]
+          }
+        },
+        {
+          "task": "five_mixed_normal_right",
+          "seed": 98411,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 37.620000000000005,
+          "elapsed_s": 37.62,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_final_focus\\five_mixed_normal_right\\bio_direct_five_mixed_normal_right_s98411.npz",
+          "first_contact": null
+        },
+        {
+          "task": "oncoming_6s2d_left",
+          "seed": 100142,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 44.18,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_final_focus\\oncoming_6s2d_left\\bio_direct_oncoming_6s2d_left_s100142.npz",
+          "first_contact": {
+            "physics_time_s": 44.162999999979895,
+            "geometry_time_s": 44.1619999999799,
+            "geom_ids": [
+              50,
+              64
+            ],
+            "bodies": [
+              "RL_calf",
+              "oncoming_2_body"
+            ],
+            "pair": [
+              "RL",
+              "oncoming_2"
+            ]
+          }
+        },
+        {
+          "task": "oncoming_6s2d_right",
+          "seed": 100141,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 47.92,
+          "elapsed_s": 47.92,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_final_focus\\oncoming_6s2d_right\\bio_direct_oncoming_6s2d_right_s100141.npz",
+          "first_contact": null
+        }
+      ]
+    },
+    "temporal_focus": {
+      "summary": {
+        "episodes": 6,
+        "safe": 3,
+        "collision_free": 3,
+        "contacts": 3,
+        "map_crossings": 0,
+        "tilts": 0,
+        "physical_seconds": 246.33999999995666,
+        "worker_wall_seconds": 163.1242483999813
+      },
+      "episodes": [
+        {
+          "task": "five_mixed_phase_plus2_left",
+          "seed": 98412,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 25.38,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_focus\\five_mixed_phase_plus2_left\\bio_direct_five_mixed_phase_plus2_left_s98412.npz",
+          "first_contact": {
+            "physics_time_s": 25.369000000012573,
+            "geometry_time_s": 25.36800000001257,
+            "geom_ids": [
+              40,
+              60
+            ],
+            "bodies": [
+              "RL_thigh",
+              "crossing_2_body"
+            ],
+            "pair": [
+              "",
+              "crossing_2"
+            ]
+          }
+        },
+        {
+          "task": "five_mixed_normal_left",
+          "seed": 98412,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 27.84,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_focus\\five_mixed_normal_left\\bio_direct_five_mixed_normal_left_s98412.npz",
+          "first_contact": {
+            "physics_time_s": 27.835000000015587,
+            "geometry_time_s": 27.834000000015585,
+            "geom_ids": [
+              40,
+              60
+            ],
+            "bodies": [
+              "RL_thigh",
+              "crossing_2_body"
+            ],
+            "pair": [
+              "",
+              "crossing_2"
+            ]
+          }
+        },
+        {
+          "task": "five_mixed_phase_plus2_right",
+          "seed": 98411,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 34.400000000000006,
+          "elapsed_s": 34.4,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_focus\\five_mixed_phase_plus2_right\\bio_direct_five_mixed_phase_plus2_right_s98411.npz",
+          "first_contact": null
+        },
+        {
+          "task": "five_mixed_normal_right",
+          "seed": 98411,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 37.86000000000001,
+          "elapsed_s": 37.86,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_focus\\five_mixed_normal_right\\bio_direct_five_mixed_normal_right_s98411.npz",
+          "first_contact": null
+        },
+        {
+          "task": "oncoming_6s2d_left",
+          "seed": 100142,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 44.02,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_focus\\oncoming_6s2d_left\\bio_direct_oncoming_6s2d_left_s100142.npz",
+          "first_contact": {
+            "physics_time_s": 44.00099999998027,
+            "geometry_time_s": 43.999999999980275,
+            "geom_ids": [
+              47,
+              64
+            ],
+            "bodies": [
+              "RL_calf",
+              "oncoming_2_body"
+            ],
+            "pair": [
+              "",
+              "oncoming_2"
+            ]
+          }
+        },
+        {
+          "task": "oncoming_6s2d_right",
+          "seed": 100141,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 55.84,
+          "elapsed_s": 55.84,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_focus\\oncoming_6s2d_right\\bio_direct_oncoming_6s2d_right_s100141.npz",
+          "first_contact": null
+        }
+      ]
+    },
+    "temporal_update04_focus": {
+      "summary": {
+        "episodes": 6,
+        "safe": 2,
+        "collision_free": 2,
+        "contacts": 4,
+        "map_crossings": 0,
+        "tilts": 0,
+        "physical_seconds": 227.17999999998023,
+        "worker_wall_seconds": 151.61227390007116
+      },
+      "episodes": [
+        {
+          "task": "five_mixed_normal_left",
+          "seed": 98412,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 22.12,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_update04_focus\\five_mixed_normal_left\\bio_direct_five_mixed_normal_left_s98412.npz",
+          "first_contact": {
+            "physics_time_s": 22.1180000000086,
+            "geometry_time_s": 22.1170000000086,
+            "geom_ids": [
+              28,
+              60
+            ],
+            "bodies": [
+              "FR_thigh",
+              "crossing_2_body"
+            ],
+            "pair": [
+              "",
+              "crossing_2"
+            ]
+          }
+        },
+        {
+          "task": "five_mixed_phase_plus2_left",
+          "seed": 98412,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 25.16,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_update04_focus\\five_mixed_phase_plus2_left\\bio_direct_five_mixed_phase_plus2_left_s98412.npz",
+          "first_contact": {
+            "physics_time_s": 25.15400000001231,
+            "geometry_time_s": 25.15300000001231,
+            "geom_ids": [
+              40,
+              60
+            ],
+            "bodies": [
+              "RL_thigh",
+              "crossing_2_body"
+            ],
+            "pair": [
+              "",
+              "crossing_2"
+            ]
+          }
+        },
+        {
+          "task": "five_mixed_normal_right",
+          "seed": 98411,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 31.96,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_update04_focus\\five_mixed_normal_right\\bio_direct_five_mixed_normal_right_s98411.npz",
+          "first_contact": {
+            "physics_time_s": 31.946000000008365,
+            "geometry_time_s": 31.945000000008363,
+            "geom_ids": [
+              20,
+              63
+            ],
+            "bodies": [
+              "FL_calf",
+              "crossing_5_body"
+            ],
+            "pair": [
+              "",
+              "crossing_5"
+            ]
+          }
+        },
+        {
+          "task": "five_mixed_phase_plus2_right",
+          "seed": 98411,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 34.800000000000004,
+          "elapsed_s": 34.800000000000004,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_update04_focus\\five_mixed_phase_plus2_right\\bio_direct_five_mixed_phase_plus2_right_s98411.npz",
+          "first_contact": null
+        },
+        {
+          "task": "oncoming_6s2d_left",
+          "seed": 100142,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 44.14,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_update04_focus\\oncoming_6s2d_left\\bio_direct_oncoming_6s2d_left_s100142.npz",
+          "first_contact": {
+            "physics_time_s": 44.13399999997996,
+            "geometry_time_s": 44.132999999979965,
+            "geom_ids": [
+              50,
+              64
+            ],
+            "bodies": [
+              "RL_calf",
+              "oncoming_2_body"
+            ],
+            "pair": [
+              "RL",
+              "oncoming_2"
+            ]
+          }
+        },
+        {
+          "task": "oncoming_6s2d_right",
+          "seed": 100141,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 48.00000000000001,
+          "elapsed_s": 48.0,
+          "source": "channel_competition\\results\\encounter_learning_01\\temporal_update04_focus\\oncoming_6s2d_right\\bio_direct_oncoming_6s2d_right_s100141.npz",
+          "first_contact": null
+        }
+      ]
+    },
+    "trained_focus": {
+      "summary": {
+        "episodes": 6,
+        "safe": 1,
+        "collision_free": 1,
+        "contacts": 5,
+        "map_crossings": 0,
+        "tilts": 0,
+        "physical_seconds": 221.6199999999688,
+        "worker_wall_seconds": 135.0123470001272
+      },
+      "episodes": [
+        {
+          "task": "five_mixed_normal_left",
+          "seed": 98412,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 26.2,
+          "source": "channel_competition\\results\\encounter_learning_01\\trained_focus\\five_mixed_normal_left\\bio_direct_five_mixed_normal_left_s98412.npz",
+          "first_contact": {
+            "physics_time_s": 26.199000000013587,
+            "geometry_time_s": 26.198000000013586,
+            "geom_ids": [
+              46,
+              60
+            ],
+            "bodies": [
+              "RL_calf",
+              "crossing_2_body"
+            ],
+            "pair": [
+              "RL",
+              "crossing_2"
+            ]
+          }
+        },
+        {
+          "task": "five_mixed_phase_plus2_left",
+          "seed": 98412,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 26.22,
+          "source": "channel_competition\\results\\encounter_learning_01\\trained_focus\\five_mixed_phase_plus2_left\\bio_direct_five_mixed_phase_plus2_left_s98412.npz",
+          "first_contact": {
+            "physics_time_s": 26.21700000001361,
+            "geometry_time_s": 26.216000000013608,
+            "geom_ids": [
+              52,
+              60
+            ],
+            "bodies": [
+              "RR_thigh",
+              "crossing_2_body"
+            ],
+            "pair": [
+              "",
+              "crossing_2"
+            ]
+          }
+        },
+        {
+          "task": "five_mixed_normal_right",
+          "seed": 98411,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 31.84,
+          "source": "channel_competition\\results\\encounter_learning_01\\trained_focus\\five_mixed_normal_right\\bio_direct_five_mixed_normal_right_s98411.npz",
+          "first_contact": {
+            "physics_time_s": 31.82400000000865,
+            "geometry_time_s": 31.823000000008648,
+            "geom_ids": [
+              40,
+              63
+            ],
+            "bodies": [
+              "RL_thigh",
+              "crossing_5_body"
+            ],
+            "pair": [
+              "",
+              "crossing_5"
+            ]
+          }
+        },
+        {
+          "task": "five_mixed_phase_plus2_right",
+          "seed": 98411,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 16.5,
+          "source": "channel_competition\\results\\encounter_learning_01\\trained_focus\\five_mixed_phase_plus2_right\\bio_direct_five_mixed_phase_plus2_right_s98411.npz",
+          "first_contact": {
+            "physics_time_s": 16.495000000001728,
+            "geometry_time_s": 16.494000000001726,
+            "geom_ids": [
+              46,
+              60
+            ],
+            "bodies": [
+              "RL_calf",
+              "crossing_2_body"
+            ],
+            "pair": [
+              "RL",
+              "crossing_2"
+            ]
+          }
+        },
+        {
+          "task": "oncoming_6s2d_left",
+          "seed": 100142,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 43.94,
+          "source": "channel_competition\\results\\encounter_learning_01\\trained_focus\\oncoming_6s2d_left\\bio_direct_oncoming_6s2d_left_s100142.npz",
+          "first_contact": {
+            "physics_time_s": 43.93699999998042,
+            "geometry_time_s": 43.935999999980424,
+            "geom_ids": [
+              47,
+              64
+            ],
+            "bodies": [
+              "RL_calf",
+              "oncoming_2_body"
+            ],
+            "pair": [
+              "",
+              "oncoming_2"
+            ]
+          }
+        },
+        {
+          "task": "oncoming_6s2d_right",
+          "seed": 100141,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 55.92,
+          "elapsed_s": 55.92,
+          "source": "channel_competition\\results\\encounter_learning_01\\trained_focus\\oncoming_6s2d_right\\bio_direct_oncoming_6s2d_right_s100141.npz",
+          "first_contact": null
+        }
+      ]
+    },
+    "trained_short": {
+      "summary": {
+        "episodes": 6,
+        "safe": 3,
+        "collision_free": 3,
+        "contacts": 3,
+        "map_crossings": 0,
+        "tilts": 0,
+        "physical_seconds": 136.26000000002864,
+        "worker_wall_seconds": 68.3023168000509
+      },
+      "episodes": [
+        {
+          "task": "encounter_five_mixed_phase_plus2_left_mirror",
+          "seed": 111812,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 15.22,
+          "source": "channel_competition\\results\\encounter_learning_01\\trained_short\\encounter_five_mixed_phase_plus2_left_mirror\\bio_direct_encounter_five_mixed_phase_plus2_left_mirror_s111812.npz",
+          "first_contact": {
+            "physics_time_s": 15.217000000000166,
+            "geometry_time_s": 15.216000000000166,
+            "geom_ids": [
+              16,
+              60
+            ],
+            "bodies": [
+              "FL_thigh",
+              "crossing_3_body"
+            ],
+            "pair": [
+              "",
+              "crossing_3"
+            ]
+          }
+        },
+        {
+          "task": "encounter_five_mixed_phase_plus2_left",
+          "seed": 111811,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 15.24,
+          "source": "channel_competition\\results\\encounter_learning_01\\trained_short\\encounter_five_mixed_phase_plus2_left\\bio_direct_encounter_five_mixed_phase_plus2_left_s111811.npz",
+          "first_contact": {
+            "physics_time_s": 15.223000000000173,
+            "geometry_time_s": 15.222000000000174,
+            "geom_ids": [
+              31,
+              60
+            ],
+            "bodies": [
+              "FR_calf",
+              "crossing_3_body"
+            ],
+            "pair": [
+              "",
+              "crossing_3"
+            ]
+          }
+        },
+        {
+          "task": "encounter_five_mixed_normal_left_mirror",
+          "seed": 111802,
+          "safe_completed": false,
+          "collision_free_completed": false,
+          "collision": true,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": null,
+          "elapsed_s": 17.12,
+          "source": "channel_competition\\results\\encounter_learning_01\\trained_short\\encounter_five_mixed_normal_left_mirror\\bio_direct_encounter_five_mixed_normal_left_mirror_s111802.npz",
+          "first_contact": {
+            "physics_time_s": 17.115000000002485,
+            "geometry_time_s": 17.114000000002484,
+            "geom_ids": [
+              43,
+              59
+            ],
+            "bodies": [
+              "RL_calf",
+              "crossing_2_body"
+            ],
+            "pair": [
+              "",
+              "crossing_2"
+            ]
+          }
+        },
+        {
+          "task": "encounter_five_mixed_normal_left",
+          "seed": 111801,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 23.38,
+          "elapsed_s": 23.38,
+          "source": "channel_competition\\results\\encounter_learning_01\\trained_short\\encounter_five_mixed_normal_left\\bio_direct_encounter_five_mixed_normal_left_s111801.npz",
+          "first_contact": null
+        },
+        {
+          "task": "encounter_oncoming_6s2d_right_mirror",
+          "seed": 111822,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 16.52,
+          "elapsed_s": 16.52,
+          "source": "channel_competition\\results\\encounter_learning_01\\trained_short\\encounter_oncoming_6s2d_right_mirror\\bio_direct_encounter_oncoming_6s2d_right_mirror_s111822.npz",
+          "first_contact": null
+        },
+        {
+          "task": "encounter_oncoming_6s2d_right",
+          "seed": 111821,
+          "safe_completed": true,
+          "collision_free_completed": true,
+          "collision": false,
+          "map_crossing": false,
+          "tilt": false,
+          "passage_s": 27.78,
+          "elapsed_s": 27.78,
+          "source": "channel_competition\\results\\encounter_learning_01\\trained_short\\encounter_oncoming_6s2d_right\\bio_direct_encounter_oncoming_6s2d_right_s111821.npz",
+          "first_contact": null
+        }
+      ]
+    }
+  },
+  "training": {
+    "physical_ppo": {
+      "costs": {
+        "collection_updates": 4,
+        "new_optimizer_steps": 12,
+        "active_physical_transitions": 8478,
+        "physical_episodes": 32,
+        "simulated_seconds": 959.6799999997849,
+        "worker_wall_seconds": 529.1925572999753,
+        "wall_seconds": 233.28375970001798,
+        "source": "channel_competition\\results\\encounter_learning_01\\initial.pt",
+        "currency_cost": null
+      },
+      "learning": [
+        {
+          "update": 1,
+          "maximum_command_replay_error": 6.7427754402160645e-06,
+          "active_transitions": 2245,
+          "collection_successes": 5,
+          "collection_contacts": 3,
+          "optimizer_steps": 3,
+          "actor_loss": -0.0005192440191403117,
+          "value_loss": 257.8567708333333,
+          "last_approximate_kl": 0.0007609471795149148,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.6576886177062988,
+          "maximum_value_gradient_norm": 25.500370025634766,
+          "simulated_seconds": 252.49999999993855,
+          "worker_wall_seconds": 135.0332902999944
+        },
+        {
+          "update": 2,
+          "maximum_command_replay_error": 3.635883331298828e-06,
+          "active_transitions": 2105,
+          "collection_successes": 5,
+          "collection_contacts": 3,
+          "optimizer_steps": 3,
+          "actor_loss": -0.0007458869095003928,
+          "value_loss": 263.5850321451823,
+          "last_approximate_kl": 0.003472309559583664,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.6561490893363953,
+          "maximum_value_gradient_norm": 23.953514099121094,
+          "simulated_seconds": 238.45999999994825,
+          "worker_wall_seconds": 125.76460889994632
+        },
+        {
+          "update": 3,
+          "maximum_command_replay_error": 3.732740879058838e-06,
+          "active_transitions": 1996,
+          "collection_successes": 4,
+          "collection_contacts": 4,
+          "optimizer_steps": 3,
+          "actor_loss": -0.00047018622939750304,
+          "value_loss": 291.62147013346356,
+          "last_approximate_kl": 0.0004291279474273324,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.6010088920593262,
+          "maximum_value_gradient_norm": 19.03274917602539,
+          "simulated_seconds": 227.45999999993532,
+          "worker_wall_seconds": 132.49595289997524
+        },
+        {
+          "update": 4,
+          "maximum_command_replay_error": 2.4139881134033203e-06,
+          "active_transitions": 2132,
+          "collection_successes": 6,
+          "collection_contacts": 2,
+          "optimizer_steps": 3,
+          "actor_loss": 0.0003401256132763801,
+          "value_loss": 248.8147989908854,
+          "last_approximate_kl": 0.0007543090032413602,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 1.0360952615737915,
+          "maximum_value_gradient_norm": 27.83677101135254,
+          "simulated_seconds": 241.2599999999627,
+          "worker_wall_seconds": 135.89870520005934
+        }
+      ],
+      "protocol": {
+        "initial": "channel_competition\\results\\encounter_learning_01\\initial.pt",
+        "cases_root": "channel_competition\\results\\coordinated_learning_01",
+        "updates": 4,
+        "batch": 8,
+        "seed": 111811,
+        "heading_cue": "object_axis",
+        "align_start_after_warmup": true,
+        "deadline_s": 90.0,
+        "learning_rate_scale": 0.2,
+        "source": "Fresh MuJoCo legged-Go2 experience with causal physical sensing; renewal intention plus upstream motor exploration for functional networks, ordinary motor exploration for GRU.",
+        "curriculum": "Shuffle all supplied development cases before repeating; each update uses fresh environment/policy seeds.",
+        "reward": "2*distance progress -0.01 per 0.1s -0.005 command-change squared; +12 safe traversal, -8 actual contact, -8 tilt, -8 first map crossing. No conservative object-envelope penalty; no arrival reward.",
+        "boundary": "Actual contacts terminate the training environment. No action is overridden. Historical episodes are not reused in PPO.",
+        "optimizer": "Existing recurrent PPO, three epochs, 32-step gradient windows; base actor LR .0005, anticipation .003, critic .0015, all multiplied by learning_rate_scale. Log probabilities use the current collection checkpoint.",
+        "selection": "Save every four updates for bounded development checks; do not overwrite the starting candidate."
+      }
+    },
+    "temporal_ppo": {
+      "costs": {
+        "collection_updates": 8,
+        "new_optimizer_steps": 24,
+        "active_physical_transitions": 23172,
+        "physical_episodes": 64,
+        "simulated_seconds": 2541.13999999915,
+        "worker_wall_seconds": 1679.4203541001189,
+        "wall_seconds": 584.7090043000062,
+        "source": "channel_competition\\results\\encounter_learning_01\\temporal_initial.pt",
+        "currency_cost": null
+      },
+      "learning": [
+        {
+          "update": 1,
+          "maximum_command_replay_error": 5.081295967102051e-06,
+          "maximum_batched_command_difference": 3.1381845474243164e-05,
+          "single_sample_replay_checks": 1,
+          "active_transitions": 3047,
+          "collection_successes": 4,
+          "collection_contacts": 4,
+          "optimizer_steps": 3,
+          "actor_loss": -0.00016539476086011953,
+          "value_loss": 239.62657674153647,
+          "last_approximate_kl": 0.0034611565060913563,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.5524062514305115,
+          "maximum_value_gradient_norm": 18.1678466796875,
+          "simulated_seconds": 332.75999999987664,
+          "worker_wall_seconds": 209.89532290003262
+        },
+        {
+          "update": 2,
+          "maximum_command_replay_error": 4.649162292480469e-06,
+          "maximum_batched_command_difference": 4.649162292480469e-06,
+          "single_sample_replay_checks": 0,
+          "active_transitions": 2739,
+          "collection_successes": 3,
+          "collection_contacts": 5,
+          "optimizer_steps": 3,
+          "actor_loss": -0.00039569462965971525,
+          "value_loss": 253.41028340657553,
+          "last_approximate_kl": 0.0014037557411938906,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.7311115264892578,
+          "maximum_value_gradient_norm": 14.351707458496094,
+          "simulated_seconds": 301.9199999998866,
+          "worker_wall_seconds": 199.30209860013565
+        },
+        {
+          "update": 3,
+          "maximum_command_replay_error": 9.685754776000977e-06,
+          "maximum_batched_command_difference": 9.685754776000977e-06,
+          "single_sample_replay_checks": 0,
+          "active_transitions": 3152,
+          "collection_successes": 5,
+          "collection_contacts": 3,
+          "optimizer_steps": 3,
+          "actor_loss": -8.82631888667144e-05,
+          "value_loss": 254.1591339111328,
+          "last_approximate_kl": 0.0019489153055474162,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 1.2908871173858643,
+          "maximum_value_gradient_norm": 22.730838775634766,
+          "simulated_seconds": 343.1999999998953,
+          "worker_wall_seconds": 233.42708490003133
+        },
+        {
+          "update": 4,
+          "maximum_command_replay_error": 3.974884748458862e-06,
+          "maximum_batched_command_difference": 1.6987323760986328e-05,
+          "single_sample_replay_checks": 1,
+          "active_transitions": 2884,
+          "collection_successes": 3,
+          "collection_contacts": 5,
+          "optimizer_steps": 3,
+          "actor_loss": -9.325068178611673e-05,
+          "value_loss": 249.43950398763022,
+          "last_approximate_kl": 0.00016006380610633641,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.7227368950843811,
+          "maximum_value_gradient_norm": 9.041424751281738,
+          "simulated_seconds": 316.31999999990336,
+          "worker_wall_seconds": 206.89990479999688
+        },
+        {
+          "update": 5,
+          "maximum_command_replay_error": 4.678964614868164e-06,
+          "maximum_batched_command_difference": 4.678964614868164e-06,
+          "single_sample_replay_checks": 0,
+          "active_transitions": 2644,
+          "collection_successes": 4,
+          "collection_contacts": 4,
+          "optimizer_steps": 3,
+          "actor_loss": -0.000292581565352575,
+          "value_loss": 268.250732421875,
+          "last_approximate_kl": 0.00021301358356140554,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.6382748484611511,
+          "maximum_value_gradient_norm": 23.351770401000977,
+          "simulated_seconds": 292.3399999998916,
+          "worker_wall_seconds": 193.3839694999042
+        },
+        {
+          "update": 6,
+          "maximum_command_replay_error": 3.516674041748047e-06,
+          "maximum_batched_command_difference": 3.516674041748047e-06,
+          "single_sample_replay_checks": 0,
+          "active_transitions": 2888,
+          "collection_successes": 4,
+          "collection_contacts": 4,
+          "optimizer_steps": 3,
+          "actor_loss": 4.83846762088976e-05,
+          "value_loss": 241.74256896972656,
+          "last_approximate_kl": 6.338077946566045e-05,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.46224015951156616,
+          "maximum_value_gradient_norm": 14.728665351867676,
+          "simulated_seconds": 316.79999999990673,
+          "worker_wall_seconds": 215.2768200999708
+        },
+        {
+          "update": 7,
+          "maximum_command_replay_error": 5.9604644775390625e-06,
+          "maximum_batched_command_difference": 5.9604644775390625e-06,
+          "single_sample_replay_checks": 0,
+          "active_transitions": 2802,
+          "collection_successes": 3,
+          "collection_contacts": 5,
+          "optimizer_steps": 3,
+          "actor_loss": -0.00010043263542650986,
+          "value_loss": 227.1614990234375,
+          "last_approximate_kl": 0.0003338574606459588,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.9466865658760071,
+          "maximum_value_gradient_norm": 6.692646503448486,
+          "simulated_seconds": 308.17999999991025,
+          "worker_wall_seconds": 199.3798881000257
+        },
+        {
+          "update": 8,
+          "maximum_command_replay_error": 2.771615982055664e-06,
+          "maximum_batched_command_difference": 1.36643648147583e-05,
+          "single_sample_replay_checks": 1,
+          "active_transitions": 3016,
+          "collection_successes": 3,
+          "collection_contacts": 5,
+          "optimizer_steps": 3,
+          "actor_loss": -8.279738771458749e-05,
+          "value_loss": 240.85646057128906,
+          "last_approximate_kl": 3.340926923556253e-05,
+          "stopped_on_kl": false,
+          "maximum_gradient_norm": 0.4252486526966095,
+          "maximum_value_gradient_norm": 5.391268730163574,
+          "simulated_seconds": 329.61999999987967,
+          "worker_wall_seconds": 221.85526520002168
+        }
+      ],
+      "protocol": {
+        "initial": "channel_competition\\results\\encounter_learning_01\\temporal_initial.pt",
+        "cases_root": "channel_competition\\results\\coordinated_learning_01",
+        "updates": 8,
+        "batch": 8,
+        "seed": 111821,
+        "heading_cue": "object_axis",
+        "align_start_after_warmup": true,
+        "deadline_s": 110.0,
+        "learning_rate_scale": 0.2,
+        "source": "Fresh MuJoCo legged-Go2 experience with causal physical sensing; renewal intention plus upstream motor exploration for functional networks, ordinary motor exploration for GRU.",
+        "curriculum": "Shuffle all supplied development cases before repeating; each update uses fresh environment/policy seeds.",
+        "reward": "2*distance progress -0.01 per 0.1s -0.005 command-change squared; +12 safe traversal, -8 actual contact, -8 tilt, -8 first map crossing. No conservative object-envelope penalty; no arrival reward.",
+        "boundary": "Actual contacts terminate the training environment. No action is overridden. Historical episodes are not reused in PPO.",
+        "optimizer": "Existing recurrent PPO, three epochs, 32-step gradient windows; base actor LR .0005, anticipation .003, critic .0015, all multiplied by learning_rate_scale. Log probabilities use the current collection checkpoint.",
+        "selection": "Save every four updates for bounded development checks; do not overwrite the starting candidate.",
+        "resumed_first_collection": true
+      }
+    }
+  },
+  "training_exposure": {
+    "groups": {
+      "short_crossing": {
+        "episodes": 16,
+        "successes": 4,
+        "active_decisions": 2967,
+        "active_fraction": 0.3499646142958245
+      },
+      "long_retention": {
+        "episodes": 8,
+        "successes": 8,
+        "active_decisions": 4116,
+        "active_fraction": 0.4854918612880396
+      },
+      "short_oncoming": {
+        "episodes": 8,
+        "successes": 8,
+        "active_decisions": 1395,
+        "active_fraction": 0.16454352441613587
+      }
+    },
+    "scope": "Four v15 collections. Decision fractions describe training exposure, not causal gradient attribution.",
+    "observation": "Local course improvement did not transfer to the six full focus cases. Keep the starting v15 reference."
+  },
+  "training_by_task": {
+    "physical_ppo": {
+      "encounter_five_mixed_phase_plus2_left_mirror": {
+        "episodes": 4,
+        "successes": 1,
+        "contacts": 3,
+        "decisions": 689
+      },
+      "long_5s3d_right": {
+        "episodes": 4,
+        "successes": 4,
+        "contacts": 0,
+        "decisions": 2091
+      },
+      "encounter_five_mixed_normal_left": {
+        "episodes": 4,
+        "successes": 0,
+        "contacts": 4,
+        "decisions": 733
+      },
+      "encounter_oncoming_6s2d_right_mirror": {
+        "episodes": 4,
+        "successes": 4,
+        "contacts": 0,
+        "decisions": 639
+      },
+      "encounter_five_mixed_normal_left_mirror": {
+        "episodes": 4,
+        "successes": 3,
+        "contacts": 1,
+        "decisions": 934
+      },
+      "long_5s3d_left": {
+        "episodes": 4,
+        "successes": 4,
+        "contacts": 0,
+        "decisions": 2025
+      },
+      "encounter_five_mixed_phase_plus2_left": {
+        "episodes": 4,
+        "successes": 0,
+        "contacts": 4,
+        "decisions": 611
+      },
+      "encounter_oncoming_6s2d_right": {
+        "episodes": 4,
+        "successes": 4,
+        "contacts": 0,
+        "decisions": 756
+      }
+    },
+    "temporal_ppo": {
+      "five_mixed_normal_left": {
+        "episodes": 8,
+        "successes": 0,
+        "contacts": 8,
+        "decisions": 2131
+      },
+      "oncoming_6s2d_left": {
+        "episodes": 8,
+        "successes": 5,
+        "contacts": 3,
+        "decisions": 3688
+      },
+      "five_mixed_phase_plus2_left": {
+        "episodes": 8,
+        "successes": 0,
+        "contacts": 8,
+        "decisions": 1691
+      },
+      "five_mixed_normal_right": {
+        "episodes": 8,
+        "successes": 3,
+        "contacts": 5,
+        "decisions": 2190
+      },
+      "five_mixed_phase_plus2_right": {
+        "episodes": 8,
+        "successes": 1,
+        "contacts": 7,
+        "decisions": 1629
+      },
+      "oncoming_6s2d_right": {
+        "episodes": 8,
+        "successes": 4,
+        "contacts": 4,
+        "decisions": 3826
+      },
+      "long_5s3d_left": {
+        "episodes": 8,
+        "successes": 8,
+        "contacts": 0,
+        "decisions": 4062
+      },
+      "long_5s3d_right": {
+        "episodes": 8,
+        "successes": 8,
+        "contacts": 0,
+        "decisions": 3955
+      }
+    }
+  },
+  "temporal_parameters": {
+    "initial": {
+      "temporal_mix": 0.5,
+      "forecast_horizon_s": 2.2548534870147705
+    },
+    "update04": {
+      "temporal_mix": 0.4998430609703064,
+      "forecast_horizon_s": 2.2565841674804688
+    },
+    "update08": {
+      "temporal_mix": 0.49975454807281494,
+      "forecast_horizon_s": 2.256837844848633
+    }
+  },
+  "replay_fix": {
+    "maximum_command_replay_error": 5.081295967102051e-06,
+    "maximum_batched_command_difference": 3.1381845474243164e-05,
+    "single_sample_replay_checks": 1,
+    "active_transitions": 3047,
+    "collection_successes": 4,
+    "collection_contacts": 4,
+    "cause": "Batch-one replay of the maximum-error sample was exact; full-episode float32 reductions differed by 3.138e-5 in command and 4.063e-4 in log density.",
+    "fix": "Keep collection-time behavior density, verify outlying batched command differences with the online batch shape.",
+    "initial_collection_reused": true,
+    "optimizer_steps_before_failure": 0
+  },
+  "curriculum_probes": {
+    "phase_bridge": {
+      "reason": "Both original left-crossing tasks had zero successes in the short v15 and full v18 collections.",
+      "changes": "Only advance/delay the two still-moving actors by 1.5 s; original start pose, walls, sensing, body, v15 weights and 0.9 m/s limit retained.",
+      "stage": "Four no-gradient cases first, to find whether a neighboring timing yields useful complete successful experience.",
+      "scope": "Editable curriculum development; easier timing is not counted as fixing the original tasks."
+    },
+    "isolated": {
+      "purpose": "After neighboring phase probes also failed, remove only the second moving actor; retain both walls, start, goal and first actor schedule.",
+      "scope": "Two easier development tasks, not a matched-observation intervention or repair of the original multi-actor cases."
+    }
+  },
+  "storage_interruption": {
+    "cause": "Windows path length while writing records; episode directory and file repeated the long task name.",
+    "discarded_attempts_without_complete_records": 3,
+    "complete_episode_reused": 1,
+    "partial_records": [
+      {
+        "source": "channel_competition\\results\\encounter_learning_01\\phase_bridge_initial\\encounter_five_mixed_normal_left_phase_early\\bio_direct_encounter_five_mixed_normal_left_phase_early_s111902.npz",
+        "recorded_task_seconds": 17.02
+      }
+    ],
+    "unrecorded_simulation_duration_unknown": true,
+    "fix": "Use numeric episode subdirectories; resume the frozen protocol and reuse completed rows."
+  },
+  "selected_stage": "reference_v15",
+  "tests": {
+    "targeted_unique_tests": 13,
+    "scope": "Motion phase/mirror, temporal ordering and gradients, inherited motor/brake contract, likelihood trace packing and existing anticipation tests."
+  },
+  "costs": {
+    "recorded_new_physical_episodes": 138,
+    "additional_attempts_without_complete_records": 3,
+    "total_attempted_physical_episodes": 141,
+    "new_optimizer_steps": 36,
+    "physical_seconds": 4810.879999998876,
+    "worker_wall_seconds": 2995.9119378002943,
+    "physical_time_scope": "Sum for complete records only; three interrupted record writes have incomplete duration/cost evidence.",
+    "baseline_training_updates": 0,
+    "currency_cost": null
+  },
+  "limits": "Editable known-task development. Extracted resets are not original recurrent/body state restoration. No formal ablations or generalization claim.",
+  "video": {
+    "manifest": "channel_competition\\results\\encounter_learning_01\\video\\manifest.json",
+    "output": "channel_competition\\results\\encounter_learning_01\\video\\comparison.mp4",
+    "fps": 25,
+    "frames": 1447,
+    "playback_speed": 1.0,
+    "shared_simulation_clock": true,
+    "start_time_s": 0.06,
+    "ended_panels": "Hold final recorded frame, explicitly labelled; never independently rescale time",
+    "physics_reexecuted": false,
+    "render_wall_seconds": 61.79756720003206,
+    "computation_latency_injected": false,
+    "layout": "three_columns",
+    "final_still_seconds": 2.0,
+    "title": "原失败横穿场景：功能网络定向学习与时间分层试验",
+    "subtitle": "同场景／足式 Go2／1 倍仿真时间｜无碰撞通过障碍区，终点不计分",
+    "footer": "已看开发任务；新候选首碰结束并保持末帧，旧记录完整保留。MPPI 复用已有结果，未重新训练或调参。",
+    "methods": [
+      "原功能网络 v15",
+      "时间分层候选 v18",
+      "已有动态 MPPI"
+    ],
+    "individual_renders": {
+      "old_v15": {
+        "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\complex_repair_01\\final\\five_mixed_normal_left\\bio_direct_five_mixed_normal_left_s98412.npz",
+        "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\encounter_learning_01\\video\\old_v15.mp4",
+        "fps": 25,
+        "frames": 1397,
+        "final_still_seconds": 1.0,
+        "render_wall_seconds": 23.333840499981306,
+        "physics_reexecuted": false,
+        "architecture": "fly_circuit_v15",
+        "execution_label": "old_v15",
+        "first_legacy_buffer_or_tilt_event_s": 25.8,
+        "first_contact_s": 26.172000000013554,
+        "first_footprint_margin_warning_s": 25.8,
+        "first_footprint_boundary_violation_s": 32.720000000000006,
+        "first_tilt_violation_s": null,
+        "clearance_audit": "channel_competition\\results\\encounter_learning_01\\video\\old_v15_audit.npz",
+        "legacy_buffered_tail_passages": 3,
+        "contact_free_tail_passages": 3,
+        "total_objects": 7,
+        "playback_speed": 1.0,
+        "note": "Recorded complete joint states; visualization never changes control. A footprint-buffer warning is not an actual contact. Collider gap uses the optional offline audit."
+      },
+      "candidate": {
+        "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\encounter_learning_01\\temporal_final_focus\\five_mixed_normal_left\\bio_direct_five_mixed_normal_left_s98412.npz",
+        "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\encounter_learning_01\\video\\candidate.mp4",
+        "fps": 25,
+        "frames": 722,
+        "final_still_seconds": 1.0,
+        "render_wall_seconds": 10.138419099966995,
+        "physics_reexecuted": false,
+        "architecture": "fly_circuit_v18",
+        "execution_label": "candidate",
+        "first_legacy_buffer_or_tilt_event_s": 27.06,
+        "first_contact_s": 27.883000000015645,
+        "first_footprint_margin_warning_s": 27.06,
+        "first_footprint_boundary_violation_s": null,
+        "first_tilt_violation_s": null,
+        "clearance_audit": "channel_competition\\results\\encounter_learning_01\\video\\candidate_audit.npz",
+        "legacy_buffered_tail_passages": 3,
+        "contact_free_tail_passages": 3,
+        "total_objects": 7,
+        "playback_speed": 1.0,
+        "note": "Recorded complete joint states; visualization never changes control. A footprint-buffer warning is not an actual contact. Collider gap uses the optional offline audit."
+      },
+      "mppi": {
+        "source": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\body_motion_01\\comparison\\episodes\\astar_dynamic_mppi\\five_mixed_normal_left\\mppi_five_mixed_normal_left_s98412.npz",
+        "video": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\results\\encounter_learning_01\\video\\mppi.mp4",
+        "fps": 25,
+        "frames": 498,
+        "final_still_seconds": 1.0,
+        "render_wall_seconds": 6.540479000017513,
+        "physics_reexecuted": false,
+        "architecture": "Online A* + Dynamic MPPI",
+        "execution_label": "mppi",
+        "first_legacy_buffer_or_tilt_event_s": null,
+        "first_contact_s": null,
+        "first_footprint_margin_warning_s": null,
+        "first_footprint_boundary_violation_s": null,
+        "first_tilt_violation_s": null,
+        "clearance_audit": "channel_competition\\results\\encounter_learning_01\\video\\mppi_audit.npz",
+        "legacy_buffered_tail_passages": 7,
+        "contact_free_tail_passages": 7,
+        "total_objects": 7,
+        "playback_speed": 1.0,
+        "note": "Recorded complete joint states; visualization never changes control. A footprint-buffer warning is not an actual contact. Collider gap uses the optional offline audit."
+      }
+    }
+  },
+  "selection": {
+    "selected": "channel_competition/models/complex_repair_candidate.pt",
+    "architecture": "fly_circuit_v15",
+    "default_replaced": false,
+    "new_candidate_selected": false,
+    "reason": "Original focus success: reference 3/6, v15 short-course PPO 1/6, v18 initial 3/6, v18 update04 2/6, v18 update08 2/6. No stable improvement.",
+    "followup": "Two failed cropped tasks passed after removing only the second moving actor; neighboring timing changes remained 0/4. Prioritize multi-actor decision competition and consecutive encounters, rather than another unchanged PPO batch.",
+    "new_retention_batch_run": false,
+    "retention_reason": "No improved candidate to justify repeating the six previously successful five-static/three-dynamic evaluations. Two long retention cases were each safe in all twelve training collections."
+  }
+}
