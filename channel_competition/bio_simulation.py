@@ -10,6 +10,7 @@ from common.go2.base import Go2Base
 from common.go2.localization import DT, Localization, SensorConfig, sensor_reading, wrap
 from common.go2.landmark_sensing import LandmarkBearings
 from common.go2.dynamic_sensing import ObstacleDetections, ObstacleTracks
+from common.go2.detection_association import DetectionAssociation
 from common.go2.heading import HeadingEstimator, HeadingParameters
 from common.go2.motion_heading import MotionHeading, CourseParameters
 from common.go2.completion import (ARRIVAL_MODE, OBSTACLE_SUCCESS_MODE, PointArrival, PointArrivalParameters,
@@ -61,6 +62,9 @@ def navigate(job):
         from channel_competition.classical_navigation import ClassicalNavigator
         navigator=ClassicalNavigator(nav_map,controller_kind,seed,plan.get('baseline_parameters'),
                                      plan.get('response_calibration'))
+    anonymous = plan.get("associate_detections", False) or getattr(getattr(navigator,"model",None),"requires_associated_tracks",False)
+    association = DetectionAssociation(plan.get("remember_box_axes", True)) if anonymous else None
+    names_for_recording = {}
     rng = np.random.default_rng(seed+390031)
     keys = ('time', 'pose', 'true_twist', 'heading', 'measured', 'command', 'desired', 'clearance',
         'tilt', 'height', 'latency_ms', 'heading_error', 'speed_error', 'heading_variance',
@@ -88,6 +92,7 @@ def navigate(job):
         gyro_noise = .006+rng.normal(0., .008)
         gyro = true_gyro+gyro_noise
         tick = time.perf_counter()
+        identified = association.update(detections, tracks, history) if anonymous else detections
         # A box's orientation is already part of the delayed detection packet.
         # Its changing egocentric axis constrains relative rotation without
         # knowing that object's world orientation. Initial references inherit
@@ -95,8 +100,8 @@ def navigate(job):
         heading_packets=packets
         if plan.get('heading_cue','landmarks')=='object_axis':
             heading_packets=[dict(step=frame['step'],observations=[
-                dict(identity=d['identity'],bearing=d['relative_yaw']) for d in frame['detections']])
-                for frame in detections]
+                dict(identity=d.get('axis_identity',d['identity']),bearing=d['relative_yaw']) for d in frame['detections']])
+                for frame in identified]
         estimator.update(gyro, heading_packets, step,
             position=localized['pose'][:2] if localized is not None else None,
             velocity=localization.velocity_world)
@@ -106,7 +111,8 @@ def navigate(job):
         observed = np.r_[localized['pose'][:2] if localized is not None else [0., 0.], estimator.heading]
         history[step] = (observed.copy(), float(estimator.covariance[0, 0]))
         history.pop(step-100, None)
-        tracks.update(detections, history)
+        if not anonymous:
+            tracks.update(detections, history)
         tracks.expire(step)
         for frame in detections:
             for detection in frame['detections']:
@@ -142,6 +148,15 @@ def navigate(job):
         if video and (step%2 == 0 or task_complete or fallen or contact_stop):
             video_qpos.append(base.data.qpos.copy()); video_time.append((step+1)*DT)
             video_mocap.append(base.data.mocap_pos.copy())
+        recorded_tracks = tracks.tracks
+        if anonymous:
+            # Join names for the saved trajectories only, after executing the neural action.
+            for raw, associated in zip(detections, identified):
+                for measurement, box in zip(raw["detections"], associated["detections"]):
+                    names_for_recording[box["identity"]] = measurement["identity"]
+            recorded_tracks = {names_for_recording[k]:v for k,v in tracks.tracks.items() if k in names_for_recording}
+            if controller_kind == 'neural' and navigator.last_step == step:
+                navigator.trace[-1]["evaluation_object_names"] = [names_for_recording.get(k) for k in navigator.slot_identities]
         values = dict(time=t, pose=actual, true_twist=[truth['vx_mps'], truth['yaw_rate_rps']],
             heading=estimator.heading, measured=measured, command=command, desired=desired,
             clearance=course.clearance(actual, course.centers((step+1)*DT)),
@@ -151,9 +166,9 @@ def navigate(job):
             visible=[identity in course.visible(pose[:2], centers) for identity in ('tag17', 'tag42')],
             mode=navigator.mode, actor_centers=course.centers((step+1)*DT),
             object_centers=course.object_centers((step+1)*DT),
-            track_centers=[tracks.tracks[o['name']]['x'][:2].copy() if o['name'] in tracks.tracks else [np.nan, np.nan]
+            track_centers=[recorded_tracks[o['name']]['x'][:2].copy() if o['name'] in recorded_tracks else [np.nan, np.nan]
                            for o in course.objects],
-            track_age=[(step-tracks.tracks[o['name']]['step'])*DT if o['name'] in tracks.tracks else np.nan
+            track_age=[(step-recorded_tracks[o['name']]['step'])*DT if o['name'] in recorded_tracks else np.nan
                        for o in course.objects],
             observed_pose=observed.copy(), goal_distance_m=float(np.linalg.norm(observed[:2]-course.goal[:2])),
             course_used=motion.last['course_used'], course_updates=motion.accepted,
@@ -198,7 +213,7 @@ def navigate(job):
         estimator_budget=estimator.budget(), controller_budget=controller_budget,controller=control_record,
         heading_cue=plan.get('heading_cue','landmarks'),use_course_heading=plan.get('use_course_heading',True),
         landmark_observations_used=plan.get('heading_cue','landmarks')=='landmarks',
-        track_budget=tracks.budget(), motion_budget=motion.budget(),
+        track_budget=tracks.budget(), motion_budget=motion.budget(), anonymous_detection_association=anonymous,
         video_frames=len(video_qpos), gradient_updates=0, contact_events=world.contact_events,
         contact_pair_seconds=[dict(pair=[base.model.geom(g).name for g in pair],
             seconds=count*base.model.opt.timestep) for pair, count in world.pair_steps.items()],

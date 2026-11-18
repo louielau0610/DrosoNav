@@ -169,7 +169,7 @@ def training_optimizer(model,rate_scale=1.,scope='all',intent_rate_multiplier=1.
 def train(folder,initial,updates=12,batch=8,workers=4,seed=98817,balanced=False,cases_root=ROOT,
           training_cases=None,heading_cue='landmarks',align_start=False,deadline=60.,rate_scale=1.,resume_collection=False,
           credit_mode='legacy',critic_steps=0,critic_warmup=0,max_backtracks=3,training_scope='all',ppo_epochs=3,
-          intent_rate_multiplier=1.,critic_prefit_first=False):
+          intent_rate_multiplier=1.,critic_prefit_first=False,associate_detections=False):
     if critic_prefit_first and (critic_steps<=0 or critic_warmup):
         raise ValueError('First-collection prefit needs positive critic steps and zero critic-only collections.')
     folder.mkdir(parents=True,exist_ok=True)
@@ -191,6 +191,7 @@ def train(folder,initial,updates=12,batch=8,workers=4,seed=98817,balanced=False,
     save_json(folder/'training_cases.json',full+transfer)
     save_json(folder/'protocol.json',dict(initial=str(initial),cases_root=str(cases_root),updates=updates,batch=batch,seed=seed,
         heading_cue=heading_cue,align_start_after_warmup=align_start,deadline_s=deadline,learning_rate_scale=rate_scale,
+        anonymous_detection_association=associate_detections,
         source='Fresh MuJoCo legged-Go2 experience with causal physical sensing; renewal intention plus upstream motor exploration for functional networks, ordinary motor exploration for GRU.',
         curriculum=('Shuffle all supplied development cases before repeating; each update uses fresh environment/policy seeds.' if balanced else
             'Two draws from the first task group, then draws from remaining development cases; fresh environment/policy seeds.'),
@@ -221,7 +222,7 @@ def train(folder,initial,updates=12,batch=8,workers=4,seed=98817,balanced=False,
             target=folder/f'update_{update+1:02}'/f'episode_{i+1:02}';target.mkdir(parents=True,exist_ok=resume_collection and update==0)
             plan=protocol(heading_cue);plan.update(deadline_s=deadline,bio_checkpoint=str(checkpoint.resolve()),
                 sampling_mode='joint' if isinstance(model,FlyIntentNetwork) else 'motor_only',stop_on_contact=True,
-                align_start_after_warmup=align_start)
+                align_start_after_warmup=align_start,associate_detections=associate_detections)
             jobs.append((target,case,plan,f'physical_ppo_{update+1:02}'))
         if resume_collection and update==0:
             rows=json.loads((folder/'update_01'/'episodes.json').read_text(encoding='utf-8'))
@@ -284,10 +285,11 @@ def main():
     p.add_argument('--training-scope',choices=['all','intent','passage'],default='all')
     p.add_argument('--ppo-epochs',type=int,default=3)
     p.add_argument('--intent-rate-multiplier',type=float,default=1.)
+    p.add_argument('--associate-detections',action='store_true',help='Train on timestamp-associated anonymous boxes.')
     a=p.parse_args();train(a.output,a.initial,a.updates,a.batch,a.workers,a.seed,a.balanced,a.cases_root,
         a.training_cases,a.heading_cue,a.align_start,a.deadline,a.rate_scale,a.resume_collection,
         a.credit_mode,a.critic_steps,a.critic_warmup,a.max_backtracks,a.training_scope,a.ppo_epochs,a.intent_rate_multiplier,
-        a.critic_prefit_first)
+        a.critic_prefit_first,a.associate_detections)
 
 
 if __name__=='__main__':main()

@@ -2,7 +2,17 @@
 
 ## 足式仿真研究
 
-**从本次进度续跑。** 先核对四个关键场景中 v21 和 v27 的八条决策轨迹，再比较每条障碍轨迹自身的运动历史。GitHub 副本带有这八条轨迹、场景索引、权重与实验代码。本机工作区的 `archives/go2_restart_response_01_2026-11-18` 保存完整原始记录和恢复说明，文中的 `results` 链接指向本机回放。[续跑入口](channel_competition/README.md#从本次归档续跑) · [归档索引](channel_competition/evidence/restart_response_01_resume.json)
+当前足式研究候选 **v33** 能在部分横穿相遇中让运动体先过。网络沿用 v32 的近墙方向感觉，按每个运动体估算减速空间和通过时机，调节它引起的额外转向。在 18 个已见条件中，v33 安全通过 18 个，v31 通过 16 个。冻结后的六个新混合条件，v33、v31、v15 分别通过 5、3、2 个。两组新静态条件均复现 v21 的指令和机身位姿。尚余左侧早重启 120203，原路线碰第五墙，单独撤去额外转向或前进驱动均改为碰运动体。[算法与续跑记录](channel_competition/README.md#第四墙出口与横穿时机) · [v33 权重](channel_competition/models/crossing_choice_01/turn.pt) · [四版录像终帧](channel_competition/evidence/crossing_choice_01_final.png)
+
+上一轮的 **v31** 从 v30 的 8/12 提高到 11/12 个已见条件安全通过，救回两条早重启与一条连续交错。三个静态回合逐步轨迹一致。冻结后的六个配对条件，v31、v30、v15 分别通过 5、3、3 个。v31 在交错 119203 新增一次第四墙接触。后续 v32 修复了贴墙时 64 路局部距离全部归零的表示问题，救回 117004，同时丢掉一条相位变化交错，当时选定了 v31。足式 Go2 的完整动作仍由网络产生。[算法、失败归因与分项结果](channel_competition/README.md#横穿动作与贴墙感觉) · [v31 权重](channel_competition/models/passage_response_01/opponent_fit.pt) · 本地录像 `channel_competition/results/passage_response_01/video/restart_100122.mp4`
+
+**v30 在一条早重启轨迹上学到可保留的前进响应。** 在种子 116001，v29 和选定候选以相同指令进入冲突。v29 左前腿碰撞，v30 在 25.52 s 通过全区。候选通过 7/9 个已见开发条件，v29 为 6/9。冻结后的三个新种子中，v30、v29、v21 均为 1/3，混合参照 v15 为 2/3。另一条已见早重启与交错种子 117004 仍碰撞。单独进行的等预算静态／混合 PPO 也未同时保住两类能力。v30 另存作研究候选，静态继续参照 v21，混合继续参照 v15。[同状态动作对照与训练结果](channel_competition/README.md#横穿时的前进决策与混合课程) · [选定权重](channel_competition/models/crossing_pace_persistent_01/persistent_support.pt) · [新种子结果](channel_competition/evidence/crossing_pace_persistent_01.json)
+
+**v29 已完成逐对象运动历史的足式 Go2 训练。** 八条归档轨迹显示，22.2 s 重启时第三个障碍自身的运动增量峰值为 0.664，同期共同背景下为 0.139。候选保住了两项静态效率以及已有的连续交错通过。26.2 s 和原 27 s 两例均因更早的走位安全越过。22.2 s 例在认出第三个障碍后仍发生实际接触。v21 继续作为静态参照，v15 继续作为混合参照。[逐项结果与续跑命令](channel_competition/README.md#逐对象运动历史与制动) · [当前候选权重](channel_competition/models/object_motion_01/v29.pt) · 本地录像 `channel_competition/results/object_motion_01/video/early_restart.mp4`
+
+五组预留条件的安全通过数为 **v29 4/5、v21 4/5、v15 5/5**。四组中 v29 逐步复现 v21 的指令与位姿，包括 117004 上右后腿碰第二道静态墙。22.2 s 早重启的失败指令已归档，可用于相同观测历史的比较。[完整实验记录](channel_competition/evidence/object_motion_01.json) · [九条候选重放轨迹](channel_competition/evidence/object_motion_01_replay.npz)
+
+v27 上一轮的八条配对轨迹、场景索引和权重可从仓库读取。本机工作区 `archives/go2_restart_response_01_2026-11-18` 保存了那一轮的原始记录，文中的 `results` 链接指向本机回放。[v27 归档索引](channel_competition/evidence/restart_response_01_resume.json)
 
 **v27 在原 14 个条件全部安全通过，但在四组新种子中通过 3 组，同场 v21 通过 4 组。** 本轮从完整 v21 出发，只训练接近的移动障碍对神经制动的影响。原八次静态运行的指令和机身轨迹与 v21 逐值一致。左侧重启例中，v21 在 29.379 s 碰撞，v27 在障碍启动后越过它，于 29.44 s 通过全区。新种子的连续交错中，v27 右后腿碰到第二个移动障碍。保留 v27 作仿真实验候选，静态仍以 v21、混合仍以 v15 为参照。[成功回放](channel_competition/results/restart_response_01/video/comparison.mp4) · [新种子失败回放](channel_competition/results/restart_response_01/video/crossing.mp4) · [训练与故障定位](channel_competition/README.md#从完整-v21-学习动态重启)
 

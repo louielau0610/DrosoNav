@@ -2,6 +2,12 @@
 
 ## 足式仿真记录
 
+v33 的横穿时机估计使用足式纵向响应标定。一阶系数换算的响应时间为 0.211 s，配合机身测得的前进速度、匿名障碍速度和尺寸，近似计算减速空间与加速通过时间。诊断中，进场位置或时间仅用于选择切换网络的时刻，接手网络继续根据自己的观测、记忆和已执行指令决策。120203 的 1 kHz 接触记录给出右前腿碰第五墙的时刻 24.246 s。并列报告的平面包络间隙用于描述机身与周围物体的位置关系。新四墙和右侧八斜墙的两项比较中，v33 与 v21 的 50 Hz 指令和位姿均逐值一致。[足式响应标定](go2/response.py#L8) · [同历史干预与分项结果](../channel_competition/README.md#第四墙出口与横穿时机)
+
+横穿动作与贴墙感觉实验使用同一足式 Go2、匿名检测、10 Hz 导航、0.9 m/s 上限和障碍全区通过口径。网络中途交接先用已执行的指令和实际感知历史预热接手网络，再逐项核对交接前 50 Hz 的机身位姿与指令。v31 的两次晚接手均清空第二个运动体，随后实际接触第四墙，两个回合均计失败。v32 的身体感受区只影响局部方向群体，射线距离和真腿接触分别记录。[交接及贴墙诊断](../channel_competition/README.md#横穿动作与贴墙感觉)
+
+逐对象运动历史实验使用带采样时刻的匿名检测框。跟踪器用采样时刻的估计位姿把框中心转到世界坐标，与预测位置在 0.55 m 内一一关联。速度轨迹超过 1.2 s 未看到就过期，新轨迹从新的运动背景开始。航向估计可以在旧位置附近找回尺寸吻合且唯一的轴向参照。开发试跑中，丢掉轴向参照曾让同一组 v21 指令在 13.94 s 开始偏离归档。修正后，八条记录的逐决策航向误差均为零。仿真名称仅用于轨迹评分与录像。闭环比较各版本使用相同的检测关联。[检测关联](go2/detection_association.py#L26) · [延迟检测回放](../channel_competition/object_motion_replay.py#L26)
+
 v27 与 v21 的配对沿用足式 Go2、轴向感知、对齐起点、0.9 m/s 上限和 110 s 截止。所有八个静态条件的逐步指令与机身位姿完全一致。原六个混合条件 v27 通过 6 个，v21 通过 5 个。另四组新种子中 v27 通过 3 个，v21 通过 4 个。两段同步录像复用记录的机身、关节和障碍位姿，分别展示 v27 启动后越过障碍及新种子右后腿的实际接触。[重启三版回放](../channel_competition/results/restart_response_01/video/comparison.mp4) · [交错失败回放](../channel_competition/results/restart_response_01/video/crossing.mp4) · [逐项记录](../channel_competition/evidence/restart_response_01.json)
 
 v21 与 v25 的配对诊断沿用同一足式 Go2 仿真条件。分墙统计按车尾沿任务方向越过墙后持续留在其前方计时，真实碰撞另记。八斜墙左例两版在第一墙的持续越过时间为 7.34 和 36.54 s，全区时间为 43.18 和 73.50 s。本次另做 15 个冻结对照回合，沿用原有感觉与身体接口。[轨迹与冻结对照](../channel_competition/README.md#v21-与-v25-的退化定位)
@@ -28,7 +34,7 @@ v21 与 v25 的配对诊断沿用同一足式 Go2 仿真条件。分墙统计按
 
 2026-11-17 交会课程与时间分层试验已完成，身体、感知、接触几何与成功判据没有修改，继续保留 v15。新候选 v18 保留原制动，只在神经内部把近时／较远时方向活动路由到快／持续驱动；八轮物理训练后原六例为 2/6，未选用。只移除第二个运动障碍的两个简化任务均通过，复杂任务仍未修好，详见[试验结果](../channel_competition/README.md#交会课程与时间分层试验)。
 
-随机神经执行现在在 [BioNavigator.command](../channel_competition/bio_navigation.py#L328) 保存采样时的 `behavior_log_prob`，供 [pack_rollouts](../channel_competition/physical_learning.py#L33) 读取，避免用大批量浮点重算值替代实际行为密度。方向归一化可放大 batch=1 与整批计算的数值差异；超阈值样本须以在线形状复核，真实指令不一致仍拒绝。只允许恢复尚未进行首次 PPO 更新且权重相同的新采物理批次，不复用旧策略轨迹冒充在策略样本。
+随机神经执行现在在 [BioNavigator.command](../channel_competition/bio_navigation.py#L336) 保存采样时的 `behavior_log_prob`，供 [pack_rollouts](../channel_competition/physical_learning.py#L33) 读取，避免用大批量浮点重算值替代实际行为密度。方向归一化可放大 batch=1 与整批计算的数值差异；超阈值样本须以在线形状复核，真实指令不一致仍拒绝。只允许恢复尚未进行首次 PPO 更新且权重相同的新采物理批次，不复用旧策略轨迹冒充在策略样本。
 
 短任务使用首碰前记录的位姿／障碍相位作为新的环境初始条件，身体、感知与神经状态正常重新初始化，不是保存状态恢复。新评估首碰结束，旧视频保留完整结尾，失败时长不能直接比较。Windows 路径长度问题通过使用编号回合目录解决；138 条完整物理记录及三次未完整落盘的尝试分别计费记录。其他方法本轮未训练，视频中的 MPPI 复用已有结果。没有待续进程。
 
@@ -44,7 +50,7 @@ v21 与 v25 的配对诊断沿用同一足式 Go2 仿真条件。分墙统计按
 
 导航网络直接决定机身前进／后退和转向，身体策略只执行速度请求；本目录不提供人工导航接管。独立 APF／DWA／MPPI 基线仍位于 `channel_competition/classical_navigation.py`，其预测模型也改用足式标定。功能网络、GRU 和人工基线共用因果跟踪；SEA-Nav 接入保留原生激光历史、侧移和 CBF。五者共享足式身体与避障评价，不能称为相同观测／动作接口。
 
-2026-11-17 复杂场景修复新增显式 `object_axis` 航向配置：[bio_simulation.protocol](../channel_competition/bio_simulation.py#L22) 将已有 10 Hz、80 ms 延迟的对象检测身份与 `relative_yaw` 传入 [HeadingEstimator.update](go2/heading.py#L167)，采用 `geometry=False`、`mapping_walk=0`、`maximum_contexts=1`，关闭航迹校正。未知对象世界轴向从不确定的起始航向先验初始化；只使用相对角及其历史变化，不能据此认为获得了绝对航向真值。当前场景的对象只平移不旋转，解析朝向检测没有额外角噪声；真实轴向识别、旋转对象与角噪声鲁棒性尚未验证。XY 定位与对象运动跟踪保持原接口，不向网络提供未来日程。
+2026-11-17 复杂场景修复新增显式 `object_axis` 航向配置：[bio_simulation.protocol](../channel_competition/bio_simulation.py#L23) 将已有 10 Hz、80 ms 延迟的对象检测身份与 `relative_yaw` 传入 [HeadingEstimator.update](go2/heading.py#L167)，采用 `geometry=False`、`mapping_walk=0`、`maximum_contexts=1`，关闭航迹校正。未知对象世界轴向从不确定的起始航向先验初始化；只使用相对角及其历史变化，不能据此认为获得了绝对航向真值。当前场景的对象只平移不旋转，解析朝向检测没有额外角噪声；真实轴向识别、旋转对象与角噪声鲁棒性尚未验证。XY 定位与对象运动跟踪保持原接口，不向网络提供未来日程。
 
 `bio_experiment` 新增 `--heading-cue object_axis --align-start`，分别选择上述感觉配置及此前实现的预热后环境起点对齐。旧默认仍使用点地标与航迹校正、不开启起点对齐，模型元数据不会隐式更改它们。`navigate` 保留原 `sensor_replay`／`obstacle_replay` 格式，另记 `orientation_replay=[接收步,采集步,对象编号,相对朝向]`，逐回合声明 `heading_cue`、`use_course_heading`、`landmark_observations_used` 和感知假设。[simulation_video.py:98](go2/simulation_video.py#L98) 按实际观测配置决定是否绘制地标射线，轴向方案不再显示未使用的射线。
 

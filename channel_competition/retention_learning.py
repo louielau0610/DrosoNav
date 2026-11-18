@@ -36,13 +36,16 @@ def courses():
     return static, mixed
 
 
-def simulate(folder, requests, workers):
+def simulate(folder, requests, workers, *, associate_detections=False):
     folder.mkdir(parents=True, exist_ok=False)
     jobs = []
     for i, (label, checkpoint, case, seed) in enumerate(requests, 1):
         target = folder/f"ep{i:02d}"
         target.mkdir()
         plan = protocol("object_axis")
+        if associate_detections:
+            plan.update(associate_detections=True, remember_box_axes=True,
+                        inputs="Delayed XY, gyro and timestamped anonymous box measurements")
         plan.update(bio_checkpoint=str(checkpoint.resolve()), align_start_after_warmup=True,
                     sampling_mode="deployment", deadline_s=110., stop_on_contact=True, intent_seed=seed)
         jobs.append((target, case, plan, label))

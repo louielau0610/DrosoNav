@@ -12,7 +12,8 @@ from torch.nn import functional as F
 from channel_competition.bio_navigation import BioParameters
 
 
-def directional_field(ego, objects, directions, maximum_range=5., include_motion=False):
+def directional_field(ego, objects, directions, maximum_range=5., include_motion=False, measured_half_size=None,
+                      use_margin_uncertainty=False):
     """Nearest tracked rectangle / known boundary along each body-frame bearing.
 
     Range, radial relative velocity, age, uncertainty, hit and object-source flag.
@@ -41,6 +42,21 @@ def directional_field(ego, objects, directions, maximum_range=5., include_motion
     entry,leave=entry.amax(-1).clamp_min(0.),leave.amin(-1)
     valid=(leave>=entry)&(objects[...,7,None]>0)
     distance=torch.where(valid,entry,torch.full_like(entry,maximum_range))
+    if measured_half_size is not None:
+        # Inside the body's expanded box, entry distance is zero for every ray.
+        # Retain zero on inward bearings; outward bearings can still see another
+        # surface. The closest point of the measured box determines the normal.
+        toward = origin.clamp(-measured_half_size, measured_half_size) - origin
+        in_margin = inside.all(-1) & (toward != 0.).any(-1)
+        outward = (rays * toward[..., None, :]).sum(-1) <= 0.
+        release = in_margin[..., None] & outward
+        outward_range = maximum_range
+        if use_margin_uncertainty:
+            depth = (half - origin.abs()).amin(-1)
+            sigma = objects[..., 6].clamp_min(1e-6)
+            fraction = ((depth - sigma) / (2.*sigma)).clamp(0., 1.)
+            outward_range = maximum_range * (fraction.square() * (3. - 2.*fraction))[..., None]
+        distance = torch.where(release, outward_range, distance)
     nearest,index=distance.min(1)
     radial=(objects[...,2,None]*1.2-ego[:,4,None,None]*.75)*dx+objects[...,3,None]*1.2*dy
     attributes=torch.stack((radial/1.2,objects[...,5,None].expand_as(radial)*2./1.2,

@@ -271,6 +271,20 @@ def model_from_checkpoint(payload):
     elif architecture in ('fly_circuit_v26','fly_circuit_v27','fly_circuit_v28'):
         from channel_competition.restart_network import FlyApproachResponseNetwork,FlyMotionOnsetNetwork,FlySelectiveOnsetNetwork
         model={cls.architecture:cls for cls in (FlyApproachResponseNetwork,FlyMotionOnsetNetwork,FlySelectiveOnsetNetwork)}[architecture](parameters)
+    elif architecture in ('fly_circuit_v29','fly_circuit_v29_turn','fly_circuit_v30','fly_circuit_v30_near',
+                          'fly_circuit_v30_command','fly_circuit_v30_persistent','fly_circuit_v31',
+                          'fly_circuit_v31_opponent','fly_circuit_v32','fly_circuit_v32_confident'):
+        from channel_competition.object_motion import (
+            FlyCommandPaceNetwork, FlyCrossingPaceNetwork, FlyNearCrossingPaceNetwork, FlyObjectMotionNetwork,
+            FlyObjectTurnNetwork, FlyPersistentPaceNetwork, FlyPassageResponseNetwork, FlyOpponentPassageNetwork,
+            FlyDirectionalContactNetwork, FlyConfidentContactNetwork)
+        model={m.architecture:m for m in (FlyObjectMotionNetwork,FlyObjectTurnNetwork,
+               FlyCrossingPaceNetwork,FlyNearCrossingPaceNetwork,FlyCommandPaceNetwork,
+               FlyPersistentPaceNetwork,FlyPassageResponseNetwork,FlyOpponentPassageNetwork,
+               FlyDirectionalContactNetwork,FlyConfidentContactNetwork)}[architecture](parameters)
+    elif architecture == 'fly_circuit_v33':
+        from channel_competition.crossing_choice import FlyCrossingChoiceNetwork
+        model = FlyCrossingChoiceNetwork(parameters)
     elif architecture=='split':
         model=SplitNavigationNetwork(parameters)
     else:
@@ -320,9 +334,14 @@ class BioNavigator:
             if self.model.p.circuit_version>=3:
                 track=tracks.tracks[identity];objects[j,8:]=[*track['half_size'],track['yaw']]
         def tensor(x):return torch.as_tensor(np.asarray(x), dtype=torch.float32)[None]
-        return encode_observation(tensor(pose), tensor(twist), tensor(self.course.goal),
+        ego, encoded = encode_observation(tensor(pose), tensor(twist), tensor(self.course.goal),
             tensor(self.course.limits), tensor(objects), tensor(self.previous), tensor(np.sqrt(variance)).reshape(1),
             self.model.p.multiscale_goal, self.model.p.circuit_version>=2, self.model.p.circuit_version)
+        if getattr(self.model, 'requires_associated_tracks', False):
+            keys = encoded.new_zeros((1, len(objects), 1))
+            keys[0, :len(selected), 0] = encoded.new_tensor(self.slot_identities)
+            encoded = torch.cat((encoded, keys), dim=-1)
+        return ego, encoded
 
     @torch.no_grad()
     def command(self, pose, twist, variance, tracks, step):

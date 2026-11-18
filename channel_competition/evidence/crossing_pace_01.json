@@ -1,0 +1,2717 @@
+{
+  "plan": {
+    "parent": "channel_competition\\models\\object_motion_01\\v29.pt",
+    "calibration_source": "channel_competition\\results\\object_motion_01\\training\\ep11\\bio_direct_restart_5s3d_left_onset_22p2_s116001.npz",
+    "calibration_time_s": 22.64,
+    "crossing_scale": 0.25153031945228577,
+    "gain_levels": {
+      "release": 1.0,
+      "support": 2.0
+    },
+    "screen": {
+      "early_116001": [
+        {
+          "seed": 116001,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "restart_5s3d_left_onset_22p2",
+            "family": "mixed",
+            "pattern": "restart_5s3d",
+            "mirror": -1,
+            "start": [
+              0.0,
+              0.0,
+              -0.12
+            ],
+            "goal": [
+              18.5,
+              0.0,
+              0.0
+            ],
+            "length": 18.5,
+            "limits": [
+              -1.3,
+              19.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  3.0,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  6.2,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  9.4,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  12.6,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  15.8,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_1",
+                "center": [
+                  3.9,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    5.0,
+                    12.666666666666666,
+                    14.666666666666666,
+                    22.333333333333332
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_2",
+                "center": [
+                  10.3,
+                  -2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    17.0,
+                    24.666666666666664,
+                    26.666666666666664,
+                    34.33333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_3",
+                "center": [
+                  14.9,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    22.2,
+                    29.866666666666664,
+                    31.866666666666664,
+                    39.53333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              }
+            ]
+          }
+        },
+        116101
+      ],
+      "early_100122": [
+        {
+          "seed": 100122,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "restart_5s3d_left_onset_22p2",
+            "family": "mixed",
+            "pattern": "restart_5s3d",
+            "mirror": -1,
+            "start": [
+              0.0,
+              0.0,
+              -0.12
+            ],
+            "goal": [
+              18.5,
+              0.0,
+              0.0
+            ],
+            "length": 18.5,
+            "limits": [
+              -1.3,
+              19.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  3.0,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  6.2,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  9.4,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  12.6,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  15.8,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_1",
+                "center": [
+                  3.9,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    5.0,
+                    12.666666666666666,
+                    14.666666666666666,
+                    22.333333333333332
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_2",
+                "center": [
+                  10.3,
+                  -2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    17.0,
+                    24.666666666666664,
+                    26.666666666666664,
+                    34.33333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_3",
+                "center": [
+                  14.9,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    22.2,
+                    29.866666666666664,
+                    31.866666666666664,
+                    39.53333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              }
+            ]
+          }
+        },
+        null
+      ]
+    },
+    "guards": {
+      "four_walls": [
+        {
+          "seed": 98302,
+          "spec": {
+            "name": "new_density",
+            "family": "static",
+            "pattern": "new_density",
+            "start": [
+              0.0,
+              0.0,
+              0.12
+            ],
+            "goal": [
+              10.8,
+              0.0,
+              0.0
+            ],
+            "length": 10.8,
+            "limits": [
+              -1.3,
+              12.100000000000001,
+              -3.1,
+              3.1
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  2.5,
+                  -0.8
+                ],
+                "half_size": [
+                  0.18,
+                  0.75
+                ]
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  4.3,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ]
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  6.2,
+                  -1.0
+                ],
+                "half_size": [
+                  0.18,
+                  0.85
+                ]
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  8.2,
+                  0.9
+                ],
+                "half_size": [
+                  0.18,
+                  1.0
+                ]
+              }
+            ]
+          },
+          "extraction": {
+            "source": "dynamic_mppi_01/new_density",
+            "mirrored": false
+          }
+        },
+        112702
+      ],
+      "eight_walls": [
+        {
+          "seed": 100152,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "slanted_8s_left",
+            "family": "static",
+            "pattern": "slanted_8s",
+            "mirror": -1,
+            "start": [
+              0.0,
+              0.0,
+              -0.12
+            ],
+            "goal": [
+              19.5,
+              0.0,
+              0.0
+            ],
+            "length": 19.5,
+            "limits": [
+              -1.3,
+              20.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  2.6,
+                  -1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": -0.32
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  4.6,
+                  1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": 0.22
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  6.8,
+                  -1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": -0.22
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  8.8,
+                  1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": 0.32
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  11.0,
+                  -1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": -0.22
+              },
+              {
+                "name": "wall_6",
+                "center": [
+                  13.0,
+                  1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": 0.22
+              },
+              {
+                "name": "wall_7",
+                "center": [
+                  15.2,
+                  -1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": -0.32
+              },
+              {
+                "name": "wall_8",
+                "center": [
+                  17.2,
+                  1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": 0.22
+              }
+            ]
+          }
+        },
+        null
+      ],
+      "late_restart": [
+        {
+          "seed": 100122,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "restart_5s3d_left_onset_26p2",
+            "family": "mixed",
+            "pattern": "restart_5s3d",
+            "mirror": -1,
+            "start": [
+              0.0,
+              0.0,
+              -0.12
+            ],
+            "goal": [
+              18.5,
+              0.0,
+              0.0
+            ],
+            "length": 18.5,
+            "limits": [
+              -1.3,
+              19.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  3.0,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  6.2,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  9.4,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  12.6,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  15.8,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_1",
+                "center": [
+                  3.9,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    5.0,
+                    12.666666666666666,
+                    14.666666666666666,
+                    22.333333333333332
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_2",
+                "center": [
+                  10.3,
+                  -2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    17.0,
+                    24.666666666666664,
+                    26.666666666666664,
+                    34.33333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_3",
+                "center": [
+                  14.9,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    26.2,
+                    33.86666666666666,
+                    35.86666666666666,
+                    43.53333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              }
+            ]
+          }
+        },
+        null
+      ],
+      "safe_crossing": [
+        {
+          "seed": 116703,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "interleaved_5s3d_left",
+            "family": "mixed",
+            "pattern": "interleaved_5s3d",
+            "mirror": -1,
+            "start": [
+              0.0,
+              0.0,
+              -0.12
+            ],
+            "goal": [
+              18.5,
+              0.0,
+              0.0
+            ],
+            "length": 18.5,
+            "limits": [
+              -1.3,
+              19.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  3.0,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  6.2,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  9.4,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  12.6,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  15.8,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "crossing_1",
+                "center": [
+                  4.6,
+                  0.8
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    7.555555555555555,
+                    19.11111111111111,
+                    23.11111111111111
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -3.4000000000000004
+                    ],
+                    [
+                      0.0,
+                      1.8
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "crossing_2",
+                "center": [
+                  10.9,
+                  2.35
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    0.45454545454545325,
+                    9.909090909090907,
+                    18.909090909090907
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      0.2499999999999991
+                    ],
+                    [
+                      0.0,
+                      -4.95
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "crossing_3",
+                "center": [
+                  14.2,
+                  -1.3000000000000003
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    7.800000000000001,
+                    18.200000000000003,
+                    20.8
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      3.9000000000000004
+                    ],
+                    [
+                      0.0,
+                      -1.299999999999999
+                    ],
+                    [
+                      0.0,
+                      -1.7763568394002505e-15
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              }
+            ]
+          }
+        },
+        116803
+      ],
+      "original_restart": [
+        {
+          "seed": 100122,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "restart_5s3d_left",
+            "family": "mixed",
+            "pattern": "restart_5s3d",
+            "mirror": -1,
+            "start": [
+              0.0,
+              0.0,
+              -0.12
+            ],
+            "goal": [
+              18.5,
+              0.0,
+              0.0
+            ],
+            "length": 18.5,
+            "limits": [
+              -1.3,
+              19.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  3.0,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  6.2,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  9.4,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  12.6,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  15.8,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_1",
+                "center": [
+                  3.9,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    5.0,
+                    12.666666666666666,
+                    14.666666666666666,
+                    22.333333333333332
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_2",
+                "center": [
+                  10.3,
+                  -2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    17.0,
+                    24.666666666666664,
+                    26.666666666666664,
+                    34.33333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_3",
+                "center": [
+                  14.9,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    27.0,
+                    34.666666666666664,
+                    36.666666666666664,
+                    44.33333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              }
+            ]
+          }
+        },
+        null
+      ],
+      "reactive_right": [
+        {
+          "seed": 117002,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "restart_5s3d_right_onset_23",
+            "family": "mixed",
+            "pattern": "restart_5s3d",
+            "mirror": 1,
+            "start": [
+              0.0,
+              0.0,
+              0.12
+            ],
+            "goal": [
+              18.5,
+              0.0,
+              0.0
+            ],
+            "length": 18.5,
+            "limits": [
+              -1.3,
+              19.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  3.0,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  6.2,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  9.4,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  12.6,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  15.8,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "restart_1",
+                "center": [
+                  3.9,
+                  -2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    5.0,
+                    12.666666666666666,
+                    14.666666666666666,
+                    22.333333333333332
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": 0.0
+              },
+              {
+                "name": "restart_2",
+                "center": [
+                  10.3,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    17.0,
+                    24.666666666666664,
+                    26.666666666666664,
+                    34.33333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": 0.0
+              },
+              {
+                "name": "restart_3",
+                "center": [
+                  14.9,
+                  -2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    23.0,
+                    30.666666666666664,
+                    32.666666666666664,
+                    40.33333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": 0.0
+              }
+            ]
+          }
+        },
+        117102
+      ],
+      "crossing_wall": [
+        {
+          "seed": 117004,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "interleaved_5s3d_left",
+            "family": "mixed",
+            "pattern": "interleaved_5s3d",
+            "mirror": -1,
+            "start": [
+              0.0,
+              0.0,
+              -0.12
+            ],
+            "goal": [
+              18.5,
+              0.0,
+              0.0
+            ],
+            "length": 18.5,
+            "limits": [
+              -1.3,
+              19.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  3.0,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  6.2,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  9.4,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  12.6,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  15.8,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "crossing_1",
+                "center": [
+                  4.6,
+                  0.8
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    7.555555555555555,
+                    19.11111111111111,
+                    23.11111111111111
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -3.4000000000000004
+                    ],
+                    [
+                      0.0,
+                      1.8
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "crossing_2",
+                "center": [
+                  10.9,
+                  2.35
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    0.45454545454545325,
+                    9.909090909090907,
+                    18.909090909090907
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      0.2499999999999991
+                    ],
+                    [
+                      0.0,
+                      -4.95
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "crossing_3",
+                "center": [
+                  14.2,
+                  -1.3000000000000003
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    7.800000000000001,
+                    18.200000000000003,
+                    20.8
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      3.9000000000000004
+                    ],
+                    [
+                      0.0,
+                      -1.299999999999999
+                    ],
+                    [
+                      0.0,
+                      -1.7763568394002505e-15
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              }
+            ]
+          }
+        },
+        117104
+      ]
+    },
+    "fresh": {
+      "four_walls": [
+        {
+          "seed": 118201,
+          "spec": {
+            "name": "new_density",
+            "family": "static",
+            "pattern": "new_density",
+            "start": [
+              0.0,
+              0.0,
+              0.12
+            ],
+            "goal": [
+              10.8,
+              0.0,
+              0.0
+            ],
+            "length": 10.8,
+            "limits": [
+              -1.3,
+              12.100000000000001,
+              -3.1,
+              3.1
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  2.5,
+                  -0.8
+                ],
+                "half_size": [
+                  0.18,
+                  0.75
+                ]
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  4.3,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ]
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  6.2,
+                  -1.0
+                ],
+                "half_size": [
+                  0.18,
+                  0.85
+                ]
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  8.2,
+                  0.9
+                ],
+                "half_size": [
+                  0.18,
+                  1.0
+                ]
+              }
+            ]
+          },
+          "extraction": {
+            "source": "dynamic_mppi_01/new_density",
+            "mirrored": false
+          }
+        },
+        118301
+      ],
+      "early_restart": [
+        {
+          "seed": 118202,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "restart_5s3d_left_onset_22p2",
+            "family": "mixed",
+            "pattern": "restart_5s3d",
+            "mirror": -1,
+            "start": [
+              0.0,
+              0.0,
+              -0.12
+            ],
+            "goal": [
+              18.5,
+              0.0,
+              0.0
+            ],
+            "length": 18.5,
+            "limits": [
+              -1.3,
+              19.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  3.0,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  6.2,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  9.4,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  12.6,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  15.8,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_1",
+                "center": [
+                  3.9,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    5.0,
+                    12.666666666666666,
+                    14.666666666666666,
+                    22.333333333333332
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_2",
+                "center": [
+                  10.3,
+                  -2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    17.0,
+                    24.666666666666664,
+                    26.666666666666664,
+                    34.33333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_3",
+                "center": [
+                  14.9,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    22.2,
+                    29.866666666666664,
+                    31.866666666666664,
+                    39.53333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              }
+            ]
+          }
+        },
+        118302
+      ],
+      "crossing_wall": [
+        {
+          "seed": 118203,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "interleaved_5s3d_left",
+            "family": "mixed",
+            "pattern": "interleaved_5s3d",
+            "mirror": -1,
+            "start": [
+              0.0,
+              0.0,
+              -0.12
+            ],
+            "goal": [
+              18.5,
+              0.0,
+              0.0
+            ],
+            "length": 18.5,
+            "limits": [
+              -1.3,
+              19.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  3.0,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  6.2,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  9.4,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  12.6,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  15.8,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "crossing_1",
+                "center": [
+                  4.6,
+                  0.8
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    7.555555555555555,
+                    19.11111111111111,
+                    23.11111111111111
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -3.4000000000000004
+                    ],
+                    [
+                      0.0,
+                      1.8
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "crossing_2",
+                "center": [
+                  10.9,
+                  2.35
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    0.45454545454545325,
+                    9.909090909090907,
+                    18.909090909090907
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      0.2499999999999991
+                    ],
+                    [
+                      0.0,
+                      -4.95
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "crossing_3",
+                "center": [
+                  14.2,
+                  -1.3000000000000003
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    7.800000000000001,
+                    18.200000000000003,
+                    20.8
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      3.9000000000000004
+                    ],
+                    [
+                      0.0,
+                      -1.299999999999999
+                    ],
+                    [
+                      0.0,
+                      -1.7763568394002505e-15
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              }
+            ]
+          }
+        },
+        118303
+      ]
+    },
+    "selection": "Prefer more early successes with the 116001 causal branch required. Require both original static trajectories, all previously safe guard passages, and prefer smaller gain on ties.",
+    "fitting": "One sensory scale from the archived first positive target contrast. Two gains compared in closed-loop. The planner contributed no deployment weights, training targets or controller commands to these candidates."
+  },
+  "screen": {
+    "release": {
+      "early_116001": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 116001,
+        "intent_seed": 116101,
+        "safe": false,
+        "time_s": 24.3,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 24.289000000011253,
+            "geometry_time_s": 24.28800000001125,
+            "geom_ids": [
+              46,
+              64
+            ],
+            "bodies": [
+              "RL_calf",
+              "restart_3_body"
+            ],
+            "pair": [
+              "",
+              "restart_3"
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\encounter_curriculum_01\\pace\\screen\\ep01\\bio_direct_restart_5s3d_left_onset_22p2_s116001.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": null,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.6680263551788895
+        }
+      },
+      "early_100122": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 100122,
+        "intent_seed": null,
+        "safe": false,
+        "time_s": 24.6,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 24.594000000011626,
+            "geometry_time_s": 24.593000000011624,
+            "geom_ids": [
+              49,
+              64
+            ],
+            "bodies": [
+              "RL_calf",
+              "restart_3_body"
+            ],
+            "pair": [
+              "RL",
+              "restart_3"
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\encounter_curriculum_01\\pace\\screen\\ep02\\bio_direct_restart_5s3d_left_onset_22p2_s100122.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": null,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.4755626841810632
+        }
+      }
+    },
+    "support": {
+      "early_116001": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 116001,
+        "intent_seed": 116101,
+        "safe": true,
+        "time_s": 25.46,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\encounter_curriculum_01\\pace\\screen\\ep03\\bio_direct_restart_5s3d_left_onset_22p2_s116001.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.32,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.7304298820444785
+        }
+      },
+      "early_100122": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 100122,
+        "intent_seed": null,
+        "safe": false,
+        "time_s": 24.52,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 24.50700000001152,
+            "geometry_time_s": 24.506000000011518,
+            "geom_ids": [
+              22,
+              64
+            ],
+            "bodies": [
+              "FL_calf",
+              "restart_3_body"
+            ],
+            "pair": [
+              "",
+              "restart_3"
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\encounter_curriculum_01\\pace\\screen\\ep04\\bio_direct_restart_5s3d_left_onset_22p2_s100122.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": null,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.496134038115066
+        }
+      }
+    }
+  },
+  "guards": {
+    "support": {
+      "four_walls": {
+        "task": "new_density",
+        "seed": 98302,
+        "intent_seed": 112702,
+        "safe": true,
+        "time_s": 32.9,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\encounter_curriculum_01\\pace\\guards\\ep01\\bio_direct_new_density_s98302.npz"
+      },
+      "eight_walls": {
+        "task": "slanted_8s_left",
+        "seed": 100152,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 43.18,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\encounter_curriculum_01\\pace\\guards\\ep02\\bio_direct_slanted_8s_left_s100152.npz"
+      },
+      "late_restart": {
+        "task": "restart_5s3d_left_onset_26p2",
+        "seed": 100122,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 27.84,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\encounter_curriculum_01\\pace\\guards\\ep03\\bio_direct_restart_5s3d_left_onset_26p2_s100122.npz",
+        "restart": {
+          "onset_s": 26.2,
+          "first_tail_clear_s": 26.84,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 1.3349686905961728
+        }
+      },
+      "safe_crossing": {
+        "task": "interleaved_5s3d_left",
+        "seed": 116703,
+        "intent_seed": 116803,
+        "safe": false,
+        "time_s": 33.06,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 33.06000000000577,
+            "geometry_time_s": 33.059000000005774,
+            "geom_ids": [
+              58,
+              63
+            ],
+            "bodies": [
+              "RR_calf",
+              "crossing_2_body"
+            ],
+            "pair": [
+              "",
+              "crossing_2"
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\encounter_curriculum_01\\pace\\guards\\ep04\\bio_direct_interleaved_5s3d_left_s116703.npz"
+      },
+      "original_restart": {
+        "task": "restart_5s3d_left",
+        "seed": 100122,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 27.900000000000002,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\encounter_curriculum_01\\pace\\guards\\ep05\\bio_direct_restart_5s3d_left_s100122.npz",
+        "restart": {
+          "onset_s": 27.0,
+          "first_tail_clear_s": 26.84,
+          "passed_before_onset": true,
+          "min_center_distance_after_onset_before_tail_m": null
+        }
+      },
+      "reactive_right": {
+        "task": "restart_5s3d_right_onset_23",
+        "seed": 117002,
+        "intent_seed": 117102,
+        "safe": true,
+        "time_s": 25.26,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\encounter_curriculum_01\\pace\\guards\\ep06\\bio_direct_restart_5s3d_right_onset_23_s117002.npz",
+        "restart": {
+          "onset_s": 23.0,
+          "first_tail_clear_s": 24.2,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 1.1281864317152097
+        }
+      },
+      "crossing_wall": {
+        "task": "interleaved_5s3d_left",
+        "seed": 117004,
+        "intent_seed": 117104,
+        "safe": false,
+        "time_s": 18.04,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 18.0270000000036,
+            "geometry_time_s": 18.0260000000036,
+            "geom_ids": [
+              2,
+              61
+            ],
+            "bodies": [
+              "world",
+              "RR_calf"
+            ],
+            "pair": [
+              "wall_2",
+              "RR"
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\encounter_curriculum_01\\pace\\guards\\ep07\\bio_direct_interleaved_5s3d_left_s117004.npz"
+      }
+    }
+  },
+  "selection": {
+    "eligible": [
+      "support"
+    ],
+    "qualified": [],
+    "selected": null,
+    "static_exact": {
+      "support": {
+        "four_walls": true,
+        "eight_walls": true
+      }
+    }
+  },
+  "fresh": {},
+  "checkpoints": {
+    "release": "channel_competition/models/crossing_pace_01/release.pt",
+    "support": "channel_competition/models/crossing_pace_01/support.pt"
+  },
+  "selected_checkpoint": null,
+  "new_gradient_updates": 0,
+  "new_physical_episodes": {
+    "screen": 4,
+    "guards": 7,
+    "fresh": 0
+  },
+  "paired_v29_prefixes": {
+    "release": {
+      "early_116001": {
+        "identical_entire_trajectory": false,
+        "equal_prefix_ticks": 270,
+        "identical_prefix_poses": true,
+        "first_action_difference_s": 5.44,
+        "v29_command": [
+          0.7756606340408325,
+          -0.43296128511428833
+        ],
+        "candidate_command": [
+          0.7878314852714539,
+          -0.43296128511428833
+        ]
+      },
+      "early_100122": {
+        "identical_entire_trajectory": false,
+        "equal_prefix_ticks": 265,
+        "identical_prefix_poses": true,
+        "first_action_difference_s": 5.34,
+        "v29_command": [
+          0.7810691595077515,
+          -0.43176156282424927
+        ],
+        "candidate_command": [
+          0.7811232805252075,
+          -0.43176156282424927
+        ]
+      }
+    },
+    "support": {
+      "early_116001": {
+        "identical_entire_trajectory": false,
+        "equal_prefix_ticks": 270,
+        "identical_prefix_poses": true,
+        "first_action_difference_s": 5.44,
+        "v29_command": [
+          0.7756606340408325,
+          -0.43296128511428833
+        ],
+        "candidate_command": [
+          0.7994725108146667,
+          -0.43296128511428833
+        ]
+      },
+      "early_100122": {
+        "identical_entire_trajectory": false,
+        "equal_prefix_ticks": 265,
+        "identical_prefix_poses": true,
+        "first_action_difference_s": 5.34,
+        "v29_command": [
+          0.7810691595077515,
+          -0.43176156282424927
+        ],
+        "candidate_command": [
+          0.7811798453330994,
+          -0.43176156282424927
+        ]
+      },
+      "four_walls": {
+        "identical_entire_trajectory": true,
+        "equal_prefix_ticks": 1643,
+        "identical_prefix_poses": true,
+        "first_action_difference_s": null
+      },
+      "eight_walls": {
+        "identical_entire_trajectory": true,
+        "equal_prefix_ticks": 2157,
+        "identical_prefix_poses": true,
+        "first_action_difference_s": null
+      },
+      "late_restart": {
+        "identical_entire_trajectory": false,
+        "equal_prefix_ticks": 265,
+        "identical_prefix_poses": true,
+        "first_action_difference_s": 5.34,
+        "v29_command": [
+          0.7810691595077515,
+          -0.43176156282424927
+        ],
+        "candidate_command": [
+          0.7811798453330994,
+          -0.43176156282424927
+        ]
+      },
+      "safe_crossing": {
+        "identical_entire_trajectory": false,
+        "equal_prefix_ticks": 415,
+        "identical_prefix_poses": true,
+        "first_action_difference_s": 8.34,
+        "v29_command": [
+          0.42137137055397034,
+          0.052124809473752975
+        ],
+        "candidate_command": [
+          0.421501100063324,
+          0.052124809473752975
+        ]
+      },
+      "original_restart": {
+        "identical_entire_trajectory": false,
+        "equal_prefix_ticks": 265,
+        "identical_prefix_poses": true,
+        "first_action_difference_s": 5.34,
+        "v29_command": [
+          0.7810691595077515,
+          -0.43176156282424927
+        ],
+        "candidate_command": [
+          0.7811798453330994,
+          -0.43176156282424927
+        ]
+      },
+      "reactive_right": {
+        "identical_entire_trajectory": false,
+        "equal_prefix_ticks": 265,
+        "identical_prefix_poses": true,
+        "first_action_difference_s": 5.34,
+        "v29_command": [
+          0.7684067487716675,
+          0.45636072754859924
+        ],
+        "candidate_command": [
+          0.7950943112373352,
+          0.45636072754859924
+        ]
+      },
+      "crossing_wall": {
+        "identical_entire_trajectory": true,
+        "equal_prefix_ticks": 900,
+        "identical_prefix_poses": true,
+        "first_action_difference_s": null
+      }
+    }
+  }
+}

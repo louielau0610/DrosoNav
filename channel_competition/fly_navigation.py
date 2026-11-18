@@ -568,7 +568,8 @@ def turning_relative_projection(projected, speed, yaw_rate, lag):
     return relative,theta
 
 
-def body_directional_field(ego,objects,directions,extent,boundaries=False):
+def body_directional_field(ego,objects,directions,extent,boundaries=False,preserve_contact_direction=False,
+                           use_margin_uncertainty=False):
     """Shared body-sized sensory geometry for functional and GRU controllers."""
     angle=.5*torch.atan2(objects[...,10],objects[...,11]+(objects[...,7]==0))
     c,s=angle.cos().abs(),angle.sin().abs()
@@ -578,7 +579,9 @@ def body_directional_field(ego,objects,directions,extent,boundaries=False):
         c,s=ego[:,3].abs(),ego[:,2].abs()
         x=c*extent[0]+s*extent[1];y=s*extent[0]+c*extent[1]
         ego=torch.cat((ego[:,:9],ego[:,9:]-torch.stack((y/3.,y/3.,x/10.,x/10.),-1)),-1)
-    return directional_field(ego,receptive,directions)
+    return directional_field(ego,receptive,directions,
+                             measured_half_size=objects[...,8:10] if preserve_contact_direction else None,
+                             use_margin_uncertainty=use_margin_uncertainty)
 
 
 def frontal_motion_context(ego,objects,raw_tracks,extent,width):
@@ -660,7 +663,10 @@ class MotionAnticipation(nn.Module):
             extra=dict(anticipated_body_risk=proximity)
         front=torch.sigmoid(center[...,0]/width[0])
         directional=torch.stack((front,1.-front),-1)
-        brake=1.-torch.exp(-(proximity[...,None]*directional).sum(1))
+        brake_sources=proximity[...,None]*directional
+        brake=1.-torch.exp(-brake_sources.sum(1))
+        if getattr(self,'record_brake_sources',False):
+            extra['object_brake_sources']=brake_sources
         return local,brake,dict(anticipated_columns=local,anticipated_brake=brake,
             anticipated_temporal_columns=temporal_local,
             anticipated_activity=columns.sum(1),
