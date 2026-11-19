@@ -128,7 +128,8 @@ def run_branch(job):
     else:
         replacement = patch.object(bio_simulation, "BioNavigator", partial(
             WallHandoff, receiving=trial["after"], station_x_m=trial.get("station"),
-            receiving_path=trial.get("checkpoint"), switch_time_s=trial.get("switch_s")))
+            receiving_path=trial.get("checkpoint"), switch_time_s=trial.get("switch_s"),
+            receiving_intent=trial.get("receiving_intent")))
     with replacement:
         row = bio_simulation.navigate((target, spec, seed, plan, None, False))
     time_s = row["controller_budget"]["handoff_s"]

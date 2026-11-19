@@ -284,6 +284,9 @@ class FlyPassageResponseNetwork(FlyPersistentPaceNetwork):
     def passage_travel(self, native, activity):
         return native + self.passage_drive_gain.clamp_min(0.) * F.softplus(self.raw_advance) * activity
 
+    def forward_withdrawal(self, fields, native, suppress_travel, suppress_turn):
+        return suppress_travel
+
     def dynamics(self, features, state, dt=None, with_value=True, passage_suppression=None, **options):
         width = self.p.object_slots * 10
         mean, value, updated, neural = super().dynamics(
@@ -311,6 +314,7 @@ class FlyPassageResponseNetwork(FlyPersistentPaceNetwork):
         travel_activity = turn_activity = activity
         if passage_suppression is not None:
             suppress_travel, suppress_turn = passage_suppression
+            suppress_travel = self.forward_withdrawal(fields,native,suppress_travel,suppress_turn)
             travel_activity = activity * (1. - suppress_travel)
             turn_activity = activity * (1. - suppress_turn)
         # Only release the residual dynamic brake of the same track after the v30 response.

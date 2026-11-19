@@ -29,7 +29,8 @@ STATION_X_M = 5.4
 class WallHandoff(BioNavigator):
     """Warm the receiving actor on the executed prefix, including the real preceding commands."""
 
-    def __init__(self, *args, receiving, station_x_m=STATION_X_M, receiving_path=None, switch_time_s=None, **kwargs):
+    def __init__(self, *args, receiving, station_x_m=STATION_X_M, receiving_path=None, switch_time_s=None,
+                 receiving_intent=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.receiving_path = WEIGHTS[receiving] if receiving_path is None else receiving_path
         payload = torch.load(self.receiving_path, map_location="cpu", weights_only=True)
@@ -37,6 +38,7 @@ class WallHandoff(BioNavigator):
         self.receiver_state = self.receiver.initial(1)
         self.receiver_rng = torch.Generator().set_state(self.intent_generator.get_state())
         self.receiving = receiving
+        self.receiving_intent = receiving_intent
         self.station_x_m = station_x_m
         self.switch_step = None if switch_time_s is None else round(switch_time_s / DT)
         self.receiver_training = payload.get("training", {})
@@ -49,6 +51,8 @@ class WallHandoff(BioNavigator):
         reached = pose[0] >= self.station_x_m if self.switch_step is None else step >= self.switch_step
         if decision and self.handoff_s is None and reached:
             self.model, self.state, self.intent_generator = self.receiver, self.receiver_state, self.receiver_rng
+            if self.receiving_intent is not None:
+                self.state[3].fill_(self.receiving_intent)
             self.checkpoint, self.training = str(self.receiving_path), self.receiver_training
             self.handoff_s = step * DT
         command = super().command(pose, twist, variance, tracks, step)

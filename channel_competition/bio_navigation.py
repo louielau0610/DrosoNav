@@ -285,6 +285,20 @@ def model_from_checkpoint(payload):
     elif architecture == 'fly_circuit_v33':
         from channel_competition.crossing_choice import FlyCrossingChoiceNetwork
         model = FlyCrossingChoiceNetwork(parameters)
+    elif architecture in ('fly_circuit_v34', 'fly_circuit_v34_surface'):
+        from channel_competition.passage_intent import FlyPassageIntentNetwork, FlySurfacePassageIntentNetwork
+        cls = FlySurfacePassageIntentNetwork if architecture.endswith('_surface') else FlyPassageIntentNetwork
+        model = cls(parameters)
+    elif architecture == 'fly_circuit_v35':
+        from channel_competition.wall_retention import FlyWallRetentionNetwork
+        model = FlyWallRetentionNetwork(parameters)
+    elif architecture in ('fly_circuit_v36','fly_circuit_v36_stable','fly_circuit_v36_progress'):
+        from channel_competition.wall_entry import FlyProgressWallEntryNetwork, FlyStableWallEntryNetwork, FlyWallEntryNetwork
+        model = {cls.architecture:cls for cls in (FlyWallEntryNetwork,FlyStableWallEntryNetwork,
+                                                 FlyProgressWallEntryNetwork)}[architecture](parameters)
+    elif architecture == 'fly_circuit_v37':
+        from channel_competition.passage_recovery import FlyPassageRecoveryNetwork
+        model = FlyPassageRecoveryNetwork(parameters)
     elif architecture=='split':
         model=SplitNavigationNetwork(parameters)
     else:

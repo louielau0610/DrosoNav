@@ -2,7 +2,15 @@
 
 ## 足式仿真研究
 
-当前足式研究候选 **v33** 能在部分横穿相遇中让运动体先过。网络沿用 v32 的近墙方向感觉，按每个运动体估算减速空间和通过时机，调节它引起的额外转向。在 18 个已见条件中，v33 安全通过 18 个，v31 通过 16 个。冻结后的六个新混合条件，v33、v31、v15 分别通过 5、3、2 个。两组新静态条件均复现 v21 的指令和机身位姿。尚余左侧早重启 120203，原路线碰第五墙，单独撤去额外转向或前进驱动均改为碰运动体。[算法与续跑记录](channel_competition/README.md#第四墙出口与横穿时机) · [v33 权重](channel_competition/models/crossing_choice_01/turn.pt) · [四版录像终帧](channel_competition/evidence/crossing_choice_01_final.png)
+**v37 在 60 个已见条件中安全通过 55 个，保住 v36 的全部 53 个成功条件。** 它从 v35 的四墙路线和 v15 的横穿路线学习短时绕行意图与逐对象前进调节，修复四墙 127703 超时和横穿 127707 碰撞。启用新通路的零更新对照也通过这两个条件。冻结后的八组新随机流和四个同种子变体中，v37 与 v36 分别同为 7/8 和 3/4，成败逐例一致。下一步重点是远距离进场未能越过首墙，以及越过首墙后反复退回。[训练、对照和复现](channel_competition/README.md#从四墙与横穿成功轨迹学习) · [完整记录](channel_competition/evidence/passage_recovery_01.json) · [v37 权重](channel_competition/models/passage_recovery_01/brief.pt)
+
+上一轮的 v36 根据墙端相对运动及前进指令的实际执行情况学习何时收缩绕行意图。42 个已见条件中，v34、v35、v36 分别通过 37、38、40 个。冻结后的 12 个配对条件中 v34 和 v36 逐例同成同败，七组新随机流三版均为 3/7。[方法和复现](channel_competition/README.md#首墙端点与进场速度) · [证据](channel_competition/evidence/wall_entry_01.json) · [v36 权重](channel_competition/models/wall_entry_01/progress.pt)
+
+v35 阶段将 v34 保留为主候选，v35 用作研究分支。 v35 从成功轨迹学习何时收缩持续意图，同时通过拟合的足式身体响应优化未来 0.8 秒的运动。34 个已见条件中，v34、直接模仿、加入身体预测分别通过 32、31、33 个。冻结后的六组新随机流分别通过 5、4、3 个，两项同种子几何变体分别通过 0、1、2 个。v35 救回了旧四墙超时，却在两个原本可通过的新四墙种子上超时。[配对结果与训练入口](channel_competition/README.md#首墙进场与短时身体预测) · [v35 权重](channel_competition/models/wall_retention_01/imagined.pt)
+
+此前的足式研究候选 **v34** 从 v33 学习在两侧障碍共同限制通路时调节持续意图。已见条件从 25/26 提高到 26/26。冻结后，v34 与 v33 在六个新混合条件中均为 5/6，两项新静态条件均为 1/2。剩余问题集中在末墙加长后的运动体碰撞，以及换种子后的首墙反复进退。[同历史干预与续跑说明](channel_competition/README.md#墙间通行时的持续意图) · [v34 权重](channel_competition/models/passage_intent_01/surface.pt)
+
+上一轮足式研究候选 **v33** 能在部分横穿相遇中让运动体先过。网络沿用 v32 的近墙方向感觉，按每个运动体估算减速空间和通过时机，调节它引起的额外转向。在 18 个已见条件中，v33 安全通过 18 个，v31 通过 16 个。冻结后的六个新混合条件，v33、v31、v15 分别通过 5、3、2 个。两组新静态条件均复现 v21 的指令和机身位姿。尚余左侧早重启 120203，原路线碰第五墙，单独撤去额外转向或前进驱动均改为碰运动体。[算法与续跑记录](channel_competition/README.md#第四墙出口与横穿时机) · [v33 权重](channel_competition/models/crossing_choice_01/turn.pt) · [四版录像终帧](channel_competition/evidence/crossing_choice_01_final.png)
 
 上一轮的 **v31** 从 v30 的 8/12 提高到 11/12 个已见条件安全通过，救回两条早重启与一条连续交错。三个静态回合逐步轨迹一致。冻结后的六个配对条件，v31、v30、v15 分别通过 5、3、3 个。v31 在交错 119203 新增一次第四墙接触。后续 v32 修复了贴墙时 64 路局部距离全部归零的表示问题，救回 117004，同时丢掉一条相位变化交错，当时选定了 v31。足式 Go2 的完整动作仍由网络产生。[算法、失败归因与分项结果](channel_competition/README.md#横穿动作与贴墙感觉) · [v31 权重](channel_competition/models/passage_response_01/opponent_fit.pt) · 本地录像 `channel_competition/results/passage_response_01/video/restart_100122.mp4`
 

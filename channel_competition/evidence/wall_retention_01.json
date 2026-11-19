@@ -1,0 +1,4597 @@
+{
+  "selection": "imagined",
+  "checkpoint": "channel_competition/models/wall_retention_01/imagined.pt",
+  "known_eligible": true,
+  "regressions_on_confirmation": {
+    "six_streams": [
+      "four_a",
+      "four_b"
+    ],
+    "shape_changes": []
+  },
+  "known": {
+    "v34": {
+      "passed": 32,
+      "total": 34,
+      "collisions": 1,
+      "failed": [
+        "fresh_longer_wall_left",
+        "fresh_four_walls"
+      ]
+    },
+    "direct": {
+      "passed": 31,
+      "total": 34,
+      "collisions": 3,
+      "failed": [
+        "fresh_longer_wall_left",
+        "crossing_118203",
+        "restart_21p6"
+      ]
+    },
+    "imagined": {
+      "passed": 33,
+      "total": 34,
+      "collisions": 1,
+      "failed": [
+        "fresh_longer_wall_left"
+      ]
+    }
+  },
+  "known_paired": {
+    "direct": {
+      "rescued": [
+        "fresh_four_walls"
+      ],
+      "lost": [
+        "crossing_118203",
+        "restart_21p6"
+      ],
+      "paired_safe": 30,
+      "median_time_change_s": 0.059999999999996945,
+      "over_5s_slower": {}
+    },
+    "imagined": {
+      "rescued": [
+        "fresh_four_walls"
+      ],
+      "lost": [],
+      "paired_safe": 32,
+      "median_time_change_s": -0.10000000000000142,
+      "over_5s_slower": {}
+    }
+  },
+  "fresh": {
+    "six_streams": {
+      "methods": {
+        "v34": {
+          "passed": 5,
+          "total": 6,
+          "collisions": 1,
+          "failed": [
+            "long_wall"
+          ]
+        },
+        "direct": {
+          "passed": 4,
+          "total": 6,
+          "collisions": 1,
+          "failed": [
+            "four_b",
+            "long_wall"
+          ]
+        },
+        "imagined": {
+          "passed": 3,
+          "total": 6,
+          "collisions": 1,
+          "failed": [
+            "four_a",
+            "four_b",
+            "long_wall"
+          ]
+        }
+      },
+      "paired": {
+        "direct": {
+          "rescued": [],
+          "lost": [
+            "four_b"
+          ],
+          "paired_safe": 4,
+          "median_time_change_s": -0.009999999999999787,
+          "over_5s_slower": {}
+        },
+        "imagined": {
+          "rescued": [],
+          "lost": [
+            "four_a",
+            "four_b"
+          ],
+          "paired_safe": 3,
+          "median_time_change_s": 0.0,
+          "over_5s_slower": {}
+        }
+      }
+    },
+    "shape_changes": {
+      "methods": {
+        "v34": {
+          "passed": 0,
+          "total": 2,
+          "collisions": 1,
+          "failed": [
+            "long_mover",
+            "short_wall"
+          ]
+        },
+        "direct": {
+          "passed": 1,
+          "total": 2,
+          "collisions": 1,
+          "failed": [
+            "long_mover"
+          ]
+        },
+        "imagined": {
+          "passed": 2,
+          "total": 2,
+          "collisions": 0,
+          "failed": []
+        }
+      },
+      "paired": {
+        "direct": {
+          "rescued": [
+            "short_wall"
+          ],
+          "lost": [],
+          "paired_safe": 0,
+          "median_time_change_s": null,
+          "over_5s_slower": {}
+        },
+        "imagined": {
+          "rescued": [
+            "long_mover",
+            "short_wall"
+          ],
+          "lost": [],
+          "paired_safe": 0,
+          "median_time_change_s": null,
+          "over_5s_slower": {}
+        }
+      }
+    }
+  },
+  "early": [
+    {
+      "first": "surface",
+      "first_checkpoint": "channel_competition/models/passage_intent_01/surface.pt",
+      "after": "global",
+      "checkpoint": "channel_competition/models/passage_intent_01/global.pt",
+      "reference": "channel_competition\\results\\passage_intent_01\\confirm_static\\ep03\\bio_direct_new_density_s123505.npz",
+      "intent_seed": 123605,
+      "switch_s": 2.54,
+      "record_stations": [
+        3.0,
+        4.3,
+        6.2
+      ],
+      "condition": "four_walls_123505",
+      "seed": 123505,
+      "handoff_s": 2.54,
+      "prefix": {
+        "end_exclusive_s": 2.54,
+        "identical_commands_and_poses": true,
+        "ticks": 125
+      },
+      "source": "channel_competition\\results\\wall_retention_01\\early01\\bio_direct_new_density_s123505.npz",
+      "safe": true,
+      "time_s": 28.92,
+      "contact": [],
+      "boundary": false,
+      "tilt": false,
+      "stations": {
+        "3.0": {
+          "time_s": 4.92,
+          "pose": [
+            3.0028572174333092,
+            1.1956168845483748,
+            -0.2003503075624572
+          ]
+        },
+        "4.3": {
+          "time_s": 15.14,
+          "pose": [
+            4.310356932217524,
+            -1.0400225415479198,
+            -0.5700163861919092
+          ]
+        },
+        "6.2": {
+          "time_s": 21.58,
+          "pose": [
+            6.201665193066576,
+            0.9396760531196223,
+            0.42681442981895923
+          ]
+        }
+      },
+      "first_command": [
+        0.8072531223297119,
+        -0.05405711755156517
+      ],
+      "passages": {
+        "wall_1": {
+          "first_tail_clear_s": 11.7,
+          "reentries": 0
+        },
+        "wall_2": {
+          "first_tail_clear_s": 16.419999999999998,
+          "reentries": 0
+        },
+        "wall_3": {
+          "first_tail_clear_s": 23.46,
+          "reentries": 0
+        },
+        "wall_4": {
+          "first_tail_clear_s": 28.92,
+          "reentries": 0
+        }
+      }
+    },
+    {
+      "first": "surface",
+      "first_checkpoint": "channel_competition/models/passage_intent_01/surface.pt",
+      "after": "global",
+      "checkpoint": "channel_competition/models/passage_intent_01/global.pt",
+      "reference": "channel_competition\\results\\passage_intent_01\\confirm_static\\ep03\\bio_direct_new_density_s123505.npz",
+      "intent_seed": 123605,
+      "switch_s": 5.04,
+      "record_stations": [
+        3.0,
+        4.3,
+        6.2
+      ],
+      "condition": "four_walls_123505",
+      "seed": 123505,
+      "handoff_s": 5.04,
+      "prefix": {
+        "end_exclusive_s": 5.04,
+        "identical_commands_and_poses": true,
+        "ticks": 250
+      },
+      "source": "channel_competition\\results\\wall_retention_01\\early02\\bio_direct_new_density_s123505.npz",
+      "safe": true,
+      "time_s": 25.42,
+      "contact": [],
+      "boundary": false,
+      "tilt": false,
+      "stations": {
+        "3.0": {
+          "time_s": 5.06,
+          "pose": [
+            3.002335749564387,
+            1.2415782291177657,
+            -0.27781578164548126
+          ]
+        },
+        "4.3": {
+          "time_s": 11.66,
+          "pose": [
+            4.306902065376336,
+            -0.998605485383513,
+            -0.6094492224118839
+          ]
+        },
+        "6.2": {
+          "time_s": 18.24,
+          "pose": [
+            6.20468279152085,
+            0.9997863007940535,
+            0.41508051497830656
+          ]
+        }
+      },
+      "first_command": [
+        -0.008062253706157207,
+        -0.6423282623291016
+      ],
+      "passages": {
+        "wall_1": {
+          "first_tail_clear_s": 7.84,
+          "reentries": 0
+        },
+        "wall_2": {
+          "first_tail_clear_s": 13.0,
+          "reentries": 0
+        },
+        "wall_3": {
+          "first_tail_clear_s": 20.0,
+          "reentries": 0
+        },
+        "wall_4": {
+          "first_tail_clear_s": 25.42,
+          "reentries": 0
+        }
+      }
+    },
+    {
+      "first": "surface",
+      "first_checkpoint": "channel_competition/models/passage_intent_01/surface.pt",
+      "after": "global",
+      "checkpoint": "channel_competition/models/passage_intent_01/global.pt",
+      "reference": "channel_competition\\results\\passage_intent_01\\confirm_static\\ep03\\bio_direct_new_density_s123505.npz",
+      "intent_seed": 123605,
+      "switch_s": 9.04,
+      "record_stations": [
+        3.0,
+        4.3,
+        6.2
+      ],
+      "condition": "four_walls_123505",
+      "seed": 123505,
+      "handoff_s": 9.040000000000001,
+      "prefix": {
+        "end_exclusive_s": 9.040000000000001,
+        "identical_commands_and_poses": true,
+        "ticks": 450
+      },
+      "source": "channel_competition\\results\\wall_retention_01\\early03\\bio_direct_new_density_s123505.npz",
+      "safe": true,
+      "time_s": 59.4,
+      "contact": [],
+      "boundary": false,
+      "tilt": false,
+      "stations": {
+        "3.0": {
+          "time_s": 5.06,
+          "pose": [
+            3.002243319111528,
+            1.2415003861534273,
+            -0.2755149257150676
+          ]
+        },
+        "4.3": {
+          "time_s": 45.160000000000004,
+          "pose": [
+            4.304433230163685,
+            -1.0150150183927042,
+            -0.5355784151221413
+          ]
+        },
+        "6.2": {
+          "time_s": 51.980000000000004,
+          "pose": [
+            6.210433780342057,
+            0.9775740235452637,
+            0.47102033597031195
+          ]
+        }
+      },
+      "first_command": [
+        -0.17119461297988892,
+        0.12988582253456116
+      ],
+      "passages": {
+        "wall_1": {
+          "first_tail_clear_s": 41.720000000000006,
+          "reentries": 0
+        },
+        "wall_2": {
+          "first_tail_clear_s": 46.38,
+          "reentries": 0
+        },
+        "wall_3": {
+          "first_tail_clear_s": 53.74,
+          "reentries": 0
+        },
+        "wall_4": {
+          "first_tail_clear_s": 59.400000000000006,
+          "reentries": 0
+        }
+      }
+    },
+    {
+      "first": "global",
+      "first_checkpoint": "channel_competition/models/passage_intent_01/global.pt",
+      "after": "surface",
+      "checkpoint": "channel_competition/models/passage_intent_01/surface.pt",
+      "reference": "channel_competition\\results\\passage_intent_01\\compare_global\\ep07\\bio_direct_new_density_s123505.npz",
+      "intent_seed": 123605,
+      "switch_s": 2.54,
+      "record_stations": [
+        3.0,
+        4.3,
+        6.2
+      ],
+      "condition": "four_walls_123505",
+      "seed": 123505,
+      "handoff_s": 2.54,
+      "prefix": {
+        "end_exclusive_s": 2.54,
+        "identical_commands_and_poses": true,
+        "ticks": 125
+      },
+      "source": "channel_competition\\results\\wall_retention_01\\early04\\bio_direct_new_density_s123505.npz",
+      "safe": false,
+      "time_s": 110.0,
+      "contact": [],
+      "boundary": false,
+      "tilt": false,
+      "stations": {
+        "3.0": {
+          "time_s": 5.06,
+          "pose": [
+            3.002243319111528,
+            1.2415003861534273,
+            -0.2755149257150676
+          ]
+        }
+      },
+      "first_command": [
+        0.8156837224960327,
+        -0.005351922940462828
+      ],
+      "passages": {
+        "wall_1": {
+          "first_tail_clear_s": 17.02,
+          "reentries": 8
+        },
+        "wall_2": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        },
+        "wall_3": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        },
+        "wall_4": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        }
+      }
+    },
+    {
+      "first": "global",
+      "first_checkpoint": "channel_competition/models/passage_intent_01/global.pt",
+      "after": "surface",
+      "checkpoint": "channel_competition/models/passage_intent_01/surface.pt",
+      "reference": "channel_competition\\results\\passage_intent_01\\compare_global\\ep07\\bio_direct_new_density_s123505.npz",
+      "intent_seed": 123605,
+      "switch_s": 5.04,
+      "record_stations": [
+        3.0,
+        4.3,
+        6.2
+      ],
+      "condition": "four_walls_123505",
+      "seed": 123505,
+      "handoff_s": 5.04,
+      "prefix": {
+        "end_exclusive_s": 5.04,
+        "identical_commands_and_poses": true,
+        "ticks": 250
+      },
+      "source": "channel_competition\\results\\wall_retention_01\\early05\\bio_direct_new_density_s123505.npz",
+      "safe": true,
+      "time_s": 109.62,
+      "contact": [],
+      "boundary": false,
+      "tilt": false,
+      "stations": {
+        "3.0": {
+          "time_s": 4.92,
+          "pose": [
+            3.0028572174333092,
+            1.1956168845483748,
+            -0.2003503075624572
+          ]
+        },
+        "4.3": {
+          "time_s": 94.74,
+          "pose": [
+            4.303602123505111,
+            -1.0159601076599574,
+            -0.5438432080755288
+          ]
+        },
+        "6.2": {
+          "time_s": 102.14,
+          "pose": [
+            6.202414226842825,
+            0.9537830657340676,
+            0.4373282927562585
+          ]
+        }
+      },
+      "first_command": [
+        -0.16166242957115173,
+        -0.25395718216896057
+      ],
+      "passages": {
+        "wall_1": {
+          "first_tail_clear_s": 9.879999999999999,
+          "reentries": 4
+        },
+        "wall_2": {
+          "first_tail_clear_s": 96.17999999999999,
+          "reentries": 0
+        },
+        "wall_3": {
+          "first_tail_clear_s": 103.44,
+          "reentries": 0
+        },
+        "wall_4": {
+          "first_tail_clear_s": 109.62,
+          "reentries": 0
+        }
+      }
+    },
+    {
+      "first": "global",
+      "first_checkpoint": "channel_competition/models/passage_intent_01/global.pt",
+      "after": "surface",
+      "checkpoint": "channel_competition/models/passage_intent_01/surface.pt",
+      "reference": "channel_competition\\results\\passage_intent_01\\compare_global\\ep07\\bio_direct_new_density_s123505.npz",
+      "intent_seed": 123605,
+      "switch_s": 9.04,
+      "record_stations": [
+        3.0,
+        4.3,
+        6.2
+      ],
+      "condition": "four_walls_123505",
+      "seed": 123505,
+      "handoff_s": 9.040000000000001,
+      "prefix": {
+        "end_exclusive_s": 9.040000000000001,
+        "identical_commands_and_poses": true,
+        "ticks": 450
+      },
+      "source": "channel_competition\\results\\wall_retention_01\\early06\\bio_direct_new_density_s123505.npz",
+      "safe": true,
+      "time_s": 28.18,
+      "contact": [],
+      "boundary": false,
+      "tilt": false,
+      "stations": {
+        "3.0": {
+          "time_s": 4.92,
+          "pose": [
+            3.0028572174333092,
+            1.1956168845483748,
+            -0.2003503075624572
+          ]
+        },
+        "4.3": {
+          "time_s": 14.12,
+          "pose": [
+            4.303550592502452,
+            -1.0258010878504107,
+            -0.5469744870460618
+          ]
+        },
+        "6.2": {
+          "time_s": 20.76,
+          "pose": [
+            6.210596074670677,
+            0.9838287930135415,
+            0.4753221929381257
+          ]
+        }
+      },
+      "first_command": [
+        -0.16900748014450073,
+        0.029248492792248726
+      ],
+      "passages": {
+        "wall_1": {
+          "first_tail_clear_s": 10.04,
+          "reentries": 0
+        },
+        "wall_2": {
+          "first_tail_clear_s": 15.379999999999999,
+          "reentries": 0
+        },
+        "wall_3": {
+          "first_tail_clear_s": 22.52,
+          "reentries": 0
+        },
+        "wall_4": {
+          "first_tail_clear_s": 28.18,
+          "reentries": 0
+        }
+      }
+    }
+  ],
+  "zero_update": {
+    "fresh_four_walls": {
+      "task": "new_density",
+      "seed": 123505,
+      "intent_seed": 123605,
+      "safe": true,
+      "time_s": 36.32,
+      "collision": false,
+      "boundary": false,
+      "tilt": false,
+      "contact": [],
+      "source": "channel_competition\\results\\wall_retention_01\\initial\\ep01\\bio_direct_new_density_s123505.npz"
+    },
+    "new_phase_right": {
+      "task": "interleaved_5s3d_right_third_phase_11p75",
+      "seed": 120202,
+      "intent_seed": 120302,
+      "safe": true,
+      "time_s": 46.28,
+      "collision": false,
+      "boundary": false,
+      "tilt": false,
+      "contact": [],
+      "source": "channel_competition\\results\\wall_retention_01\\initial\\ep02\\bio_direct_interleaved_5s3d_right_third_phase_11p75_s120202.npz"
+    },
+    "restart_left": {
+      "task": "restart_5s3d_left_onset_22p2",
+      "seed": 120203,
+      "intent_seed": 120303,
+      "safe": true,
+      "time_s": 25.6,
+      "collision": false,
+      "boundary": false,
+      "tilt": false,
+      "contact": [],
+      "source": "channel_competition\\results\\wall_retention_01\\initial\\ep03\\bio_direct_restart_5s3d_left_onset_22p2_s120203.npz",
+      "restart": {
+        "onset_s": 22.2,
+        "first_tail_clear_s": 24.34,
+        "passed_before_onset": false,
+        "min_center_distance_after_onset_before_tail_m": 0.9988177044474991
+      }
+    }
+  },
+  "post_confirmation_diagnosis": [
+    {
+      "first": "imagined",
+      "first_checkpoint": "channel_competition/models/wall_retention_01/imagined.pt",
+      "after": "surface",
+      "checkpoint": "channel_competition/models/passage_intent_01/surface.pt",
+      "reference": "channel_competition\\results\\wall_retention_01\\confirmation\\ep17\\bio_direct_new_density_s125501.npz",
+      "intent_seed": 125601,
+      "switch_s": 5.04,
+      "record_stations": [
+        3.0,
+        4.3,
+        6.2
+      ],
+      "condition": "four_a",
+      "seed": 125501,
+      "handoff_s": 5.04,
+      "prefix": {
+        "end_exclusive_s": 5.04,
+        "identical_commands_and_poses": true,
+        "ticks": 250
+      },
+      "source": "channel_competition\\results\\wall_retention_01\\diagnosis01\\bio_direct_new_density_s125501.npz",
+      "safe": true,
+      "time_s": 32.18,
+      "contact": [],
+      "boundary": false,
+      "tilt": false,
+      "stations": {
+        "3.0": {
+          "time_s": 4.9399999999999995,
+          "pose": [
+            3.0007626059759844,
+            1.253112236381011,
+            0.051815969327330576
+          ]
+        },
+        "4.3": {
+          "time_s": 16.52,
+          "pose": [
+            4.309427101735138,
+            -0.9825100637312365,
+            -0.5964156572844823
+          ]
+        },
+        "6.2": {
+          "time_s": 23.98,
+          "pose": [
+            6.210306538242009,
+            0.9891937385083289,
+            0.46884683423220797
+          ]
+        }
+      },
+      "first_command": [
+        -0.02771744318306446,
+        -0.6023680567741394
+      ],
+      "passages": {
+        "wall_1": {
+          "first_tail_clear_s": 12.98,
+          "reentries": 1
+        },
+        "wall_2": {
+          "first_tail_clear_s": 18.12,
+          "reentries": 1
+        },
+        "wall_3": {
+          "first_tail_clear_s": 25.4,
+          "reentries": 0
+        },
+        "wall_4": {
+          "first_tail_clear_s": 32.18000000000001,
+          "reentries": 0
+        }
+      }
+    },
+    {
+      "first": "imagined",
+      "first_checkpoint": "channel_competition/models/wall_retention_01/imagined.pt",
+      "after": "surface",
+      "checkpoint": "channel_competition/models/passage_intent_01/surface.pt",
+      "reference": "channel_competition\\results\\wall_retention_01\\confirmation\\ep17\\bio_direct_new_density_s125501.npz",
+      "intent_seed": 125601,
+      "switch_s": 9.04,
+      "record_stations": [
+        3.0,
+        4.3,
+        6.2
+      ],
+      "condition": "four_a",
+      "seed": 125501,
+      "handoff_s": 9.040000000000001,
+      "prefix": {
+        "end_exclusive_s": 9.040000000000001,
+        "identical_commands_and_poses": true,
+        "ticks": 450
+      },
+      "source": "channel_competition\\results\\wall_retention_01\\diagnosis02\\bio_direct_new_density_s125501.npz",
+      "safe": false,
+      "time_s": 110.0,
+      "contact": [],
+      "boundary": false,
+      "tilt": false,
+      "stations": {
+        "3.0": {
+          "time_s": 4.9399999999999995,
+          "pose": [
+            3.0007626059759844,
+            1.253112236381011,
+            0.051815969327330576
+          ]
+        }
+      },
+      "first_command": [
+        -0.07457398623228073,
+        0.2600879967212677
+      ],
+      "passages": {
+        "wall_1": {
+          "first_tail_clear_s": 16.2,
+          "reentries": 10
+        },
+        "wall_2": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        },
+        "wall_3": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        },
+        "wall_4": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        }
+      }
+    },
+    {
+      "first": "surface",
+      "first_checkpoint": "channel_competition/models/passage_intent_01/surface.pt",
+      "after": "imagined",
+      "checkpoint": "channel_competition/models/wall_retention_01/imagined.pt",
+      "reference": "channel_competition\\results\\wall_retention_01\\confirmation\\ep01\\bio_direct_new_density_s125501.npz",
+      "intent_seed": 125601,
+      "switch_s": 9.04,
+      "record_stations": [
+        3.0,
+        4.3,
+        6.2
+      ],
+      "condition": "four_a",
+      "seed": 125501,
+      "handoff_s": 9.040000000000001,
+      "prefix": {
+        "end_exclusive_s": 9.040000000000001,
+        "identical_commands_and_poses": true,
+        "ticks": 450
+      },
+      "source": "channel_competition\\results\\wall_retention_01\\diagnosis03\\bio_direct_new_density_s125501.npz",
+      "safe": true,
+      "time_s": 27.94,
+      "contact": [],
+      "boundary": false,
+      "tilt": false,
+      "stations": {
+        "3.0": {
+          "time_s": 5.0,
+          "pose": [
+            3.0029885466273316,
+            1.3828934468024627,
+            0.4092350711255292
+          ]
+        },
+        "4.3": {
+          "time_s": 13.879999999999999,
+          "pose": [
+            4.311282760311475,
+            -0.9917512668748644,
+            -0.6031424395788141
+          ]
+        },
+        "6.2": {
+          "time_s": 20.48,
+          "pose": [
+            6.2128795484477415,
+            0.9608106543340306,
+            0.4697064435061548
+          ]
+        }
+      },
+      "first_command": [
+        0.550486147403717,
+        -0.7464492917060852
+      ],
+      "passages": {
+        "wall_1": {
+          "first_tail_clear_s": 10.34,
+          "reentries": 0
+        },
+        "wall_2": {
+          "first_tail_clear_s": 15.24,
+          "reentries": 0
+        },
+        "wall_3": {
+          "first_tail_clear_s": 22.44,
+          "reentries": 0
+        },
+        "wall_4": {
+          "first_tail_clear_s": 27.94,
+          "reentries": 0
+        }
+      }
+    },
+    {
+      "first": "imagined",
+      "first_checkpoint": "channel_competition/models/wall_retention_01/imagined.pt",
+      "after": "surface",
+      "checkpoint": "channel_competition/models/passage_intent_01/surface.pt",
+      "reference": "channel_competition\\results\\wall_retention_01\\confirmation\\ep18\\bio_direct_new_density_s125502.npz",
+      "intent_seed": 125602,
+      "switch_s": 5.04,
+      "record_stations": [
+        3.0,
+        4.3,
+        6.2
+      ],
+      "condition": "four_b",
+      "seed": 125502,
+      "handoff_s": 5.04,
+      "prefix": {
+        "end_exclusive_s": 5.04,
+        "identical_commands_and_poses": true,
+        "ticks": 250
+      },
+      "source": "channel_competition\\results\\wall_retention_01\\diagnosis04\\bio_direct_new_density_s125502.npz",
+      "safe": false,
+      "time_s": 110.0,
+      "contact": [],
+      "boundary": false,
+      "tilt": false,
+      "stations": {
+        "3.0": {
+          "time_s": 6.0,
+          "pose": [
+            3.0009753272079203,
+            1.0401067307086902,
+            -0.3945954242350356
+          ]
+        }
+      },
+      "first_command": [
+        0.4076111912727356,
+        -0.6213836073875427
+      ],
+      "passages": {
+        "wall_1": {
+          "first_tail_clear_s": 28.36,
+          "reentries": 2
+        },
+        "wall_2": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        },
+        "wall_3": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        },
+        "wall_4": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        }
+      }
+    },
+    {
+      "first": "imagined",
+      "first_checkpoint": "channel_competition/models/wall_retention_01/imagined.pt",
+      "after": "surface",
+      "checkpoint": "channel_competition/models/passage_intent_01/surface.pt",
+      "reference": "channel_competition\\results\\wall_retention_01\\confirmation\\ep18\\bio_direct_new_density_s125502.npz",
+      "intent_seed": 125602,
+      "switch_s": 9.04,
+      "record_stations": [
+        3.0,
+        4.3,
+        6.2
+      ],
+      "condition": "four_b",
+      "seed": 125502,
+      "handoff_s": 9.040000000000001,
+      "prefix": {
+        "end_exclusive_s": 9.040000000000001,
+        "identical_commands_and_poses": true,
+        "ticks": 450
+      },
+      "source": "channel_competition\\results\\wall_retention_01\\diagnosis05\\bio_direct_new_density_s125502.npz",
+      "safe": true,
+      "time_s": 34.6,
+      "contact": [],
+      "boundary": false,
+      "tilt": false,
+      "stations": {
+        "3.0": {
+          "time_s": 6.0,
+          "pose": [
+            3.001279589595688,
+            1.040538555020876,
+            -0.43493215670480506
+          ]
+        },
+        "4.3": {
+          "time_s": 17.62,
+          "pose": [
+            4.302675220343432,
+            -0.9677735905047422,
+            -0.5861327093603
+          ]
+        },
+        "6.2": {
+          "time_s": 24.8,
+          "pose": [
+            6.211427222940243,
+            0.9249788143962614,
+            0.47366153618256357
+          ]
+        }
+      },
+      "first_command": [
+        -0.0956951156258583,
+        0.4316939413547516
+      ],
+      "passages": {
+        "wall_1": {
+          "first_tail_clear_s": 14.14,
+          "reentries": 0
+        },
+        "wall_2": {
+          "first_tail_clear_s": 18.92,
+          "reentries": 0
+        },
+        "wall_3": {
+          "first_tail_clear_s": 26.580000000000002,
+          "reentries": 0
+        },
+        "wall_4": {
+          "first_tail_clear_s": 34.6,
+          "reentries": 0
+        }
+      }
+    },
+    {
+      "first": "surface",
+      "first_checkpoint": "channel_competition/models/passage_intent_01/surface.pt",
+      "after": "imagined",
+      "checkpoint": "channel_competition/models/wall_retention_01/imagined.pt",
+      "reference": "channel_competition\\results\\wall_retention_01\\confirmation\\ep02\\bio_direct_new_density_s125502.npz",
+      "intent_seed": 125602,
+      "switch_s": 9.04,
+      "record_stations": [
+        3.0,
+        4.3,
+        6.2
+      ],
+      "condition": "four_b",
+      "seed": 125502,
+      "handoff_s": 9.040000000000001,
+      "prefix": {
+        "end_exclusive_s": 9.040000000000001,
+        "identical_commands_and_poses": true,
+        "ticks": 450
+      },
+      "source": "channel_competition\\results\\wall_retention_01\\diagnosis06\\bio_direct_new_density_s125502.npz",
+      "safe": true,
+      "time_s": 29.46,
+      "contact": [],
+      "boundary": false,
+      "tilt": false,
+      "stations": {
+        "3.0": {
+          "time_s": 8.379999999999999,
+          "pose": [
+            3.004309565609742,
+            1.1081506815432502,
+            -0.1663003889152425
+          ]
+        },
+        "4.3": {
+          "time_s": 15.64,
+          "pose": [
+            4.301213566818003,
+            -0.9801007028685279,
+            -0.580260198768632
+          ]
+        },
+        "6.2": {
+          "time_s": 22.24,
+          "pose": [
+            6.201852105683185,
+            0.9710371397117084,
+            0.4727357023490168
+          ]
+        }
+      },
+      "first_command": [
+        -0.07159192860126495,
+        -0.0532197579741478
+      ],
+      "passages": {
+        "wall_1": {
+          "first_tail_clear_s": 12.08,
+          "reentries": 0
+        },
+        "wall_2": {
+          "first_tail_clear_s": 16.86,
+          "reentries": 0
+        },
+        "wall_3": {
+          "first_tail_clear_s": 24.18,
+          "reentries": 0
+        },
+        "wall_4": {
+          "first_tail_clear_s": 29.46,
+          "reentries": 0
+        }
+      }
+    }
+  ],
+  "fit": {
+    "bench_s_per_update": {
+      "direct": {
+        "cpu": 0.1932429000036791,
+        "cuda": 0.5993547799997032
+      },
+      "imagined": {
+        "cpu": 0.20036338000791148,
+        "cuda": 0.5220352399977856
+      }
+    },
+    "fits": {
+      "direct": {
+        "method": "direct",
+        "device": "cpu",
+        "elapsed_s": 9.297182700014673,
+        "updates": 48,
+        "horizon": 8,
+        "batch": 48,
+        "train_keys": [
+          "g_static",
+          "g_target",
+          "s_phase",
+          "s_restart"
+        ],
+        "holdout_losses": {
+          "direct": 1.7436988855479285e-05,
+          "imagined": 1.856871858763043e-05
+        },
+        "train_loss_first": 0.001611765706911683,
+        "train_loss_last": 1.0349244803364854e-06,
+        "slope": 2.304417848587036,
+        "bias": -0.06512211263179779,
+        "parent": "channel_competition/models/passage_intent_01/surface.pt"
+      },
+      "imagined": {
+        "method": "imagined",
+        "device": "cpu",
+        "elapsed_s": 9.649846300017089,
+        "updates": 48,
+        "horizon": 8,
+        "batch": 48,
+        "train_keys": [
+          "g_static",
+          "g_target",
+          "s_phase",
+          "s_restart"
+        ],
+        "holdout_losses": {
+          "direct": 2.2759350315482152e-07,
+          "imagined": 2.377400960540399e-07
+        },
+        "train_loss_first": 0.0018143821507692337,
+        "train_loss_last": 8.20663572653757e-08,
+        "slope": 2.308350086212158,
+        "bias": -0.11519952863454819,
+        "parent": "channel_competition/models/passage_intent_01/surface.pt"
+      }
+    },
+    "validation": {
+      "g_val": {
+        "fitted": {
+          "xy_rmse_m": 0.029134433716535568,
+          "yaw_rmse_rad": 0.05158092454075813
+        },
+        "constant_velocity": {
+          "xy_rmse_m": 0.12436506152153015,
+          "yaw_rmse_rad": 0.2059464156627655
+        }
+      },
+      "s_val": {
+        "fitted": {
+          "xy_rmse_m": 0.032258789986371994,
+          "yaw_rmse_rad": 0.06037887930870056
+        },
+        "constant_velocity": {
+          "xy_rmse_m": 0.14492784440517426,
+          "yaw_rmse_rad": 0.22867737710475922
+        }
+      }
+    },
+    "device_names": {
+      "cpu": "local CPU, one intra-op thread",
+      "cuda": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    "plant_coefficients": [
+      [
+        0.5555564165115356,
+        0.018410444259643555,
+        -0.22757109999656677
+      ],
+      [
+        0.1449214071035385,
+        0.45503485202789307,
+        0.22119085490703583
+      ],
+      [
+        -0.017343787476420403,
+        -0.008669882081449032,
+        0.05682031065225601
+      ],
+      [
+        0.28040623664855957,
+        0.002407667925581336,
+        0.020048219710588455
+      ],
+      [
+        -0.03718429431319237,
+        0.07929997891187668,
+        1.7604950666427612
+      ],
+      [
+        0.13604287803173065,
+        -0.00350964511744678,
+        0.1657678186893463
+      ],
+      [
+        0.07447411864995956,
+        -0.052255842834711075,
+        -1.2196142673492432
+      ],
+      [
+        -0.01805936172604561,
+        0.14329279959201813,
+        -0.20603081583976746
+      ],
+      [
+        0.015098520554602146,
+        -0.002273203106597066,
+        0.05356904864311218
+      ]
+    ],
+    "model_fit_transitions": 1232,
+    "demos": {
+      "g_static": {
+        "decisions": 260,
+        "max_command_replay_error": 1.862645149230957e-07
+      },
+      "g_target": {
+        "decisions": 289,
+        "max_command_replay_error": 1.7881393432617188e-07
+      },
+      "g_val": {
+        "decisions": 252,
+        "max_command_replay_error": 1.4901161193847656e-07
+      },
+      "s_phase": {
+        "decisions": 438,
+        "max_command_replay_error": 1.7881393432617188e-07
+      },
+      "s_restart": {
+        "decisions": 257,
+        "max_command_replay_error": 2.0489096641540527e-07
+      },
+      "s_val": {
+        "decisions": 552,
+        "max_command_replay_error": 1.7881393432617188e-07
+      }
+    },
+    "method": "8-step body-response and recurrent-policy differentiation on replayed observations and renewal events; teacher path and candidate path use the same fitted body model. No regenerated perception or critic."
+  },
+  "conditions": {
+    "candidate": "imagined",
+    "conditions": {
+      "four_a": [
+        {
+          "seed": 125501,
+          "spec": {
+            "name": "new_density",
+            "family": "static",
+            "pattern": "new_density",
+            "start": [
+              0.0,
+              0.0,
+              0.12
+            ],
+            "goal": [
+              10.8,
+              0.0,
+              0.0
+            ],
+            "length": 10.8,
+            "limits": [
+              -1.3,
+              12.100000000000001,
+              -3.1,
+              3.1
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  2.5,
+                  -0.8
+                ],
+                "half_size": [
+                  0.18,
+                  0.75
+                ]
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  4.3,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ]
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  6.2,
+                  -1.0
+                ],
+                "half_size": [
+                  0.18,
+                  0.85
+                ]
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  8.2,
+                  0.9
+                ],
+                "half_size": [
+                  0.18,
+                  1.0
+                ]
+              }
+            ]
+          },
+          "extraction": {
+            "source": "dynamic_mppi_01/new_density",
+            "mirrored": false
+          }
+        },
+        125601
+      ],
+      "four_b": [
+        {
+          "seed": 125502,
+          "spec": {
+            "name": "new_density",
+            "family": "static",
+            "pattern": "new_density",
+            "start": [
+              0.0,
+              0.0,
+              0.12
+            ],
+            "goal": [
+              10.8,
+              0.0,
+              0.0
+            ],
+            "length": 10.8,
+            "limits": [
+              -1.3,
+              12.100000000000001,
+              -3.1,
+              3.1
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  2.5,
+                  -0.8
+                ],
+                "half_size": [
+                  0.18,
+                  0.75
+                ]
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  4.3,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ]
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  6.2,
+                  -1.0
+                ],
+                "half_size": [
+                  0.18,
+                  0.85
+                ]
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  8.2,
+                  0.9
+                ],
+                "half_size": [
+                  0.18,
+                  1.0
+                ]
+              }
+            ]
+          },
+          "extraction": {
+            "source": "dynamic_mppi_01/new_density",
+            "mirrored": false
+          }
+        },
+        125602
+      ],
+      "eight": [
+        {
+          "seed": 125503,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "slanted_8s_right",
+            "family": "static",
+            "pattern": "slanted_8s",
+            "mirror": 1,
+            "start": [
+              0.0,
+              0.0,
+              0.12
+            ],
+            "goal": [
+              19.5,
+              0.0,
+              0.0
+            ],
+            "length": 19.5,
+            "limits": [
+              -1.3,
+              20.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  2.6,
+                  1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": 0.32
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  4.6,
+                  -1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": -0.22
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  6.8,
+                  1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": 0.22
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  8.8,
+                  -1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": -0.32
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  11.0,
+                  1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": 0.22
+              },
+              {
+                "name": "wall_6",
+                "center": [
+                  13.0,
+                  -1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": -0.22
+              },
+              {
+                "name": "wall_7",
+                "center": [
+                  15.2,
+                  1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": 0.32
+              },
+              {
+                "name": "wall_8",
+                "center": [
+                  17.2,
+                  -1.15
+                ],
+                "half_size": [
+                  0.18,
+                  0.95
+                ],
+                "yaw": -0.22
+              }
+            ]
+          }
+        },
+        125603
+      ],
+      "cross": [
+        {
+          "seed": 125504,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "interleaved_5s3d_right",
+            "family": "mixed",
+            "pattern": "interleaved_5s3d",
+            "mirror": 1,
+            "start": [
+              0.0,
+              0.0,
+              0.12
+            ],
+            "goal": [
+              18.5,
+              0.0,
+              0.0
+            ],
+            "length": 18.5,
+            "limits": [
+              -1.3,
+              19.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  3.0,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  6.2,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  9.4,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  12.6,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  15.8,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "crossing_1",
+                "center": [
+                  4.6,
+                  -0.8
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    7.555555555555555,
+                    19.11111111111111,
+                    23.11111111111111
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      3.4000000000000004
+                    ],
+                    [
+                      0.0,
+                      -1.8
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": 0.0
+              },
+              {
+                "name": "crossing_2",
+                "center": [
+                  10.9,
+                  -2.35
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    0.45454545454545325,
+                    9.909090909090907,
+                    18.909090909090907
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      -0.2499999999999991
+                    ],
+                    [
+                      0.0,
+                      4.95
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": 0.0
+              },
+              {
+                "name": "crossing_3",
+                "center": [
+                  14.2,
+                  1.3000000000000003
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    7.800000000000001,
+                    18.200000000000003,
+                    20.8
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      -3.9000000000000004
+                    ],
+                    [
+                      0.0,
+                      1.299999999999999
+                    ],
+                    [
+                      0.0,
+                      1.7763568394002505e-15
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": 0.0
+              }
+            ]
+          }
+        },
+        125604
+      ],
+      "restart": [
+        {
+          "seed": 125505,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "restart_5s3d_left_onset_22p2",
+            "family": "mixed",
+            "pattern": "restart_5s3d",
+            "mirror": -1,
+            "start": [
+              0.0,
+              0.0,
+              -0.12
+            ],
+            "goal": [
+              18.5,
+              0.0,
+              0.0
+            ],
+            "length": 18.5,
+            "limits": [
+              -1.3,
+              19.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  3.0,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  6.2,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  9.4,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  12.6,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  15.8,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_1",
+                "center": [
+                  3.9,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    5.0,
+                    12.666666666666666,
+                    14.666666666666666,
+                    22.333333333333332
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_2",
+                "center": [
+                  10.3,
+                  -2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    17.0,
+                    24.666666666666664,
+                    26.666666666666664,
+                    34.33333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_3",
+                "center": [
+                  14.9,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    22.2,
+                    29.866666666666664,
+                    31.866666666666664,
+                    39.53333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              }
+            ]
+          }
+        },
+        125605
+      ],
+      "long_wall": [
+        {
+          "seed": 125506,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "restart_5s3d_left_onset_22p2_inner_tip_16cm",
+            "family": "mixed",
+            "pattern": "restart_5s3d",
+            "mirror": -1,
+            "start": [
+              0.0,
+              0.0,
+              -0.12
+            ],
+            "goal": [
+              18.5,
+              0.0,
+              0.0
+            ],
+            "length": 18.5,
+            "limits": [
+              -1.3,
+              19.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  3.0,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  6.2,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  9.4,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  12.6,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  15.8,
+                  -1.02
+                ],
+                "half_size": [
+                  0.18,
+                  1.1300000000000001
+                ],
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_1",
+                "center": [
+                  3.9,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    5.0,
+                    12.666666666666666,
+                    14.666666666666666,
+                    22.333333333333332
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_2",
+                "center": [
+                  10.3,
+                  -2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    17.0,
+                    24.666666666666664,
+                    26.666666666666664,
+                    34.33333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              },
+              {
+                "name": "restart_3",
+                "center": [
+                  14.9,
+                  2.3
+                ],
+                "half_size": [
+                  0.22,
+                  0.28
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    22.2,
+                    29.866666666666664,
+                    31.866666666666664,
+                    39.53333333333333
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -4.6
+                    ],
+                    [
+                      0.0,
+                      -0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": -0.0
+              }
+            ]
+          }
+        },
+        125606
+      ],
+      "long_mover": [
+        {
+          "seed": 125504,
+          "scene_origin": "New authored development condition.",
+          "spec": {
+            "name": "interleaved_5s3d_right_long_mover",
+            "family": "mixed",
+            "pattern": "interleaved_5s3d",
+            "mirror": 1,
+            "start": [
+              0.0,
+              0.0,
+              0.12
+            ],
+            "goal": [
+              18.5,
+              0.0,
+              0.0
+            ],
+            "length": 18.5,
+            "limits": [
+              -1.3,
+              19.8,
+              -3.4,
+              3.4
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  3.0,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  6.2,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  9.4,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  12.6,
+                  -1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "wall_5",
+                "center": [
+                  15.8,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ],
+                "yaw": 0.0
+              },
+              {
+                "name": "crossing_1",
+                "center": [
+                  4.6,
+                  -0.8
+                ],
+                "half_size": [
+                  0.22,
+                  0.7
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    7.555555555555555,
+                    19.11111111111111,
+                    23.11111111111111
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      3.4000000000000004
+                    ],
+                    [
+                      0.0,
+                      -1.8
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": 0.0
+              },
+              {
+                "name": "crossing_2",
+                "center": [
+                  10.9,
+                  -2.35
+                ],
+                "half_size": [
+                  0.22,
+                  0.7
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    0.45454545454545325,
+                    9.909090909090907,
+                    18.909090909090907
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      -0.2499999999999991
+                    ],
+                    [
+                      0.0,
+                      4.95
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": 0.0
+              },
+              {
+                "name": "crossing_3",
+                "center": [
+                  14.2,
+                  1.3000000000000003
+                ],
+                "half_size": [
+                  0.22,
+                  0.7
+                ],
+                "motion": {
+                  "times": [
+                    0.0,
+                    7.800000000000001,
+                    18.200000000000003,
+                    20.8
+                  ],
+                  "offsets": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      -3.9000000000000004
+                    ],
+                    [
+                      0.0,
+                      1.299999999999999
+                    ],
+                    [
+                      0.0,
+                      1.7763568394002505e-15
+                    ]
+                  ],
+                  "repeat": true
+                },
+                "yaw": 0.0
+              }
+            ]
+          }
+        },
+        125604
+      ],
+      "short_wall": [
+        {
+          "seed": 125501,
+          "spec": {
+            "name": "new_density_short_wall",
+            "family": "static",
+            "pattern": "new_density",
+            "start": [
+              0.0,
+              0.0,
+              0.12
+            ],
+            "goal": [
+              10.8,
+              0.0,
+              0.0
+            ],
+            "length": 10.8,
+            "limits": [
+              -1.3,
+              12.100000000000001,
+              -3.1,
+              3.1
+            ],
+            "occlusion": true,
+            "objects": [
+              {
+                "name": "wall_1",
+                "center": [
+                  2.5,
+                  -0.8
+                ],
+                "half_size": [
+                  0.18,
+                  0.28
+                ]
+              },
+              {
+                "name": "wall_2",
+                "center": [
+                  4.3,
+                  1.1
+                ],
+                "half_size": [
+                  0.18,
+                  1.05
+                ]
+              },
+              {
+                "name": "wall_3",
+                "center": [
+                  6.2,
+                  -1.0
+                ],
+                "half_size": [
+                  0.18,
+                  0.85
+                ]
+              },
+              {
+                "name": "wall_4",
+                "center": [
+                  8.2,
+                  0.9
+                ],
+                "half_size": [
+                  0.18,
+                  1.0
+                ]
+              }
+            ]
+          },
+          "extraction": {
+            "source": "dynamic_mppi_01/new_density",
+            "mirrored": false
+          }
+        },
+        125601
+      ]
+    },
+    "methods": {
+      "v34": "channel_competition/models/passage_intent_01/surface.pt",
+      "direct": "channel_competition/models/wall_retention_01/direct.pt",
+      "imagined": "channel_competition/models/wall_retention_01/imagined.pt"
+    },
+    "rule": "Candidate chosen using known cases only. Six streams plus two paired shape changes. Both fitted objectives are fixed before these conditions; no reselection on confirmation."
+  },
+  "selection_rule": "Compare all 34 known conditions with equal budgets. Prioritize safe passes, then preserved parent successes; on a tie prefer direct imitation.",
+  "episode_counts": {
+    "early": 6,
+    "zero_update": 3,
+    "known": 68,
+    "confirmation": 24,
+    "post_confirmation_diagnosis": 6,
+    "rebuilt_parent": 0
+  },
+  "new_physical_sim_episodes": 107,
+  "training_data": "channel_competition/evidence/wall_retention_01_demos.npz",
+  "known_episodes": {
+    "v34": {
+      "restart_100122": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 100122,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 25.36,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep01\\bio_direct_restart_5s3d_left_onset_22p2_s100122.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.22,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.9579830701411166
+        }
+      },
+      "restart_118202": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 118202,
+        "intent_seed": 118302,
+        "safe": true,
+        "time_s": 25.94,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep02\\bio_direct_restart_5s3d_left_onset_22p2_s118202.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.6,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.9394146882891644
+        }
+      },
+      "crossing_118203": {
+        "task": "interleaved_5s3d_left",
+        "seed": 118203,
+        "intent_seed": 118303,
+        "safe": true,
+        "time_s": 42.34,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep03\\bio_direct_interleaved_5s3d_left_s118203.npz"
+      },
+      "restart_116001": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 116001,
+        "intent_seed": 116101,
+        "safe": true,
+        "time_s": 25.3,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep04\\bio_direct_restart_5s3d_left_onset_22p2_s116001.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.18,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.9413283619695122
+        }
+      },
+      "four_walls": {
+        "task": "new_density",
+        "seed": 98302,
+        "intent_seed": 112702,
+        "safe": true,
+        "time_s": 32.9,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep05\\bio_direct_new_density_s98302.npz"
+      },
+      "eight_walls": {
+        "task": "slanted_8s_left",
+        "seed": 100152,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 43.18,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep06\\bio_direct_slanted_8s_left_s100152.npz"
+      },
+      "late_restart": {
+        "task": "restart_5s3d_left_onset_26p2",
+        "seed": 100122,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 26.060000000000002,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep07\\bio_direct_restart_5s3d_left_onset_26p2_s100122.npz",
+        "restart": {
+          "onset_s": 26.2,
+          "first_tail_clear_s": 25.06,
+          "passed_before_onset": true,
+          "min_center_distance_after_onset_before_tail_m": null
+        }
+      },
+      "original_restart": {
+        "task": "restart_5s3d_left",
+        "seed": 100122,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 26.060000000000002,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep08\\bio_direct_restart_5s3d_left_s100122.npz",
+        "restart": {
+          "onset_s": 27.0,
+          "first_tail_clear_s": 25.06,
+          "passed_before_onset": true,
+          "min_center_distance_after_onset_before_tail_m": null
+        }
+      },
+      "reactive_right": {
+        "task": "restart_5s3d_right_onset_23",
+        "seed": 117002,
+        "intent_seed": 117102,
+        "safe": true,
+        "time_s": 25.7,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep09\\bio_direct_restart_5s3d_right_onset_23_s117002.npz",
+        "restart": {
+          "onset_s": 23.0,
+          "first_tail_clear_s": 24.580000000000002,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.9958347677458625
+        }
+      },
+      "crossing_wall": {
+        "task": "interleaved_5s3d_left",
+        "seed": 117004,
+        "intent_seed": 117104,
+        "safe": true,
+        "time_s": 40.78,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep10\\bio_direct_interleaved_5s3d_left_s117004.npz"
+      },
+      "safe_crossing": {
+        "task": "interleaved_5s3d_left",
+        "seed": 116703,
+        "intent_seed": 116803,
+        "safe": true,
+        "time_s": 42.800000000000004,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep11\\bio_direct_interleaved_5s3d_left_s116703.npz"
+      },
+      "four_walls_118201": {
+        "task": "new_density",
+        "seed": 118201,
+        "intent_seed": 118301,
+        "safe": true,
+        "time_s": 29.82,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep12\\bio_direct_new_density_s118201.npz"
+      },
+      "restart_a": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 119201,
+        "intent_seed": 119301,
+        "safe": true,
+        "time_s": 26.02,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep13\\bio_direct_restart_5s3d_left_onset_22p2_s119201.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.74,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.84351800413644
+        }
+      },
+      "restart_b": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 119202,
+        "intent_seed": 119302,
+        "safe": true,
+        "time_s": 25.32,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep14\\bio_direct_restart_5s3d_left_onset_22p2_s119202.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.24,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8636882161787617
+        }
+      },
+      "crossing_a": {
+        "task": "interleaved_5s3d_left",
+        "seed": 119203,
+        "intent_seed": 119303,
+        "safe": true,
+        "time_s": 55.24,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep15\\bio_direct_interleaved_5s3d_left_s119203.npz"
+      },
+      "crossing_b": {
+        "task": "interleaved_5s3d_left",
+        "seed": 119204,
+        "intent_seed": 119304,
+        "safe": true,
+        "time_s": 41.68,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep16\\bio_direct_interleaved_5s3d_left_s119204.npz"
+      },
+      "restart_21p6": {
+        "task": "restart_5s3d_left_onset_21p6",
+        "seed": 119202,
+        "intent_seed": 119302,
+        "safe": true,
+        "time_s": 25.26,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep17\\bio_direct_restart_5s3d_left_onset_21p6_s119202.npz",
+        "restart": {
+          "onset_s": 21.6,
+          "first_tail_clear_s": 24.04,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.774777985277208
+        }
+      },
+      "crossing_advanced": {
+        "task": "interleaved_5s3d_left_phase_9p75",
+        "seed": 119204,
+        "intent_seed": 119304,
+        "safe": true,
+        "time_s": 41.04,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep18\\bio_direct_interleaved_5s3d_left_phase_9p75_s119204.npz"
+      },
+      "crossing_left": {
+        "task": "interleaved_5s3d_left",
+        "seed": 120201,
+        "intent_seed": 120301,
+        "safe": true,
+        "time_s": 41.300000000000004,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep19\\bio_direct_interleaved_5s3d_left_s120201.npz"
+      },
+      "new_phase_left": {
+        "task": "interleaved_5s3d_left_third_phase_14p25",
+        "seed": 120201,
+        "intent_seed": 120301,
+        "safe": true,
+        "time_s": 41.68,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep20\\bio_direct_interleaved_5s3d_left_third_phase_14p25_s120201.npz"
+      },
+      "restart_left": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 120203,
+        "intent_seed": 120303,
+        "safe": true,
+        "time_s": 25.66,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep21\\bio_direct_restart_5s3d_left_onset_22p2_s120203.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.4,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.9518963351968857
+        }
+      },
+      "crossing_right": {
+        "task": "interleaved_5s3d_right",
+        "seed": 120202,
+        "intent_seed": 120302,
+        "safe": true,
+        "time_s": 43.160000000000004,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep22\\bio_direct_interleaved_5s3d_right_s120202.npz"
+      },
+      "new_phase_right": {
+        "task": "interleaved_5s3d_right_third_phase_11p75",
+        "seed": 120202,
+        "intent_seed": 120302,
+        "safe": true,
+        "time_s": 43.78,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep23\\bio_direct_interleaved_5s3d_right_third_phase_11p75_s120202.npz"
+      },
+      "restart_right": {
+        "task": "restart_5s3d_right_onset_22p2",
+        "seed": 120204,
+        "intent_seed": 120304,
+        "safe": true,
+        "time_s": 25.28,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep24\\bio_direct_restart_5s3d_right_onset_22p2_s120204.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.18,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8388776251125183
+        }
+      },
+      "new_four_walls": {
+        "task": "new_density",
+        "seed": 120205,
+        "intent_seed": 120305,
+        "safe": true,
+        "time_s": 31.86,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep25\\bio_direct_new_density_s120205.npz"
+      },
+      "new_eight_walls_right": {
+        "task": "slanted_8s_right",
+        "seed": 120206,
+        "intent_seed": 120306,
+        "safe": true,
+        "time_s": 44.86,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\guards_surface\\ep26\\bio_direct_slanted_8s_right_s120206.npz"
+      },
+      "fresh_restart_left": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 123501,
+        "intent_seed": 123601,
+        "safe": true,
+        "time_s": 25.560000000000002,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\confirm_mixed\\ep07\\bio_direct_restart_5s3d_left_onset_22p2_s123501.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.4,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.9041233116869462
+        }
+      },
+      "fresh_longer_wall_left": {
+        "task": "restart_5s3d_left_onset_22p2_inner_tip_16cm",
+        "seed": 123501,
+        "intent_seed": 123601,
+        "safe": false,
+        "time_s": 24.44,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 24.436000000011433,
+            "geometry_time_s": 24.43500000001143,
+            "geom_ids": [
+              25,
+              64
+            ],
+            "bodies": [
+              "FL_calf",
+              "restart_3_body"
+            ],
+            "pair": [
+              "FL",
+              "restart_3"
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\passage_intent_01\\confirm_mixed\\ep08\\bio_direct_restart_5s3d_left_onset_22p2_inner_tip_16cm_s123501.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": null,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.5501032799069528
+        }
+      },
+      "fresh_crossing_left": {
+        "task": "interleaved_5s3d_left",
+        "seed": 123503,
+        "intent_seed": 123603,
+        "safe": true,
+        "time_s": 42.72,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\confirm_mixed\\ep09\\bio_direct_interleaved_5s3d_left_s123503.npz"
+      },
+      "fresh_restart_right": {
+        "task": "restart_5s3d_right_onset_22p2",
+        "seed": 123502,
+        "intent_seed": 123602,
+        "safe": true,
+        "time_s": 25.44,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\confirm_mixed\\ep10\\bio_direct_restart_5s3d_right_onset_22p2_s123502.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.34,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8267473323853477
+        }
+      },
+      "fresh_longer_wall_right": {
+        "task": "restart_5s3d_right_onset_22p2_inner_tip_16cm",
+        "seed": 123502,
+        "intent_seed": 123602,
+        "safe": true,
+        "time_s": 25.62,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\confirm_mixed\\ep11\\bio_direct_restart_5s3d_right_onset_22p2_inner_tip_16cm_s123502.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.48,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.7198189076792485
+        }
+      },
+      "fresh_crossing_right": {
+        "task": "interleaved_5s3d_right",
+        "seed": 123504,
+        "intent_seed": 123604,
+        "safe": true,
+        "time_s": 42.96,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\confirm_mixed\\ep12\\bio_direct_interleaved_5s3d_right_s123504.npz"
+      },
+      "fresh_four_walls": {
+        "task": "new_density",
+        "seed": 123505,
+        "intent_seed": 123605,
+        "safe": false,
+        "time_s": 110.0,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\confirm_static\\ep03\\bio_direct_new_density_s123505.npz"
+      },
+      "fresh_eight_walls_right": {
+        "task": "slanted_8s_right",
+        "seed": 123506,
+        "intent_seed": 123606,
+        "safe": true,
+        "time_s": 45.04,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\passage_intent_01\\confirm_static\\ep04\\bio_direct_slanted_8s_right_s123506.npz"
+      }
+    },
+    "direct": {
+      "fresh_four_walls": {
+        "task": "new_density",
+        "seed": 123505,
+        "intent_seed": 123605,
+        "safe": true,
+        "time_s": 28.92,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\screen\\ep01\\bio_direct_new_density_s123505.npz"
+      },
+      "new_phase_right": {
+        "task": "interleaved_5s3d_right_third_phase_11p75",
+        "seed": 120202,
+        "intent_seed": 120302,
+        "safe": true,
+        "time_s": 43.72,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\screen\\ep02\\bio_direct_interleaved_5s3d_right_third_phase_11p75_s120202.npz"
+      },
+      "restart_left": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 120203,
+        "intent_seed": 120303,
+        "safe": true,
+        "time_s": 25.82,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\screen\\ep03\\bio_direct_restart_5s3d_left_onset_22p2_s120203.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.5,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.9385648687525343
+        }
+      },
+      "fresh_longer_wall_left": {
+        "task": "restart_5s3d_left_onset_22p2_inner_tip_16cm",
+        "seed": 123501,
+        "intent_seed": 123601,
+        "safe": false,
+        "time_s": 24.560000000000002,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 24.54100000001156,
+            "geometry_time_s": 24.54000000001156,
+            "geom_ids": [
+              49,
+              64
+            ],
+            "bodies": [
+              "RL_calf",
+              "restart_3_body"
+            ],
+            "pair": [
+              "RL",
+              "restart_3"
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\wall_retention_01\\screen\\ep04\\bio_direct_restart_5s3d_left_onset_22p2_inner_tip_16cm_s123501.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": null,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.4748702527419973
+        }
+      },
+      "fresh_eight_walls_right": {
+        "task": "slanted_8s_right",
+        "seed": 123506,
+        "intent_seed": 123606,
+        "safe": true,
+        "time_s": 49.74,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\screen\\ep05\\bio_direct_slanted_8s_right_s123506.npz"
+      },
+      "restart_100122": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 100122,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 26.16,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep01\\bio_direct_restart_5s3d_left_onset_22p2_s100122.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.74,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.9098838205402487
+        }
+      },
+      "restart_118202": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 118202,
+        "intent_seed": 118302,
+        "safe": true,
+        "time_s": 26.0,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep02\\bio_direct_restart_5s3d_left_onset_22p2_s118202.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.7,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8310840174452077
+        }
+      },
+      "crossing_118203": {
+        "task": "interleaved_5s3d_left",
+        "seed": 118203,
+        "intent_seed": 118303,
+        "safe": false,
+        "time_s": 33.78,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 33.76300000000413,
+            "geometry_time_s": 33.762000000004136,
+            "geom_ids": [
+              25,
+              64
+            ],
+            "bodies": [
+              "FL_calf",
+              "crossing_3_body"
+            ],
+            "pair": [
+              "FL",
+              "crossing_3"
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep03\\bio_direct_interleaved_5s3d_left_s118203.npz"
+      },
+      "restart_116001": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 116001,
+        "intent_seed": 116101,
+        "safe": true,
+        "time_s": 25.5,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep04\\bio_direct_restart_5s3d_left_onset_22p2_s116001.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.36,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8741155707980037
+        }
+      },
+      "four_walls": {
+        "task": "new_density",
+        "seed": 98302,
+        "intent_seed": 112702,
+        "safe": true,
+        "time_s": 30.400000000000002,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep05\\bio_direct_new_density_s98302.npz"
+      },
+      "eight_walls": {
+        "task": "slanted_8s_left",
+        "seed": 100152,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 43.74,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep06\\bio_direct_slanted_8s_left_s100152.npz"
+      },
+      "late_restart": {
+        "task": "restart_5s3d_left_onset_26p2",
+        "seed": 100122,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 29.5,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep07\\bio_direct_restart_5s3d_left_onset_26p2_s100122.npz",
+        "restart": {
+          "onset_s": 26.2,
+          "first_tail_clear_s": 28.44,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.6946607377564243
+        }
+      },
+      "original_restart": {
+        "task": "restart_5s3d_left",
+        "seed": 100122,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 30.04,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep08\\bio_direct_restart_5s3d_left_s100122.npz",
+        "restart": {
+          "onset_s": 27.0,
+          "first_tail_clear_s": 28.98,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8202787271467632
+        }
+      },
+      "reactive_right": {
+        "task": "restart_5s3d_right_onset_23",
+        "seed": 117002,
+        "intent_seed": 117102,
+        "safe": true,
+        "time_s": 25.78,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep09\\bio_direct_restart_5s3d_right_onset_23_s117002.npz",
+        "restart": {
+          "onset_s": 23.0,
+          "first_tail_clear_s": 24.72,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.9556242236931476
+        }
+      },
+      "crossing_wall": {
+        "task": "interleaved_5s3d_left",
+        "seed": 117004,
+        "intent_seed": 117104,
+        "safe": true,
+        "time_s": 41.56,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep10\\bio_direct_interleaved_5s3d_left_s117004.npz"
+      },
+      "safe_crossing": {
+        "task": "interleaved_5s3d_left",
+        "seed": 116703,
+        "intent_seed": 116803,
+        "safe": true,
+        "time_s": 42.86,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep11\\bio_direct_interleaved_5s3d_left_s116703.npz"
+      },
+      "four_walls_118201": {
+        "task": "new_density",
+        "seed": 118201,
+        "intent_seed": 118301,
+        "safe": true,
+        "time_s": 26.34,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep12\\bio_direct_new_density_s118201.npz"
+      },
+      "restart_a": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 119201,
+        "intent_seed": 119301,
+        "safe": true,
+        "time_s": 25.52,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep13\\bio_direct_restart_5s3d_left_onset_22p2_s119201.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.42,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8910073396758963
+        }
+      },
+      "restart_b": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 119202,
+        "intent_seed": 119302,
+        "safe": true,
+        "time_s": 25.46,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep14\\bio_direct_restart_5s3d_left_onset_22p2_s119202.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.32,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8770009797536976
+        }
+      },
+      "crossing_a": {
+        "task": "interleaved_5s3d_left",
+        "seed": 119203,
+        "intent_seed": 119303,
+        "safe": true,
+        "time_s": 54.300000000000004,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep15\\bio_direct_interleaved_5s3d_left_s119203.npz"
+      },
+      "crossing_b": {
+        "task": "interleaved_5s3d_left",
+        "seed": 119204,
+        "intent_seed": 119304,
+        "safe": true,
+        "time_s": 41.28,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep16\\bio_direct_interleaved_5s3d_left_s119204.npz"
+      },
+      "restart_21p6": {
+        "task": "restart_5s3d_left_onset_21p6",
+        "seed": 119202,
+        "intent_seed": 119302,
+        "safe": false,
+        "time_s": 23.94,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 23.923000000010806,
+            "geometry_time_s": 23.922000000010804,
+            "geom_ids": [
+              46,
+              64
+            ],
+            "bodies": [
+              "RL_calf",
+              "restart_3_body"
+            ],
+            "pair": [
+              "",
+              "restart_3"
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep17\\bio_direct_restart_5s3d_left_onset_21p6_s119202.npz",
+        "restart": {
+          "onset_s": 21.6,
+          "first_tail_clear_s": null,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.6233856746643077
+        }
+      },
+      "crossing_advanced": {
+        "task": "interleaved_5s3d_left_phase_9p75",
+        "seed": 119204,
+        "intent_seed": 119304,
+        "safe": true,
+        "time_s": 40.26,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep18\\bio_direct_interleaved_5s3d_left_phase_9p75_s119204.npz"
+      },
+      "crossing_left": {
+        "task": "interleaved_5s3d_left",
+        "seed": 120201,
+        "intent_seed": 120301,
+        "safe": true,
+        "time_s": 42.82,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep19\\bio_direct_interleaved_5s3d_left_s120201.npz"
+      },
+      "new_phase_left": {
+        "task": "interleaved_5s3d_left_third_phase_14p25",
+        "seed": 120201,
+        "intent_seed": 120301,
+        "safe": true,
+        "time_s": 41.6,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep20\\bio_direct_interleaved_5s3d_left_third_phase_14p25_s120201.npz"
+      },
+      "crossing_right": {
+        "task": "interleaved_5s3d_right",
+        "seed": 120202,
+        "intent_seed": 120302,
+        "safe": true,
+        "time_s": 42.88,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep21\\bio_direct_interleaved_5s3d_right_s120202.npz"
+      },
+      "restart_right": {
+        "task": "restart_5s3d_right_onset_22p2",
+        "seed": 120204,
+        "intent_seed": 120304,
+        "safe": true,
+        "time_s": 25.32,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep22\\bio_direct_restart_5s3d_right_onset_22p2_s120204.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.22,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8293931615008764
+        }
+      },
+      "new_four_walls": {
+        "task": "new_density",
+        "seed": 120205,
+        "intent_seed": 120305,
+        "safe": true,
+        "time_s": 25.04,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep23\\bio_direct_new_density_s120205.npz"
+      },
+      "new_eight_walls_right": {
+        "task": "slanted_8s_right",
+        "seed": 120206,
+        "intent_seed": 120306,
+        "safe": true,
+        "time_s": 44.62,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep24\\bio_direct_slanted_8s_right_s120206.npz"
+      },
+      "fresh_restart_left": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 123501,
+        "intent_seed": 123601,
+        "safe": true,
+        "time_s": 25.72,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep25\\bio_direct_restart_5s3d_left_onset_22p2_s123501.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.52,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8286764661859588
+        }
+      },
+      "fresh_crossing_left": {
+        "task": "interleaved_5s3d_left",
+        "seed": 123503,
+        "intent_seed": 123603,
+        "safe": true,
+        "time_s": 43.1,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep26\\bio_direct_interleaved_5s3d_left_s123503.npz"
+      },
+      "fresh_restart_right": {
+        "task": "restart_5s3d_right_onset_22p2",
+        "seed": 123502,
+        "intent_seed": 123602,
+        "safe": true,
+        "time_s": 25.400000000000002,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep27\\bio_direct_restart_5s3d_right_onset_22p2_s123502.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.3,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8437371003180183
+        }
+      },
+      "fresh_longer_wall_right": {
+        "task": "restart_5s3d_right_onset_22p2_inner_tip_16cm",
+        "seed": 123502,
+        "intent_seed": 123602,
+        "safe": true,
+        "time_s": 25.78,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep28\\bio_direct_restart_5s3d_right_onset_22p2_inner_tip_16cm_s123502.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.62,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.716305809275295
+        }
+      },
+      "fresh_crossing_right": {
+        "task": "interleaved_5s3d_right",
+        "seed": 123504,
+        "intent_seed": 123604,
+        "safe": true,
+        "time_s": 42.88,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep29\\bio_direct_interleaved_5s3d_right_s123504.npz"
+      }
+    },
+    "imagined": {
+      "fresh_four_walls": {
+        "task": "new_density",
+        "seed": 123505,
+        "intent_seed": 123605,
+        "safe": true,
+        "time_s": 28.92,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\screen\\ep06\\bio_direct_new_density_s123505.npz"
+      },
+      "new_phase_right": {
+        "task": "interleaved_5s3d_right_third_phase_11p75",
+        "seed": 120202,
+        "intent_seed": 120302,
+        "safe": true,
+        "time_s": 42.300000000000004,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\screen\\ep07\\bio_direct_interleaved_5s3d_right_third_phase_11p75_s120202.npz"
+      },
+      "restart_left": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 120203,
+        "intent_seed": 120303,
+        "safe": true,
+        "time_s": 25.48,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\screen\\ep08\\bio_direct_restart_5s3d_left_onset_22p2_s120203.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.32,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.9262042755656713
+        }
+      },
+      "fresh_longer_wall_left": {
+        "task": "restart_5s3d_left_onset_22p2_inner_tip_16cm",
+        "seed": 123501,
+        "intent_seed": 123601,
+        "safe": false,
+        "time_s": 24.48,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 24.469000000011473,
+            "geometry_time_s": 24.46800000001147,
+            "geom_ids": [
+              25,
+              64
+            ],
+            "bodies": [
+              "FL_calf",
+              "restart_3_body"
+            ],
+            "pair": [
+              "FL",
+              "restart_3"
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\wall_retention_01\\screen\\ep09\\bio_direct_restart_5s3d_left_onset_22p2_inner_tip_16cm_s123501.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": null,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.5607780676074592
+        }
+      },
+      "fresh_eight_walls_right": {
+        "task": "slanted_8s_right",
+        "seed": 123506,
+        "intent_seed": 123606,
+        "safe": true,
+        "time_s": 49.7,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\screen\\ep10\\bio_direct_slanted_8s_right_s123506.npz"
+      },
+      "restart_100122": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 100122,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 26.080000000000002,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep30\\bio_direct_restart_5s3d_left_onset_22p2_s100122.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.74,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8684216748599842
+        }
+      },
+      "restart_118202": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 118202,
+        "intent_seed": 118302,
+        "safe": true,
+        "time_s": 26.12,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep31\\bio_direct_restart_5s3d_left_onset_22p2_s118202.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.68,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8988015410650886
+        }
+      },
+      "crossing_118203": {
+        "task": "interleaved_5s3d_left",
+        "seed": 118203,
+        "intent_seed": 118303,
+        "safe": true,
+        "time_s": 42.5,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep32\\bio_direct_interleaved_5s3d_left_s118203.npz"
+      },
+      "restart_116001": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 116001,
+        "intent_seed": 116101,
+        "safe": true,
+        "time_s": 25.52,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep33\\bio_direct_restart_5s3d_left_onset_22p2_s116001.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.38,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8832381737027354
+        }
+      },
+      "four_walls": {
+        "task": "new_density",
+        "seed": 98302,
+        "intent_seed": 112702,
+        "safe": true,
+        "time_s": 30.400000000000002,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep34\\bio_direct_new_density_s98302.npz"
+      },
+      "eight_walls": {
+        "task": "slanted_8s_left",
+        "seed": 100152,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 43.52,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep35\\bio_direct_slanted_8s_left_s100152.npz"
+      },
+      "late_restart": {
+        "task": "restart_5s3d_left_onset_26p2",
+        "seed": 100122,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 29.28,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep36\\bio_direct_restart_5s3d_left_onset_26p2_s100122.npz",
+        "restart": {
+          "onset_s": 26.2,
+          "first_tail_clear_s": 28.24,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8762308201649581
+        }
+      },
+      "original_restart": {
+        "task": "restart_5s3d_left",
+        "seed": 100122,
+        "intent_seed": null,
+        "safe": true,
+        "time_s": 30.38,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep37\\bio_direct_restart_5s3d_left_s100122.npz",
+        "restart": {
+          "onset_s": 27.0,
+          "first_tail_clear_s": 29.22,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.7061686874468408
+        }
+      },
+      "reactive_right": {
+        "task": "restart_5s3d_right_onset_23",
+        "seed": 117002,
+        "intent_seed": 117102,
+        "safe": true,
+        "time_s": 25.580000000000002,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep38\\bio_direct_restart_5s3d_right_onset_23_s117002.npz",
+        "restart": {
+          "onset_s": 23.0,
+          "first_tail_clear_s": 24.48,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 1.0078552684495279
+        }
+      },
+      "crossing_wall": {
+        "task": "interleaved_5s3d_left",
+        "seed": 117004,
+        "intent_seed": 117104,
+        "safe": true,
+        "time_s": 40.7,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep39\\bio_direct_interleaved_5s3d_left_s117004.npz"
+      },
+      "safe_crossing": {
+        "task": "interleaved_5s3d_left",
+        "seed": 116703,
+        "intent_seed": 116803,
+        "safe": true,
+        "time_s": 42.800000000000004,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep40\\bio_direct_interleaved_5s3d_left_s116703.npz"
+      },
+      "four_walls_118201": {
+        "task": "new_density",
+        "seed": 118201,
+        "intent_seed": 118301,
+        "safe": true,
+        "time_s": 26.2,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep41\\bio_direct_new_density_s118201.npz"
+      },
+      "restart_a": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 119201,
+        "intent_seed": 119301,
+        "safe": true,
+        "time_s": 25.6,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep42\\bio_direct_restart_5s3d_left_onset_22p2_s119201.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.44,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8880120874831422
+        }
+      },
+      "restart_b": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 119202,
+        "intent_seed": 119302,
+        "safe": true,
+        "time_s": 25.32,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep43\\bio_direct_restart_5s3d_left_onset_22p2_s119202.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.24,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.880827295654306
+        }
+      },
+      "crossing_a": {
+        "task": "interleaved_5s3d_left",
+        "seed": 119203,
+        "intent_seed": 119303,
+        "safe": true,
+        "time_s": 55.14,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep44\\bio_direct_interleaved_5s3d_left_s119203.npz"
+      },
+      "crossing_b": {
+        "task": "interleaved_5s3d_left",
+        "seed": 119204,
+        "intent_seed": 119304,
+        "safe": true,
+        "time_s": 41.24,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep45\\bio_direct_interleaved_5s3d_left_s119204.npz"
+      },
+      "restart_21p6": {
+        "task": "restart_5s3d_left_onset_21p6",
+        "seed": 119202,
+        "intent_seed": 119302,
+        "safe": true,
+        "time_s": 25.38,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep46\\bio_direct_restart_5s3d_left_onset_21p6_s119202.npz",
+        "restart": {
+          "onset_s": 21.6,
+          "first_tail_clear_s": 24.2,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.7307132588207097
+        }
+      },
+      "crossing_advanced": {
+        "task": "interleaved_5s3d_left_phase_9p75",
+        "seed": 119204,
+        "intent_seed": 119304,
+        "safe": true,
+        "time_s": 40.74,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep47\\bio_direct_interleaved_5s3d_left_phase_9p75_s119204.npz"
+      },
+      "crossing_left": {
+        "task": "interleaved_5s3d_left",
+        "seed": 120201,
+        "intent_seed": 120301,
+        "safe": true,
+        "time_s": 42.26,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep48\\bio_direct_interleaved_5s3d_left_s120201.npz"
+      },
+      "new_phase_left": {
+        "task": "interleaved_5s3d_left_third_phase_14p25",
+        "seed": 120201,
+        "intent_seed": 120301,
+        "safe": true,
+        "time_s": 41.58,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep49\\bio_direct_interleaved_5s3d_left_third_phase_14p25_s120201.npz"
+      },
+      "crossing_right": {
+        "task": "interleaved_5s3d_right",
+        "seed": 120202,
+        "intent_seed": 120302,
+        "safe": true,
+        "time_s": 42.84,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep50\\bio_direct_interleaved_5s3d_right_s120202.npz"
+      },
+      "restart_right": {
+        "task": "restart_5s3d_right_onset_22p2",
+        "seed": 120204,
+        "intent_seed": 120304,
+        "safe": true,
+        "time_s": 25.18,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep51\\bio_direct_restart_5s3d_right_onset_22p2_s120204.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.1,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8760147454444377
+        }
+      },
+      "new_four_walls": {
+        "task": "new_density",
+        "seed": 120205,
+        "intent_seed": 120305,
+        "safe": true,
+        "time_s": 25.18,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep52\\bio_direct_new_density_s120205.npz"
+      },
+      "new_eight_walls_right": {
+        "task": "slanted_8s_right",
+        "seed": 120206,
+        "intent_seed": 120306,
+        "safe": true,
+        "time_s": 44.62,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep53\\bio_direct_slanted_8s_right_s120206.npz"
+      },
+      "fresh_restart_left": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 123501,
+        "intent_seed": 123601,
+        "safe": true,
+        "time_s": 25.46,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep54\\bio_direct_restart_5s3d_left_onset_22p2_s123501.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.34,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.9458545489287403
+        }
+      },
+      "fresh_crossing_left": {
+        "task": "interleaved_5s3d_left",
+        "seed": 123503,
+        "intent_seed": 123603,
+        "safe": true,
+        "time_s": 42.46,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep55\\bio_direct_interleaved_5s3d_left_s123503.npz"
+      },
+      "fresh_restart_right": {
+        "task": "restart_5s3d_right_onset_22p2",
+        "seed": 123502,
+        "intent_seed": 123602,
+        "safe": true,
+        "time_s": 25.3,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep56\\bio_direct_restart_5s3d_right_onset_22p2_s123502.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.24,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8442344381020569
+        }
+      },
+      "fresh_longer_wall_right": {
+        "task": "restart_5s3d_right_onset_22p2_inner_tip_16cm",
+        "seed": 123502,
+        "intent_seed": 123602,
+        "safe": true,
+        "time_s": 25.92,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep57\\bio_direct_restart_5s3d_right_onset_22p2_inner_tip_16cm_s123502.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.68,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.7327702446133125
+        }
+      },
+      "fresh_crossing_right": {
+        "task": "interleaved_5s3d_right",
+        "seed": 123504,
+        "intent_seed": 123604,
+        "safe": true,
+        "time_s": 40.18,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\guards\\ep58\\bio_direct_interleaved_5s3d_right_s123504.npz"
+      }
+    }
+  },
+  "fresh_episodes": {
+    "v34": {
+      "four_a": {
+        "task": "new_density",
+        "seed": 125501,
+        "intent_seed": 125601,
+        "safe": true,
+        "time_s": 28.76,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep01\\bio_direct_new_density_s125501.npz"
+      },
+      "four_b": {
+        "task": "new_density",
+        "seed": 125502,
+        "intent_seed": 125602,
+        "safe": true,
+        "time_s": 30.52,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep02\\bio_direct_new_density_s125502.npz"
+      },
+      "eight": {
+        "task": "slanted_8s_right",
+        "seed": 125503,
+        "intent_seed": 125603,
+        "safe": true,
+        "time_s": 44.76,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep03\\bio_direct_slanted_8s_right_s125503.npz"
+      },
+      "cross": {
+        "task": "interleaved_5s3d_right",
+        "seed": 125504,
+        "intent_seed": 125604,
+        "safe": true,
+        "time_s": 42.980000000000004,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep04\\bio_direct_interleaved_5s3d_right_s125504.npz"
+      },
+      "restart": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 125505,
+        "intent_seed": 125605,
+        "safe": true,
+        "time_s": 25.22,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep05\\bio_direct_restart_5s3d_left_onset_22p2_s125505.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.2,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8523861786000928
+        }
+      },
+      "long_wall": {
+        "task": "restart_5s3d_left_onset_22p2_inner_tip_16cm",
+        "seed": 125506,
+        "intent_seed": 125606,
+        "safe": false,
+        "time_s": 24.560000000000002,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 24.546000000011567,
+            "geometry_time_s": 24.545000000011566,
+            "geom_ids": [
+              5,
+              13
+            ],
+            "bodies": [
+              "world",
+              "base_link"
+            ],
+            "pair": [
+              "wall_5",
+              ""
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep06\\bio_direct_restart_5s3d_left_onset_22p2_inner_tip_16cm_s125506.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": null,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 1.047947089683748
+        }
+      },
+      "long_mover": {
+        "task": "interleaved_5s3d_right_long_mover",
+        "seed": 125504,
+        "intent_seed": 125604,
+        "safe": false,
+        "time_s": 14.38,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 14.379999999999143,
+            "geometry_time_s": 14.378999999999143,
+            "geom_ids": [
+              2,
+              37
+            ],
+            "bodies": [
+              "world",
+              "FR_calf"
+            ],
+            "pair": [
+              "wall_2",
+              "FR"
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep07\\bio_direct_interleaved_5s3d_right_long_mover_s125504.npz"
+      },
+      "short_wall": {
+        "task": "new_density_short_wall",
+        "seed": 125501,
+        "intent_seed": 125601,
+        "safe": false,
+        "time_s": 110.0,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep08\\bio_direct_new_density_short_wall_s125501.npz"
+      }
+    },
+    "direct": {
+      "four_a": {
+        "task": "new_density",
+        "seed": 125501,
+        "intent_seed": 125601,
+        "safe": true,
+        "time_s": 27.36,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep09\\bio_direct_new_density_s125501.npz"
+      },
+      "four_b": {
+        "task": "new_density",
+        "seed": 125502,
+        "intent_seed": 125602,
+        "safe": false,
+        "time_s": 110.0,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep10\\bio_direct_new_density_s125502.npz"
+      },
+      "eight": {
+        "task": "slanted_8s_right",
+        "seed": 125503,
+        "intent_seed": 125603,
+        "safe": true,
+        "time_s": 45.2,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep11\\bio_direct_slanted_8s_right_s125503.npz"
+      },
+      "cross": {
+        "task": "interleaved_5s3d_right",
+        "seed": 125504,
+        "intent_seed": 125604,
+        "safe": true,
+        "time_s": 42.88,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep12\\bio_direct_interleaved_5s3d_right_s125504.npz"
+      },
+      "restart": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 125505,
+        "intent_seed": 125605,
+        "safe": true,
+        "time_s": 25.3,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep13\\bio_direct_restart_5s3d_left_onset_22p2_s125505.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.24,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8254484603199559
+        }
+      },
+      "long_wall": {
+        "task": "restart_5s3d_left_onset_22p2_inner_tip_16cm",
+        "seed": 125506,
+        "intent_seed": 125606,
+        "safe": false,
+        "time_s": 24.740000000000002,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 24.727000000011788,
+            "geometry_time_s": 24.726000000011787,
+            "geom_ids": [
+              47,
+              64
+            ],
+            "bodies": [
+              "RL_calf",
+              "restart_3_body"
+            ],
+            "pair": [
+              "",
+              "restart_3"
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep14\\bio_direct_restart_5s3d_left_onset_22p2_inner_tip_16cm_s125506.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": null,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.6002995353872933
+        }
+      },
+      "long_mover": {
+        "task": "interleaved_5s3d_right_long_mover",
+        "seed": 125504,
+        "intent_seed": 125604,
+        "safe": false,
+        "time_s": 13.76,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 13.758999999998384,
+            "geometry_time_s": 13.757999999998384,
+            "geom_ids": [
+              2,
+              13
+            ],
+            "bodies": [
+              "world",
+              "base_link"
+            ],
+            "pair": [
+              "wall_2",
+              ""
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep15\\bio_direct_interleaved_5s3d_right_long_mover_s125504.npz"
+      },
+      "short_wall": {
+        "task": "new_density_short_wall",
+        "seed": 125501,
+        "intent_seed": 125601,
+        "safe": true,
+        "time_s": 26.52,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep16\\bio_direct_new_density_short_wall_s125501.npz"
+      }
+    },
+    "imagined": {
+      "four_a": {
+        "task": "new_density",
+        "seed": 125501,
+        "intent_seed": 125601,
+        "safe": false,
+        "time_s": 110.0,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep17\\bio_direct_new_density_s125501.npz"
+      },
+      "four_b": {
+        "task": "new_density",
+        "seed": 125502,
+        "intent_seed": 125602,
+        "safe": false,
+        "time_s": 110.0,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep18\\bio_direct_new_density_s125502.npz"
+      },
+      "eight": {
+        "task": "slanted_8s_right",
+        "seed": 125503,
+        "intent_seed": 125603,
+        "safe": true,
+        "time_s": 45.2,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep19\\bio_direct_slanted_8s_right_s125503.npz"
+      },
+      "cross": {
+        "task": "interleaved_5s3d_right",
+        "seed": 125504,
+        "intent_seed": 125604,
+        "safe": true,
+        "time_s": 42.88,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep20\\bio_direct_interleaved_5s3d_right_s125504.npz"
+      },
+      "restart": {
+        "task": "restart_5s3d_left_onset_22p2",
+        "seed": 125505,
+        "intent_seed": 125605,
+        "safe": true,
+        "time_s": 25.22,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep21\\bio_direct_restart_5s3d_left_onset_22p2_s125505.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": 24.2,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.8588399230418297
+        }
+      },
+      "long_wall": {
+        "task": "restart_5s3d_left_onset_22p2_inner_tip_16cm",
+        "seed": 125506,
+        "intent_seed": 125606,
+        "safe": false,
+        "time_s": 24.42,
+        "collision": true,
+        "boundary": false,
+        "tilt": false,
+        "contact": [
+          {
+            "physics_time_s": 24.416000000011408,
+            "geometry_time_s": 24.415000000011407,
+            "geom_ids": [
+              5,
+              37
+            ],
+            "bodies": [
+              "world",
+              "FR_calf"
+            ],
+            "pair": [
+              "wall_5",
+              "FR"
+            ]
+          }
+        ],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep22\\bio_direct_restart_5s3d_left_onset_22p2_inner_tip_16cm_s125506.npz",
+        "restart": {
+          "onset_s": 22.2,
+          "first_tail_clear_s": null,
+          "passed_before_onset": false,
+          "min_center_distance_after_onset_before_tail_m": 0.9856877128767584
+        }
+      },
+      "long_mover": {
+        "task": "interleaved_5s3d_right_long_mover",
+        "seed": 125504,
+        "intent_seed": 125604,
+        "safe": true,
+        "time_s": 45.08,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep23\\bio_direct_interleaved_5s3d_right_long_mover_s125504.npz"
+      },
+      "short_wall": {
+        "task": "new_density_short_wall",
+        "seed": 125501,
+        "intent_seed": 125601,
+        "safe": true,
+        "time_s": 31.060000000000002,
+        "collision": false,
+        "boundary": false,
+        "tilt": false,
+        "contact": [],
+        "source": "channel_competition\\results\\wall_retention_01\\confirmation\\ep24\\bio_direct_new_density_short_wall_s125501.npz"
+      }
+    }
+  },
+  "paired_paths": {
+    "known/fresh_four_walls": {
+      "task": "new_density",
+      "seed": 123505,
+      "intent_seed": 123605,
+      "command_series_identical": false,
+      "pose_series_identical": false,
+      "first_command_difference_s": 2.54
+    },
+    "known/new_phase_right": {
+      "task": "interleaved_5s3d_right_third_phase_11p75",
+      "seed": 120202,
+      "intent_seed": 120302,
+      "command_series_identical": false,
+      "pose_series_identical": false,
+      "first_command_difference_s": 7.84
+    },
+    "known/fresh_longer_wall_left": {
+      "task": "restart_5s3d_left_onset_22p2_inner_tip_16cm",
+      "seed": 123501,
+      "intent_seed": 123601,
+      "command_series_identical": false,
+      "pose_series_identical": false,
+      "first_command_difference_s": 2.34
+    },
+    "confirmation/four_a": {
+      "task": "new_density",
+      "seed": 125501,
+      "intent_seed": 125601,
+      "command_series_identical": false,
+      "pose_series_identical": false,
+      "first_command_difference_s": 4.04
+    },
+    "confirmation/short_wall": {
+      "task": "new_density_short_wall",
+      "seed": 125501,
+      "intent_seed": 125601,
+      "command_series_identical": false,
+      "pose_series_identical": false,
+      "first_command_difference_s": 4.04
+    },
+    "confirmation/cross": {
+      "task": "interleaved_5s3d_right",
+      "seed": 125504,
+      "intent_seed": 125604,
+      "command_series_identical": false,
+      "pose_series_identical": false,
+      "first_command_difference_s": 7.84
+    },
+    "confirmation/long_mover": {
+      "task": "interleaved_5s3d_right_long_mover",
+      "seed": 125504,
+      "intent_seed": 125604,
+      "command_series_identical": false,
+      "pose_series_identical": false,
+      "first_command_difference_s": 2.24
+    },
+    "confirmation/long_wall": {
+      "task": "restart_5s3d_left_onset_22p2_inner_tip_16cm",
+      "seed": 125506,
+      "intent_seed": 125606,
+      "command_series_identical": false,
+      "pose_series_identical": false,
+      "first_command_difference_s": 0.24
+    }
+  },
+  "first_wall": {
+    "four_a": {
+      "first_9s_mean_activity": 0.9672799192368984,
+      "first_9s_fraction_over_point99": 0.9333333333333333,
+      "wall_1": {
+        "first_tail_clear_s": null,
+        "reentries": 0
+      }
+    },
+    "four_b": {
+      "first_9s_mean_activity": 0.9500429097149107,
+      "first_9s_fraction_over_point99": 0.9,
+      "wall_1": {
+        "first_tail_clear_s": null,
+        "reentries": 0
+      }
+    },
+    "short_wall": {
+      "first_9s_mean_activity": 0.11002164855599403,
+      "first_9s_fraction_over_point99": 0.0,
+      "wall_1": {
+        "first_tail_clear_s": 14.0,
+        "reentries": 0
+      }
+    }
+  },
+  "supermimic_paper": "https://arxiv.org/abs/2610.28480",
+  "supermimic_code": "https://github.com/HybridRobotics/supermimic",
+  "mppi_episodes": 0,
+  "first_wall_figure": "channel_competition/evidence/wall_retention_01_first_wall.png"
+}
