@@ -82,11 +82,22 @@ def navigate(job):
     object_yaws = np.asarray([o['yaw'] for o in course.objects])
     initial_centers = course.object_centers(0.)
     success_mode = plan.get('success_mode',OBSTACLE_SUCCESS_MODE)
+    decision_probe = plan.get('decision_probe')
+    awaiting_initial_xy = plan.get('align_first_detection_to_localization', False)
     for step in range(round(plan['deadline_s']/DT)):
         t = step*DT
         pose, true_gyro = sensor_reading(base)
         centers = course.centers(t)
+        if decision_probe is not None:
+            sensing_started = time.perf_counter()
         localized = localization.update(pose, true_gyro, step)
+        if awaiting_initial_xy and localized is not None:
+            # The box acquired at reset arrives after the position packet for that stamp.
+            # Keep the heading estimate from acquisition and use the measured position.
+            stamp, measured_pose = localization.last
+            if stamp in history:
+                history[stamp][0][:2] = measured_pose[:2]
+            awaiting_initial_xy = False
         packets = cues.sample(pose, step, course.landmarks, course.visible(pose[:2], centers))
         detections = detector.sample(pose, centers, course.actors, course.obstacles, step)
         gyro_noise = .006+rng.normal(0., .008)
@@ -130,6 +141,9 @@ def navigate(job):
         yaw_rate = gyro-estimator.x[1]
         forward = np.array([np.cos(estimator.heading), np.sin(estimator.heading)])
         measured = np.array([localization.velocity_world@forward, yaw_rate])
+        if decision_probe is not None:
+            decision_probe(observed, measured, estimator.covariance[0, 0], tracks, step,
+                           (time.perf_counter()-sensing_started)*1000.)
         desired = navigator.command(observed, measured, estimator.covariance[0, 0], tracks, step)
         reported |= completion.update(observed, localization.velocity_world, course.goal)
         command = desired.copy()
@@ -206,6 +220,7 @@ def navigate(job):
         decision_switches=navigator.switches, simulated_seconds=float(base.data.time),
         stop_on_contact=plan.get('stop_on_contact',False),
         align_start_after_warmup=plan.get('align_start_after_warmup',False),
+        align_first_detection_to_localization=plan.get('align_first_detection_to_localization',False),
         actual_initial_pose=[initial_state['x_m'],initial_state['y_m'],initial_state['yaw_rad']],
         wall_seconds=time.perf_counter()-started, executed_task_seconds=elapsed,
         initialization_seconds=initialization_seconds,

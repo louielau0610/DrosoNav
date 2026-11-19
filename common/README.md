@@ -1,6 +1,75 @@
 # 足式 Go2 的感知、仿真与评价底座
 
+两墙连续绕行实验同时记录整身安全清过前两墙和整程通过四墙。前者取前两墙的尾部净空同时为正的第一步，并检查此前的实际接触、边界与倾斜。动作移植按机身中心越过首墙横线后的首次决策或首次后退对齐，逐个 20 毫秒物理步验证执行的前进与转向分量。几何对照保存每一场的实际起点、墙、目标和地图边界。[两墙实验与重放](../channel_competition/README.md#v37-在两墙之间怎样从后退恢复前进)
+
+冻结 v37 的失败复查沿用同一足式身体和整身通过定义。相同随机流的干预按 20 毫秒核对动作、位姿前缀；检测噪声种子和热身关节初值种子可分别改变。场地边界到末障碍远端的投影距离必须大于身体在行进方向的最小投影全长 0.64 米，才有同时满足边界与出区判据的可能。对五个来自旧到点任务的场景，这段空间只有 0.30 或 0.43 米。场景分开标注，历史评价保留原义。[几何核查](../channel_competition/frozen_failure_report.py#L35) · [各问题与证据](../channel_competition/README.md#冻结-v37-的已知问题逐项复查)
+
+在足式仿真的旧初始化里，零时刻采集的障碍帧使用了定位尚未到达时记录的世界原点。非原点起步会把该帧障碍的绝对跟踪位置错移。本轮修正配置 `align_first_detection_to_localization=True` 在 0.04 秒收到首个定位包后回填它对应的采集时刻，0.08 秒送达的障碍帧据此配准。航向沿用采集时的估计。开关随回合记录保存，早期实验使用其历史配置。[平移与后边界对照](../channel_competition/README.md#v37-在两墙之间怎样从后退恢复前进)
+
+## Go2-W 与 MID-360 现场接入
+
+2026-11-18 静态测试的机载目录为 `~/go2w_static_v21_01`。Orin NX 有线地址为 `192.168.123.18`，机上 Livox 配置指定 MID-360 为 `192.168.123.150`。现场记录显示 `eth0` 有 1 Gbps 载波，该雷达地址未完成 ARP 解析，设备发现也无应答。启动 Humble 容器及两个感知节点后，Foxy 和 Humble 都收到 0 帧点云和 0 帧定位。现场先核对 MID-360 电源、实际接线及设备地址，再确认 Livox 点云和 IMU 开始出数，最后检查 FAST-LIO 定位。本次记录尚不能判定具体硬件原因。历史 rosbag 的接口可用，现场数据链路仍待恢复。[机载检查结果](../channel_competition/evidence/go2w_static_v21_deployment_01.json) · [Livox 驱动配置](https://github.com/Livox-SDK/livox_ros_driver2#4-configuration-files)
+
+### 本机接口与接线后的首次检查
+
+| 信号 | 该机记录与发布端 |
+| --- | --- |
+| 雷达点云 | `/livox/lidar`，`sensor_msgs/msg/PointCloud2`，帧 `livox_frame`。每点 22 字节，从偏移 18 读取无符号 32 位 `offset_time`。逐点时间等于消息头时间加纳秒偏移。FAST-LIO 配置也订阅该话题。 |
+| 雷达 IMU | `/livox/imu`，由定位器消费。采集节点直接订阅原始点云和定位输出。 |
+| 定位 | `/Odometry`，`nav_msgs/msg/Odometry`，父系 `map`、子系名 `livox_frame`。发布代码写入 FAST-LIO 的 IMU 状态位姿，旧片段中车体尚未标定，定位位置有变化而 twist.x 始终为零。配置选用车体位姿差分。发布器在 publish 之后更新协方差，开头可能为零，后续报告值可能滞后一帧。 |
+| 安装变换 | 配置已填机载 FAST-LIO 给出的 `IMU_T_LiDAR`。现场量取从实际发布的雷达点云系到车体系的外参 `body_from_cloud_xyz_xyzw` 后，代码用它乘以 `IMU_T_LiDAR` 的逆得到里程计子系到车体系的变换。同名 `livox_frame` 不能用来推断雷达、IMU 和车体原点重合。[变换实现](go2w_mid360.py#L79) |
+
+宿主机的 Foxy/Python 3.8 已读取旧 bag。现场先在感知发布端所在的 Humble 环境检查，复用现有的 `ubuntu22_dev` 容器、`/home/unitree/ww` 挂载与 `deploy_ws`。将工作区内的 `go2w_static_v21_preflight_2026-11-18.zip` 解压到 Orin 的 `/home/unitree/ww/go2w_static_v21_preflight`，在容器内执行以下命令。采集依赖当前发行版的 ROS 消息库和 NumPy。Foxy 宿主机的 Python 3.8 推理运行库留给已安装的 v21。`inputs` 优先使用已加载的 ROS 2 环境，普通宿主机终端默认加载 Foxy，把同样的检查用于跨环境复核。[启动脚本](go2w_static.sh) · [历史帧与机载源码证据](../channel_competition/evidence/go2w_mid360_alignment_01.json)
+
+```sh
+source /opt/ros/humble/setup.bash
+source /home/unitree/ww/docker_ubuntu22/deploy_ws/install/setup.bash
+cd /home/unitree/ww/go2w_static_v21_preflight
+bash run_static.sh inputs
+```
+
+八秒检查输出收帧数、频率、点字段、配对数、最大有效定位间隔、最大配对帧龄以及到达相对消息时间的范围。`transport_ok` 表示至少一个有效配对且无输入错误，失败退出码为 2。历史混合 bag 的 0.9 秒片段收到 9 帧点云和 4 帧定位，6 帧可配对。现场日志另显示 Orin 时钟落在 1970 年且 NTP 未同步。收到消息后，用到达时间范围区分消息时间在未来和超出 0.30 s 的情况，并确认传感器、定位器和采集端使用同一时钟基准。回放 bag 时，给采集端启用 `use_sim_time`，由 bag 发布 `/clock`。[检查逻辑](go2w_input_check.py#L10) · [ROS 时钟约定](https://design.ros2.org/articles/clock_and_time.html)
+
+### 现场信号与标定
+
+| 配置项 | 填写依据 |
+| --- | --- |
+| `odom_topic`、`cloud_topic`、`*_frame` | 在机载环境用 `ros2 topic list -t` 或 `rostopic list -v` 核对类型和消息头。里程计类型为 `nav_msgs/Odometry`。记录父系、子系、点云系和车体系的实际名称。定位选用连续且重力对齐的本地世界系。 |
+| `cloud_format` | `livox_custom` 解码首点时间和逐点偏移。`livox_pointcloud2` 按 `point_time_field` 选择本机的 uint32 相对纳秒 `offset_time` 或通用配置的 float64 绝对纳秒 `timestamp`。`registered` 限于世界系中已去畸变的当次扫描。该机的 `/li_loc/lid_pcl` 输出帧标为 `livox_frame`，累计地图也不具备这一输入语义。[原始点解码](go2w_mid360.py#L129) |
+| `body_from_cloud_xyz_xyzw` | 原始点云需要从**实际发布点云系到车体系**的平移（米）和单位四元数（x,y,z,w）。用已核对的静态 TF 或实测安装外参，注意驱动中已应用的外参。注册单帧模式填 `null`。车体系采用前 x、左 y、上 z。 |
+| `odom_child_frame`、`body_from_odom_child_xyz_xyzw`、`twist_source` | 里程计子系为车体时安装变换填 `null`。若发布器确实给出子系速度，选 `odometry` 使用 longitudinal x、angular z。若定位只给位姿，选 `pose_difference`，用约 80 ms 历史车体位姿估有符号前速和角速度。若子系在雷达／IMU 原点，同时填写该子系到车体系的外参以补偿转动杆臂。[ROS 里程计定义](https://github.com/ros2/common_interfaces/blob/rolling/nav_msgs/msg/Odometry.msg) |
+| `field_in_world_xy_yaw`、`goal_field_xy_m`、`limits_field_xmin_xmax_ymin_ymax_m` | 在当前 `map` 中标定场地原点和正 x 轴上的第二点，朝向为两点位移的 `atan2(Δy, Δx)`（弧度）。目标方向参考点和矩形边界用场地坐标。定位重启后重新对齐。 |
+| `obstacle_z_world_min_max_m`、`self_body_xmin_xmax_ymin_ymax_m` | 在平地测量碰撞相关的世界系高度及自体回波的车体系平面范围。用已量高度的墙板和低障验证地面剔除，并从车头、两侧、车尾检查近地覆盖。安装高度和俯仰影响实测结果。[MID-360 规格](https://www.livoxtech.com/mid-360/specs) |
+| `heading_std_if_unreported_rad`、`box_measurement_std_m` | 首选已核实的里程计 yaw 方差 `pose.covariance[35]`（rad²）。发布器不报告有效方差时，以独立朝向参照测重复定位误差，填其标准差（rad）。用墙板／箱体的重复观测对照实测中心，估计框心测量标准差（米）；单面观测造成的尺寸偏差另外记录。 |
+
+### 验收配置并采集一次实机记录
+
+以下命令从解压或仓库根目录执行。默认模板缺少八个现场项。`--check-site` 可离线列出缺项，在配置可用时输出由标定外参推导的里程计子系到车体变换，供现场核对。航向方差缺失时另需填写实测的航向标准差。采集可在 Humble 环境落盘，输出可送到已有 PyTorch 的 Orin 宿主机或工作站。
+
+```sh
+cp -n common/go2w_orin_mid360.json site.json
+# 将 site.json 中的现场项填为实测值，再运行采集。
+python3 -m common.go2w_capture --site site.json --check-site
+python3 -m common.go2w_capture --site site.json --output run01.frames.jsonl
+```
+
+配置验收复用采集侧和推理侧的校验。实测验收用已知墙板核对框心、左右方向和车尾覆盖，再比较不同帧的箱体框心与实测基准，区分重复性与可见面偏差。[配置验收实现](go2w_capture.py#L74) · [原有参数校验](go2w_mid360.py#L24)
+
+第一条记录保存配置快照，各帧记录点云起止、接收及处理完成时间、里程计时间、位姿、速度、航向方差、保留点数、障碍框。无有效回波、缺里程计覆盖或错误时钟会记录 `drop`。一次完整扫描中有回波、过滤后没有框会保留为空检测。需要复查原始点时，可同时用系统自带的 rosbag 录这两路、雷达 IMU 和现有 TF。回放 bag 时让采集节点使用同一 bag 时钟。
+
+### 数据如何进入网络
+
+原始扫描按逐点时间用 3D 里程计插值去畸变。历史片段的点云约 10 Hz，里程计约 5 Hz。本机选取 0.25 s 插值间隔上限；观测到的相邻定位间隔为 0.1995–0.2006 s。部分末点晚于对应定位约 10 µs，允许偏差不超过 50 µs 的端点使用已有位姿，观测时间戳照实保留。整帧新鲜度上限仍为 0.30 s。一次定位释放两帧时依次更新跟踪，只用较新一帧产生该时刻的动作提议。之后移除自体回波，按世界高度和 5 m 平面感知范围筛选，在场地系以 0.10 m 八邻域栅格聚类；至少三个占用格形成可见矩形。单面长墙可能偏薄，近物可能合并，细杆可能漏掉，需要现场参照核对。[采集调度](go2w_capture.py#L15) · [里程计](go2w_mid360.py#L106) · [插值](go2w_mid360.py#L174) · [障碍框](go2w_mid360.py#L194) · [场地系观测](go2w_mid360.py#L227)
+
+现场顺序为静止看已量的墙板、底盘静止时移动单个箱体、人工控制车体转向时复看同一静态墙。核对左右符号、速度方向、墙的虚假运动、遮挡后跟踪年龄、轮边低障覆盖，以及处理延迟和掉帧。在单独授权实车运动后，再核对高层速度接口、独立遥控停止、命令失联及停车距离。宇树的 Go2-W SDK2 示例给出了 `SportClient.Move(vx, 0, wz)` 与 `StopMove()` 的对应关系；当前采集和推理程序只产出记录。[宇树 Go2-W 官方示例](https://github.com/unitreerobotics/unitree_sdk2/blob/main/example/go2w/go2w_sport_client.cpp)
+
 ## 足式仿真记录
+
+通行次序实验在相同足式身体和传感器随机流上，只平移第三个运动体首次启动及后续日程。运动体在机器人实际通过横穿线的横向位置处经过的时间用于事后判定中心先后，整身通过与实际腿部接触仍单独记录。已知仿真身份只供离线选取和核查干预；输入干预在选定时间窗口内跟随匿名轨迹键。历史安全指令重放按同一物理步执行并逐步核对，接触由仿真检测。[动力学与感觉干预](../channel_competition/encounter_order.py)
+
+变速和失见实验先按原噪声产生所有检测，再依采集时间只移除第三个运动体的回波，随后按原延迟交给匿名关联器。八帧缺失共 0.8 秒，期间已关联的目标仍可能带着旧速度进入策略。重新检测时关联器可能创建新键，归档逐个保留新旧框及其测量年龄。有限时窗的动作交换按 20 毫秒物理步验证实际执行值，并在下一次决策恢复原策略。[实验入口](../channel_competition/encounter_visibility.py) · [逐回合记录](../channel_competition/evidence/encounter_visibility_01.json)
+
+冻结基线比较沿用足式 Go2 在热身后对齐的起点、时间戳检测关联、物体轴航向、10 Hz 双动作和 110 秒时限。可选计时探针从模拟定位与传感器采样起计，到调用导航前读取前端耗时；物理推进与腿部策略在这一计时范围之外。同一路径的导航器读取相同的因果输入，保存的仿真名称只参与事后对齐。15 毫秒截止实验按整次前端及导航计算的实测耗时决定是否采用新指令。[计时实现](../channel_competition/frozen_timing.py) · [闭环比较](../channel_competition/README.md#冻结-v37-与动态-mppi-的整程比较)
 
 v37 的参照交接先用相同的已执行观测、指令和随机流预热接手网络，再在指定决策或估计位置切换。v15 使用原有的 12 列对象编码，从其成功接手轨迹训练 v37 时，用记录中的匿名检测身份补回第 13 列。仿真物体名称仅作轨迹核查。物理通过与接触继续在完整足式闭环中判定。[配对干预与训练记录](../channel_competition/README.md#从四墙与横穿成功轨迹学习)
 

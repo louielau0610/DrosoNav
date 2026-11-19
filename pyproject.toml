@@ -18,5 +18,6 @@ include = ["common", "common.go2", "channel_competition"]
 namespaces = false
 
 [tool.setuptools.package-data]
+"common" = ["go2w_site.example.json", "go2w_orin_mid360.json"]
 "common.go2" = ["sources.json", "vendor/*", "vendor/model/*", "vendor/model/assets/*", "vendor/policy/*", "vendor/reference/*"]
 "channel_competition" = ["models/*.pt", "models/population_readout_01/bounded.pt", "models/retention_01/v25.pt", "models/restart_response_01/v27.pt", "models/*.json", "evidence/*.json", "evidence/restart_response_01_replay.npz"]

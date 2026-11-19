@@ -1,0 +1,221 @@
+{
+  "scope": "Go2-W MID-360 input alignment with existing onboard source and two historical ROS 2 recordings. No live sensor samples or robot motion in this alignment.",
+  "source_workspace": "/home/unitree/ww/docker_ubuntu22/deploy_ws",
+  "installed_stack": "The installed workspace chains /opt/ros/humble; host Ubuntu 20.04.5 also has Foxy and Noetic.",
+  "source_references": {
+    "wire": "src/livox_ros_driver2/src/lddc.cpp lines 314-347 and 365-383: PointCloud2 xyz plus offset_time at byte 18 (UINT32), relative to the ROS header in nanoseconds.",
+    "launch": "install/livox_ros_driver2/share/livox_ros_driver2/launch/msg_MID360_launch.py: xfer_format=0, multi_topic=0, 10 Hz, livox_frame.",
+    "lio": "install/fast_lio/share/fast_lio/config/mid360.yaml: /livox/lidar and /livox/imu, IMU_T_LiDAR translation [-0.011,-0.02329,0.04412] metres and identity rotation.",
+    "odom": "src/FAST_LIO/src/laserMapping.cpp lines 783-817, 1122: map -> livox_frame is published on /Odometry with IMU-state pose; covariance assigned after publish. The optical and estimator origins require distinct chassis transforms.",
+    "filtered_cloud": "src/FAST_LIO/src/laserMapping.cpp lines 644-662, 1117: /li_loc/lid_pcl is built from an undistorted scan in livox_frame, not a registered world scan."
+  },
+  "sample_selection": "Each bag: window from 1 s after the later first selected cloud/odometry receipt (or cloud alone), duration 0.9 s. Preserve receipt order and ROS header times; this is a short development check.",
+  "timing": {
+    "single_host_budget_s": 0.3,
+    "profile_pose_gap_limit_s": 0.25,
+    "endpoint_match_s": 0.00005,
+    "observed_near_scan_end_delta_us": [
+      9.8,
+      10.3
+    ],
+    "paired_after_only_pose_gap_change": 3,
+    "paired_after_both_changes": 6,
+    "reason_for_other_three": "Two initial scans precede the first bracketing odometry sample and the final scan extends beyond the last odometry in the extracted window."
+  },
+  "recordings": [
+    {
+      "bag": "rosbag2_2025_12_03-17_11_01_0.db3",
+      "topics": {
+        "/livox/lidar": {
+          "type": "sensor_msgs/msg/PointCloud2",
+          "frame": "livox_frame",
+          "stride": 22,
+          "fields": {
+            "x": [
+              0,
+              7
+            ],
+            "y": [
+              4,
+              7
+            ],
+            "z": [
+              8,
+              7
+            ],
+            "intensity": [
+              12,
+              7
+            ],
+            "tag": [
+              16,
+              2
+            ],
+            "line": [
+              17,
+              2
+            ],
+            "offset_time": [
+              18,
+              6
+            ]
+          }
+        }
+      },
+      "check": {
+        "transport_ok": false,
+        "cloud_received": 8,
+        "odom_received": 0,
+        "paired_scans": 0,
+        "errors": {},
+        "cloud_hz": 10.000677154615381,
+        "odom_hz": null,
+        "points_per_valid_scan": [
+          18292,
+          18194,
+          18230,
+          18314,
+          18264,
+          18241,
+          18284,
+          18385
+        ],
+        "fields": [
+          "x",
+          "y",
+          "z",
+          "intensity",
+          "tag",
+          "line",
+          "offset_time"
+        ],
+        "last_reported_yaw_variance": null
+      },
+      "paired_with_old_120ms_limit": 0,
+      "observed_odom_gap_s": [],
+      "scan_duration_s": [
+        0.09915518760681152,
+        0.1003713607788086
+      ],
+      "arrival_minus_cloud_header_s": [
+        0.09991288185119629,
+        0.10121631622314453
+      ],
+      "reported_forward_speeds_mps": [],
+      "adjacent_odom_xy_motion_m": []
+    },
+    {
+      "bag": "go2w_1_0.db3",
+      "topics": {
+        "/livox/lidar": {
+          "type": "sensor_msgs/msg/PointCloud2",
+          "frame": "livox_frame",
+          "stride": 22,
+          "fields": {
+            "x": [
+              0,
+              7
+            ],
+            "y": [
+              4,
+              7
+            ],
+            "z": [
+              8,
+              7
+            ],
+            "intensity": [
+              12,
+              7
+            ],
+            "tag": [
+              16,
+              2
+            ],
+            "line": [
+              17,
+              2
+            ],
+            "offset_time": [
+              18,
+              6
+            ]
+          }
+        },
+        "/Odometry": {
+          "type": "nav_msgs/msg/Odometry",
+          "frame": "map",
+          "child": "livox_frame"
+        }
+      },
+      "check": {
+        "transport_ok": true,
+        "cloud_received": 9,
+        "odom_received": 4,
+        "paired_scans": 6,
+        "errors": {},
+        "cloud_hz": 10.006606171724679,
+        "odom_hz": 5.000487613543019,
+        "points_per_valid_scan": [
+          18462,
+          18098,
+          17984,
+          18062,
+          17970,
+          18083,
+          18081,
+          18056,
+          17967
+        ],
+        "fields": [
+          "x",
+          "y",
+          "z",
+          "intensity",
+          "tag",
+          "line",
+          "offset_time"
+        ],
+        "last_reported_yaw_variance": 0.0000031887902277711643
+      },
+      "paired_with_old_120ms_limit": 0,
+      "observed_odom_gap_s": [
+        0.1999804973602295,
+        0.19951534271240234,
+        0.20057010650634766
+      ],
+      "scan_duration_s": [
+        0.09900331497192383,
+        0.100372314453125
+      ],
+      "arrival_minus_cloud_header_s": [
+        0.0999753475189209,
+        0.10253548622131348
+      ],
+      "reported_forward_speeds_mps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "adjacent_odom_xy_motion_m": [
+        0.013327620333166465,
+        0.01236312019009734,
+        0.007052206615370087
+      ]
+    }
+  ],
+  "onboard_std_message_replay": {
+    "ros": "foxy",
+    "python": "3.8.10",
+    "bag": "go2w_1_0.db3",
+    "paired_scans": 6,
+    "transport_ok": true,
+    "installed": "/home/unitree/go2w_mid360_input_01"
+  },
+  "remaining_measurements": [
+    "Chassis-frame name and physical LiDAR mount",
+    "Field alignment, target direction and boundaries, vertical obstacle band, chassis return mask and detection noise",
+    "Live topic publication, freshness and processing latency after cable and power are connected."
+  ]
+}
