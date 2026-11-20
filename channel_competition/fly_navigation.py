@@ -346,6 +346,11 @@ class FlyIntentNetwork(FlyNavigationNetwork):
         return torch.cat((*state[:3],features[:,:,:4*self.p.units+8],
             state[3][:,None].expand(-1,2,-1)),-1).detach()
 
+    def draw_intent_renewal(self,update,target,scale,generator):
+        refresh=torch.bernoulli(update,generator=generator)
+        candidate=target+scale*torch.randn(target.shape,device=target.device,generator=generator)
+        return refresh,candidate
+
     def dynamics(self,features,state,dt=None,with_value=True,intent=None,sample_intent=False,generator=None,refresh=None,renewal=False):
         distribution,target,update=self.intention_distribution(features,state,dt)
         if renewal or refresh is not None:
@@ -354,8 +359,7 @@ class FlyIntentNetwork(FlyNavigationNetwork):
             renewal_distribution=torch.distributions.Bernoulli(probs=update)
             proposal=torch.distributions.Normal(target,self.intent_log_std.exp())
             if intent is None:
-                refresh=torch.bernoulli(update,generator=generator)
-                candidate=target+proposal.scale*torch.randn(target.shape,device=target.device,generator=generator)
+                refresh,candidate=self.draw_intent_renewal(update,target,proposal.scale,generator)
                 intent=torch.where(refresh.bool(),candidate,state[3])
             log_prob=(renewal_distribution.log_prob(refresh)+refresh*proposal.log_prob(intent)).sum(-1)
             entropy=(renewal_distribution.entropy()+update*proposal.entropy()).sum(-1)
