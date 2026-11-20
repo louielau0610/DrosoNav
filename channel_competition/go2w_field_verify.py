@@ -1,0 +1,45 @@
+"""Compare deployed v37 inference with reference commands on the first hardware capture."""
+
+import argparse
+import json
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+
+from channel_competition.go2w_shadow import Go2WShadow
+
+
+def verify(directory):
+    expected = json.loads((directory / "expected.json").read_text())
+    rows, durations = [], []
+    with (directory / "frames.jsonl").open() as source:
+        site = json.loads(next(source))["site"]
+        shadow = Go2WShadow(site, "field-v37", 0)
+        for line in source:
+            begin = perf_counter()
+            row = shadow.frame(json.loads(line))
+            if row:
+                durations.append(1000 * (perf_counter() - begin))
+                rows.append(
+                    [row["stamp_s"], row["forward_mps"], row["yaw_rate_rps"], row["route"]["status"]]
+                )
+    if [(r[0], r[3]) for r in expected] != [(r[0], r[3]) for r in rows]:
+        raise ValueError("Different decision times or route phases")
+    actual = np.array([r[1:3] for r in rows])
+    reference = np.array([r[1:3] for r in expected])
+    np.testing.assert_allclose(actual, reference, atol=1e-4, rtol=0)
+    return dict(
+        profile=shadow.profile,
+        architecture=shadow.navigator.model.architecture,
+        box_motion=shadow.box_motion,
+        decisions=len(rows),
+        max_abs_forward_yaw_error=np.max(abs(actual - reference), axis=0).tolist(),
+        p95_frame_compute_ms=float(np.percentile(durations, 95)),
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    print(json.dumps(verify(parser.parse_args().directory)))

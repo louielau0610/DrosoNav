@@ -1,9 +1,10 @@
 """One-to-one association of delayed box detections in the estimated world frame."""
+
 import numpy as np
 
 from common.go2.localization import DT
 
-MATCH_DISTANCE_M = .55
+MATCH_DISTANCE_M = 0.55
 
 
 def nearest_matches(centers, predictions, gate=MATCH_DISTANCE_M):
@@ -39,12 +40,18 @@ class DetectionAssociation:
         options = {}
         for key, center, box in zip(keys, centers, boxes):
             if key not in self.track_axes:
-                options[key] = [axis for axis, (last, radius) in self.axis_landmarks.items()
-                                if axis not in occupied and abs(box["radius"] - radius) <= .05
-                                and np.linalg.norm(center - last) <= MATCH_DISTANCE_M]
+                options[key] = [
+                    axis
+                    for axis, (last, radius) in self.axis_landmarks.items()
+                    if axis not in occupied
+                    and abs(box["radius"] - radius) <= 0.05
+                    and np.linalg.norm(center - last) <= MATCH_DISTANCE_M
+                ]
         candidates = [axis for matches in options.values() for axis in matches]
         for key, matches in options.items():
-            self.track_axes[key] = matches[0] if len(matches) == 1 and candidates.count(matches[0]) == 1 else key
+            self.track_axes[key] = (
+                matches[0] if len(matches) == 1 and candidates.count(matches[0]) == 1 else key
+            )
         axes = [self.track_axes[key] for key in keys]
         for axis, position, box in zip(axes, centers, boxes):
             self.axis_landmarks[axis] = (position, box["radius"])
@@ -62,7 +69,7 @@ class DetectionAssociation:
             predictions = {}
             for key, track in tracks.tracks.items():
                 elapsed = (stamp - track["step"]) * DT
-                if 0. <= elapsed <= tracks.maximum_age_s:
+                if 0.0 <= elapsed <= tracks.maximum_age_s:
                     predicted, _ = tracks.predict(track, elapsed)
                     predictions[key] = predicted[:2]
             keys = nearest_matches(centers, predictions)
@@ -71,9 +78,17 @@ class DetectionAssociation:
                     keys[index] = self.next_id
                     self.next_id += 1
             axes = self.heading_keys(keys, centers, boxes, predictions)
-            measured = [dict(identity=key, axis_identity=axis, relative=box["relative"], radius=box["radius"],
-                             relative_yaw=box["relative_yaw"], half_size=box["half_size"])
-                        for box, key, axis in zip(boxes, keys, axes)]
+            measured = [
+                dict(
+                    identity=key,
+                    axis_identity=axis,
+                    relative=box["relative"],
+                    radius=box["radius"],
+                    relative_yaw=box["relative_yaw"],
+                    half_size=box["half_size"],
+                )
+                for box, key, axis in zip(boxes, keys, axes)
+            ]
             identified = dict(step=stamp, detections=measured)
             tracks.update([identified], pose_history)
             associated.append(identified)

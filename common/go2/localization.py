@@ -1,9 +1,10 @@
 """Declared delayed simulation sensors; no navigation decisions or hardware access."""
+
 from collections import deque
 from dataclasses import dataclass
 import numpy as np
 
-DT = .02
+DT = 0.02
 
 
 def wrap(angle):
@@ -14,10 +15,10 @@ def wrap(angle):
 class SensorConfig:
     period_steps: int = 2
     delay_steps: int = 2
-    position_std_m: float = .002
-    yaw_std_rad: float = .003
-    gyro_std_rps: float = .008
-    velocity_filter_s: float = .12
+    position_std_m: float = 0.002
+    yaw_std_rad: float = 0.003
+    gyro_std_rps: float = 0.008
+    velocity_filter_s: float = 0.12
 
 
 class Localization:
@@ -27,6 +28,7 @@ class Localization:
     true base linear velocity. Constant-velocity prediction compensates packet
     age. Sensor RNG is independent of physics/controller and paired by seed.
     """
+
     def __init__(self, config, seed):
         self.config = config
         self.rng = np.random.default_rng(seed + 70001)
@@ -47,7 +49,8 @@ class Localization:
                 interval = (packet[0] - self.last[0]) * DT
                 measured = (packet[1][:2] - self.last[1][:2]) / interval
                 self.velocity_world += (1 - np.exp(-interval / c.velocity_filter_s)) * (
-                    measured - self.velocity_world)
+                    measured - self.velocity_world
+                )
             self.last = packet
         gyro = gyro_z + self.rng.normal(0, c.gyro_std_rps)
         if self.last is None:
@@ -57,8 +60,9 @@ class Localization:
         observed[:2] += age * self.velocity_world
         observed[2] = wrap(observed[2] + age * gyro)
         forward = np.array([np.cos(observed[2]), np.sin(observed[2])])
-        return dict(pose=observed, twist=np.array([self.velocity_world @ forward, gyro]),
-                    packet_age_s=age)
+        return dict(
+            pose=observed, twist=np.array([self.velocity_world @ forward, gyro]), packet_age_s=age
+        )
 
 
 def sensor_reading(base):
