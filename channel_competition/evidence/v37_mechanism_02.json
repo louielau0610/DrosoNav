@@ -1,0 +1,1306 @@
+{
+  "scope": "Frozen v37 footed Go2. Local comparator only. No new gradient updates, regional head, or field trial.",
+  "protocol": {
+    "title": "Frozen v37 local PFL, first circular moment and the fully aligned reference",
+    "baseline": "Published footed Go2 v37, no region head, production checkpoint, gains and native release, .02 s body, .1 s policy, full signed actions. No field execution or gradients.",
+    "predictions": [
+      "At fixed heading error, distance and confidence, weakening resultant reduces lateral steering. With forward evidence, it can produce positive PFL2 inhibition even at zero error because alignment reference uses full distance-confidence amplitude. Longitudinal alignment is also reduced. Reverse-neighbourhood yaw drive approaches zero with opposite signs across 180; reverse may be rational.",
+      "Identical first moments with different higher harmonics produce identical local comparator, holding other paths fixed. Distinct complete scenes need not agree. Increasing distance or confidence affects the amplitude but confidence separately enters alignment; they may match at comparator and differ in motion.",
+      "Removing resultant strength only at the PFL input should produce bigger same-state motor changes in weak vs strong natural inputs. Fixed post-fork window tests whether this survives into directed yaw and longitudinal progress. If weak states are absent or differences in actions vanish, boundary is restricted to function results."
+    ],
+    "unit_intervention": "Replace bounded projection by same direction with length one only at local PFL comparator; keep original bounded alignment for travel; at exact numerical cancellation use zero.",
+    "controls": "Local-only aligned raw common input for steering, mask only aligned-subtracted brake for speed, and joint intervention in fixed-input state tests. Ordinary replacement computes both local PFL steer and brake, keeps shared bounded projection, alignment, amplitude and all upstream global PFL.",
+    "fit": {
+      "angles_deg": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "strengths": [
+        0.05,
+        0.3,
+        0.9
+      ],
+      "distance_m": [
+        0.5,
+        3.5
+      ],
+      "sigma_rad": [
+        0.1,
+        0.7
+      ],
+      "method": "84 synthetic inputs, bounded least squares [-4,4] for each of 4 coefficients per output, 1 fit per output, no tuning. Steering terms y, xy, ay, y(x²+y²). Brake terms a-x, a²-x²-y², a(a-x), x(a-x); output nonnegative. x,y are bounded vector times a, a=distance amplitude * confidence. Online inputs limited to these geometry/reliability signals. Comparator outputs are offline labels only."
+    },
+    "confirm": {
+      "angle_deg": [
+        0,
+        45,
+        75,
+        105,
+        135,
+        165,
+        175,
+        179,
+        180,
+        -45,
+        -75,
+        -105,
+        -135,
+        -165,
+        -175,
+        -179,
+        -180
+      ],
+      "strength": [
+        0.08,
+        0.25,
+        0.8
+      ],
+      "distance_m": 2,
+      "heading_std_rad": 0.25,
+      "ticks": 10,
+      "dt_s": 0.1,
+      "global_direction_deg": 0,
+      "body_speed_mps": 0.3,
+      "intent": 0
+    },
+    "natural": {
+      "deadline_s": 32,
+      "fork_s": 2,
+      "window_s": 2,
+      "seed_approach": 23071,
+      "seed_competition": 23072,
+      "seed_recovery": 23073,
+      "mirrors": [
+        1,
+        -1
+      ],
+      "intent_seeds": [
+        7911,
+        7912,
+        7913
+      ],
+      "variants": [
+        "native",
+        "unit_pfl",
+        "harmonic"
+      ],
+      "limits": [
+        -1.5,
+        11,
+        -3.1,
+        3.1
+      ],
+      "goal": [
+        9,
+        0,
+        0
+      ],
+      "initial_heading_rad": [
+        0.08,
+        0.04,
+        0.31
+      ],
+      "walls_x_y_hx_hy": [
+        [
+          [
+            2.65,
+            -0.49,
+            0.18,
+            0.78
+          ]
+        ],
+        [
+          [
+            2.7,
+            -0.1,
+            0.19,
+            0.67
+          ],
+          [
+            4.9,
+            0.55,
+            0.18,
+            0.71
+          ]
+        ],
+        [
+          [
+            2.4,
+            -0.6,
+            0.18,
+            0.84
+          ],
+          [
+            5.5,
+            -0.5,
+            0.17,
+            0.75
+          ]
+        ]
+      ],
+      "names": [
+        "approach",
+        "competition",
+        "recovery"
+      ],
+      "metrics": "All failures, path/time, physical contact, boundaries, tilt. Signed body yaw change & forward displacement first 2 s after fork. Record actual branch tick. On native states shadow unit/local ordinary one-step; compare bottom vs top within-condition resultant quartiles, all and magnitude within sides; inspect angular and strength exposure. Paired comparisons, no framewise significance. No additional layouts chosen after results."
+    },
+    "alias": "Two positive populations (1+0.5cos(phi) ± 0.44cos(2phi))/64; identical first moment, distinct distributions. Assess with identical fixed state and other paths.",
+    "decision": "Explain separability, branch and observability limits independent of task ranking. Require frozen branch isolation and reproducible same-state behaviour for causal claims. Ordinary agreement indicates a general principle; failure of given formula only bounds that formula. No full-network training."
+  },
+  "function": {
+    "surrogate_rms": [
+      0.0011784243865144458,
+      0.0016988429477523496
+    ],
+    "surrogate_max": [
+      0.003041967749595642,
+      0.002699136734008789
+    ],
+    "aliases": {
+      "second_moments": [
+        -0.21999995410442352,
+        0.2199999988079071
+      ],
+      "max_motor_difference": 0.0
+    },
+    "controls_matched_for": 18,
+    "multiple_ticks": 10,
+    "floor": 0.1998566836118698,
+    "confirmation_inputs": 51
+  },
+  "fit": [
+    [
+      0.7649637594869602,
+      -0.10165107508009766,
+      -7.322516733211659e-05,
+      -0.042170236525091186
+    ],
+    [
+      0.1778474976194315,
+      -0.08138321502466955,
+      0.0014753732625881477,
+      0.024461913485521146
+    ]
+  ],
+  "full_mro": [
+    "FlyPassageRecoveryNetwork",
+    "FlyProgressWallEntryNetwork",
+    "FlyStableWallEntryNetwork",
+    "FlyWallEntryNetwork",
+    "FlyWallRetentionNetwork",
+    "FlySurfacePassageIntentNetwork",
+    "FlyPassageIntentNetwork",
+    "FlyCrossingChoiceNetwork",
+    "FlyConfidentContactNetwork",
+    "FlyDirectionalContactNetwork",
+    "FlyOpponentPassageNetwork",
+    "FlyPassageResponseNetwork",
+    "FlyPersistentPaceNetwork",
+    "FlyCommandPaceNetwork",
+    "FlyNearCrossingPaceNetwork",
+    "FlyCrossingPaceNetwork",
+    "FlyObjectMotionNetwork",
+    "FlyBoundedPopulationNetwork",
+    "FlyContextValueNetwork",
+    "FlyFrontalMotionNetwork",
+    "FlyBoundaryFieldNetwork",
+    "FlyNormalizedMotionNetwork",
+    "FlyBodyFieldNetwork",
+    "FlyMotionDirectionNetwork",
+    "FlyPredictiveNavigationNetwork",
+    "FlyLocalGoalNetwork",
+    "FlyIntentNetwork",
+    "FlyNavigationNetwork",
+    "Module",
+    "object"
+  ],
+  "causal_conditions": [
+    {
+      "angle_deg": 0,
+      "strength": 0.08,
+      "turn": 0.0,
+      "brake": 0.04554641246795654,
+      "first_command": [
+        0.623688817024231,
+        0.00611449358984828
+      ],
+      "tenth_command": [
+        0.6233615875244141,
+        0.01141185313463211
+      ]
+    },
+    {
+      "angle_deg": 0,
+      "strength": 0.8,
+      "turn": 0.0,
+      "brake": 0.0003889799118041992,
+      "first_command": [
+        0.8834905624389648,
+        0.00611449358984828
+      ],
+      "tenth_command": [
+        0.8833230137825012,
+        0.01141185313463211
+      ]
+    },
+    {
+      "angle_deg": 45,
+      "strength": 0.08,
+      "turn": 0.15852570533752441,
+      "brake": 0.062109947204589844,
+      "first_command": [
+        0.4376102387905121,
+        0.21519774198532104
+      ],
+      "tenth_command": [
+        0.4386850595474243,
+        0.37214231491088867
+      ]
+    },
+    {
+      "angle_deg": 45,
+      "strength": 0.8,
+      "turn": 0.38347434997558594,
+      "brake": 0.04805636405944824,
+      "first_command": [
+        0.7729948163032532,
+        0.4039250612258911
+      ],
+      "tenth_command": [
+        0.7430914640426636,
+        0.6249308586120605
+      ]
+    },
+    {
+      "angle_deg": 135,
+      "strength": 0.08,
+      "turn": 0.16982519626617432,
+      "brake": 0.13433516025543213,
+      "first_command": [
+        -0.125830739736557,
+        0.22808168828487396
+      ],
+      "tenth_command": [
+        -0.10554374009370804,
+        0.3920106589794159
+      ]
+    },
+    {
+      "angle_deg": 135,
+      "strength": 0.8,
+      "turn": 0.44642674922943115,
+      "brake": 0.22402667999267578,
+      "first_command": [
+        -0.2064094841480255,
+        0.43438252806663513
+      ],
+      "tenth_command": [
+        -0.18118353188037872,
+        0.6581595540046692
+      ]
+    }
+  ],
+  "matched_inputs": {
+    "travel_by_pfl": [
+      {
+        "pfl": "weak",
+        "travel": "weak",
+        "tenth": [
+          0.6233615875244141,
+          0.01141185313463211
+        ]
+      },
+      {
+        "pfl": "weak",
+        "travel": "strong",
+        "tenth": [
+          0.8815423250198364,
+          0.01141185313463211
+        ]
+      },
+      {
+        "pfl": "strong",
+        "travel": "weak",
+        "tenth": [
+          0.6321978569030762,
+          0.01141185313463211
+        ]
+      },
+      {
+        "pfl": "strong",
+        "travel": "strong",
+        "tenth": [
+          0.8833230137825012,
+          0.01141185313463211
+        ]
+      }
+    ],
+    "amplitude_confidence": [
+      {
+        "d": 0.7,
+        "sigma": 0.1,
+        "tenth_command": [
+          0.624197781085968,
+          0.40187177062034607
+        ],
+        "pfl": [
+          0.25256550312042236,
+          -0.25256550312042236
+        ],
+        "brake": 0.04017806053161621
+      },
+      {
+        "d": 3.0,
+        "sigma": 0.8316068554663867,
+        "tenth_command": [
+          0.598475992679596,
+          0.5367564558982849
+        ],
+        "pfl": [
+          0.25256550312042236,
+          -0.25256550312042236
+        ],
+        "brake": 0.04017806053161621
+      }
+    ]
+  },
+  "physical": [
+    {
+      "condition": "approach_L",
+      "steps": 29,
+      "weak_steps": 0,
+      "strength_min_median_max": [
+        0.7803888320922852,
+        0.9713574647903442,
+        0.9813293814659119
+      ],
+      "strength_quartiles": [
+        0.9557130336761475,
+        0.9784405827522278
+      ],
+      "unit_difference_low": [
+        3.5978853702545166e-05,
+        0.000299584586173296
+      ],
+      "unit_difference_high": [
+        2.391636371612549e-06,
+        2.8925947844982147e-05
+      ],
+      "harmonic_mean_abs_cmd": [
+        8.10170995778051e-05,
+        0.0006465269734376464
+      ],
+      "max_global_local_deg": 32.96548546245924,
+      "outcomes": {
+        "native": {
+          "condition": "approach_L",
+          "mode": "native",
+          "seed": 23071,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 4.94,
+          "path_length_m": 3.658615969758227,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 4.9399999999999995,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 1.5245314994451082,
+          "body_yaw_rad": -0.5064522276843526,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.47932282671612075,
+          "timeout": false
+        },
+        "unit_pfl": {
+          "condition": "approach_L",
+          "mode": "unit_pfl",
+          "seed": 23071,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 4.96,
+          "path_length_m": 3.6718211074795137,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 4.96,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 1.5188949049545613,
+          "body_yaw_rad": -0.510845598387642,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.47952947168806637,
+          "timeout": false
+        },
+        "harmonic": {
+          "condition": "approach_L",
+          "mode": "harmonic",
+          "seed": 23071,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 4.96,
+          "path_length_m": 3.6689186661608444,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 4.96,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 1.5198431422145422,
+          "body_yaw_rad": -0.5087919370355749,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.4827338349668321,
+          "timeout": false
+        }
+      }
+    },
+    {
+      "condition": "approach_R",
+      "steps": 32,
+      "weak_steps": 0,
+      "strength_min_median_max": [
+        0.8396818041801453,
+        0.9715589284896851,
+        0.9823216795921326
+      ],
+      "strength_quartiles": [
+        0.9568406641483307,
+        0.9800668358802795
+      ],
+      "unit_difference_low": [
+        3.279000520706177e-05,
+        0.0002459324896335602
+      ],
+      "unit_difference_high": [
+        8.732080459594727e-06,
+        6.448104977607727e-05
+      ],
+      "harmonic_mean_abs_cmd": [
+        0.00018044374883174896,
+        0.0009847073815762997
+      ],
+      "max_global_local_deg": 48.408101708559514,
+      "outcomes": {
+        "native": {
+          "condition": "approach_R",
+          "mode": "native",
+          "seed": 23071,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 5.16,
+          "path_length_m": 3.7140978419946786,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 5.159999999999999,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 1.4529240045528355,
+          "body_yaw_rad": 0.4620087238720135,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.43227947572220654,
+          "timeout": false
+        },
+        "unit_pfl": {
+          "condition": "approach_R",
+          "mode": "unit_pfl",
+          "seed": 23071,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 5.14,
+          "path_length_m": 3.705760329084646,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 5.14,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 1.4502100622852858,
+          "body_yaw_rad": 0.45882088659491815,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.43560343855025274,
+          "timeout": false
+        },
+        "harmonic": {
+          "condition": "approach_R",
+          "mode": "harmonic",
+          "seed": 23071,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 5.12,
+          "path_length_m": 3.695215102828815,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 5.12,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 1.4554383410297633,
+          "body_yaw_rad": 0.43344602538834354,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.4494824388678584,
+          "timeout": false
+        }
+      }
+    },
+    {
+      "condition": "competition_L",
+      "steps": 104,
+      "weak_steps": 32,
+      "strength_min_median_max": [
+        0.027445342391729355,
+        0.8625714480876923,
+        0.9874436259269714
+      ],
+      "strength_quartiles": [
+        0.1779663860797882,
+        0.9654128104448318
+      ],
+      "unit_difference_low": [
+        0.012039197716288842,
+        0.17223161136588225
+      ],
+      "unit_difference_high": [
+        1.0786148218008188e-05,
+        4.710626000395188e-05
+      ],
+      "harmonic_mean_abs_cmd": [
+        0.0002687632536085752,
+        0.0007990999012970581
+      ],
+      "max_global_local_deg": 175.98407624672697,
+      "outcomes": {
+        "native": {
+          "condition": "competition_L",
+          "mode": "native",
+          "seed": 23072,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 12.36,
+          "path_length_m": 6.367472029406079,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 9.1,
+              "reentries": 0
+            },
+            "wall2": {
+              "first_tail_clear_s": 12.36,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 0.511404446417454,
+          "body_yaw_rad": 0.5732690492868155,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.209836221785819,
+          "timeout": false
+        },
+        "unit_pfl": {
+          "condition": "competition_L",
+          "mode": "unit_pfl",
+          "seed": 23072,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 12.46,
+          "path_length_m": 6.444173534870348,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 9.28,
+              "reentries": 0
+            },
+            "wall2": {
+              "first_tail_clear_s": 12.459999999999999,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 0.5088979215327981,
+          "body_yaw_rad": 0.6166527235755819,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.21739616875753984,
+          "timeout": false
+        },
+        "harmonic": {
+          "condition": "competition_L",
+          "mode": "harmonic",
+          "seed": 23072,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 12.6,
+          "path_length_m": 6.404392161960709,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 9.34,
+              "reentries": 0
+            },
+            "wall2": {
+              "first_tail_clear_s": 12.6,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 0.4977153978348702,
+          "body_yaw_rad": 0.5818986686424374,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.2143300212146325,
+          "timeout": false
+        }
+      }
+    },
+    {
+      "condition": "competition_R",
+      "steps": 219,
+      "weak_steps": 41,
+      "strength_min_median_max": [
+        0.0244013499468565,
+        0.6649630069732666,
+        0.9831820130348206
+      ],
+      "strength_quartiles": [
+        0.26832860708236694,
+        0.8700139224529266
+      ],
+      "unit_difference_low": [
+        0.01140899572267451,
+        0.13207121552391485
+      ],
+      "unit_difference_high": [
+        3.206567330793901e-05,
+        0.00014301475814797662
+      ],
+      "harmonic_mean_abs_cmd": [
+        0.0002450513404679217,
+        0.0006554701905612532
+      ],
+      "max_global_local_deg": 175.1535207295729,
+      "outcomes": {
+        "native": {
+          "condition": "competition_R",
+          "mode": "native",
+          "seed": 23072,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 23.92,
+          "path_length_m": 10.819780439953465,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 15.379999999999999,
+              "reentries": 0
+            },
+            "wall2": {
+              "first_tail_clear_s": 23.92,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 0.2516026554018582,
+          "body_yaw_rad": 1.189942459863212,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.09252857978696039,
+          "timeout": false
+        },
+        "unit_pfl": {
+          "condition": "competition_R",
+          "mode": "unit_pfl",
+          "seed": 23072,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 21.3,
+          "path_length_m": 8.897438140804137,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 17.4,
+              "reentries": 0
+            },
+            "wall2": {
+              "first_tail_clear_s": 21.3,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 0.27282140762189877,
+          "body_yaw_rad": 1.3873315145176308,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.1406176929851264,
+          "timeout": false
+        },
+        "harmonic": {
+          "condition": "competition_R",
+          "mode": "harmonic",
+          "seed": 23072,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 26.7,
+          "path_length_m": 11.235406076054336,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 17.56,
+              "reentries": 0
+            },
+            "wall2": {
+              "first_tail_clear_s": 26.7,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 0.2608566970669409,
+          "body_yaw_rad": 1.1747908769620328,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.07044934107737948,
+          "timeout": false
+        }
+      }
+    },
+    {
+      "condition": "recovery_L",
+      "steps": 66,
+      "weak_steps": 0,
+      "strength_min_median_max": [
+        0.8511106371879578,
+        0.9706457257270813,
+        0.9802699685096741
+      ],
+      "strength_quartiles": [
+        0.9607136994600296,
+        0.9772849231958389
+      ],
+      "unit_difference_low": [
+        1.298680024988511e-05,
+        0.00013217417632832248
+      ],
+      "unit_difference_high": [
+        2.2790011237649356e-06,
+        1.7787614042925486e-05
+      ],
+      "harmonic_mean_abs_cmd": [
+        5.284493619745428e-05,
+        0.0004312858756307061
+      ],
+      "max_global_local_deg": 37.18341763926483,
+      "outcomes": {
+        "native": {
+          "condition": "recovery_L",
+          "mode": "native",
+          "seed": 23073,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 8.64,
+          "path_length_m": 6.574610800739434,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 4.72,
+              "reentries": 0
+            },
+            "wall2": {
+              "first_tail_clear_s": 8.64,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 1.4875824130320268,
+          "body_yaw_rad": -0.5530113325613066,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.5120359685184946,
+          "timeout": false
+        },
+        "unit_pfl": {
+          "condition": "recovery_L",
+          "mode": "unit_pfl",
+          "seed": 23073,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 8.700000000000001,
+          "path_length_m": 6.565034826906288,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 4.779999999999999,
+              "reentries": 0
+            },
+            "wall2": {
+              "first_tail_clear_s": 8.7,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 1.4754284256609358,
+          "body_yaw_rad": -0.5442452290453865,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.49548425152162046,
+          "timeout": false
+        },
+        "harmonic": {
+          "condition": "recovery_L",
+          "mode": "harmonic",
+          "seed": 23073,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 8.700000000000001,
+          "path_length_m": 6.565543398290105,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 4.76,
+              "reentries": 0
+            },
+            "wall2": {
+              "first_tail_clear_s": 8.7,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 1.4797000488148295,
+          "body_yaw_rad": -0.5466882605309971,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.5131201892544306,
+          "timeout": false
+        }
+      }
+    },
+    {
+      "condition": "recovery_R",
+      "steps": 65,
+      "weak_steps": 0,
+      "strength_min_median_max": [
+        0.9452911615371704,
+        0.9729650616645813,
+        0.9806294441223145
+      ],
+      "strength_quartiles": [
+        0.9624804854393005,
+        0.9785116910934448
+      ],
+      "unit_difference_low": [
+        1.049041748046875e-05,
+        0.00011491034927209566
+      ],
+      "unit_difference_high": [
+        1.5497207641601562e-06,
+        1.1892797534956652e-05
+      ],
+      "harmonic_mean_abs_cmd": [
+        5.664733739999624e-05,
+        0.0004809210719451165
+      ],
+      "max_global_local_deg": 34.96169203288571,
+      "outcomes": {
+        "native": {
+          "condition": "recovery_R",
+          "mode": "native",
+          "seed": 23073,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 8.540000000000001,
+          "path_length_m": 6.557614447315444,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 4.58,
+              "reentries": 0
+            },
+            "wall2": {
+              "first_tail_clear_s": 8.54,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 1.4570525196846702,
+          "body_yaw_rad": 0.5988949618642548,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.5261848106267105,
+          "timeout": false
+        },
+        "unit_pfl": {
+          "condition": "recovery_R",
+          "mode": "unit_pfl",
+          "seed": 23073,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 8.64,
+          "path_length_m": 6.5521746320045695,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 4.6,
+              "reentries": 0
+            },
+            "wall2": {
+              "first_tail_clear_s": 8.64,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 1.4435317119144215,
+          "body_yaw_rad": 0.563811931546752,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.511603167415344,
+          "timeout": false
+        },
+        "harmonic": {
+          "condition": "recovery_R",
+          "mode": "harmonic",
+          "seed": 23073,
+          "physical_event_free_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "footprint_boundary_violation": false,
+          "tilt_violation": false,
+          "elapsed_s": 8.46,
+          "path_length_m": 6.543318805931161,
+          "true_object_passages": {
+            "wall1": {
+              "first_tail_clear_s": 4.54,
+              "reentries": 0
+            },
+            "wall2": {
+              "first_tail_clear_s": 8.459999999999999,
+              "reentries": 0
+            }
+          },
+          "body_forward_m": 1.4632012056611137,
+          "body_yaw_rad": 0.5994744362130119,
+          "window_start": 2.04,
+          "window_end": 4.04,
+          "min_clearance": 0.5160028512255783,
+          "timeout": false
+        }
+      }
+    }
+  ],
+  "historical": [
+    {
+      "case": "cross_0_0_native",
+      "native": {
+        "condition": "cross_0_0_native",
+        "mode": "native",
+        "seed": 21041,
+        "physical_event_free_completed": false,
+        "collision": false,
+        "contact_events": [],
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "elapsed_s": 32.0,
+        "path_length_m": 5.659606514863716,
+        "true_object_passages": {
+          "crossing": {
+            "first_tail_clear_s": null,
+            "reentries": 0
+          },
+          "front": {
+            "first_tail_clear_s": null,
+            "reentries": 0
+          }
+        },
+        "body_forward_m": -0.03466302548922364,
+        "body_yaw_rad": 0.02168993429733157,
+        "window_start": 5.44,
+        "window_end": 7.4399999999999995,
+        "min_clearance": 0.4965923313187836,
+        "timeout": true
+      },
+      "unit_pfl": {
+        "condition": "cross_0_0_native",
+        "mode": "unit_pfl",
+        "seed": 21041,
+        "physical_event_free_completed": false,
+        "collision": false,
+        "contact_events": [],
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "elapsed_s": 32.0,
+        "path_length_m": 5.937785244185045,
+        "true_object_passages": {
+          "crossing": {
+            "first_tail_clear_s": null,
+            "reentries": 0
+          },
+          "front": {
+            "first_tail_clear_s": null,
+            "reentries": 0
+          }
+        },
+        "body_forward_m": -0.07949118250647905,
+        "body_yaw_rad": -0.02811964361909114,
+        "window_start": 5.44,
+        "window_end": 7.4399999999999995,
+        "min_clearance": 0.48590288426853157,
+        "timeout": true
+      },
+      "path_length_difference_m": 0.27817872932132914,
+      "time_difference_s": 0.0
+    },
+    {
+      "case": "cross_0_1_native",
+      "native": {
+        "condition": "cross_0_1_native",
+        "mode": "native",
+        "seed": 21041,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "contact_events": [],
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "elapsed_s": 10.58,
+        "path_length_m": 5.52307100955376,
+        "true_object_passages": {
+          "crossing": {
+            "first_tail_clear_s": 10.58,
+            "reentries": 0
+          },
+          "front": {
+            "first_tail_clear_s": 8.34,
+            "reentries": 0
+          }
+        },
+        "body_forward_m": 0.2640726685280218,
+        "body_yaw_rad": -0.44391120398557693,
+        "window_start": 5.44,
+        "window_end": 7.4399999999999995,
+        "min_clearance": 0.5015431456785135,
+        "timeout": false
+      },
+      "unit_pfl": {
+        "condition": "cross_0_1_native",
+        "mode": "unit_pfl",
+        "seed": 21041,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "contact_events": [],
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "elapsed_s": 10.64,
+        "path_length_m": 5.5089925874921875,
+        "true_object_passages": {
+          "crossing": {
+            "first_tail_clear_s": 10.64,
+            "reentries": 0
+          },
+          "front": {
+            "first_tail_clear_s": 8.4,
+            "reentries": 0
+          }
+        },
+        "body_forward_m": 0.2455491816759805,
+        "body_yaw_rad": -0.3446408770529147,
+        "window_start": 5.44,
+        "window_end": 7.4399999999999995,
+        "min_clearance": 0.5015431456785135,
+        "timeout": false
+      },
+      "path_length_difference_m": -0.014078422061572837,
+      "time_difference_s": 0.0600000000000005
+    },
+    {
+      "case": "cross_1_0_native",
+      "native": {
+        "condition": "cross_1_0_native",
+        "mode": "native",
+        "seed": 21041,
+        "physical_event_free_completed": false,
+        "collision": false,
+        "contact_events": [],
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "elapsed_s": 32.0,
+        "path_length_m": 6.077171665684663,
+        "true_object_passages": {
+          "crossing": {
+            "first_tail_clear_s": null,
+            "reentries": 0
+          },
+          "front": {
+            "first_tail_clear_s": null,
+            "reentries": 0
+          }
+        },
+        "body_forward_m": 0.03856173721938259,
+        "body_yaw_rad": -0.3880731149285487,
+        "window_start": 5.44,
+        "window_end": 7.4399999999999995,
+        "min_clearance": 0.35232982234993165,
+        "timeout": true
+      },
+      "unit_pfl": {
+        "condition": "cross_1_0_native",
+        "mode": "unit_pfl",
+        "seed": 21041,
+        "physical_event_free_completed": false,
+        "collision": false,
+        "contact_events": [],
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "elapsed_s": 32.0,
+        "path_length_m": 6.150760470187073,
+        "true_object_passages": {
+          "crossing": {
+            "first_tail_clear_s": null,
+            "reentries": 0
+          },
+          "front": {
+            "first_tail_clear_s": null,
+            "reentries": 0
+          }
+        },
+        "body_forward_m": 0.07401992859986035,
+        "body_yaw_rad": -0.45096139010773173,
+        "window_start": 5.44,
+        "window_end": 7.4399999999999995,
+        "min_clearance": 0.35232982234993165,
+        "timeout": true
+      },
+      "path_length_difference_m": 0.07358880450241045,
+      "time_difference_s": 0.0
+    },
+    {
+      "case": "cross_1_1_native",
+      "native": {
+        "condition": "cross_1_1_native",
+        "mode": "native",
+        "seed": 21041,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "contact_events": [],
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "elapsed_s": 10.08,
+        "path_length_m": 5.594494504440708,
+        "true_object_passages": {
+          "crossing": {
+            "first_tail_clear_s": 10.08,
+            "reentries": 0
+          },
+          "front": {
+            "first_tail_clear_s": 7.8,
+            "reentries": 0
+          }
+        },
+        "body_forward_m": 0.528239685843571,
+        "body_yaw_rad": 0.32374664540973186,
+        "window_start": 5.44,
+        "window_end": 7.4399999999999995,
+        "min_clearance": 0.35232982234993165,
+        "timeout": false
+      },
+      "unit_pfl": {
+        "condition": "cross_1_1_native",
+        "mode": "unit_pfl",
+        "seed": 21041,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "contact_events": [],
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "elapsed_s": 10.1,
+        "path_length_m": 5.61503273383722,
+        "true_object_passages": {
+          "crossing": {
+            "first_tail_clear_s": 10.1,
+            "reentries": 0
+          },
+          "front": {
+            "first_tail_clear_s": 7.819999999999999,
+            "reentries": 0
+          }
+        },
+        "body_forward_m": 0.554862386388873,
+        "body_yaw_rad": 0.3611503250483426,
+        "window_start": 5.44,
+        "window_end": 7.4399999999999995,
+        "min_clearance": 0.35232982234993165,
+        "timeout": false
+      },
+      "path_length_difference_m": 0.02053822939651173,
+      "time_difference_s": 0.019999999999999574
+    }
+  ],
+  "reproduction": {
+    "folder": "runs/mechanism_02",
+    "workspace_archive": "archives/v37_local_pfl_mechanism_02.zip",
+    "paired_prefix_checks": 16,
+    "exact_historical_trajectories": 4
+  },
+  "prior_replay": [
+    {
+      "tag": "cross_0_0_native",
+      "passed": false,
+      "elapsed_s": 32.0,
+      "after_event": 266,
+      "weak_count": 227,
+      "min_strength": 0.01331424806267023,
+      "mean_abs_same_state_dyaw": 0.14936585879971753
+    },
+    {
+      "tag": "cross_0_1_native",
+      "passed": true,
+      "elapsed_s": 10.58,
+      "after_event": 52,
+      "weak_count": 0,
+      "min_strength": 0.26426443457603455,
+      "mean_abs_same_state_dyaw": 0.0023042513974080346
+    }
+  ],
+  "interpretation": [
+    "Low resultant weakens oblique correction; forward and rearward local directions change longitudinal inhibition in opposite ways when resultant weakens. Direct travel alignment dominated the forward-aligned example.",
+    "Shapes sharing the first moment can be indistinguishable to this branch. A small local approximation error can still lead to measurable long-horizon differences.",
+    "Unit PFL after the historical prefix failed to resolve either stationary timeout. Higher moments have not been shown to solve this failure."
+  ]
+}

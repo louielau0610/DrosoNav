@@ -1,0 +1,1347 @@
+{
+  "title": "Directional population shape conditions the response to an intent change in frozen v37",
+  "protocol": {
+    "question": "Can equal first moments hide task-relevant differences in population shape? Does the existing intent-to-population connection expose this shape when intent changes?",
+    "snapshot": "Frozen footed v37 and 10 native trajectories from mechanism_02 only. No field execution, gradient or weight editing.",
+    "match": {
+      "cadence_s": 0.5,
+      "selection": "First post-2.04 s tick for static layouts, post-5.44 s for both crossing arms (exclude duplicate shared prefix), every fifth policy update; at most one pair per source-trace pair, cross distinct layout families only, no self or within mirrored layout pairs. Canonicalize lateral signs using layout mirror. Select nearest first-moment pair satisfying constraints before inspecting outcomes or geometry; tie by descending second-moment difference then time. Summarize all pairs and actual distinct source layouts. Cross-family pairs may reuse trajectories; no frame-based inference.",
+      "first_vector_max": 0.08,
+      "second_vector_min": 0.3,
+      "max_amplitude_difference": 0.05,
+      "max_confidence_difference": 0.05,
+      "angle_limit_degrees": 15,
+      "angle_limit_applies": "both r>=.08",
+      "goal_relative_angle_max_deg": 25,
+      "geometry": "Independent finite-horizon feasibility proxy. Constant commands (v,w): forward .45 m/s × yaw {-0.90,-0.45,0,.45,.90}; reverse -.20 m/s × yaw {-.7,0,.7}. Evaluate conservative rectangular footprint, limits and per-time obstacle schedule every .05 s for 2 s from last physical pose before command. Use open/blocked mask of all 8 and earliest overlap time. A material difference requires at least two commands change and at least one ≥.4 s difference in horizon before blockage. Distinguish orientation vs strength of second moment; clear split-versus-diffuse requires additional |z2| contrast ≥.30. Arc labels never enter actor. Repeat diagnostic geometry for 1.5 s using same pairs. Thresholds exploratory."
+    },
+    "mechanism": {
+      "prediction": "For an intent tilt exp(h u·n), dm/dh = Cov_p(u)n. Isotropic reference uses identical first moment and covariance trace (1-|m|²)/2. Native exact weak signed ±.10 pulse on real populations; compare predicted mean changes against exact response, then inject at actual project_intent with same state/objects for natural matched examples. Anisotropy expected to distinguish nearly identical means; mirror sensitivity kept. Validate old native actions and finite-difference derivative vs actual signed intent variation. Equal first-moment synthetic pairs from prior are a positive mathematical control.",
+      "endpoints": "Local resultant and signed command after single policy tick. Distinguish shape dependence of conditional susceptibility from changes of the physical environment. Geometry signal alone need not warrant learning a new motor head."
+    },
+    "closed": {
+      "planned": "If natural weak states show shape-dependent intent response, use two frozen active variants and native in four original conditions: competition L/R and historical static timeout L/R; repeat originals to verify exact physical prefix. 12 closed loops. Fork at original times 2.04/5.44. Cap perturbation to final signed 0.20 units of existing intent logit tilt, evaluated relative to same base distribution. Approximate this segment by full covariance vs isotropic covariance with equal trace. All preceding computation common. Include native vs both for Taylor truncation. All other action paths, intention sampling and upstream information same. No forcing after fork.",
+      "report": "one-step same-state errors of both variants; physical 2 s yaw, progress, full safety and time; absence of behavioral advantage valid. This is a local ablation of existing coupling, not deployment validation of a new readout."
+    },
+    "decision": "Experimental new geometry-trained second-moment head only if matched signal distinguishes geometry across layout families and simpler existing inputs do not explain it. For a low-support or mixed result keep frozen, qualify what could be causing the failures. No new policy training based on correlation."
+  },
+  "archive": "archives/v37_intent_shape_mechanism_03.zip",
+  "trace_counts": {
+    "approach_L": {
+      "rows": 6,
+      "family": "approach",
+      "mirror": 1,
+      "passed": true
+    },
+    "approach_R": {
+      "rows": 7,
+      "family": "approach",
+      "mirror": -1,
+      "passed": true
+    },
+    "competition_L": {
+      "rows": 21,
+      "family": "competition",
+      "mirror": 1,
+      "passed": true
+    },
+    "competition_R": {
+      "rows": 44,
+      "family": "competition",
+      "mirror": -1,
+      "passed": true
+    },
+    "recovery_L": {
+      "rows": 14,
+      "family": "recovery",
+      "mirror": 1,
+      "passed": true
+    },
+    "recovery_R": {
+      "rows": 13,
+      "family": "recovery",
+      "mirror": -1,
+      "passed": true
+    },
+    "cross_0_0_native": {
+      "rows": 54,
+      "family": "cross",
+      "mirror": 1,
+      "passed": false
+    },
+    "cross_0_1_native": {
+      "rows": 11,
+      "family": "cross",
+      "mirror": 1,
+      "passed": true
+    },
+    "cross_1_0_native": {
+      "rows": 54,
+      "family": "cross",
+      "mirror": -1,
+      "passed": false
+    },
+    "cross_1_1_native": {
+      "rows": 10,
+      "family": "cross",
+      "mirror": -1,
+      "passed": true
+    }
+  },
+  "sampled_ticks": 234,
+  "source_trace_combinations": 36,
+  "eligible_frame_pairs": 50,
+  "retained_pairs": [
+    {
+      "a": {
+        "trace": "competition_L",
+        "idx": 55,
+        "t": 5.54,
+        "z": [
+          -0.00963251787844363,
+          0.025699387450963944
+        ],
+        "q": [
+          0.7311157018982712,
+          0.15637546849981854
+        ],
+        "r": 0.02744528950536502,
+        "amplitude": 0.9473435282707214,
+        "confidence": 0.996874988079071,
+        "global_angle": -65.437229843853
+      },
+      "b": {
+        "trace": "cross_0_0_native",
+        "idx": 194,
+        "t": 19.44,
+        "z": [
+          -0.007394840038281925,
+          0.02704226370863207
+        ],
+        "q": [
+          -0.21027168536641755,
+          -0.4658788200424701
+        ],
+        "r": 0.028035115224999102,
+        "amplitude": 0.9519215822219849,
+        "confidence": 0.9968792200088501,
+        "global_angle": -77.16320061082504
+      },
+      "dist_first": 0.002609697062833061,
+      "dist_second": 1.1284549669837547,
+      "contrast_abs_second": 0.23651865616071432,
+      "truth_horizon": [
+        [
+          1.8,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ],
+        [
+          1.6,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "observed_horizon": [
+        [
+          1.3,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          1.7
+        ],
+        [
+          1.5,
+          1.65,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "differing_commands": 0,
+      "material2": false,
+      "material1_5": false,
+      "recovered_disagreements": 0,
+      "observed_agreement": 0.875
+    },
+    {
+      "a": {
+        "trace": "competition_L",
+        "idx": 45,
+        "t": 4.54,
+        "z": [
+          -0.18465515866311089,
+          -0.03678262231184164
+        ],
+        "q": [
+          0.6699146793190409,
+          0.28727061244743785
+        ],
+        "r": 0.1882830022201533,
+        "amplitude": 0.947770893573761,
+        "confidence": 0.9968732595443726,
+        "global_angle": -65.38147762936048
+      },
+      "b": {
+        "trace": "cross_0_1_native",
+        "idx": 54,
+        "t": 5.44,
+        "z": [
+          -0.2616953583906261,
+          -0.03675916559237343
+        ],
+        "q": [
+          -0.33299970575718724,
+          -0.25931187286908075
+        ],
+        "r": 0.26426444493772855,
+        "amplitude": 0.9517161250114441,
+        "confidence": 0.9968748688697815,
+        "global_angle": -78.59096220287924
+      },
+      "dist_first": 0.07704020329849293,
+      "dist_second": 1.1421863582829253,
+      "contrast_abs_second": 0.3068539834908387,
+      "truth_horizon": [
+        [
+          1.4,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ],
+        [
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "observed_horizon": [
+        [
+          1.45,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ],
+        [
+          1.5,
+          1.9,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "differing_commands": 1,
+      "material2": false,
+      "material1_5": false,
+      "recovered_disagreements": 0,
+      "observed_agreement": 0.875
+    },
+    {
+      "a": {
+        "trace": "competition_L",
+        "idx": 45,
+        "t": 4.54,
+        "z": [
+          -0.18465515866311089,
+          -0.03678262231184164
+        ],
+        "q": [
+          0.6699146793190409,
+          0.28727061244743785
+        ],
+        "r": 0.1882830022201533,
+        "amplitude": 0.947770893573761,
+        "confidence": 0.9968732595443726,
+        "global_angle": -65.38147762936048
+      },
+      "b": {
+        "trace": "cross_1_0_native",
+        "idx": 239,
+        "t": 23.94,
+        "z": [
+          -0.17584115934709085,
+          -0.04888791375069614
+        ],
+        "q": [
+          -0.2767791639765607,
+          -0.11679885405296186
+        ],
+        "r": 0.18251066114456027,
+        "amplitude": 0.9513929486274719,
+        "confidence": 0.9968794584274292,
+        "global_angle": -88.18099751264818
+      },
+      "dist_first": 0.014974133189016511,
+      "dist_second": 1.029320827872299,
+      "contrast_abs_second": 0.4284960245429924,
+      "truth_horizon": [
+        [
+          1.4,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ],
+        [
+          1.6,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "observed_horizon": [
+        [
+          1.45,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ],
+        [
+          1.1,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "differing_commands": 0,
+      "material2": false,
+      "material1_5": false,
+      "recovered_disagreements": 0,
+      "observed_agreement": 1.0
+    },
+    {
+      "a": {
+        "trace": "competition_L",
+        "idx": 35,
+        "t": 3.54,
+        "z": [
+          -0.08494895919592513,
+          0.16349187641652002
+        ],
+        "q": [
+          0.11473047926336236,
+          0.6478861295367219
+        ],
+        "r": 0.18424418395885828,
+        "amplitude": 0.9477119445800781,
+        "confidence": 0.996870219707489,
+        "global_angle": -42.849785854736666
+      },
+      "b": {
+        "trace": "cross_1_1_native",
+        "idx": 54,
+        "t": 5.44,
+        "z": [
+          -0.14408417988303737,
+          0.17911866873937748
+        ],
+        "q": [
+          0.09682182444923544,
+          -0.5089628129911143
+        ],
+        "r": 0.2298776813514838,
+        "amplitude": 0.9515652656555176,
+        "confidence": 0.9968748688697815,
+        "global_angle": -57.679067317062945
+      },
+      "dist_first": 0.06116511231098317,
+      "dist_second": 1.1569875521132562,
+      "contrast_abs_second": 0.13987584958885868,
+      "truth_horizon": [
+        [
+          1.05,
+          1.45,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ],
+        [
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "observed_horizon": [
+        [
+          0.8,
+          0.7,
+          1.85,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ],
+        [
+          1.35,
+          1.55,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "differing_commands": 2,
+      "material2": true,
+      "material1_5": true,
+      "recovered_disagreements": 0,
+      "observed_agreement": 0.8125
+    },
+    {
+      "a": {
+        "trace": "competition_R",
+        "idx": 125,
+        "t": 12.54,
+        "z": [
+          -0.13523171788914432,
+          -0.09551364741609532
+        ],
+        "q": [
+          0.5997451226496463,
+          0.48821680920519567
+        ],
+        "r": 0.1655610895288361,
+        "amplitude": 0.9472978115081787,
+        "confidence": 0.996878445148468,
+        "global_angle": -51.00538364194579
+      },
+      "b": {
+        "trace": "cross_0_0_native",
+        "idx": 264,
+        "t": 26.44,
+        "z": [
+          -0.08077932768604235,
+          -0.0876890215838704
+        ],
+        "q": [
+          -0.18489479581092033,
+          -0.38884546803376957
+        ],
+        "r": 0.11922526698542342,
+        "amplitude": 0.9518669247627258,
+        "confidence": 0.996879518032074,
+        "global_angle": -75.80369430587383
+      },
+      "dist_first": 0.05501170392057672,
+      "dist_second": 1.1768169100575518,
+      "contrast_abs_second": 0.34277106651986294,
+      "truth_horizon": [
+        [
+          1.3,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ],
+        [
+          1.55,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "observed_horizon": [
+        [
+          1.45,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ],
+        [
+          1.7,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "differing_commands": 0,
+      "material2": false,
+      "material1_5": false,
+      "recovered_disagreements": 0,
+      "observed_agreement": 1.0
+    }
+  ],
+  "geometry_sensitivity": [
+    {
+      "pair": 0,
+      "frozen_object_horizons": [
+        [
+          1.8,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ],
+        [
+          1.6,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "frozen_difference": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "frozen_material": false,
+      "moving_schedule_changed_open_masks": 0
+    },
+    {
+      "pair": 1,
+      "frozen_object_horizons": [
+        [
+          1.4,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ],
+        [
+          1.6,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "frozen_difference": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "frozen_material": false,
+      "moving_schedule_changed_open_masks": 1,
+      "timing_control": {
+        "time": 5.44,
+        "identical_input_at_selected_tick": true,
+        "first_observation_difference": 5.64
+      }
+    },
+    {
+      "pair": 2,
+      "frozen_object_horizons": [
+        [
+          1.4,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ],
+        [
+          1.6,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "frozen_difference": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "frozen_material": false,
+      "moving_schedule_changed_open_masks": 0
+    },
+    {
+      "pair": 3,
+      "frozen_object_horizons": [
+        [
+          1.05,
+          1.45,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ],
+        [
+          1.25,
+          1.3,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "frozen_difference": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "frozen_material": false,
+      "moving_schedule_changed_open_masks": 2,
+      "timing_control": {
+        "time": 5.44,
+        "identical_input_at_selected_tick": true,
+        "first_observation_difference": 5.64
+      }
+    },
+    {
+      "pair": 4,
+      "frozen_object_horizons": [
+        [
+          1.3,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ],
+        [
+          1.55,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05,
+          2.05
+        ]
+      ],
+      "frozen_difference": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "frozen_material": false,
+      "moving_schedule_changed_open_masks": 0
+    }
+  ],
+  "distinct_derivative_checks": 9,
+  "max_intent_derivative_error": 3.6887774104308426e-05,
+  "trace_equal_weight_vector_derivative_error": {
+    "mean_full_error": 0.0002456177799799495,
+    "mean_iso_error": 0.10575746882291245
+  },
+  "natural_response_at_pair_endpoints": {
+    "competition_L:35": {
+      "t": 3.54,
+      "normal_gain": 0.8127841010532857,
+      "original": [
+        -0.07093706727027893,
+        0.7494722008705139
+      ],
+      "positive_pulse": [
+        -0.011146687902510166,
+        0.7628382444381714
+      ],
+      "negative_pulse": [
+        -0.12457484006881714,
+        0.7118929028511047
+      ]
+    },
+    "competition_L:45": {
+      "t": 4.54,
+      "normal_gain": 0.792061440142873,
+      "original": [
+        -0.19374637305736542,
+        -0.024044621735811234
+      ],
+      "positive_pulse": [
+        -0.1511385142803192,
+        0.03918251767754555
+      ],
+      "negative_pulse": [
+        -0.20652079582214355,
+        -0.05960570648312569
+      ]
+    },
+    "competition_L:55": {
+      "t": 5.54,
+      "normal_gain": 0.7963073785661736,
+      "original": [
+        -0.020323289558291435,
+        0.1771681308746338
+      ],
+      "positive_pulse": [
+        0.3497147560119629,
+        0.2140064388513565
+      ],
+      "negative_pulse": [
+        -0.13695400953292847,
+        0.11033402383327484
+      ]
+    },
+    "competition_R:125": {
+      "t": 12.54,
+      "normal_gain": 0.7720481147979252,
+      "original": [
+        -0.1214132010936737,
+        0.682279109954834
+      ],
+      "positive_pulse": [
+        -0.14625781774520874,
+        0.695736289024353
+      ],
+      "negative_pulse": [
+        -0.06535794585943222,
+        0.643142819404602
+      ]
+    },
+    "cross_0_0_native:194": {
+      "t": 19.44,
+      "normal_gain": 0.30415880770655274,
+      "original": [
+        -0.005944807548075914,
+        0.3108727037906647
+      ],
+      "positive_pulse": [
+        0.11353903263807297,
+        0.267232209444046
+      ],
+      "negative_pulse": [
+        -0.0626308023929596,
+        0.34805768728256226
+      ]
+    },
+    "cross_0_0_native:264": {
+      "t": 26.44,
+      "normal_gain": 0.31610677946383803,
+      "original": [
+        -0.10829602181911469,
+        -0.4156076908111572
+      ],
+      "positive_pulse": [
+        -0.0644347220659256,
+        -0.4335598647594452
+      ],
+      "negative_pulse": [
+        -0.14053775370121002,
+        -0.3922811448574066
+      ]
+    },
+    "cross_0_1_native:54": {
+      "t": 5.44,
+      "normal_gain": 0.2267046419288102,
+      "original": [
+        -0.21460944414138794,
+        0.09210006147623062
+      ],
+      "positive_pulse": [
+        -0.2119026780128479,
+        0.08334380388259888
+      ],
+      "negative_pulse": [
+        -0.2166169136762619,
+        0.09886321425437927
+      ]
+    },
+    "cross_1_0_native:239": {
+      "t": 23.94,
+      "normal_gain": 0.3266366900012773,
+      "original": [
+        -0.2034349888563156,
+        0.030426302924752235
+      ],
+      "positive_pulse": [
+        -0.2128772735595703,
+        0.0028526103124022484
+      ],
+      "negative_pulse": [
+        -0.18820267915725708,
+        0.06224139407277107
+      ]
+    },
+    "cross_1_1_native:54": {
+      "t": 5.44,
+      "normal_gain": 0.2899789753848065,
+      "original": [
+        -0.12599551677703857,
+        -0.5775761604309082
+      ],
+      "positive_pulse": [
+        -0.14436563849449158,
+        -0.5604658722877502
+      ],
+      "negative_pulse": [
+        -0.10238497704267502,
+        -0.5915780067443848
+      ]
+    }
+  },
+  "matched_state_swap": {
+    "mean": {
+      "n": 10,
+      "median_abs_yaw": 0.03834993951022625,
+      "range_abs_yaw": [
+        0.0001459568738937378,
+        0.07760120928287506
+      ],
+      "max_abs_zero_cmd": 5.960464477539062e-07,
+      "max_adjustment_tv": 0.030420791918794828
+    },
+    "mean_and_second": {
+      "n": 10,
+      "median_abs_yaw": 6.697699427604675e-05,
+      "range_abs_yaw": [
+        5.4836273193359375e-06,
+        0.00024732528254389763
+      ],
+      "max_abs_zero_cmd": 1.2367963790893555e-06,
+      "max_adjustment_tv": 0.41696346746976765
+    }
+  },
+  "closed_loop": [
+    {
+      "case": "competition_L",
+      "mode": "cov",
+      "fork": 2.04,
+      "prefix_checked": true,
+      "entire_native_reproduced": false,
+      "policy_updates": 117,
+      "yaw_2s": 0.5654142162380507,
+      "forward_2s": 0.5372616419263548,
+      "min_gap": 0.20940828362238023,
+      "physical_event_free_completed": true,
+      "elapsed_s": 11.700000000000001,
+      "path_length_m": 6.367161868661417,
+      "collision": false,
+      "contact_events": [],
+      "footprint_boundary_violation": false,
+      "tilt_violation": false,
+      "true_object_passages": {
+        "wall1": {
+          "first_tail_clear_s": 8.52,
+          "reentries": 0
+        },
+        "wall2": {
+          "first_tail_clear_s": 11.7,
+          "reentries": 0
+        }
+      },
+      "timeout": false,
+      "nonzero_tilt_first_2s": 20
+    },
+    {
+      "case": "competition_L",
+      "mode": "iso",
+      "fork": 2.04,
+      "prefix_checked": true,
+      "entire_native_reproduced": false,
+      "policy_updates": 129,
+      "yaw_2s": 0.4780129120366305,
+      "forward_2s": 0.4530763464647271,
+      "min_gap": 0.22440204811143685,
+      "physical_event_free_completed": true,
+      "elapsed_s": 12.94,
+      "path_length_m": 6.5609321112007795,
+      "collision": false,
+      "contact_events": [],
+      "footprint_boundary_violation": false,
+      "tilt_violation": false,
+      "true_object_passages": {
+        "wall1": {
+          "first_tail_clear_s": 9.64,
+          "reentries": 0
+        },
+        "wall2": {
+          "first_tail_clear_s": 12.94,
+          "reentries": 0
+        }
+      },
+      "timeout": false,
+      "nonzero_tilt_first_2s": 20
+    },
+    {
+      "case": "competition_L",
+      "mode": "native",
+      "fork": 2.04,
+      "prefix_checked": true,
+      "entire_native_reproduced": true,
+      "policy_updates": 124,
+      "yaw_2s": 0.5732690492868155,
+      "forward_2s": 0.511404446417454,
+      "min_gap": 0.209836221785819,
+      "cov_cmd_mean_abs": [
+        0.0022793848127968465,
+        0.0015999225568241226
+      ],
+      "cov_cmd_max_abs": [
+        0.01963420573156327,
+        0.014383882284164429
+      ],
+      "cov_vector_mean_error": 0.0028064051634375435,
+      "iso_cmd_mean_abs": [
+        0.04918555500738036,
+        0.02920000396485333
+      ],
+      "iso_cmd_max_abs": [
+        0.3823898108676076,
+        0.23680242523550987
+      ],
+      "iso_vector_mean_error": 0.03532679803099266,
+      "physical_event_free_completed": true,
+      "elapsed_s": 12.36,
+      "path_length_m": 6.367472029406079,
+      "collision": false,
+      "contact_events": [],
+      "footprint_boundary_violation": false,
+      "tilt_violation": false,
+      "true_object_passages": {
+        "wall1": {
+          "first_tail_clear_s": 9.1,
+          "reentries": 0
+        },
+        "wall2": {
+          "first_tail_clear_s": 12.36,
+          "reentries": 0
+        }
+      },
+      "timeout": false,
+      "nonzero_tilt_first_2s": 20
+    },
+    {
+      "case": "competition_R",
+      "mode": "cov",
+      "fork": 2.04,
+      "prefix_checked": true,
+      "entire_native_reproduced": false,
+      "policy_updates": 273,
+      "yaw_2s": 1.1764074097473656,
+      "forward_2s": 0.2677752376207974,
+      "min_gap": 0.03184788155635765,
+      "physical_event_free_completed": true,
+      "elapsed_s": 27.32,
+      "path_length_m": 10.953468492827618,
+      "collision": false,
+      "contact_events": [],
+      "footprint_boundary_violation": false,
+      "tilt_violation": false,
+      "true_object_passages": {
+        "wall1": {
+          "first_tail_clear_s": 18.12,
+          "reentries": 0
+        },
+        "wall2": {
+          "first_tail_clear_s": 27.32,
+          "reentries": 0
+        }
+      },
+      "timeout": false,
+      "nonzero_tilt_first_2s": 20
+    },
+    {
+      "case": "competition_R",
+      "mode": "iso",
+      "fork": 2.04,
+      "prefix_checked": true,
+      "entire_native_reproduced": false,
+      "policy_updates": 260,
+      "yaw_2s": 1.058373842597795,
+      "forward_2s": 0.3005572359589476,
+      "min_gap": 0.11100893823408331,
+      "physical_event_free_completed": true,
+      "elapsed_s": 25.96,
+      "path_length_m": 10.905628947547237,
+      "collision": false,
+      "contact_events": [],
+      "footprint_boundary_violation": false,
+      "tilt_violation": false,
+      "true_object_passages": {
+        "wall1": {
+          "first_tail_clear_s": 17.5,
+          "reentries": 0
+        },
+        "wall2": {
+          "first_tail_clear_s": 25.96,
+          "reentries": 0
+        }
+      },
+      "timeout": false,
+      "nonzero_tilt_first_2s": 20
+    },
+    {
+      "case": "competition_R",
+      "mode": "native",
+      "fork": 2.04,
+      "prefix_checked": true,
+      "entire_native_reproduced": true,
+      "policy_updates": 239,
+      "yaw_2s": 1.189942459863212,
+      "forward_2s": 0.2516026554018582,
+      "min_gap": 0.09252857978696039,
+      "cov_cmd_mean_abs": [
+        0.0017727031756551792,
+        0.0017374890120742529
+      ],
+      "cov_cmd_max_abs": [
+        0.013902969658374786,
+        0.017833173274993896
+      ],
+      "cov_vector_mean_error": 0.004688585552197123,
+      "iso_cmd_mean_abs": [
+        0.03182951392463438,
+        0.027368780373825296
+      ],
+      "iso_cmd_max_abs": [
+        0.37804200127720833,
+        0.33426111564040184
+      ],
+      "iso_vector_mean_error": 0.034961832234455766,
+      "physical_event_free_completed": true,
+      "elapsed_s": 23.92,
+      "path_length_m": 10.819780439953465,
+      "collision": false,
+      "contact_events": [],
+      "footprint_boundary_violation": false,
+      "tilt_violation": false,
+      "true_object_passages": {
+        "wall1": {
+          "first_tail_clear_s": 15.379999999999999,
+          "reentries": 0
+        },
+        "wall2": {
+          "first_tail_clear_s": 23.92,
+          "reentries": 0
+        }
+      },
+      "timeout": false,
+      "nonzero_tilt_first_2s": 20
+    },
+    {
+      "case": "cross_0_0_native",
+      "mode": "cov",
+      "fork": 5.44,
+      "prefix_checked": true,
+      "entire_native_reproduced": false,
+      "policy_updates": 320,
+      "yaw_2s": 0.02169215609185815,
+      "forward_2s": -0.034664761612828214,
+      "min_gap": 0.44975542867397883,
+      "physical_event_free_completed": false,
+      "elapsed_s": 32.0,
+      "path_length_m": 5.629067073487239,
+      "collision": false,
+      "contact_events": [],
+      "footprint_boundary_violation": false,
+      "tilt_violation": false,
+      "true_object_passages": {
+        "crossing": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        },
+        "front": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        }
+      },
+      "timeout": true,
+      "nonzero_tilt_first_2s": 0
+    },
+    {
+      "case": "cross_0_0_native",
+      "mode": "iso",
+      "fork": 5.44,
+      "prefix_checked": true,
+      "entire_native_reproduced": false,
+      "policy_updates": 320,
+      "yaw_2s": 0.02169215609185815,
+      "forward_2s": -0.034664761612828214,
+      "min_gap": 0.47393840251090896,
+      "physical_event_free_completed": false,
+      "elapsed_s": 32.0,
+      "path_length_m": 5.771801442529252,
+      "collision": false,
+      "contact_events": [],
+      "footprint_boundary_violation": false,
+      "tilt_violation": false,
+      "true_object_passages": {
+        "crossing": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        },
+        "front": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        }
+      },
+      "timeout": true,
+      "nonzero_tilt_first_2s": 0
+    },
+    {
+      "case": "cross_0_0_native",
+      "mode": "native",
+      "fork": 5.44,
+      "prefix_checked": true,
+      "entire_native_reproduced": true,
+      "policy_updates": 320,
+      "yaw_2s": 0.02168993429733157,
+      "forward_2s": -0.03466302548922364,
+      "min_gap": 0.4965923313187836,
+      "cov_cmd_mean_abs": [
+        0.0026468896875232353,
+        0.0014456900106252807
+      ],
+      "cov_cmd_max_abs": [
+        0.00876383762806654,
+        0.004864722490310669
+      ],
+      "cov_vector_mean_error": 0.0017035877670653564,
+      "iso_cmd_mean_abs": [
+        0.03915335546020957,
+        0.07775119369187833
+      ],
+      "iso_cmd_max_abs": [
+        0.14232467114925385,
+        0.22689538449048996
+      ],
+      "iso_vector_mean_error": 0.03582189192884513,
+      "physical_event_free_completed": false,
+      "elapsed_s": 32.0,
+      "path_length_m": 5.659606514863716,
+      "collision": false,
+      "contact_events": [],
+      "footprint_boundary_violation": false,
+      "tilt_violation": false,
+      "true_object_passages": {
+        "crossing": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        },
+        "front": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        }
+      },
+      "timeout": true,
+      "nonzero_tilt_first_2s": 0
+    },
+    {
+      "case": "cross_1_0_native",
+      "mode": "cov",
+      "fork": 5.44,
+      "prefix_checked": true,
+      "entire_native_reproduced": false,
+      "policy_updates": 320,
+      "yaw_2s": -0.4584539970014839,
+      "forward_2s": 0.06615689613686754,
+      "min_gap": 0.35232982234993165,
+      "physical_event_free_completed": false,
+      "elapsed_s": 32.0,
+      "path_length_m": 5.94471112219114,
+      "collision": false,
+      "contact_events": [],
+      "footprint_boundary_violation": false,
+      "tilt_violation": false,
+      "true_object_passages": {
+        "crossing": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        },
+        "front": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        }
+      },
+      "timeout": true,
+      "nonzero_tilt_first_2s": 20
+    },
+    {
+      "case": "cross_1_0_native",
+      "mode": "iso",
+      "fork": 5.44,
+      "prefix_checked": true,
+      "entire_native_reproduced": false,
+      "policy_updates": 320,
+      "yaw_2s": -0.3510365326894006,
+      "forward_2s": 0.023329997660210575,
+      "min_gap": 0.35232982234993165,
+      "physical_event_free_completed": false,
+      "elapsed_s": 32.0,
+      "path_length_m": 6.068033620188089,
+      "collision": false,
+      "contact_events": [],
+      "footprint_boundary_violation": false,
+      "tilt_violation": false,
+      "true_object_passages": {
+        "crossing": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        },
+        "front": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        }
+      },
+      "timeout": true,
+      "nonzero_tilt_first_2s": 20
+    },
+    {
+      "case": "cross_1_0_native",
+      "mode": "native",
+      "fork": 5.44,
+      "prefix_checked": true,
+      "entire_native_reproduced": true,
+      "policy_updates": 320,
+      "yaw_2s": -0.3880731149285487,
+      "forward_2s": 0.03856173721938259,
+      "min_gap": 0.35232982234993165,
+      "cov_cmd_mean_abs": [
+        0.002819193900665452,
+        0.002307388808040379
+      ],
+      "cov_cmd_max_abs": [
+        0.008931949734687805,
+        0.00597710907459259
+      ],
+      "cov_vector_mean_error": 0.002411544276032555,
+      "iso_cmd_mean_abs": [
+        0.050187210133835355,
+        0.05515775464946068
+      ],
+      "iso_cmd_max_abs": [
+        0.1617026850581169,
+        0.16618408262729645
+      ],
+      "iso_vector_mean_error": 0.04000190416745315,
+      "physical_event_free_completed": false,
+      "elapsed_s": 32.0,
+      "path_length_m": 6.077171665684663,
+      "collision": false,
+      "contact_events": [],
+      "footprint_boundary_violation": false,
+      "tilt_violation": false,
+      "true_object_passages": {
+        "crossing": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        },
+        "front": {
+          "first_tail_clear_s": null,
+          "reentries": 0
+        }
+      },
+      "timeout": true,
+      "nonzero_tilt_first_2s": 20
+    }
+  ],
+  "checks": {
+    "physical_neural_prefixes": 12,
+    "historical_native_exact": 4
+  },
+  "decision": "Retain the shape-dependent susceptibility of the original circuit. A geometric class or a trainable extra geometry head is not supported by these five pairs. Next examine intent direction and duration at the first wall with causal controls.",
+  "gradient_updates": 0
+}
