@@ -10,6 +10,18 @@ import numpy as np
 from channel_competition.go2w_shadow import Go2WShadow
 
 
+def verify_region(reference):
+    clips = json.loads(reference.read_text(encoding="utf-8"))
+    count = 0
+    for clip in clips:
+        shadow = Go2WShadow(clip["site"], "field-v37-region", clip["seed"])
+        rows = [shadow.frame(frame) for frame in clip["frames"]]
+        decisions = [[r["forward_mps"], r["yaw_rate_rps"]] for r in rows if r is not None]
+        np.testing.assert_allclose(decisions, clip["commands"], atol=1e-4, rtol=0)
+        count += len(decisions)
+    return count
+
+
 def verify(directory):
     expected = json.loads((directory / "expected.json").read_text())
     rows, durations = [], []
@@ -29,7 +41,7 @@ def verify(directory):
     actual = np.array([r[1:3] for r in rows])
     reference = np.array([r[1:3] for r in expected])
     np.testing.assert_allclose(actual, reference, atol=1e-4, rtol=0)
-    return dict(
+    result = dict(
         profile=shadow.profile,
         architecture=shadow.navigator.model.architecture,
         box_motion=shadow.box_motion,
@@ -37,6 +49,10 @@ def verify(directory):
         max_abs_forward_yaw_error=np.max(abs(actual - reference), axis=0).tolist(),
         p95_frame_compute_ms=float(np.percentile(durations, 95)),
     )
+    reference = directory / "region_reference.json"
+    if reference.is_file():
+        result["region_clip_decisions"] = verify_region(reference)
+    return result
 
 
 if __name__ == "__main__":

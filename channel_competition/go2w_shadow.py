@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import sys
 from time import perf_counter
 from types import SimpleNamespace
@@ -9,7 +10,8 @@ from types import SimpleNamespace
 import numpy as np
 
 from channel_competition.bio_navigation import BioNavigator
-from channel_competition.go2w_route import SingleObstacleRoute
+from channel_competition.go2w_route import ObstacleRegionRoute, SingleObstacleRoute
+from channel_competition.region_readout import RegionMotorReadout
 from common.go2.dynamic_sensing import ObstacleTracks
 from common.go2.localization import DT
 from common.go2w_mid360 import validate_site, vector
@@ -40,8 +42,8 @@ def observe_box_motion(track, detection, stamp, previous_scan):
 
 class Go2WShadow:
     def __init__(self, site, profile="field-v37", intent_seed=0):
-        if profile != "field-v37":
-            raise ValueError("Expected the field-v37 profile")
+        if profile not in ("field-v37", "field-v37-region"):
+            raise ValueError("Unknown Go2-W navigation profile")
         validate_site(site)
         course = SimpleNamespace(
             goal=np.array([*site["goal_field_xy_m"], 0.0]),
@@ -50,7 +52,19 @@ class Go2WShadow:
         self.navigator = BioNavigator(course, intent_seed=intent_seed)
         self.tracks = ObstacleTracks(measurement_std=site["box_measurement_std_m"], maximum_age_s=1.2)
         self.profile = profile
-        self.route = SingleObstacleRoute(site)
+        if profile == "field-v37-region":
+            self.route = ObstacleRegionRoute(site)
+            # Effective positive gains from the paired four-obstacle development branches.
+            model = self.navigator.model
+            for weight, gain in (
+                (model.raw_local_goal, 2.5),
+                (model.raw_local_hazard, 10.0),
+                (model.raw_local_choice, 7.5),
+            ):
+                weight.detach().fill_(math.log(math.expm1(gain)))
+            self.navigator.region_readout = RegionMotorReadout.from_checkpoint(self.route)
+        else:
+            self.route = SingleObstacleRoute(site)
         self.box_motion = "edges"
         self.last_box_stamp = None
         self.next_id = 1
@@ -194,7 +208,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, help="Capture JSONL or - for stdin")
     parser.add_argument("--output", required=True, help="New proposal log")
-    parser.add_argument("--profile", choices=("field-v37",), default="field-v37")
+    parser.add_argument("--profile", choices=("field-v37", "field-v37-region"), default="field-v37")
     parser.add_argument("--intent-seed", type=int, default=0)
     args = parser.parse_args()
     source = sys.stdin if args.input == "-" else open(args.input, encoding="utf-8")

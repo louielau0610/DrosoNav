@@ -101,6 +101,7 @@ class BioNavigator:
         torch.set_num_threads(1)
         payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
         self.model = model_from_checkpoint(payload).eval()
+        self.region_readout = None
         self.training = payload.get("training", {})
         self.course, self.checkpoint = course, str(checkpoint)
         self.state = self.model.initial(1)
@@ -150,13 +151,23 @@ class BioNavigator:
         encoded = torch.cat((encoded, keys), dim=-1)
         return ego, encoded
 
+    def policy_step(self, pose, ego, objects, state, dt, generator):
+        command, state, neural = self.model.step(ego, objects, state, dt, generator=generator)
+        if self.region_readout is not None:
+            native = neural["motor_logits"]
+            position = torch.as_tensor(pose, dtype=ego.dtype, device=ego.device).reshape(-1, 3)
+            logits = self.region_readout(position, ego, objects, native)
+            command = self.model.decode(logits)
+            neural.update(native_motor_logits=native, motor_logits=logits)
+        return command, state, neural
+
     @torch.no_grad()
     def command(self, pose, twist, variance, tracks, step):
         if self.last_step is None or step - self.last_step >= self.update_steps:
             ego, objects = self.observation(pose, twist, variance, tracks, step)
             dt = self.model.p.step_s if self.last_step is None else (step - self.last_step) * 0.02
-            command, self.state, neural = self.model.step(
-                ego, objects, self.state, dt, generator=self.intent_generator
+            command, self.state, neural = self.policy_step(
+                pose, ego, objects, self.state, dt, self.intent_generator
             )
             self.previous = command[0].numpy().copy()
             self.last_step = step

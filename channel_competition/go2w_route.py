@@ -1,4 +1,4 @@
-"""Single stationary obstacle trial in the calibrated start-to-goal field frame."""
+"""Go2-W route references and whole-body finish conditions in the calibrated field."""
 
 import math
 
@@ -10,7 +10,7 @@ def support(box, direction):
     return abs(direction @ [c, s]) * box["half_size"][0] + abs(direction @ [-s, c]) * box["half_size"][1]
 
 
-class SingleObstacleRoute:
+class FieldRoute:
     def __init__(self, site):
         self.goal = np.array(site["goal_field_xy_m"], dtype=float)
         self.length = np.linalg.norm(self.goal)
@@ -25,9 +25,8 @@ class SingleObstacleRoute:
         )
         self.lookahead = xmax - xmin
         self.limits = np.array(site["limits_field_xmin_xmax_ymin_ymax_m"]).reshape(2, 2)
-        self.far_edge = self.aligned_since = None
 
-    def update(self, boxes, pose, stamp):
+    def body_geometry(self, pose):
         xy, yaw = np.asarray(pose[:2]), pose[2]
         forward = np.array([math.cos(yaw), math.sin(yaw)])
         side = np.array([-forward[1], forward[0]])
@@ -35,6 +34,21 @@ class SingleObstacleRoute:
         center = xy + forward * self.body["center"][0] + side * self.body["center"][1]
         progress, cross = float(xy @ self.along), float(xy @ self.left)
         heading = math.atan2(forward @ self.left, forward @ self.along)
+        rear = float(center @ self.along - support(body, self.along))
+        extents = np.array([support(body, axis) for axis in np.eye(2)])
+        offset = center - xy
+        center_limits = self.limits - offset[:, None] + np.stack((extents, -extents), axis=1)
+        outside = np.any(xy < center_limits[:, 0]) or np.any(xy > center_limits[:, 1])
+        return progress, cross, heading, rear, outside, center_limits
+
+
+class SingleObstacleRoute(FieldRoute):
+    def __init__(self, site):
+        super().__init__(site)
+        self.far_edge = self.aligned_since = None
+
+    def update(self, boxes, pose, stamp):
+        progress, cross, heading, rear, outside, _ = self.body_geometry(pose)
         if self.far_edge is None:
             candidates = []
             for box in boxes:
@@ -47,9 +61,7 @@ class SingleObstacleRoute:
                     candidates.append((distance, distance + support(box, self.along)))
             if candidates:
                 self.far_edge = float(min(candidates)[1])
-        clear = (
-            self.far_edge is not None and center @ self.along - support(body, self.along) > self.far_edge
-        )
+        clear = self.far_edge is not None and rear > self.far_edge
         target = self.goal.copy()
         status = "seeking_obstacle" if self.far_edge is None else "approach"
         if clear:
@@ -65,9 +77,36 @@ class SingleObstacleRoute:
                 status = "rejoined"
         else:
             self.aligned_since = None
-        extents = np.array([support(body, axis) for axis in np.eye(2)])
-        if np.any(center - extents < self.limits[:, 0]) or np.any(center + extents > self.limits[:, 1]):
+        if outside:
             status = "outside_field"
+        return target, dict(
+            status=status,
+            lateral_m=cross,
+            heading_rad=heading,
+            obstacle_far_edge_m=self.far_edge,
+            reference_xy_m=target.tolist(),
+        )
+
+
+class ObstacleRegionRoute(FieldRoute):
+    """Pass the specified longitudinal station with the entire body at any lateral offset."""
+
+    def __init__(self, site):
+        super().__init__(site)
+        if site.get("region_far_edge_m") is None:
+            raise ValueError("Set region_far_edge_m to the obstacle region's far edge in metres")
+        self.far_edge = float(site["region_far_edge_m"])
+        if not 0 < self.far_edge < self.length:
+            raise ValueError("region_far_edge_m must lie between the start and the forward reference")
+        # A reference for the body centre must also let the rear cross the station.
+        rear_reach = np.linalg.norm(np.abs(self.body["center"]) + self.body["half_size"])
+        if self.length <= self.far_edge + rear_reach:
+            self.goal = self.along * (self.far_edge + 2 * rear_reach)
+
+    def update(self, boxes, pose, stamp):
+        _, cross, heading, rear, outside, limits = self.body_geometry(pose)
+        target = np.clip(self.goal + cross * self.left, limits[:, 0], limits[:, 1])
+        status = "outside_field" if outside else ("passed" if rear > self.far_edge else "approach")
         return target, dict(
             status=status,
             lateral_m=cross,

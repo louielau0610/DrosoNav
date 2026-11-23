@@ -14,4 +14,19 @@
 
 足式实验用车身完整离开障碍区作为通过条件，分别记录实际接触、越界、过度倾斜和完成时间。5 cm 保守包络只用于预警。场景文件包含布局、感知种子和意图种子。添加 `--record-video-states` 可保存关节与场景状态；安装 `python -m pip install -e ".[video]"` 后，可用 `python -m common.go2.simulation_video EPISODE.npz --output replay.mp4` 渲染该次运行。[仿真循环](bio_simulation.py#L53) · [完成判据](../common/go2/completion.py)
 
-Go2-W 回放使用首次实机采集的 240 帧感知输入和固定意图种子，核对全部 209 个决策时刻的速度、转向和路线阶段。参考输出来自整理前的 v37 安装包。[逐帧核对](go2w_field_verify.py#L13) · [参考记录](../deployment/first_trial)
+Go2-W 单障碍回放使用首次实机采集的 240 帧感知输入和固定意图种子，核对全部 209 个决策时刻的速度、转向和路线阶段。四障碍回放另核对两段采集片段的 9 次决策。[逐帧核对](go2w_field_verify.py#L25) · [参考记录](../deployment/first_trial)
+
+## 四静态障碍区域读出
+
+`field-v37-region` 加载 v37 并沿用目标、危险和受阻侧向意图三个增益 2.5、10.0、7.5。新增读出在 20 个重建及扰动布局上用离线规划动作监督训练，另用带噪检测训练短出口读出。运行时把当前跟踪框编码为路线坐标下的局部表面距离，结合原网络的纵向和转向输出、车体投影、车尾距出口的距离及剩余场地求出两个动作。车体中心已越线时，直行方向的扫掠净空和转身能腾出的车尾距离分别调节纵向和转向。在线输入不含训练地图或规划动作。[区域读出](region_readout.py) · [现场配置](go2w_shadow.py) · [动作与递归反馈](bio_navigation.py)
+
+开发记录 `four_obstacles_jWXKJ1` 用于拟合身体响应和重建障碍轮廓。逐帧实测跟踪框下，从起点、21.01 秒、31.11 秒分支的整车通过时间分别为 9.40、3.30、3.55 秒。额外意图种子的通过数从 5/8 提高到 8/8，带遮挡和测量噪声的闭环通过 8/8。21 秒宽框分支的模拟停车后，车尾仅越线 3.8 毫米。第三、第四障碍的轮廓、实际接触和停车净空仍需实测。[逐条件结果及初始重叠记录](evidence/go2w_v37_region_02.json)
+
+复跑包包含该次采集所用的 472 帧感知输入、414 条策略输出和 394 条已下发指令的时间及动作。安装仓库后，在仓库根目录解到新的实验目录，再运行主比较。输出的 12 行与证据文件中的 `final_checks.egress_main.runs` 对应。[复跑与续训包](data/go2w_region_02.zip)
+
+```sh
+python -m zipfile -e channel_competition/data/go2w_region_02.zip runs/region-02-archive
+python runs/region-02-archive/region_repair/verify_deployed.py runs/region-02-archive/four_obstacles_jWXKJ1 runs/region-02-archive/main.json --candidate-only
+```
+
+续训从解压后的 `region_repair/` 开始。`general_final.pt` 和 `terminal2.pt` 分别是发布读出的常规与短出口分支，目录内含当时的监督样本、训练源程序和已有布局参数。`learn.py fit` 使用 CUDA，可通过 `--init` 载入对应分支。新候选请使用新的输出文件。

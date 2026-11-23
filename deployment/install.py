@@ -6,7 +6,7 @@ import subprocess
 
 # Extract into a fresh directory on the target filesystem and verify before publishing.
 REMOTE = """set -eu
-target="$HOME/go2w_v37_route_01"
+target="$HOME/go2w_v37_region_02"
 if test -e "$target"; then
     echo "Version directory already exists: $target" >&2
     exit 3
@@ -26,7 +26,7 @@ def main():
     args = parser.parse_args()
     import shlex
 
-    archive = Path(__file__).with_name("go2w_v37_route_01.tar.gz")
+    archive = Path(__file__).with_name("go2w_v37_region_02.tar.gz")
     with archive.open("rb") as source:
         result = subprocess.run(
             [

@@ -18,6 +18,7 @@ MODULES = {
         "wall_retention",
         "wall_entry",
         "passage_recovery",
+        "region_readout",
         "go2w_route",
         "go2w_shadow",
         "go2w_field_verify",
@@ -29,14 +30,15 @@ MODULES = {
 
 def build(output):
     output.mkdir(parents=True, exist_ok=False)
-    archive = output / "go2w_v37_route_01.tar.gz"
+    archive = output / "go2w_v37_region_02.tar.gz"
     with tarfile.open(archive, "w:gz") as bundle:
         for package, modules in MODULES.items():
             for module in modules:
                 member = Path(package) / (module + ".py")
                 bundle.add(ROOT / member, arcname=member.as_posix())
-        weights = "channel_competition/models/v37.pt"
-        bundle.add(ROOT / weights, arcname=weights)
+        for checkpoint in ("v37.pt", "region_readout.pt"):
+            weights = f"channel_competition/models/{checkpoint}"
+            bundle.add(ROOT / weights, arcname=weights)
         bundle.add(ROOT / "common/go2w_v37.sh", arcname="run_v37.sh")
         bundle.add(ROOT / "deployment/first_trial", arcname="first_trial")
     shutil.copy2(ROOT / "deployment/install.py", output / "install.py")

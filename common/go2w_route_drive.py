@@ -7,20 +7,21 @@ import struct
 import time
 
 
-def route_command(row, now_s):
+def route_command(row, now_s, profile="field-v37"):
     if (
         row.get("kind") != "proposal"
-        or row.get("profile") != "field-v37"
+        or row.get("profile") != profile
         or row.get("box_motion") != "edges"
     ):
-        raise ValueError("Expected a field-v37 route proposal")
+        raise ValueError(f"Expected a {profile} route proposal")
     if not 0 <= now_s - row["cloud_start_s"] <= 0.30:
         raise ValueError("Stale acquisition")
     status = row["route"]["status"]
-    if status in ("rejoined", "outside_field"):
+    terminal = "passed" if profile == "field-v37-region" else "rejoined"
+    if status in (terminal, "outside_field"):
         return status, None
-    if status not in ("approach", "returning"):
-        raise ValueError("Single obstacle not acquired")
+    if status != "approach" and not (profile == "field-v37" and status == "returning"):
+        raise ValueError(f"Unexpected route state for {profile}: {status}")
     v, w = row["forward_mps"], row["yaw_rate_rps"]
     if not all(map(math.isfinite, (v, w))):
         raise ValueError("Invalid neural command")
@@ -36,6 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("proposals")
     parser.add_argument("log")
+    parser.add_argument("--profile", choices=("field-v37", "field-v37-region"), default="field-v37")
     args = parser.parse_args()
     rclpy.init()
     node = rclpy.create_node("go2w_v37_route_trial")
@@ -143,7 +145,7 @@ def main():
                     stream.seek(pos)
                     continue
                 row = json.loads(line)
-                status, param = route_command(row, node.get_clock().now().nanoseconds * 1e-9)
+                status, param = route_command(row, node.get_clock().now().nanoseconds * 1e-9, args.profile)
                 last_row = now()
                 if param is not None:
                     send(1008, param)

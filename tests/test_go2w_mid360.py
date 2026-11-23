@@ -75,6 +75,54 @@ def scan(t, settings):
 
 
 class Mid360Tests(unittest.TestCase):
+    def test_region_reference_tracks_lateral_offset_until_the_rear_clears(self):
+        # Along this course the finish coordinate is field y, lateral offset is field x.
+        shadow = Go2WShadow(
+            dict(site(), goal_field_xy_m=[0.0, 3.5], region_far_edge_m=2.5), "field-v37-region"
+        )
+        route = shadow.route
+        for x in (-0.8, 0.8):
+            target, status = route.update([], [x, 2.8, np.pi / 2], 1.0)
+            np.testing.assert_allclose(target, [x, 3.5])
+            self.assertEqual(status["status"], "approach")
+            self.assertEqual(route.update([], [x, 3.0, np.pi / 2], 2.0)[1]["status"], "passed")
+        self.assertEqual(route.update([], [4.9, 3.0, 0], 2.0)[1]["status"], "outside_field")
+        close = type(route)(dict(site(), goal_field_xy_m=[3.0, 0.0], region_far_edge_m=2.8))
+        target, _ = close.update([], [2.9, 0.4, 0.0], 0.0)
+        self.assertGreater(target[0] - 0.4, 2.8)
+
+    def test_region_consumer_accepts_only_its_armed_profile_and_stops_at_the_finish(self):
+        from common.go2w_route_drive import route_command
+
+        row = dict(kind="proposal", profile="field-v37-region", box_motion="edges",
+                   cloud_start_s=10.0, forward_mps=-0.1, yaw_rate_rps=0.3, route={"status": "approach"})
+        with self.assertRaises(ValueError):
+            route_command(row, 10.1)
+        self.assertEqual(route_command(row, 10.1, "field-v37-region")[1], dict(x=-0.1, y=0.0, z=0.3))
+        row["route"]["status"] = "passed"
+        self.assertEqual(route_command(row, 10.1, "field-v37-region"), ("passed", None))
+
+    def test_region_motor_readout_reflects_steering_and_ignores_slot_order(self):
+        import torch
+
+        settings = dict(site(), goal_field_xy_m=[4.7, 0.0], region_far_edge_m=4.2)
+        readout = Go2WShadow(settings, "field-v37-region").navigator.region_readout
+        pose = torch.tensor([[4.32, 0.4, 0.8]])
+        ego = torch.zeros(1, 13)
+        ego[:, 2], ego[:, 3] = pose[:, 2].sin(), pose[:, 2].cos()
+        ego[:, 4:8] = torch.tensor([[0.2, 0.3, 0.1, -0.2]])
+        objects = torch.zeros(1, 8, 13)
+        objects[0, 0, [0, 1, 7, 8, 9, 11]] = torch.tensor([0.17, -0.15, 1.0, 0.15, 0.3, 1.0])
+        native = torch.tensor([[0.3, -0.15]])
+        with torch.no_grad():
+            actual = readout(pose, ego, objects, native)
+            pose[:, 1:] *= -1
+            ego[:, [2, 5, 7]] *= -1
+            objects[..., [1, 10]] *= -1
+            reflection = torch.tensor([1.0, -1.0])
+            reflected = readout(pose, ego, objects.flip(1), native * reflection)
+        torch.testing.assert_close(reflected, actual * reflection)
+
     def test_site_report_keeps_missing_field_measurements_visible(self):
         profile = Path(__file__).resolve().parents[1] / "common" / "go2w_orin_mid360.json"
         settings = json.loads(profile.read_text(encoding="utf-8"))
