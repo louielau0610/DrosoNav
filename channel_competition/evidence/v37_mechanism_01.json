@@ -1,0 +1,2252 @@
+{
+  "date": "2026-11-23",
+  "protocol": {
+    "version": 1,
+    "main_body": "MuJoCo legged Go2; original v37 gains; 0.02 s body, 0.10 s control, common delayed boxes, signed v plus yaw, no lateral action",
+    "limit_s": 32,
+    "reference": {
+      "capture": "four_obstacles_jWXKJ1",
+      "pairs": [
+        [
+          0,
+          "recorded"
+        ],
+        [
+          0,
+          "wide"
+        ],
+        [
+          21,
+          "recorded"
+        ],
+        [
+          21,
+          "wide"
+        ]
+      ],
+      "conditions": "archived calibrated three gains and matched region route, secondary head enabled vs bypassed",
+      "seed": 0
+    },
+    "develop": [
+      {
+        "seed": 21041,
+        "intent": 51031,
+        "mirror": 1,
+        "yshift": 0,
+        "event_jitter": 3,
+        "event_cross": 5.4
+      },
+      {
+        "seed": 21041,
+        "intent": 51031,
+        "mirror": -1,
+        "yshift": 0,
+        "event_jitter": 3,
+        "event_cross": 5.4
+      },
+      {
+        "seed": 21053,
+        "intent": 51049,
+        "mirror": 1,
+        "yshift": 0.18,
+        "event_jitter": 3.7,
+        "event_cross": 6.1
+      }
+    ],
+    "holdout": [
+      {
+        "family": "jitter",
+        "alternative": 1,
+        "seed": 21071,
+        "intent": 51067,
+        "mirror": 1,
+        "yshift": -0.13,
+        "event_jitter": 3.4,
+        "event_cross": 5.7
+      },
+      {
+        "family": "jitter",
+        "alternative": 1,
+        "seed": 21071,
+        "intent": 51067,
+        "mirror": -1,
+        "yshift": -0.13,
+        "event_jitter": 3.4,
+        "event_cross": 5.7
+      },
+      {
+        "family": "cross",
+        "alternative": 1,
+        "seed": 21089,
+        "intent": 51079,
+        "mirror": 1,
+        "yshift": 0.11,
+        "event_jitter": 3.2,
+        "event_cross": 5.8
+      },
+      {
+        "family": "cross",
+        "alternative": 1,
+        "seed": 21089,
+        "intent": 51079,
+        "mirror": -1,
+        "yshift": 0.11,
+        "event_jitter": 3.2,
+        "event_cross": 5.8
+      }
+    ],
+    "families": {
+      "jitter": "2 walls at (2.4,-.46+shift),(4.8,.54), half sizes (.17,.72),(.18,.74). Clean vs 0.4s lateral measurement offset 0.20m toward +y before mirroring, first wall only. Fork at acquisition event.",
+      "cross": "same first wall and an actor initially at (3.8,1.55) of half sizes (.24,.28). Fixed vs lateral displacement -2.9m over 2.6s beginning at event_cross; holds final position. Fork at motion onset.",
+      "channel": "first wall as above then (7.6,-.65) vs (7.6,.65), half size (.18,.95), mirror entire course. Fork at t=2s before back wall enters sensing range."
+    },
+    "map": "goal (10.4,0), limits [-1.5,12,-3.1,3.1], initial yaw ±0.05; compare within each setting; mirror refers to geometry, independent body asymmetry and noise preserved",
+    "release": "normal, g=0, g=1 after fork. Common pre-indexed uniform and normal innovations per policy tick, independent input histories after fork. Four held-out pairs compare normal and constant g calibrated exclusively on direct_JRZ60X reference clip by minimising squared one-step sustained update error over fixed grid .02, .04, ..., .98 plus endpoints.",
+    "timing": "Dynamic onset at first nonzero motion after specified time. Evidence: first policy input associated to actor, signed velocity along actual movement >=0.12 m/s. Compare event and stationary partner at same time for command/body response. Require >=0.10 m/s less forward speed or >=0.18 rad/s steering divergence, >=0.2s sustained, then >=0.05m greater geometric actor clearance within 1s against the stationary-partner robot path evaluated with the same moving actor. No qualifying samples reported as missing or censored; no imputation.",
+    "metrics": "whole body pass/contact/bounds/tilt/timeout; length, elapsed, reentries, signed reverse distance, largest loss of route progress, unnecessary reversal proxy as count of sign alternations above ±0.18rad/s within first 2s post disturbance (paired with clean); interpret with speed and safety.",
+    "decision": "Open B only for reproducible joint task benefit in stable and changed conditions which calibrated constant cannot match. If common errors dominate, mark inconclusive. PFL separate perturbations steering gain vs longitudinal brake, new closed-loop confirmation if release is behaviourally inactive. No optimization on held-out cases."
+  },
+  "legged_go2": {
+    "summary": {
+      "jitter": {
+        "native": {
+          "n": 6,
+          "passed": 6,
+          "contacts": 0,
+          "outside": 0,
+          "timeouts": 0,
+          "tilt": 0,
+          "reversals": 3,
+          "reentries": 0
+        },
+        "slow": {
+          "n": 6,
+          "passed": 6,
+          "contacts": 0,
+          "outside": 0,
+          "timeouts": 0,
+          "tilt": 0,
+          "reversals": 2,
+          "reentries": 0
+        },
+        "fast": {
+          "n": 6,
+          "passed": 6,
+          "contacts": 0,
+          "outside": 0,
+          "timeouts": 0,
+          "tilt": 0,
+          "reversals": 4,
+          "reentries": 0
+        }
+      },
+      "cross": {
+        "native": {
+          "n": 6,
+          "passed": 3,
+          "contacts": 0,
+          "outside": 0,
+          "timeouts": 3,
+          "tilt": 0,
+          "reversals": 16,
+          "reentries": 0
+        },
+        "slow": {
+          "n": 6,
+          "passed": 3,
+          "contacts": 0,
+          "outside": 0,
+          "timeouts": 3,
+          "tilt": 0,
+          "reversals": 16,
+          "reentries": 0
+        },
+        "fast": {
+          "n": 6,
+          "passed": 3,
+          "contacts": 0,
+          "outside": 0,
+          "timeouts": 3,
+          "tilt": 0,
+          "reversals": 25,
+          "reentries": 0
+        }
+      },
+      "channel": {
+        "native": {
+          "n": 6,
+          "passed": 6,
+          "contacts": 0,
+          "outside": 0,
+          "timeouts": 0,
+          "tilt": 0,
+          "reversals": 2,
+          "reentries": 0
+        },
+        "slow": {
+          "n": 6,
+          "passed": 6,
+          "contacts": 0,
+          "outside": 0,
+          "timeouts": 0,
+          "tilt": 0,
+          "reversals": 2,
+          "reentries": 0
+        },
+        "fast": {
+          "n": 6,
+          "passed": 6,
+          "contacts": 0,
+          "outside": 0,
+          "timeouts": 0,
+          "tilt": 0,
+          "reversals": 2,
+          "reentries": 0
+        }
+      },
+      "hold": {
+        "native": {
+          "n": 4,
+          "passed": 4,
+          "contacts": 0,
+          "outside": 0,
+          "timeouts": 0,
+          "tilt": 0,
+          "reversals": 6,
+          "reentries": 0
+        },
+        "fixed": {
+          "n": 4,
+          "passed": 4,
+          "contacts": 0,
+          "outside": 0,
+          "timeouts": 0,
+          "tilt": 0,
+          "reversals": 6,
+          "reentries": 0
+        }
+      }
+    },
+    "prefix_checks": {
+      "variant_prefixes": 62,
+      "condition_prefixes": 9
+    },
+    "outcomes": [
+      {
+        "tag": "jitter_0_0",
+        "family": "jitter",
+        "mode": "native",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 3,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.88,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_0_0",
+        "family": "jitter",
+        "mode": "slow",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 3,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 12.040000000000001,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_0_0",
+        "family": "jitter",
+        "mode": "fast",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 3,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.42,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_0_1",
+        "family": "jitter",
+        "mode": "native",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 3,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 12.68,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_0_1",
+        "family": "jitter",
+        "mode": "slow",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 3,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 12.36,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_0_1",
+        "family": "jitter",
+        "mode": "fast",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 3,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.72,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_0_0",
+        "family": "cross",
+        "mode": "native",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 5.4,
+        "physical_event_free_completed": false,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": true,
+        "elapsed_s": 32.0,
+        "reversals": 6,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_0_0",
+        "family": "cross",
+        "mode": "slow",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 5.4,
+        "physical_event_free_completed": false,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": true,
+        "elapsed_s": 32.0,
+        "reversals": 6,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_0_0",
+        "family": "cross",
+        "mode": "fast",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 5.4,
+        "physical_event_free_completed": false,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": true,
+        "elapsed_s": 32.0,
+        "reversals": 9,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_0_1",
+        "family": "cross",
+        "mode": "native",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 5.4,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 10.58,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_0_1",
+        "family": "cross",
+        "mode": "slow",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 5.4,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 10.84,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_0_1",
+        "family": "cross",
+        "mode": "fast",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 5.4,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 10.0,
+        "reversals": 3,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_0_0",
+        "family": "channel",
+        "mode": "native",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.18,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_0_0",
+        "family": "channel",
+        "mode": "slow",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.22,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_0_0",
+        "family": "channel",
+        "mode": "fast",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.200000000000001,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_0_1",
+        "family": "channel",
+        "mode": "native",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.78,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_0_1",
+        "family": "channel",
+        "mode": "slow",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.88,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_0_1",
+        "family": "channel",
+        "mode": "fast",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": 1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.76,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_1_0",
+        "family": "jitter",
+        "mode": "native",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 3,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 14.3,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_1_0",
+        "family": "jitter",
+        "mode": "slow",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 3,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 12.540000000000001,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_1_0",
+        "family": "jitter",
+        "mode": "fast",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 3,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 12.38,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_1_1",
+        "family": "jitter",
+        "mode": "native",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 3,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 14.9,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_1_1",
+        "family": "jitter",
+        "mode": "slow",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 3,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 12.68,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_1_1",
+        "family": "jitter",
+        "mode": "fast",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 3,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 17.56,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_1_0",
+        "family": "cross",
+        "mode": "native",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 5.4,
+        "physical_event_free_completed": false,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": true,
+        "elapsed_s": 32.0,
+        "reversals": 5,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_1_0",
+        "family": "cross",
+        "mode": "slow",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 5.4,
+        "physical_event_free_completed": false,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": true,
+        "elapsed_s": 32.0,
+        "reversals": 5,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_1_0",
+        "family": "cross",
+        "mode": "fast",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 5.4,
+        "physical_event_free_completed": false,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": true,
+        "elapsed_s": 32.0,
+        "reversals": 7,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_1_1",
+        "family": "cross",
+        "mode": "native",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 5.4,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 10.08,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_1_1",
+        "family": "cross",
+        "mode": "slow",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 5.4,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 10.22,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_1_1",
+        "family": "cross",
+        "mode": "fast",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 5.4,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 9.84,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_1_0",
+        "family": "channel",
+        "mode": "native",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.24,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_1_0",
+        "family": "channel",
+        "mode": "slow",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.22,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_1_0",
+        "family": "channel",
+        "mode": "fast",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.28,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_1_1",
+        "family": "channel",
+        "mode": "native",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.76,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_1_1",
+        "family": "channel",
+        "mode": "slow",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.82,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_1_1",
+        "family": "channel",
+        "mode": "fast",
+        "setting": {
+          "seed": 21041,
+          "intent": 51031,
+          "mirror": -1,
+          "yshift": 0,
+          "event_jitter": 3,
+          "event_cross": 5.4
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.700000000000001,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_2_0",
+        "family": "jitter",
+        "mode": "native",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 3.7,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 8.76,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_2_0",
+        "family": "jitter",
+        "mode": "slow",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 3.7,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 9.040000000000001,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_2_0",
+        "family": "jitter",
+        "mode": "fast",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 3.7,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 8.52,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_2_1",
+        "family": "jitter",
+        "mode": "native",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 3.7,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 8.620000000000001,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_2_1",
+        "family": "jitter",
+        "mode": "slow",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 3.7,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 8.700000000000001,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "jitter_2_1",
+        "family": "jitter",
+        "mode": "fast",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 3.7,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 8.74,
+        "reversals": 2,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_2_0",
+        "family": "cross",
+        "mode": "native",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 6.1,
+        "physical_event_free_completed": false,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": true,
+        "elapsed_s": 32.0,
+        "reversals": 2,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_2_0",
+        "family": "cross",
+        "mode": "slow",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 6.1,
+        "physical_event_free_completed": false,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": true,
+        "elapsed_s": 32.0,
+        "reversals": 2,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_2_0",
+        "family": "cross",
+        "mode": "fast",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 6.1,
+        "physical_event_free_completed": false,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": true,
+        "elapsed_s": 32.0,
+        "reversals": 4,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_2_1",
+        "family": "cross",
+        "mode": "native",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 6.1,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.06,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_2_1",
+        "family": "cross",
+        "mode": "slow",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 6.1,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.22,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "cross_2_1",
+        "family": "cross",
+        "mode": "fast",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 6.1,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 10.8,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_2_0",
+        "family": "channel",
+        "mode": "native",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.52,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_2_0",
+        "family": "channel",
+        "mode": "slow",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.42,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_2_0",
+        "family": "channel",
+        "mode": "fast",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.44,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_2_1",
+        "family": "channel",
+        "mode": "native",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 12.02,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_2_1",
+        "family": "channel",
+        "mode": "slow",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 12.06,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "channel_2_1",
+        "family": "channel",
+        "mode": "fast",
+        "setting": {
+          "seed": 21053,
+          "intent": 51049,
+          "mirror": 1,
+          "yshift": 0.18,
+          "event_jitter": 3.7,
+          "event_cross": 6.1
+        },
+        "event": 2.0,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 11.98,
+        "reversals": 1,
+        "reentries": 0
+      },
+      {
+        "tag": "hold_0",
+        "family": "jitter",
+        "mode": "native",
+        "setting": {
+          "family": "jitter",
+          "alternative": 1,
+          "seed": 21071,
+          "intent": 51067,
+          "mirror": 1,
+          "yshift": -0.13,
+          "event_jitter": 3.4,
+          "event_cross": 5.7
+        },
+        "event": 3.4,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 12.24,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "hold_0",
+        "family": "jitter",
+        "mode": "fixed",
+        "setting": {
+          "family": "jitter",
+          "alternative": 1,
+          "seed": 21071,
+          "intent": 51067,
+          "mirror": 1,
+          "yshift": -0.13,
+          "event_jitter": 3.4,
+          "event_cross": 5.7
+        },
+        "event": 3.4,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 12.4,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "hold_1",
+        "family": "jitter",
+        "mode": "native",
+        "setting": {
+          "family": "jitter",
+          "alternative": 1,
+          "seed": 21071,
+          "intent": 51067,
+          "mirror": -1,
+          "yshift": -0.13,
+          "event_jitter": 3.4,
+          "event_cross": 5.7
+        },
+        "event": 3.4,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 12.86,
+        "reversals": 3,
+        "reentries": 0
+      },
+      {
+        "tag": "hold_1",
+        "family": "jitter",
+        "mode": "fixed",
+        "setting": {
+          "family": "jitter",
+          "alternative": 1,
+          "seed": 21071,
+          "intent": 51067,
+          "mirror": -1,
+          "yshift": -0.13,
+          "event_jitter": 3.4,
+          "event_cross": 5.7
+        },
+        "event": 3.4,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 12.540000000000001,
+        "reversals": 3,
+        "reentries": 0
+      },
+      {
+        "tag": "hold_2",
+        "family": "cross",
+        "mode": "native",
+        "setting": {
+          "family": "cross",
+          "alternative": 1,
+          "seed": 21089,
+          "intent": 51079,
+          "mirror": 1,
+          "yshift": 0.11,
+          "event_jitter": 3.2,
+          "event_cross": 5.8
+        },
+        "event": 5.8,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 10.66,
+        "reversals": 3,
+        "reentries": 0
+      },
+      {
+        "tag": "hold_2",
+        "family": "cross",
+        "mode": "fixed",
+        "setting": {
+          "family": "cross",
+          "alternative": 1,
+          "seed": 21089,
+          "intent": 51079,
+          "mirror": 1,
+          "yshift": 0.11,
+          "event_jitter": 3.2,
+          "event_cross": 5.8
+        },
+        "event": 5.8,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 10.72,
+        "reversals": 3,
+        "reentries": 0
+      },
+      {
+        "tag": "hold_3",
+        "family": "cross",
+        "mode": "native",
+        "setting": {
+          "family": "cross",
+          "alternative": 1,
+          "seed": 21089,
+          "intent": 51079,
+          "mirror": -1,
+          "yshift": 0.11,
+          "event_jitter": 3.2,
+          "event_cross": 5.8
+        },
+        "event": 5.8,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 14.76,
+        "reversals": 0,
+        "reentries": 0
+      },
+      {
+        "tag": "hold_3",
+        "family": "cross",
+        "mode": "fixed",
+        "setting": {
+          "family": "cross",
+          "alternative": 1,
+          "seed": 21089,
+          "intent": 51079,
+          "mirror": -1,
+          "yshift": 0.11,
+          "event_jitter": 3.2,
+          "event_cross": 5.8
+        },
+        "event": 5.8,
+        "physical_event_free_completed": true,
+        "collision": false,
+        "footprint_boundary_violation": false,
+        "tilt_violation": false,
+        "timeout": false,
+        "elapsed_s": 14.780000000000001,
+        "reversals": 0,
+        "reentries": 0
+      }
+    ]
+  },
+  "go2w_kinematic": [
+    {
+      "start_s": 0.0,
+      "seed": 0,
+      "world": "recorded",
+      "profile": "field-v37-region",
+      "outcome": "passed",
+      "overlap_obstacle": null,
+      "original_line_elapsed_s": 9.403353695990518,
+      "elapsed_s": 9.403353695990518,
+      "whole_body_finish_station_m": 4.6499999999999995,
+      "min_axis_gap_m": 0.19479721032334812,
+      "max_x_m": 5.149702948260882,
+      "reverse_body_distance_m": 0.00014442029176384846,
+      "end_pose": [
+        5.149702948260882,
+        -1.6805192770431487,
+        0.08484570930151653
+      ],
+      "head": true
+    },
+    {
+      "start_s": 0.0,
+      "seed": 0,
+      "world": "wide",
+      "profile": "field-v37-region",
+      "outcome": "passed",
+      "overlap_obstacle": null,
+      "original_line_elapsed_s": 9.596968767931685,
+      "elapsed_s": 10.580734655988635,
+      "whole_body_finish_station_m": 5.15,
+      "min_axis_gap_m": 0.0929672420016078,
+      "max_x_m": 5.5033237152579,
+      "reverse_body_distance_m": 0.00014442029176384846,
+      "end_pose": [
+        5.5033237152579,
+        -0.6066419911169982,
+        1.5053072069400517
+      ],
+      "head": true
+    },
+    {
+      "start_s": 21.006363359978423,
+      "seed": 0,
+      "world": "recorded",
+      "profile": "field-v37-region",
+      "outcome": "passed",
+      "overlap_obstacle": null,
+      "original_line_elapsed_s": 3.2960097920149565,
+      "elapsed_s": 3.2960097920149565,
+      "whole_body_finish_station_m": 4.6499999999999995,
+      "min_axis_gap_m": 0.024270090610039152,
+      "max_x_m": 5.163827238171471,
+      "reverse_body_distance_m": 0.025498535317422338,
+      "end_pose": [
+        5.163827238171471,
+        0.8496403176161327,
+        0.1293855395877774
+      ],
+      "head": true
+    },
+    {
+      "start_s": 21.006363359978423,
+      "seed": 0,
+      "world": "wide",
+      "profile": "field-v37-region",
+      "outcome": "passed",
+      "overlap_obstacle": null,
+      "original_line_elapsed_s": 3.604244927992113,
+      "elapsed_s": 4.7049257919425145,
+      "whole_body_finish_station_m": 5.15,
+      "min_axis_gap_m": 0.024297461059785475,
+      "max_x_m": 5.491581088369444,
+      "reverse_body_distance_m": 0.02546313944910624,
+      "end_pose": [
+        5.491581088369444,
+        1.8152150669108191,
+        1.5389168818320373
+      ],
+      "head": true
+    },
+    {
+      "start_s": 0.0,
+      "seed": 0,
+      "world": "recorded",
+      "profile": "field-v37-region",
+      "outcome": "passed",
+      "overlap_obstacle": null,
+      "original_line_elapsed_s": 23.64873313595308,
+      "elapsed_s": 23.64873313595308,
+      "whole_body_finish_station_m": 4.6499999999999995,
+      "min_axis_gap_m": 0.006531132409729412,
+      "max_x_m": 5.215673623820051,
+      "reverse_body_distance_m": 0.0018708948142671298,
+      "end_pose": [
+        5.215673623820051,
+        1.3725746594287924,
+        0.49076490712140725
+      ],
+      "head": false
+    },
+    {
+      "start_s": 0.0,
+      "seed": 0,
+      "world": "wide",
+      "profile": "field-v37-region",
+      "outcome": "timeout",
+      "overlap_obstacle": null,
+      "original_line_elapsed_s": 23.33031679195119,
+      "elapsed_s": 45.0,
+      "whole_body_finish_station_m": 5.15,
+      "min_axis_gap_m": 0.01803751950793328,
+      "max_x_m": 5.422134120683194,
+      "reverse_body_distance_m": 0.0949333481348569,
+      "end_pose": [
+        5.422134120683194,
+        1.5447265398447827,
+        2.794422925146534
+      ],
+      "head": false
+    },
+    {
+      "start_s": 21.006363359978423,
+      "seed": 0,
+      "world": "recorded",
+      "profile": "field-v37-region",
+      "outcome": "overlap",
+      "overlap_obstacle": 3,
+      "original_line_elapsed_s": null,
+      "elapsed_s": 2.323953431972768,
+      "whole_body_finish_station_m": 4.6499999999999995,
+      "min_axis_gap_m": -0.00047071857717298493,
+      "max_x_m": 3.532301091686566,
+      "reverse_body_distance_m": 0.16057703610726518,
+      "end_pose": [
+        3.427250146619838,
+        0.1823443035286307,
+        0.041278048439115915
+      ],
+      "head": false
+    },
+    {
+      "start_s": 21.006363359978423,
+      "seed": 0,
+      "world": "wide",
+      "profile": "field-v37-region",
+      "outcome": "overlap",
+      "overlap_obstacle": 4,
+      "original_line_elapsed_s": null,
+      "elapsed_s": 1.7772706159739755,
+      "whole_body_finish_station_m": 5.15,
+      "min_axis_gap_m": -0.0009443106492039166,
+      "max_x_m": 3.7001118377452533,
+      "reverse_body_distance_m": 0.027358198042602686,
+      "end_pose": [
+        3.7001118377452533,
+        0.10288156270176099,
+        -0.18284639471693132
+      ],
+      "head": false
+    }
+  ],
+  "fixed_gate": 0.24,
+  "pfl_scan": [
+    {
+      "error_deg": -180,
+      "mode": "native",
+      "left_minus_right": 0.0,
+      "common": 0.2638425827026367,
+      "command": [
+        -0.24384841322898865,
+        0.010883302427828312
+      ]
+    },
+    {
+      "error_deg": -180,
+      "mode": "constant_steering_gain",
+      "left_minus_right": 0.0,
+      "common": 0.2638425827026367,
+      "command": [
+        -0.24384841322898865,
+        0.010883302427828312
+      ]
+    },
+    {
+      "error_deg": -180,
+      "mode": "no_forward_brake",
+      "left_minus_right": 0.0,
+      "common": 0.2638425827026367,
+      "command": [
+        -0.24661655724048615,
+        0.010883302427828312
+      ]
+    },
+    {
+      "error_deg": -150,
+      "mode": "native",
+      "left_minus_right": -0.33104419708251953,
+      "common": 0.24941027164459229,
+      "command": [
+        -0.21425385773181915,
+        -0.5691667795181274
+      ]
+    },
+    {
+      "error_deg": -150,
+      "mode": "constant_steering_gain",
+      "left_minus_right": -0.30351972579956055,
+      "common": 0.24941027164459229,
+      "command": [
+        -0.21615678071975708,
+        -0.5436704754829407
+      ]
+    },
+    {
+      "error_deg": -150,
+      "mode": "no_forward_brake",
+      "left_minus_right": -0.33104419708251953,
+      "common": 0.24941027164459229,
+      "command": [
+        -0.22383099794387817,
+        -0.5691667795181274
+      ]
+    },
+    {
+      "error_deg": -120,
+      "mode": "native",
+      "left_minus_right": -0.5605212450027466,
+      "common": 0.2084641456604004,
+      "command": [
+        -0.14101742208003998,
+        -0.6907296180725098
+      ]
+    },
+    {
+      "error_deg": -120,
+      "mode": "constant_steering_gain",
+      "left_minus_right": -0.5209997892379761,
+      "common": 0.2084641456604004,
+      "command": [
+        -0.14289280772209167,
+        -0.6778691411018372
+      ]
+    },
+    {
+      "error_deg": -120,
+      "mode": "no_forward_brake",
+      "left_minus_right": -0.5605212450027466,
+      "common": 0.2084641456604004,
+      "command": [
+        -0.1522415429353714,
+        -0.6907296180725098
+      ]
+    },
+    {
+      "error_deg": -90,
+      "mode": "native",
+      "left_minus_right": -0.6130331754684448,
+      "common": 0.14816617965698242,
+      "command": [
+        0.06558853387832642,
+        -0.7048707008361816
+      ]
+    },
+    {
+      "error_deg": -90,
+      "mode": "constant_steering_gain",
+      "left_minus_right": -0.5822709798812866,
+      "common": 0.14816617965698242,
+      "command": [
+        0.0638437420129776,
+        -0.697006106376648
+      ]
+    },
+    {
+      "error_deg": -90,
+      "mode": "no_forward_brake",
+      "left_minus_right": -0.6130331754684448,
+      "common": 0.14816617965698242,
+      "command": [
+        0.07049436867237091,
+        -0.7048707008361816
+      ]
+    },
+    {
+      "error_deg": -60,
+      "mode": "native",
+      "left_minus_right": -0.4992004632949829,
+      "common": 0.08080017566680908,
+      "command": [
+        0.6142480373382568,
+        -0.6697755455970764
+      ]
+    },
+    {
+      "error_deg": -60,
+      "mode": "constant_steering_gain",
+      "left_minus_right": -0.48563945293426514,
+      "common": 0.08080017566680908,
+      "command": [
+        0.6155325174331665,
+        -0.6643001437187195
+      ]
+    },
+    {
+      "error_deg": -60,
+      "mode": "no_forward_brake",
+      "left_minus_right": -0.4992004632949829,
+      "common": 0.08080017566680908,
+      "command": [
+        0.630038321018219,
+        -0.6697755455970764
+      ]
+    },
+    {
+      "error_deg": -30,
+      "mode": "native",
+      "left_minus_right": -0.27559351921081543,
+      "common": 0.024004340171813965,
+      "command": [
+        0.8279942274093628,
+        -0.5142326951026917
+      ]
+    },
+    {
+      "error_deg": -30,
+      "mode": "constant_steering_gain",
+      "left_minus_right": -0.2733752727508545,
+      "common": 0.024004340171813965,
+      "command": [
+        0.8283311128616333,
+        -0.5117069482803345
+      ]
+    },
+    {
+      "error_deg": -30,
+      "mode": "no_forward_brake",
+      "left_minus_right": -0.27559351921081543,
+      "common": 0.024004340171813965,
+      "command": [
+        0.8305583000183105,
+        -0.5142326951026917
+      ]
+    },
+    {
+      "error_deg": 0,
+      "mode": "native",
+      "left_minus_right": 0.0,
+      "common": 0.0,
+      "command": [
+        0.8858755230903625,
+        0.010883793234825134
+      ]
+    },
+    {
+      "error_deg": 0,
+      "mode": "constant_steering_gain",
+      "left_minus_right": 0.0,
+      "common": 0.0,
+      "command": [
+        0.8858755826950073,
+        0.010883302427828312
+      ]
+    },
+    {
+      "error_deg": 0,
+      "mode": "no_forward_brake",
+      "left_minus_right": 0.0,
+      "common": 0.0,
+      "command": [
+        0.8858827352523804,
+        0.010883793234825134
+      ]
+    },
+    {
+      "error_deg": 30,
+      "mode": "native",
+      "left_minus_right": 0.2755943536758423,
+      "common": 0.024004340171813965,
+      "command": [
+        0.8266685009002686,
+        0.5240526795387268
+      ]
+    },
+    {
+      "error_deg": 30,
+      "mode": "constant_steering_gain",
+      "left_minus_right": 0.27337563037872314,
+      "common": 0.024004340171813965,
+      "command": [
+        0.8269986510276794,
+        0.5216283798217773
+      ]
+    },
+    {
+      "error_deg": 30,
+      "mode": "no_forward_brake",
+      "left_minus_right": 0.2755943536758423,
+      "common": 0.024004340171813965,
+      "command": [
+        0.829262375831604,
+        0.5240526795387268
+      ]
+    },
+    {
+      "error_deg": 60,
+      "mode": "native",
+      "left_minus_right": 0.4992004632949829,
+      "common": 0.08080017566680908,
+      "command": [
+        0.6134501099586487,
+        0.6731804609298706
+      ]
+    },
+    {
+      "error_deg": 60,
+      "mode": "constant_steering_gain",
+      "left_minus_right": 0.48563945293426514,
+      "common": 0.08080017566680908,
+      "command": [
+        0.614681601524353,
+        0.66792231798172
+      ]
+    },
+    {
+      "error_deg": 60,
+      "mode": "no_forward_brake",
+      "left_minus_right": 0.4992004632949829,
+      "common": 0.08080017566680908,
+      "command": [
+        0.6292458176612854,
+        0.6731804609298706
+      ]
+    },
+    {
+      "error_deg": 90,
+      "mode": "native",
+      "left_minus_right": 0.6130331754684448,
+      "common": 0.14816606044769287,
+      "command": [
+        0.0660744160413742,
+        0.706961452960968
+      ]
+    },
+    {
+      "error_deg": 90,
+      "mode": "constant_steering_gain",
+      "left_minus_right": 0.5822713375091553,
+      "common": 0.14816606044769287,
+      "command": [
+        0.06435125321149826,
+        0.699375569820404
+      ]
+    },
+    {
+      "error_deg": 90,
+      "mode": "no_forward_brake",
+      "left_minus_right": 0.6130331754684448,
+      "common": 0.14816606044769287,
+      "command": [
+        0.07101629674434662,
+        0.706961452960968
+      ]
+    },
+    {
+      "error_deg": 120,
+      "mode": "native",
+      "left_minus_right": 0.5605207681655884,
+      "common": 0.20846402645111084,
+      "command": [
+        -0.14062798023223877,
+        0.6933290362358093
+      ]
+    },
+    {
+      "error_deg": 120,
+      "mode": "constant_steering_gain",
+      "left_minus_right": 0.5209989547729492,
+      "common": 0.20846402645111084,
+      "command": [
+        -0.14245058596134186,
+        0.6809571385383606
+      ]
+    },
+    {
+      "error_deg": 120,
+      "mode": "no_forward_brake",
+      "left_minus_right": 0.5605207681655884,
+      "common": 0.20846402645111084,
+      "command": [
+        -0.15184351801872253,
+        0.6933290362358093
+      ]
+    },
+    {
+      "error_deg": 150,
+      "mode": "native",
+      "left_minus_right": 0.33104419708251953,
+      "common": 0.24941039085388184,
+      "command": [
+        -0.21366485953330994,
+        0.5767303109169006
+      ]
+    },
+    {
+      "error_deg": 150,
+      "mode": "constant_steering_gain",
+      "left_minus_right": 0.30351924896240234,
+      "common": 0.24941039085388184,
+      "command": [
+        -0.21552658081054688,
+        0.5522908568382263
+      ]
+    },
+    {
+      "error_deg": 150,
+      "mode": "no_forward_brake",
+      "left_minus_right": 0.33104419708251953,
+      "common": 0.24941039085388184,
+      "command": [
+        -0.2233332097530365,
+        0.5767303109169006
+      ]
+    },
+    {
+      "error_deg": 180,
+      "mode": "native",
+      "left_minus_right": 0.0,
+      "common": 0.2638425827026367,
+      "command": [
+        -0.24384841322898865,
+        0.010883302427828312
+      ]
+    },
+    {
+      "error_deg": 180,
+      "mode": "constant_steering_gain",
+      "left_minus_right": 0.0,
+      "common": 0.2638425827026367,
+      "command": [
+        -0.24384841322898865,
+        0.010883302427828312
+      ]
+    },
+    {
+      "error_deg": 180,
+      "mode": "no_forward_brake",
+      "left_minus_right": 0.0,
+      "common": 0.2638425827026367,
+      "command": [
+        -0.24661655724048615,
+        0.010883302427828312
+      ]
+    }
+  ],
+  "single_obstacle_go2w_offline_route_regression": [
+    {
+      "pose": [
+        3.97,
+        0.37,
+        -0.4223696789826277
+      ],
+      "status": "returning",
+      "reference_distance_m": 0.9401249581359074,
+      "first_action": [
+        0.6988323330879211,
+        -0.09118500351905823
+      ]
+    },
+    {
+      "pose": [
+        3.97,
+        -0.37,
+        0.4223696789826277
+      ],
+      "status": "returning",
+      "reference_distance_m": 0.9401249581359074,
+      "first_action": [
+        0.6968677043914795,
+        0.10096349567174911
+      ]
+    },
+    {
+      "pose": [
+        4.0,
+        0.5525181371549247,
+        -0.6283185307179586
+      ],
+      "status": "returning",
+      "reference_distance_m": 0.9399999999999995,
+      "first_action": [
+        0.6999067068099976,
+        -0.14392834901809692
+      ]
+    },
+    {
+      "pose": [
+        4.0,
+        0.38532765181107836,
+        -0.4223696789826277
+      ],
+      "status": "returning",
+      "reference_distance_m": 0.9399999999999995,
+      "first_action": [
+        0.685400128364563,
+        -0.13025149703025818
+      ]
+    },
+    {
+      "pose": [
+        4.0,
+        -0.38532765181107836,
+        0.4223696789826277
+      ],
+      "status": "returning",
+      "reference_distance_m": 0.9399999999999995,
+      "first_action": [
+        0.6834845542907715,
+        0.13954795897006989
+      ]
+    },
+    {
+      "pose": [
+        4.0,
+        -0.5525181371549247,
+        0.6283185307179586
+      ],
+      "status": "returning",
+      "reference_distance_m": 0.9399999999999995,
+      "first_action": [
+        0.698069155216217,
+        0.15301840007305145
+      ]
+    }
+  ]
+}

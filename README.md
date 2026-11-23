@@ -14,6 +14,8 @@ python -m unittest discover -s tests
 
 ## 运行入口
 
+最新冻结研究比较了 v37 的持续转向释放门、始终慢更新、始终快更新和经实机记录标定的固定门。三个主干版本在足式 Go2 的 18 个开发条件上各安全通过 15 个。原门与固定门在四个预留条件上均通过，尚无依据启动替代网络训练。[机制、适用条件与结果](channel_competition/README.md#冻结回路的机制实验)
+
 | 用途 | 命令 |
 | --- | --- |
 | 足式四墙避障 | `python -m channel_competition.simulate --output runs/four-walls` |

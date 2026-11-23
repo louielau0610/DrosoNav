@@ -67,7 +67,9 @@ class SingleObstacleRoute(FieldRoute):
         if clear:
             status = "returning"
             # Correct the lateral displacement of a point one body length ahead.
-            station = min(progress + self.lookahead, self.length)
+            # Rejoining is a line-following task. Keep a forward reference even
+            # when the body is abreast of the original goal marker.
+            station = progress + self.lookahead
             target = self.along * station - self.left * self.lookahead * math.sin(heading)
             target = np.clip(target, self.limits[:, 0], self.limits[:, 1])
         if clear and abs(cross) <= 0.10 and abs(heading) <= math.radians(12):

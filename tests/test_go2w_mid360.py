@@ -372,6 +372,22 @@ class Mid360Tests(unittest.TestCase):
         self.assertEqual(check(0.03, 3.3, 0.02, 3.2)[1]["x"], 0.25)
         self.assertEqual(check(0.03, 3.4, 0.02, 3.6), ("rejoined", None))
 
+    def test_return_reference_stays_ahead_at_original_marker(self):
+        from channel_competition.go2w_route import SingleObstacleRoute
+
+        settings = dict(site(), goal_field_xy_m=[4.0, 0.0],
+                        limits_field_xmin_xmax_ymin_ymax_m=[-2.0, 6.0, -2.55, 2.55])
+        route = SingleObstacleRoute(settings)
+        box = dict(center=[1.81, 0.0], half_size=[0.20, 0.35], yaw=0.0)
+        route.update([box], [0.0, 0.0, 0.0], 0.0)
+        poses = [[3.97, 0.37, np.deg2rad(-24.2)], [3.97, -0.37, np.deg2rad(24.2)]]
+        for angle in np.deg2rad([-36., -24.2, 24.2, 36.]):
+            poses.append([4.0, -route.lookahead * np.sin(angle), angle])
+        for pose in poses:
+            target, info = route.update([], pose, 1.0)
+            self.assertEqual(info["status"], "returning")
+            self.assertAlmostEqual(target[0] - pose[0], route.lookahead)
+
     def test_empty_scan_differs_from_occlusion_and_stream_loss(self):
         settings = site()
         empty = NS(header=header(10.0, "laser"), timebase=10**10, points=[])
