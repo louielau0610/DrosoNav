@@ -783,16 +783,23 @@ def body_directional_field(
     boundaries=False,
     preserve_contact_direction=False,
     use_margin_uncertainty=False,
+    box_yaw=None,
 ):
     """Shared body-sized sensory geometry for functional and GRU controllers."""
-    angle = 0.5 * torch.atan2(objects[..., 10], objects[..., 11] + (objects[..., 7] == 0))
+    angle = box_yaw
+    if angle is None:
+        angle = 0.5 * torch.atan2(objects[..., 10], objects[..., 11] + (objects[..., 7] == 0))
     c, s = angle.cos().abs(), angle.sin().abs()
-    padding = torch.stack((c * extent[0] + s * extent[1], s * extent[0] + c * extent[1]), -1)
+    ex, ey = extent.unbind(-1)
+    if extent.ndim == 2:
+        ex, ey = ex[:, None], ey[:, None]
+    padding = torch.stack((c * ex + s * ey, s * ex + c * ey), -1)
     receptive = torch.cat((objects[..., :8], objects[..., 8:10] + padding, objects[..., 10:]), -1)
     if boundaries:
         c, s = ego[:, 3].abs(), ego[:, 2].abs()
-        x = c * extent[0] + s * extent[1]
-        y = s * extent[0] + c * extent[1]
+        ex, ey = extent.unbind(-1)
+        x = c * ex + s * ey
+        y = s * ex + c * ey
         ego = torch.cat(
             (ego[:, :9], ego[:, 9:] - torch.stack((y / 3.0, y / 3.0, x / 10.0, x / 10.0), -1)), -1
         )
@@ -802,13 +809,14 @@ def body_directional_field(
         directions,
         measured_half_size=objects[..., 8:10] if preserve_contact_direction else None,
         use_margin_uncertainty=use_margin_uncertainty,
+        box_yaw=angle,
     )
 
 
 def frontal_motion_context(ego, objects, raw_tracks, extent, width):
     age = objects[..., 5] * 2.0 if raw_tracks else torch.zeros_like(objects[..., 5])
     forward = objects[..., 0] * 4.0 + objects[..., 2] * 1.2 * age
-    return torch.sigmoid((forward - extent[0]) / width)
+    return torch.sigmoid((forward - extent[..., 0, None]) / width)
 
 
 class MotionAnticipation(nn.Module):
@@ -822,6 +830,7 @@ class MotionAnticipation(nn.Module):
 
     def __init__(self):
         super().__init__()
+        self.register_buffer("_lag_fractions", torch.tensor([0.0, 1.0 / 3.0, 2.0 / 3.0, 1.0]), persistent=False)
         self.raw_horizon = positive_parameter(2.0)
         self.raw_width = positive_parameter(0.4, 2)
         self.raw_range = positive_parameter(2.0)
@@ -839,6 +848,7 @@ class MotionAnticipation(nn.Module):
         signed_context=None,
         body_extent=None,
         body_mix=None,
+        box_yaw=None,
     ):
         velocity = objects[..., 2:4] * 1.2
         speed2 = velocity.square().sum(-1)
@@ -847,11 +857,13 @@ class MotionAnticipation(nn.Module):
         # This speed scale learns; no privileged dynamic/static label is read.
         speed6 = speed2.pow(3)
         moving = reliability * speed6 / (speed6 + F.softplus(self.raw_speed_scale).pow(6))
-        lag = F.softplus(self.raw_horizon) * objects.new_tensor([0.0, 1.0 / 3.0, 2.0 / 3.0, 1.0])
+        lag = F.softplus(self.raw_horizon) * self._lag_fractions
         age = objects[..., 5] * 2.0 if raw_tracks else torch.zeros_like(objects[..., 5])
         center = objects[..., :2] * 4.0 + velocity * age[..., None]
         projected = center[:, :, None, :] + velocity[:, :, None, :] * lag[None, None, :, None]
-        angle = 0.5 * torch.atan2(objects[..., 10], objects[..., 11] + (objects[..., 7] == 0))
+        angle = box_yaw
+        if angle is None:
+            angle = 0.5 * torch.atan2(objects[..., 10], objects[..., 11] + (objects[..., 7] == 0))
         c, s = angle.cos(), angle.sin()
         half = objects[..., 8:10]
         dx, dy = directions.unbind(-1)
@@ -903,7 +915,8 @@ class MotionAnticipation(nn.Module):
                 ),
                 -1,
             )
-            body_overlap = torch.exp(-0.5 * (relative / (extent + body_extent + width)).square().sum(-1))
+            body = body_extent[:, None, None] if body_extent.ndim == 2 else body_extent
+            body_overlap = torch.exp(-0.5 * (relative / (extent + body + width)).square().sum(-1))
             mix = 1.0 if body_mix is None else body_mix
             overlap = body_overlap if body_mix is None else overlap + mix * (body_overlap - overlap)
         proximity = (overlap * torch.exp(-lag / 3.0)).amax(-1) * moving

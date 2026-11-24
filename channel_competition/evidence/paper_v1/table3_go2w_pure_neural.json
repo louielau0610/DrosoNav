@@ -1,0 +1,3561 @@
+{
+  "scope": "Offline reconstructed geometry, original restarts with fresh recurrent state, recorded replay and planar kinematic closed loop.",
+  "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\flynav_core_s101.pt",
+  "egress_checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_adaptation\\selected.pt",
+  "response_tau_delay_gain": [
+    [
+      0.20000000000000004,
+      0.15000000000000002,
+      0.8493166322691472
+    ],
+    [
+      0.1,
+      0.1,
+      1.040599122052975
+    ]
+  ],
+  "methods": {
+    "v37": {
+      "params": 8221,
+      "region_readout_params": 0,
+      "tasks": {
+        "four_obstacles": {
+          "safe_pass": {
+            "n": 11,
+            "count": 1,
+            "rate": 0.09090909090909091,
+            "wilson95": [
+              0.016232172885884855,
+              0.37735843645159556
+            ]
+          },
+          "overlap": {
+            "n": 11,
+            "count": 10,
+            "rate": 0.9090909090909091,
+            "wilson95": [
+              0.6226415635484046,
+              0.9837678271141153
+            ]
+          },
+          "outside": {
+            "n": 11,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.25883296696803165
+            ]
+          },
+          "timeout": {
+            "n": 11,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.25883296696803165
+            ]
+          },
+          "initial_overlap": 1,
+          "min_gap_m": -0.01039019164416144,
+          "min_pass_gap_m": 0.08562328006352832,
+          "min_boundary_gap_m": 0.1824073175591493,
+          "mean_decision_ms": 9.154937173549358,
+          "mean_success_time_s": 6.55
+        },
+        "four_obstacles_noisy": {
+          "safe_pass": {
+            "n": 8,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.3244075648838801
+            ]
+          },
+          "overlap": {
+            "n": 8,
+            "count": 8,
+            "rate": 1.0,
+            "wilson95": [
+              0.6755924351161198,
+              1.0
+            ]
+          },
+          "outside": {
+            "n": 8,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.3244075648838801
+            ]
+          },
+          "timeout": {
+            "n": 8,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.3244075648838801
+            ]
+          },
+          "initial_overlap": 0,
+          "min_gap_m": -0.004167429039396264,
+          "min_pass_gap_m": null,
+          "min_boundary_gap_m": 0.4203288047527295,
+          "mean_decision_ms": 9.301268399992177,
+          "mean_success_time_s": null
+        },
+        "single_obstacle_rejoin": {
+          "safe_pass": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "overlap": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "outside": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "timeout": {
+            "n": 1,
+            "count": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "initial_overlap": 0,
+          "min_gap_m": 0.2504492075018401,
+          "min_pass_gap_m": null,
+          "min_boundary_gap_m": 1.5001753165293117,
+          "mean_decision_ms": 9.4706600020321,
+          "mean_success_time_s": null
+        }
+      }
+    },
+    "v37_region": {
+      "params": 191521,
+      "region_readout_params": 183300,
+      "tasks": {
+        "four_obstacles": {
+          "safe_pass": {
+            "n": 11,
+            "count": 11,
+            "rate": 1.0,
+            "wilson95": [
+              0.7411670330319684,
+              1.0
+            ]
+          },
+          "overlap": {
+            "n": 11,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.25883296696803165
+            ]
+          },
+          "outside": {
+            "n": 11,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.25883296696803165
+            ]
+          },
+          "timeout": {
+            "n": 11,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.25883296696803165
+            ]
+          },
+          "initial_overlap": 1,
+          "min_gap_m": 0.02502336705845576,
+          "min_pass_gap_m": 0.02502336705845576,
+          "min_boundary_gap_m": 0.08345641309787427,
+          "mean_decision_ms": 8.756637421636482,
+          "mean_success_time_s": 5.722727272727272
+        },
+        "four_obstacles_noisy": {
+          "safe_pass": {
+            "n": 8,
+            "count": 8,
+            "rate": 1.0,
+            "wilson95": [
+              0.6755924351161198,
+              1.0
+            ]
+          },
+          "overlap": {
+            "n": 8,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.3244075648838801
+            ]
+          },
+          "outside": {
+            "n": 8,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.3244075648838801
+            ]
+          },
+          "timeout": {
+            "n": 8,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.3244075648838801
+            ]
+          },
+          "initial_overlap": 0,
+          "min_gap_m": 0.05822731093971989,
+          "min_pass_gap_m": 0.05822731093971989,
+          "min_boundary_gap_m": 0.06603257881622598,
+          "mean_decision_ms": 8.516674517045626,
+          "mean_success_time_s": 10.05625
+        },
+        "single_obstacle_rejoin": {
+          "safe_pass": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "overlap": {
+            "n": 1,
+            "count": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "outside": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "timeout": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "initial_overlap": 0,
+          "min_gap_m": -0.0033531180802868765,
+          "min_pass_gap_m": null,
+          "min_boundary_gap_m": 1.52620100736579,
+          "mean_decision_ms": 11.055794746713026,
+          "mean_success_time_s": null
+        }
+      }
+    },
+    "v38_full": {
+      "params": 8223,
+      "region_readout_params": 0,
+      "tasks": {
+        "four_obstacles": {
+          "safe_pass": {
+            "n": 11,
+            "count": 4,
+            "rate": 0.36363636363636365,
+            "wilson95": [
+              0.15166471095367584,
+              0.6461988254921511
+            ]
+          },
+          "overlap": {
+            "n": 11,
+            "count": 6,
+            "rate": 0.5454545454545454,
+            "wilson95": [
+              0.280091537409322,
+              0.7872872837754024
+            ]
+          },
+          "outside": {
+            "n": 11,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.25883296696803165
+            ]
+          },
+          "timeout": {
+            "n": 11,
+            "count": 1,
+            "rate": 0.09090909090909091,
+            "wilson95": [
+              0.016232172885884855,
+              0.37735843645159556
+            ]
+          },
+          "initial_overlap": 1,
+          "min_gap_m": -0.004491992654993504,
+          "min_pass_gap_m": 0.008042360881997695,
+          "min_boundary_gap_m": 0.04128674229656348,
+          "mean_decision_ms": 7.585617607258164,
+          "mean_success_time_s": 22.681250000000002
+        },
+        "four_obstacles_noisy": {
+          "safe_pass": {
+            "n": 8,
+            "count": 3,
+            "rate": 0.375,
+            "wilson95": [
+              0.13684428582359742,
+              0.6942576053973726
+            ]
+          },
+          "overlap": {
+            "n": 8,
+            "count": 3,
+            "rate": 0.375,
+            "wilson95": [
+              0.13684428582359742,
+              0.6942576053973726
+            ]
+          },
+          "outside": {
+            "n": 8,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.3244075648838801
+            ]
+          },
+          "timeout": {
+            "n": 8,
+            "count": 2,
+            "rate": 0.25,
+            "wilson95": [
+              0.07147921275210906,
+              0.5907245696898311
+            ]
+          },
+          "initial_overlap": 0,
+          "min_gap_m": -0.005318613979056044,
+          "min_pass_gap_m": 0.011892888876505692,
+          "min_boundary_gap_m": 0.020703823953251432,
+          "mean_decision_ms": 7.5260224067975106,
+          "mean_success_time_s": 29.033333333333335
+        },
+        "single_obstacle_rejoin": {
+          "safe_pass": {
+            "n": 1,
+            "count": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "overlap": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "outside": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "timeout": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "initial_overlap": 0,
+          "min_gap_m": 0.23041423748127643,
+          "min_pass_gap_m": 0.23041423748127643,
+          "min_boundary_gap_m": 0.8208409062969022,
+          "mean_decision_ms": 7.690409845743103,
+          "mean_success_time_s": 13.125
+        }
+      }
+    },
+    "flynav_core": {
+      "params": 878,
+      "region_readout_params": 0,
+      "tasks": {
+        "four_obstacles": {
+          "safe_pass": {
+            "n": 11,
+            "count": 4,
+            "rate": 0.36363636363636365,
+            "wilson95": [
+              0.15166471095367584,
+              0.6461988254921511
+            ]
+          },
+          "overlap": {
+            "n": 11,
+            "count": 6,
+            "rate": 0.5454545454545454,
+            "wilson95": [
+              0.280091537409322,
+              0.7872872837754024
+            ]
+          },
+          "outside": {
+            "n": 11,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.25883296696803165
+            ]
+          },
+          "timeout": {
+            "n": 11,
+            "count": 1,
+            "rate": 0.09090909090909091,
+            "wilson95": [
+              0.016232172885884855,
+              0.37735843645159556
+            ]
+          },
+          "initial_overlap": 1,
+          "min_gap_m": -0.005154096009547027,
+          "min_pass_gap_m": 0.0017954971339673997,
+          "min_boundary_gap_m": 0.09480977532243218,
+          "mean_decision_ms": 1.5823499598270603,
+          "mean_success_time_s": 18.837500000000002
+        },
+        "four_obstacles_noisy": {
+          "safe_pass": {
+            "n": 8,
+            "count": 3,
+            "rate": 0.375,
+            "wilson95": [
+              0.13684428582359742,
+              0.6942576053973726
+            ]
+          },
+          "overlap": {
+            "n": 8,
+            "count": 3,
+            "rate": 0.375,
+            "wilson95": [
+              0.13684428582359742,
+              0.6942576053973726
+            ]
+          },
+          "outside": {
+            "n": 8,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.3244075648838801
+            ]
+          },
+          "timeout": {
+            "n": 8,
+            "count": 2,
+            "rate": 0.25,
+            "wilson95": [
+              0.07147921275210906,
+              0.5907245696898311
+            ]
+          },
+          "initial_overlap": 0,
+          "min_gap_m": -0.0007511677391088822,
+          "min_pass_gap_m": 0.05942722088700613,
+          "min_boundary_gap_m": 0.07784186877171462,
+          "mean_decision_ms": 1.5849348383204982,
+          "mean_success_time_s": 14.4
+        },
+        "single_obstacle_rejoin": {
+          "safe_pass": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "overlap": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "outside": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "timeout": {
+            "n": 1,
+            "count": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "initial_overlap": 0,
+          "min_gap_m": 0.04660514958434503,
+          "min_pass_gap_m": null,
+          "min_boundary_gap_m": 0.11083365795971578,
+          "mean_decision_ms": 1.5892597368771308,
+          "mean_success_time_s": null
+        }
+      }
+    },
+    "flynav_core_egress": {
+      "params": 878,
+      "region_readout_params": 0,
+      "tasks": {
+        "four_obstacles": {
+          "safe_pass": {
+            "n": 11,
+            "count": 1,
+            "rate": 0.09090909090909091,
+            "wilson95": [
+              0.016232172885884855,
+              0.37735843645159556
+            ]
+          },
+          "overlap": {
+            "n": 11,
+            "count": 3,
+            "rate": 0.2727272727272727,
+            "wilson95": [
+              0.09746059290024894,
+              0.5656453011761291
+            ]
+          },
+          "outside": {
+            "n": 11,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.25883296696803165
+            ]
+          },
+          "timeout": {
+            "n": 11,
+            "count": 7,
+            "rate": 0.6363636363636364,
+            "wilson95": [
+              0.35380117450784904,
+              0.8483352890463243
+            ]
+          },
+          "initial_overlap": 1,
+          "min_gap_m": -0.0013456243362856557,
+          "min_pass_gap_m": 0.12344956667190995,
+          "min_boundary_gap_m": 0.29387260150153593,
+          "mean_decision_ms": 1.6362209797750973,
+          "mean_success_time_s": 4.625000000000001
+        },
+        "four_obstacles_noisy": {
+          "safe_pass": {
+            "n": 8,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.3244075648838801
+            ]
+          },
+          "overlap": {
+            "n": 8,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.3244075648838801
+            ]
+          },
+          "outside": {
+            "n": 8,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.3244075648838801
+            ]
+          },
+          "timeout": {
+            "n": 8,
+            "count": 8,
+            "rate": 1.0,
+            "wilson95": [
+              0.6755924351161198,
+              1.0
+            ]
+          },
+          "initial_overlap": 0,
+          "min_gap_m": 0.16227798314365777,
+          "min_pass_gap_m": null,
+          "min_boundary_gap_m": 1.531046285290592,
+          "mean_decision_ms": 1.7997925827835894,
+          "mean_success_time_s": null
+        },
+        "single_obstacle_rejoin": {
+          "safe_pass": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "overlap": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "outside": {
+            "n": 1,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "timeout": {
+            "n": 1,
+            "count": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "initial_overlap": 0,
+          "min_gap_m": 0.1817012023059419,
+          "min_pass_gap_m": null,
+          "min_boundary_gap_m": 1.5269451621768875,
+          "mean_decision_ms": 1.9321563184923052,
+          "mean_success_time_s": null
+        }
+      }
+    }
+  },
+  "episodes": [
+    {
+      "method": "v37",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 0.0,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.01039019164416144,
+      "min_boundary_gap_m": 0.9232466968029704,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": 2,
+      "elapsed_s": 9.6,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        1.6817408630219997,
+        -1.1624735269363617,
+        0.15292314579624833
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 9.173018751122678,
+      "controller_p95_ms": 11.04667506297119,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_recorded_0.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 0.0,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.004278607097144449,
+      "min_boundary_gap_m": 0.1824073175591493,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": 3,
+      "elapsed_s": 25.250000000000004,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        2.5987630093550442,
+        1.814935364049791,
+        1.681144972175284
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 8.95279170227469,
+      "controller_p95_ms": 10.357900010421872,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_lock_0.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 0.0,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.003315796887820438,
+      "min_boundary_gap_m": 0.769867469171425,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": 4,
+      "elapsed_s": 19.250000000000004,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.837393440215182,
+        -0.2903504604850196,
+        -0.5007666537366907
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 9.153012955353784,
+      "controller_p95_ms": 11.183920037001368,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_narrow_0.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 0.0,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0073312085544978145,
+      "min_boundary_gap_m": 0.7369295461906024,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": 4,
+      "elapsed_s": 17.55,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.614604625968479,
+        -0.18323973832420748,
+        -0.48959341671965656
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": 8.985327845121818,
+      "controller_p95_ms": 10.623474983731285,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_wide_0.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 21.006363359978423,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0016342406473842733,
+      "min_boundary_gap_m": 1.8388957071734344,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": 3,
+      "elapsed_s": 3.075,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.5531520884152425,
+        0.14253711026727955,
+        0.4893068329128135
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 9.684177415986214,
+      "controller_p95_ms": 12.985749985091388,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_recorded_21.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 21.006363359978423,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0004114843601500384,
+      "min_boundary_gap_m": 1.8813358614713664,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": 3,
+      "elapsed_s": 0.625,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.539411323669608,
+        0.1307576716411027,
+        -0.6202343269974252
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 9.200499975122511,
+      "controller_p95_ms": 10.863570019137114,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_lock_21.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 21.006363359978423,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.002361080527193249,
+      "min_boundary_gap_m": 1.8481803514969541,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": 3,
+      "elapsed_s": 0.75,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.583225793010728,
+        0.10813024306412167,
+        -0.5995411296192708
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 9.204374990076758,
+      "controller_p95_ms": 9.979190031299368,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_narrow_21.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 21.006363359978423,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.00027149616913763053,
+      "min_boundary_gap_m": 1.7865449710230523,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": 3,
+      "elapsed_s": 0.975,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.645261212621867,
+        0.07776107517707416,
+        -0.5602023130590468
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": 9.061549988109618,
+      "controller_p95_ms": 9.439605002989992,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_wide_21.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 31.10747635201551,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.002060134400565433,
+      "min_boundary_gap_m": 1.6748618658996757,
+      "initial_gap_m": 0.07801514110490759,
+      "overlap_obstacle": 3,
+      "elapsed_s": 1.9500000000000002,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.729216157492547,
+        0.0694499821698531,
+        -1.2793967357367617
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 8.720815012929961,
+      "controller_p95_ms": 9.132570028305054,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_recorded_31.11.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 31.10747635201551,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.08562328006352832,
+      "min_boundary_gap_m": 0.23187336659027058,
+      "initial_gap_m": 0.12344956667190995,
+      "overlap_obstacle": null,
+      "elapsed_s": 6.55,
+      "whole_body_pass_s": 6.55,
+      "end_pose": [
+        5.210157412812125,
+        -1.2891346738332208,
+        0.40413059990077965
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 9.223254543912569,
+      "controller_p95_ms": 10.356949991546571,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_lock_31.11.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 31.10747635201551,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0010216334548966421,
+      "min_boundary_gap_m": 1.5989783665451032,
+      "initial_gap_m": 0.07801514110490759,
+      "overlap_obstacle": 4,
+      "elapsed_s": 0.7000000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.8623037260573216,
+        -0.23572056853046258,
+        -0.9233710242174089
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 9.34548572903233,
+      "controller_p95_ms": 10.108250053599477,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_narrow_31.11.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 31.10747635201551,
+      "outcome": "initial_overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.20073716555007015,
+      "min_boundary_gap_m": 1.6780151411049076,
+      "initial_gap_m": -0.20073716555007015,
+      "overlap_obstacle": 4,
+      "elapsed_s": 0.0,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.7983474525784025,
+        -0.14030644010852847,
+        -0.998088166420569
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": null,
+      "controller_p95_ms": null,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_wide_31.11.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 11,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0009616340239229637,
+      "min_boundary_gap_m": 0.4203288047527295,
+      "initial_gap_m": 1.0161099998484178,
+      "overlap_obstacle": 3,
+      "elapsed_s": 12.1,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        2.48654310130399,
+        1.548597751376607,
+        2.1181726719075615
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 9.134477681734346,
+      "controller_p95_ms": 10.790000087581575,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 58,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_perturb_narrow_11.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 19,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0010897372296465868,
+      "min_boundary_gap_m": 0.526289213313514,
+      "initial_gap_m": 1.0059987538795965,
+      "overlap_obstacle": 4,
+      "elapsed_s": 30.55,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.849028434848068,
+        -0.427428836213617,
+        5.6081627441393325
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 9.330672543310238,
+      "controller_p95_ms": 11.332974943798035,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 99,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_perturb_narrow_19.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 29,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0035058989995318812,
+      "min_boundary_gap_m": 0.792034454629094,
+      "initial_gap_m": 1.0054376267794518,
+      "overlap_obstacle": 4,
+      "elapsed_s": 13.375,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.843432138077556,
+        -0.42738931317975876,
+        -0.6599126040300451
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 9.219346263049754,
+      "controller_p95_ms": 10.843545012176037,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 45,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_perturb_narrow_29.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 41,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0021888928790096684,
+      "min_boundary_gap_m": 0.7961573628429347,
+      "initial_gap_m": 0.9844462036047295,
+      "overlap_obstacle": 4,
+      "elapsed_s": 19.225,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.8371211239535157,
+        -0.36375340948284884,
+        -0.6622796681732516
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 9.337659069901536,
+      "controller_p95_ms": 10.418820008635521,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 90,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_perturb_narrow_41.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 11,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0030430108116853982,
+      "min_boundary_gap_m": 0.6608713801162455,
+      "initial_gap_m": 1.0161099998484178,
+      "overlap_obstacle": 3,
+      "elapsed_s": 25.825,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        2.4188560975986713,
+        1.3676790182620073,
+        0.5629475325699429
+      ],
+      "finish_station_m": 5.164243158939299,
+      "controller_mean_ms": 8.865600772306294,
+      "controller_p95_ms": 10.66816005622968,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 203,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_perturb_wide_11.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 19,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.004167429039396264,
+      "min_boundary_gap_m": 0.46321491203071374,
+      "initial_gap_m": 1.0059987538795965,
+      "overlap_obstacle": 4,
+      "elapsed_s": 31.675,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.5915645985239677,
+        -0.20497413010324567,
+        5.590773884146942
+      ],
+      "finish_station_m": 5.164837115894234,
+      "controller_mean_ms": 10.224871293712138,
+      "controller_p95_ms": 13.209200021810828,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 61,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_perturb_wide_19.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 29,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.001456250563078021,
+      "min_boundary_gap_m": 0.7922737011329577,
+      "initial_gap_m": 1.0054376267794518,
+      "overlap_obstacle": 4,
+      "elapsed_s": 12.95,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.5827427466080883,
+        -0.20801698524847653,
+        -0.6261955612249681
+      ],
+      "finish_station_m": 5.157423069314789,
+      "controller_mean_ms": 9.127645382586007,
+      "controller_p95_ms": 12.243115005549043,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 42,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_perturb_wide_29.npz"
+    },
+    {
+      "method": "v37",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 41,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0013036289936534384,
+      "min_boundary_gap_m": 0.7806746655582103,
+      "initial_gap_m": 0.9844462036047295,
+      "overlap_obstacle": 4,
+      "elapsed_s": 18.599999999999998,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.5933064930135132,
+        -0.1959376851268361,
+        -0.7032063286762481
+      ],
+      "finish_station_m": 5.152343872029198,
+      "controller_mean_ms": 9.169874193337096,
+      "controller_p95_ms": 11.48315001046285,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 62,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_perturb_wide_41.npz"
+    },
+    {
+      "method": "v37",
+      "task": "single_obstacle_rejoin",
+      "recorded_replay": {
+        "frames": 209,
+        "last_route_status": "returning",
+        "path": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_first_trial_replay.json"
+      },
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.2504492075018401,
+      "min_boundary_gap_m": 1.5001753165293117,
+      "initial_gap_m": 1.0817603718446587,
+      "overlap_obstacle": null,
+      "elapsed_s": 38.0,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        0.6724903017792984,
+        -0.3008282199745638,
+        -2.849957197681313
+      ],
+      "finish_station_m": 1.8074170226465127,
+      "controller_mean_ms": 9.4706600020321,
+      "controller_p95_ms": 11.976595030864708,
+      "params": 8221,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_first_trial.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 0.0,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.19161177338043026,
+      "min_boundary_gap_m": 0.22068787476009266,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": null,
+      "elapsed_s": 9.325,
+      "whole_body_pass_s": 9.325,
+      "end_pose": [
+        5.13979344231653,
+        -1.658871123796963,
+        0.06363068380049978
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 8.897259568874823,
+      "controller_p95_ms": 11.652109964052215,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_recorded_0.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 0.0,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.17588365343683454,
+      "min_boundary_gap_m": 0.2317980595897451,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": null,
+      "elapsed_s": 9.549999999999999,
+      "whole_body_pass_s": 9.549999999999999,
+      "end_pose": [
+        5.1490040452072625,
+        -1.6505244350687613,
+        0.09721486513547352
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 9.189594792890906,
+      "controller_p95_ms": 11.833399999886751,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_lock_0.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 0.0,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.1703861493090585,
+      "min_boundary_gap_m": 0.2451331507180834,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": null,
+      "elapsed_s": 9.475,
+      "whole_body_pass_s": 9.475,
+      "end_pose": [
+        5.158396351941545,
+        -1.6677395599120144,
+        0.09318472788452023
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 8.910230525132073,
+      "controller_p95_ms": 10.949010006152093,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_narrow_0.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 0.0,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.06733779539075432,
+      "min_boundary_gap_m": 0.08345641309787427,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": null,
+      "elapsed_s": 10.700000000000001,
+      "whole_body_pass_s": 10.700000000000001,
+      "end_pose": [
+        5.501244483443428,
+        -0.5722693276768585,
+        1.5042843683579477
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": 8.204560743200933,
+      "controller_p95_ms": 9.849509969353674,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_wide_0.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 21.006363359978423,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.02502336705845576,
+      "min_boundary_gap_m": 0.3344705392440208,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": null,
+      "elapsed_s": 3.2750000000000004,
+      "whole_body_pass_s": 3.2750000000000004,
+      "end_pose": [
+        5.159603441459343,
+        0.8291835221076271,
+        0.12383180196323497
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 8.513312116547516,
+      "controller_p95_ms": 10.978120006620882,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_recorded_21.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 21.006363359978423,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.02502336705845576,
+      "min_boundary_gap_m": 0.3396638246456307,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": null,
+      "elapsed_s": 3.1250000000000004,
+      "whole_body_pass_s": 3.1250000000000004,
+      "end_pose": [
+        5.15566984241889,
+        0.7728611485145005,
+        0.1190002069115031
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 9.51563437411096,
+      "controller_p95_ms": 13.29096497502178,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_lock_21.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 21.006363359978423,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.02502336705845576,
+      "min_boundary_gap_m": 0.35830139843057507,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": null,
+      "elapsed_s": 3.1250000000000004,
+      "whole_body_pass_s": 3.1250000000000004,
+      "end_pose": [
+        5.150603611085592,
+        0.700316455053368,
+        0.06952631776486988
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 9.231834370439174,
+      "controller_p95_ms": 11.952519952319562,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_narrow_21.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 21.006363359978423,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.02502336705845576,
+      "min_boundary_gap_m": 0.09070572229625146,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": null,
+      "elapsed_s": 4.65,
+      "whole_body_pass_s": 4.65,
+      "end_pose": [
+        5.490237628023494,
+        1.7998633059297695,
+        1.5340456738834383
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": 8.208846797215495,
+      "controller_p95_ms": 9.34535996057093,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_wide_21.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 31.10747635201551,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.07651879425594693,
+      "min_boundary_gap_m": 0.37305327566048974,
+      "initial_gap_m": 0.07801514110490759,
+      "overlap_obstacle": null,
+      "elapsed_s": 3.5250000000000004,
+      "whole_body_pass_s": 3.5250000000000004,
+      "end_pose": [
+        5.1393918560491345,
+        -1.3853938966954578,
+        0.05730089706029209
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 8.205983318879994,
+      "controller_p95_ms": 9.208450064761564,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_recorded_31.11.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 31.10747635201551,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.12344956667190995,
+      "min_boundary_gap_m": 0.39895136907366896,
+      "initial_gap_m": 0.12344956667190995,
+      "overlap_obstacle": null,
+      "elapsed_s": 2.8000000000000003,
+      "whole_body_pass_s": 2.8000000000000003,
+      "end_pose": [
+        5.128823903466963,
+        -0.8349261030251206,
+        0.006988193130319323
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 8.485128562564828,
+      "controller_p95_ms": 9.931489964947104,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_lock_31.11.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 31.10747635201551,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.07651879425594693,
+      "min_boundary_gap_m": 0.3809779986745727,
+      "initial_gap_m": 0.07801514110490759,
+      "overlap_obstacle": null,
+      "elapsed_s": 3.4000000000000004,
+      "whole_body_pass_s": 3.4000000000000004,
+      "end_pose": [
+        5.137172723963242,
+        -1.3215085618227826,
+        0.03810435264205979
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 8.960626468144577,
+      "controller_p95_ms": 12.142184987897052,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_narrow_31.11.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 31.10747635201551,
+      "outcome": "initial_overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.20073716555007015,
+      "min_boundary_gap_m": 1.6780151411049076,
+      "initial_gap_m": -0.20073716555007015,
+      "overlap_obstacle": 4,
+      "elapsed_s": 0.0,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.7983474525784025,
+        -0.14030644010852847,
+        -0.998088166420569
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": null,
+      "controller_p95_ms": null,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_wide_31.11.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 11,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.14501182784421413,
+      "min_boundary_gap_m": 0.24007193091129464,
+      "initial_gap_m": 1.0161099998484178,
+      "overlap_obstacle": null,
+      "elapsed_s": 9.325,
+      "whole_body_pass_s": 9.325,
+      "end_pose": [
+        5.158066259243163,
+        -1.6487807706171256,
+        0.091033420329686
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 8.178981907784621,
+      "controller_p95_ms": 9.77712997701019,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 84,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_perturb_narrow_11.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 19,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.13240319416416313,
+      "min_boundary_gap_m": 0.2606462487241261,
+      "initial_gap_m": 1.0059987538795965,
+      "overlap_obstacle": null,
+      "elapsed_s": 9.475,
+      "whole_body_pass_s": 9.475,
+      "end_pose": [
+        5.140186195223019,
+        -1.662506405640846,
+        0.04328632265363713
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 8.82672421070502,
+      "controller_p95_ms": 11.545939999632536,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 84,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_perturb_narrow_19.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 29,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.15045854940026693,
+      "min_boundary_gap_m": 0.24615549571558049,
+      "initial_gap_m": 1.0054376267794518,
+      "overlap_obstacle": null,
+      "elapsed_s": 9.45,
+      "whole_body_pass_s": 9.45,
+      "end_pose": [
+        5.140204089748603,
+        -1.6754172965667324,
+        0.023011793110877903
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 8.616797888259354,
+      "controller_p95_ms": 11.456539970822632,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 84,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_perturb_narrow_29.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 41,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.13992353497943663,
+      "min_boundary_gap_m": 0.28376600199563207,
+      "initial_gap_m": 0.9844462036047295,
+      "overlap_obstacle": null,
+      "elapsed_s": 9.375,
+      "whole_body_pass_s": 9.375,
+      "end_pose": [
+        5.139971214245602,
+        -1.6548951631415572,
+        0.03687359921867205
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 8.628487229059907,
+      "controller_p95_ms": 11.253510002279652,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 85,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_perturb_narrow_41.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 11,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.08257416828282946,
+      "min_boundary_gap_m": 0.06603257881622598,
+      "initial_gap_m": 1.0161099998484178,
+      "overlap_obstacle": null,
+      "elapsed_s": 10.575,
+      "whole_body_pass_s": 10.575,
+      "end_pose": [
+        5.515536342025435,
+        -0.5964773856058229,
+        1.5108350075214498
+      ],
+      "finish_station_m": 5.164243158939299,
+      "controller_mean_ms": 8.819161320131553,
+      "controller_p95_ms": 11.340075026964769,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 96,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_perturb_wide_11.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 19,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.07832884301365686,
+      "min_boundary_gap_m": 0.06771024780201496,
+      "initial_gap_m": 1.0059987538795965,
+      "overlap_obstacle": null,
+      "elapsed_s": 10.8,
+      "whole_body_pass_s": 10.8,
+      "end_pose": [
+        5.512210770847578,
+        -0.6093656116147363,
+        1.5229399364472427
+      ],
+      "finish_station_m": 5.164837115894234,
+      "controller_mean_ms": 8.597428713174951,
+      "controller_p95_ms": 11.724849994061515,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 98,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_perturb_wide_19.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 29,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.061355073671410854,
+      "min_boundary_gap_m": 0.082073925180487,
+      "initial_gap_m": 1.0054376267794518,
+      "overlap_obstacle": null,
+      "elapsed_s": 10.8,
+      "whole_body_pass_s": 10.8,
+      "end_pose": [
+        5.499604444701456,
+        -0.5777138570685212,
+        1.5228542589262515
+      ],
+      "finish_station_m": 5.157423069314789,
+      "controller_mean_ms": 8.34590925822138,
+      "controller_p95_ms": 10.1337100029923,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 100,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_perturb_wide_29.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 41,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.05822731093971989,
+      "min_boundary_gap_m": 0.08413583286808246,
+      "initial_gap_m": 0.9844462036047295,
+      "overlap_obstacle": null,
+      "elapsed_s": 10.65,
+      "whole_body_pass_s": 10.65,
+      "end_pose": [
+        5.494602371490955,
+        -0.6022059233481041,
+        1.5279398421106836
+      ],
+      "finish_station_m": 5.152343872029198,
+      "controller_mean_ms": 8.119905609028223,
+      "controller_p95_ms": 9.282160003203899,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 102,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_perturb_wide_41.npz"
+    },
+    {
+      "method": "v37_region",
+      "task": "single_obstacle_rejoin",
+      "recorded_replay": {
+        "frames": 209,
+        "last_route_status": "returning",
+        "path": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_first_trial_replay.json"
+      },
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0033531180802868765,
+      "min_boundary_gap_m": 1.52620100736579,
+      "initial_gap_m": 1.0817603718446587,
+      "overlap_obstacle": 1,
+      "elapsed_s": 1.825,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        1.028820203275872,
+        0.2049847709899304,
+        0.4256278510478893
+      ],
+      "finish_station_m": 1.8074170226465127,
+      "controller_mean_ms": 11.055794746713026,
+      "controller_p95_ms": 14.356780040543516,
+      "params": 191521,
+      "region_readout_params": 183300,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v37_region_first_trial.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 0.0,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0014097071323665167,
+      "min_boundary_gap_m": 0.058088847911326014,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": 3,
+      "elapsed_s": 16.925,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.0922908953874826,
+        2.0403106689164967,
+        0.10345131553027682
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 7.7777523547410965,
+      "controller_p95_ms": 10.323629993945358,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_recorded_0.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 0.0,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.023043878929898343,
+      "min_boundary_gap_m": 0.041978141335160535,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": null,
+      "elapsed_s": 35.25000000000001,
+      "whole_body_pass_s": 35.25000000000001,
+      "end_pose": [
+        5.0791921839917675,
+        0.5719536124957203,
+        -1.3212976042088709
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 7.342491502393427,
+      "controller_p95_ms": 8.845180040225381,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_lock_0.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 0.0,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.008042360881997695,
+      "min_boundary_gap_m": 0.04563162377830421,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": null,
+      "elapsed_s": 35.62500000000001,
+      "whole_body_pass_s": 35.62500000000001,
+      "end_pose": [
+        5.092738901993231,
+        0.6176694805041775,
+        -1.2780868436852373
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 7.741497756511557,
+      "controller_p95_ms": 10.42463998310268,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_narrow_0.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 0.0,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.010580820097765009,
+      "min_boundary_gap_m": 0.04128674229656348,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        5.264690237650458,
+        0.8097663916070097,
+        -1.3264554122221062
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": 7.567691332143214,
+      "controller_p95_ms": 10.199855023529375,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_wide_0.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 21.006363359978423,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0022707292537145762,
+      "min_boundary_gap_m": 1.7418894904455093,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": 3,
+      "elapsed_s": 1.4500000000000002,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.692251918530368,
+        0.07437393304633659,
+        -0.4996154063772643
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 8.071173316178223,
+      "controller_p95_ms": 10.952539974823592,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_recorded_21.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 21.006363359978423,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0029360409375761565,
+      "min_boundary_gap_m": 1.880562358829755,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": 3,
+      "elapsed_s": 0.65,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.551073477375051,
+        0.12394007415246137,
+        -0.6262392724767919
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 7.21945715070303,
+      "controller_p95_ms": 7.874280051328241,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_lock_21.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 21.006363359978423,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.00291090279313605,
+      "min_boundary_gap_m": 1.846647962615437,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": 3,
+      "elapsed_s": 0.75,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.584758052875877,
+        0.10876253284127652,
+        -0.5961078320371799
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 7.17057500150986,
+      "controller_p95_ms": 7.62536998372525,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_narrow_21.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 21.006363359978423,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.004491992654993504,
+      "min_boundary_gap_m": 1.7064405418364355,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": 4,
+      "elapsed_s": 1.3,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.727679844477877,
+        0.030969765015250644,
+        -0.4999934636492542
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": 7.130353863780888,
+      "controller_p95_ms": 8.10556001961231,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_wide_21.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 31.10747635201551,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.07387095939901761,
+      "min_boundary_gap_m": 0.285515056005047,
+      "initial_gap_m": 0.07801514110490759,
+      "overlap_obstacle": null,
+      "elapsed_s": 13.125,
+      "whole_body_pass_s": 13.125,
+      "end_pose": [
+        5.168454245948719,
+        -1.5133698760629963,
+        1.0277789710210694
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 7.314146969954229,
+      "controller_p95_ms": 8.614534948719665,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_recorded_31.11.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 31.10747635201551,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.08152015401293176,
+      "min_boundary_gap_m": 0.36751719722611115,
+      "initial_gap_m": 0.12344956667190995,
+      "overlap_obstacle": null,
+      "elapsed_s": 6.7250000000000005,
+      "whole_body_pass_s": 6.7250000000000005,
+      "end_pose": [
+        5.142081989711196,
+        -1.5593818882375208,
+        -0.0638493095750133
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 7.41830441299552,
+      "controller_p95_ms": 8.810710022225976,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_lock_31.11.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 31.10747635201551,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0022274345676865925,
+      "min_boundary_gap_m": 1.5977725654323132,
+      "initial_gap_m": 0.07801514110490759,
+      "overlap_obstacle": 4,
+      "elapsed_s": 0.775,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.8790891909408898,
+        -0.2633593355531855,
+        -1.0003348056873544
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 8.688350018928759,
+      "controller_p95_ms": 10.914260026765987,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_narrow_31.11.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 31.10747635201551,
+      "outcome": "initial_overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.20073716555007015,
+      "min_boundary_gap_m": 1.6780151411049076,
+      "initial_gap_m": -0.20073716555007015,
+      "overlap_obstacle": 4,
+      "elapsed_s": 0.0,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.7983474525784025,
+        -0.14030644010852847,
+        -0.998088166420569
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": null,
+      "controller_p95_ms": null,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_wide_31.11.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 11,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.023516435308666345,
+      "min_boundary_gap_m": 0.037658447279394935,
+      "initial_gap_m": 1.0161099998484178,
+      "overlap_obstacle": null,
+      "elapsed_s": 27.475,
+      "whole_body_pass_s": 27.475,
+      "end_pose": [
+        5.159809781598498,
+        1.109991608892063,
+        -0.13341258449776724
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 7.9435040027072485,
+      "controller_p95_ms": 10.976980056148022,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 199,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_perturb_narrow_11.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 19,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.040044153603333354,
+      "min_boundary_gap_m": 0.05624082311615741,
+      "initial_gap_m": 1.0059987538795965,
+      "overlap_obstacle": null,
+      "elapsed_s": 37.975,
+      "whole_body_pass_s": 37.975,
+      "end_pose": [
+        5.0251076261692065,
+        0.6817004853173876,
+        -1.450118037141325
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 7.355199735856762,
+      "controller_p95_ms": 9.342364995973185,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 291,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_perturb_narrow_19.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 29,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.011892888876505692,
+      "min_boundary_gap_m": 0.05219673554437121,
+      "initial_gap_m": 1.0054376267794518,
+      "overlap_obstacle": null,
+      "elapsed_s": 21.650000000000002,
+      "whole_body_pass_s": 21.650000000000002,
+      "end_pose": [
+        5.008970883719753,
+        0.7014094140802275,
+        -1.4895641109948083
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 7.569873269351225,
+      "controller_p95_ms": 10.019339970313013,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 142,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_perturb_narrow_29.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 41,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.005318613979056044,
+      "min_boundary_gap_m": 0.7376884272895465,
+      "initial_gap_m": 0.9844462036047295,
+      "overlap_obstacle": 4,
+      "elapsed_s": 20.750000000000004,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.8599573554293833,
+        -0.33378654339335306,
+        0.32585313266464533
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 7.459370190470229,
+      "controller_p95_ms": 9.458125045057384,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 85,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_perturb_narrow_41.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 11,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.016282301290070605,
+      "min_boundary_gap_m": 0.020703823953251432,
+      "initial_gap_m": 1.0161099998484178,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        5.381835833293329,
+        1.5661725190194418,
+        2.6926965776228484
+      ],
+      "finish_station_m": 5.164243158939299,
+      "controller_mean_ms": 7.638997111159067,
+      "controller_p95_ms": 9.863719984423366,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 376,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_perturb_wide_11.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 19,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.041694240660938825,
+      "min_boundary_gap_m": 0.021193826367174595,
+      "initial_gap_m": 1.0059987538795965,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        5.326111410132349,
+        0.8602830218578903,
+        -1.5014971788531586
+      ],
+      "finish_station_m": 5.164837115894234,
+      "controller_mean_ms": 7.512163553231706,
+      "controller_p95_ms": 9.613960032584146,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 308,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_perturb_wide_19.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 29,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0005737228985260301,
+      "min_boundary_gap_m": 0.054395636884490006,
+      "initial_gap_m": 1.0054376267794518,
+      "overlap_obstacle": 4,
+      "elapsed_s": 42.575,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        5.329339152999495,
+        0.4993349062701424,
+        -1.3062173347146417
+      ],
+      "finish_station_m": 5.157423069314789,
+      "controller_mean_ms": 7.295283330702813,
+      "controller_p95_ms": 9.32530002319254,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 159,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_perturb_wide_29.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 41,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0012181201870467562,
+      "min_boundary_gap_m": 0.7430583145562991,
+      "initial_gap_m": 0.9844462036047295,
+      "overlap_obstacle": 2,
+      "elapsed_s": 20.075,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.560917781017002,
+        -0.24839959887141264,
+        0.057155570946950784
+      ],
+      "finish_station_m": 5.152343872029198,
+      "controller_mean_ms": 7.433788060901029,
+      "controller_p95_ms": 9.412199957296252,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 81,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_perturb_wide_41.npz"
+    },
+    {
+      "method": "v38_full",
+      "task": "single_obstacle_rejoin",
+      "recorded_replay": {
+        "frames": 209,
+        "last_route_status": "returning",
+        "path": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_first_trial_replay.json"
+      },
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.23041423748127643,
+      "min_boundary_gap_m": 0.8208409062969022,
+      "initial_gap_m": 1.0817603718446587,
+      "overlap_obstacle": null,
+      "elapsed_s": 13.125,
+      "whole_body_pass_s": 9.424999999999999,
+      "end_pose": [
+        4.23023359800843,
+        -0.08682032983105596,
+        0.013954387786340863
+      ],
+      "finish_station_m": 1.8074170226465127,
+      "controller_mean_ms": 7.690409845743103,
+      "controller_p95_ms": 9.98797498177737,
+      "params": 8223,
+      "region_readout_params": 0,
+      "rejoined": true,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\v38_full_first_trial.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 0.0,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0016994753460925494,
+      "min_boundary_gap_m": 0.3868737639932247,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": 2,
+      "elapsed_s": 6.075,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        2.2659066104925945,
+        -1.7348394947987655,
+        -0.004364193430365818
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.6124901709100994,
+      "controller_p95_ms": 2.0019999938085675,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_recorded_0.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 0.0,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.060325156055846124,
+      "min_boundary_gap_m": 0.09882885513775141,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": null,
+      "elapsed_s": 15.9,
+      "whole_body_pass_s": 15.9,
+      "end_pose": [
+        5.206875001926625,
+        -1.38904724140991,
+        0.8423053595099541
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.4999748365777843,
+      "controller_p95_ms": 1.8460599705576897,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_lock_0.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 0.0,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.060325156055846124,
+      "min_boundary_gap_m": 0.09892309831993185,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": null,
+      "elapsed_s": 15.825,
+      "whole_body_pass_s": 15.825,
+      "end_pose": [
+        5.222334300163552,
+        -1.5615980800374698,
+        0.5359190365662668
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.5218100633542493,
+      "controller_p95_ms": 1.8438799539580941,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_narrow_0.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 0.0,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.060130453089006386,
+      "min_boundary_gap_m": 0.09480977532243218,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        5.397619801831713,
+        -1.4237130881781137,
+        -1.5641257302827232
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": 1.784832671077715,
+      "controller_p95_ms": 2.385459991637616,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_wide_0.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 21.006363359978423,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.005154096009547027,
+      "min_boundary_gap_m": 1.7080455931848966,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": 3,
+      "elapsed_s": 1.675,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.72446297608353,
+        0.19823832315664458,
+        0.6600653000602126
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.6267470782622695,
+      "controller_p95_ms": 2.0382600603625174,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_recorded_21.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 21.006363359978423,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.00017623144833012194,
+      "min_boundary_gap_m": 1.8472369291678277,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": 3,
+      "elapsed_s": 0.675,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.4889980893738324,
+        0.1541154039283671,
+        -0.6843265570311057
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.4884142936872584,
+      "controller_p95_ms": 1.586080004926771,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_lock_21.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 21.006363359978423,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0004578126160422191,
+      "min_boundary_gap_m": 1.8736092192250466,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": 3,
+      "elapsed_s": 0.825,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.553185039837905,
+        0.11755509591554651,
+        -0.6327770486274451
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.6238555415636964,
+      "controller_p95_ms": 1.911079976707697,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_narrow_21.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 21.006363359978423,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0013104169244183006,
+      "min_boundary_gap_m": 1.8347028640861525,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": 3,
+      "elapsed_s": 0.675,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.47019038524193,
+        0.16568057402398295,
+        -0.7114480268526296
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": 1.4144285814836621,
+      "controller_p95_ms": 1.5605700085870922,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_wide_21.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 31.10747635201551,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.002490812481377419,
+      "min_boundary_gap_m": 1.675671390946585,
+      "initial_gap_m": 0.07801514110490759,
+      "overlap_obstacle": 3,
+      "elapsed_s": 1.7500000000000002,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.785719627731952,
+        0.029457111802193226,
+        -1.6164360577375922
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.6836333347277508,
+      "controller_p95_ms": 2.10414495668374,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_recorded_31.11.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 31.10747635201551,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.12344956667190995,
+      "min_boundary_gap_m": 0.24782102451174848,
+      "initial_gap_m": 0.12344956667190995,
+      "overlap_obstacle": null,
+      "elapsed_s": 4.45,
+      "whole_body_pass_s": 4.45,
+      "end_pose": [
+        5.2030151040109445,
+        -1.3105876979026267,
+        -0.335575412120361
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.4965466611708205,
+      "controller_p95_ms": 1.7945199739187956,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_lock_31.11.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 31.10747635201551,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.0017954971339673997,
+      "min_boundary_gap_m": 0.22246585841559952,
+      "initial_gap_m": 0.07801514110490759,
+      "overlap_obstacle": null,
+      "elapsed_s": 39.175000000000004,
+      "whole_body_pass_s": 39.175000000000004,
+      "end_pose": [
+        5.214955512881944,
+        -1.6892858773363948,
+        0.45216023951880974
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.6531163252823586,
+      "controller_p95_ms": 2.2092449420597404,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_narrow_31.11.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 31.10747635201551,
+      "outcome": "initial_overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.20073716555007015,
+      "min_boundary_gap_m": 1.6780151411049076,
+      "initial_gap_m": -0.20073716555007015,
+      "overlap_obstacle": 4,
+      "elapsed_s": 0.0,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.7983474525784025,
+        -0.14030644010852847,
+        -0.998088166420569
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": null,
+      "controller_p95_ms": null,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_wide_31.11.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 11,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0006317893315299083,
+      "min_boundary_gap_m": 0.4436539028234019,
+      "initial_gap_m": 1.0161099998484178,
+      "overlap_obstacle": 2,
+      "elapsed_s": 44.150000000000006,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.430970173944311,
+        -1.1211175320241196,
+        0.9077408729714915
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.580038910459862,
+      "controller_p95_ms": 2.0663699076976627,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 228,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_perturb_narrow_11.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 19,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.07945827611839312,
+      "min_boundary_gap_m": 0.12625495038381107,
+      "initial_gap_m": 1.0059987538795965,
+      "overlap_obstacle": null,
+      "elapsed_s": 11.85,
+      "whole_body_pass_s": 11.85,
+      "end_pose": [
+        5.213882176910774,
+        -1.6551994502602287,
+        0.4178652802052515
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.6961008419885355,
+      "controller_p95_ms": 2.2446799790486693,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 106,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_perturb_narrow_19.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 29,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.0613065638097261,
+      "min_boundary_gap_m": 0.21643698315323323,
+      "initial_gap_m": 1.0054376267794518,
+      "overlap_obstacle": null,
+      "elapsed_s": 15.3,
+      "whole_body_pass_s": 15.3,
+      "end_pose": [
+        5.219160850263352,
+        -1.6758514351064548,
+        0.4762455668674376
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.5791745025518478,
+      "controller_p95_ms": 2.0999799948185682,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 57,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_perturb_narrow_29.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 41,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.05942722088700613,
+      "min_boundary_gap_m": 0.20950551972476483,
+      "initial_gap_m": 0.9844462036047295,
+      "overlap_obstacle": null,
+      "elapsed_s": 16.05,
+      "whole_body_pass_s": 16.05,
+      "end_pose": [
+        5.222255737456336,
+        -1.649351854885423,
+        0.5623691607496022
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.5262012465376846,
+      "controller_p95_ms": 1.9432000117376447,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 62,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_perturb_narrow_41.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 11,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0005916538470777943,
+      "min_boundary_gap_m": 0.4440067711591623,
+      "initial_gap_m": 1.0161099998484178,
+      "overlap_obstacle": 4,
+      "elapsed_s": 20.150000000000002,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.6025702254419603,
+        -0.1931326971930118,
+        -0.05299516911226736
+      ],
+      "finish_station_m": 5.164243158939299,
+      "controller_mean_ms": 1.6444628691706475,
+      "controller_p95_ms": 2.2488300222903486,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 37,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_perturb_wide_11.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 19,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.07934698392883532,
+      "min_boundary_gap_m": 0.12335522355207296,
+      "initial_gap_m": 1.0059987538795965,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        5.328471595847733,
+        -1.2833292913013867,
+        -1.4322330358589364
+      ],
+      "finish_station_m": 5.164837115894234,
+      "controller_mean_ms": 1.5699113346636295,
+      "controller_p95_ms": 2.121674973750487,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 437,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_perturb_wide_19.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 29,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.013144386541789576,
+      "min_boundary_gap_m": 0.07784186877171462,
+      "initial_gap_m": 1.0054376267794518,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        5.423074457001513,
+        -1.4181561993224332,
+        -1.5656002067281956
+      ],
+      "finish_station_m": 5.157423069314789,
+      "controller_mean_ms": 1.5374595511497722,
+      "controller_p95_ms": 2.068764972500503,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 350,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_perturb_wide_29.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 41,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0007511677391088822,
+      "min_boundary_gap_m": 0.4732190564828236,
+      "initial_gap_m": 0.9844462036047295,
+      "overlap_obstacle": 2,
+      "elapsed_s": 16.299999999999997,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.55274304840782,
+        -0.22800628030780823,
+        0.11801598624785868
+      ],
+      "finish_station_m": 5.152343872029198,
+      "controller_mean_ms": 1.5461294500420064,
+      "controller_p95_ms": 1.954199990723282,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 36,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_perturb_wide_41.npz"
+    },
+    {
+      "method": "flynav_core",
+      "task": "single_obstacle_rejoin",
+      "recorded_replay": {
+        "frames": 209,
+        "last_route_status": "returning",
+        "path": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_first_trial_replay.json"
+      },
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.04660514958434503,
+      "min_boundary_gap_m": 0.11083365795971578,
+      "initial_gap_m": 1.0817603718446587,
+      "overlap_obstacle": null,
+      "elapsed_s": 38.0,
+      "whole_body_pass_s": 7.075,
+      "end_pose": [
+        4.990712101280286,
+        -0.3851792831845106,
+        2.957095029867743
+      ],
+      "finish_station_m": 1.8074170226465127,
+      "controller_mean_ms": 1.5892597368771308,
+      "controller_p95_ms": 2.0607999758794904,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_first_trial.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 0.0,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.0013456243362856557,
+      "min_boundary_gap_m": 1.5310542031245333,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": 1,
+      "elapsed_s": 9.975,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        0.9559694600122813,
+        -0.017687195934441097,
+        0.3484485027804901
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.6631999961100519,
+      "controller_p95_ms": 2.26498989504762,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_recorded_0.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 0.0,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.1819929790831248,
+      "min_boundary_gap_m": 1.5310542031245333,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        0.7872298079002853,
+        0.00040338246830536116,
+        -0.08005586351976078
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.5601911121565435,
+      "controller_p95_ms": 2.0237749791704114,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_lock_0.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 0.0,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.1819929790831248,
+      "min_boundary_gap_m": 1.5310542031245333,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        0.7872298079002853,
+        0.00040338246830536116,
+        -0.08005586351976078
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.588677558530536,
+      "controller_p95_ms": 2.055390051100403,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_narrow_0.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 0.0,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.18178000479558248,
+      "min_boundary_gap_m": 1.5310542269846064,
+      "initial_gap_m": 1.0152335777347168,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        0.7872543332618457,
+        0.00034478221215812486,
+        -0.07994579957833513
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": 1.559245777833793,
+      "controller_p95_ms": 1.9897399528417736,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_wide_0.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 21.006363359978423,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.00017168776670106745,
+      "min_boundary_gap_m": 1.8463185802247755,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": 3,
+      "elapsed_s": 1.425,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.5858577726152485,
+        0.11876131907788719,
+        -0.5456723491523063
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.6174066656579573,
+      "controller_p95_ms": 1.9348000409081576,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_recorded_21.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 21.006363359978423,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.024035442500133397,
+      "min_boundary_gap_m": 1.8968857724314345,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.4919898714858992,
+        0.15193939951292643,
+        -0.28641372468498233
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.5163226694696479,
+      "controller_p95_ms": 1.920780009822919,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_lock_21.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 21.006363359978423,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.024946751892187646,
+      "min_boundary_gap_m": 1.6777212552403227,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.6799134245153358,
+        0.08240587387829691,
+        0.23748428158538892
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.597920446139243,
+      "controller_p95_ms": 2.184584987116977,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_narrow_21.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 21.006363359978423,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.024111081309579174,
+      "min_boundary_gap_m": 1.8873031717937563,
+      "initial_gap_m": 0.02546734770777409,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.4824991453159453,
+        0.163918971285035,
+        -0.2937988148104622
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": 1.5328191073300939,
+      "controller_p95_ms": 1.9536449632141728,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_wide_21.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles",
+      "layout": "recorded",
+      "start_s": 31.10747635201551,
+      "outcome": "overlap",
+      "passed": false,
+      "min_axis_gap_m": -1.3558275165248546e-05,
+      "min_boundary_gap_m": 1.6762247303743303,
+      "initial_gap_m": 0.07801514110490759,
+      "overlap_obstacle": 3,
+      "elapsed_s": 1.7500000000000002,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.794802121278801,
+        0.0154361713863997,
+        -1.6583033825702849
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 2.0409666661483548,
+      "controller_p95_ms": 2.7133599971421054,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_recorded_31.11.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles",
+      "layout": "lock",
+      "start_s": 31.10747635201551,
+      "outcome": "passed",
+      "passed": true,
+      "min_axis_gap_m": 0.12344956667190995,
+      "min_boundary_gap_m": 0.29387260150153593,
+      "initial_gap_m": 0.12344956667190995,
+      "overlap_obstacle": null,
+      "elapsed_s": 4.625000000000001,
+      "whole_body_pass_s": 4.625000000000001,
+      "end_pose": [
+        5.180085756189479,
+        -1.3930830605082216,
+        -0.2084213503309559
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.6520574461034638,
+      "controller_p95_ms": 2.1720999968238175,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_lock_31.11.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles",
+      "layout": "narrow",
+      "start_s": 31.10747635201551,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.07622103969611627,
+      "min_boundary_gap_m": 1.6762210396961161,
+      "initial_gap_m": 0.07801514110490759,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.8292577880780496,
+        -0.14974648035850838,
+        -1.5008493757684218
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.6696233320463862,
+      "controller_p95_ms": 2.3775499954354014,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_narrow_31.11.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles",
+      "layout": "wide",
+      "start_s": 31.10747635201551,
+      "outcome": "initial_overlap",
+      "passed": false,
+      "min_axis_gap_m": -0.20073716555007015,
+      "min_boundary_gap_m": 1.6780151411049076,
+      "initial_gap_m": -0.20073716555007015,
+      "overlap_obstacle": 4,
+      "elapsed_s": 0.0,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        3.7983474525784025,
+        -0.14030644010852847,
+        -0.998088166420569
+      ],
+      "finish_station_m": 5.15,
+      "controller_mean_ms": null,
+      "controller_p95_ms": null,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_wide_31.11.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 11,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.18057669232349327,
+      "min_boundary_gap_m": 1.531046285290592,
+      "initial_gap_m": 1.0161099998484178,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        0.7693288628626874,
+        0.00016706539377119944,
+        -0.07512273871790402
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.6581986653101113,
+      "controller_p95_ms": 2.1797200024593617,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 450,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_perturb_narrow_11.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 19,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.202278147504872,
+      "min_boundary_gap_m": 1.5310644233560173,
+      "initial_gap_m": 1.0059987538795965,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        0.7593636854683878,
+        0.0014272788266598384,
+        -0.07859731481316361
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.6958704425228968,
+      "controller_p95_ms": 2.41648499504663,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 450,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_perturb_narrow_19.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 29,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.17336938683085845,
+      "min_boundary_gap_m": 1.5310554458263892,
+      "initial_gap_m": 1.0054376267794518,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        0.7693804973674049,
+        0.004422968886919247,
+        -0.07490004891065387
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 1.976024887472805,
+      "controller_p95_ms": 2.758319932036102,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 450,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_perturb_narrow_29.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles_noisy",
+      "layout": "narrow",
+      "seed": 41,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.16250695312518282,
+      "min_boundary_gap_m": 1.5310568676644272,
+      "initial_gap_m": 0.9844462036047295,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        0.749571487286291,
+        0.0018404789407302242,
+        -0.08538165661376229
+      ],
+      "finish_station_m": 4.6499999999999995,
+      "controller_mean_ms": 2.0730266655381353,
+      "controller_p95_ms": 2.713169989874585,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 450,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_perturb_narrow_41.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 11,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.1803489559789372,
+      "min_boundary_gap_m": 1.5310463004862274,
+      "initial_gap_m": 1.0161099998484178,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        0.7693486413501405,
+        0.0001605225710835573,
+        -0.0750270254768353
+      ],
+      "finish_station_m": 5.164243158939299,
+      "controller_mean_ms": 1.6291426678395107,
+      "controller_p95_ms": 2.119365008547902,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 450,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_perturb_wide_11.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 19,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.2020783307513262,
+      "min_boundary_gap_m": 1.5310644413891101,
+      "initial_gap_m": 1.0059987538795965,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        0.7593629635219646,
+        0.0014600502193811015,
+        -0.07853865032659674
+      ],
+      "finish_station_m": 5.164837115894234,
+      "controller_mean_ms": 1.708093556937658,
+      "controller_p95_ms": 2.22708496148698,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 450,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_perturb_wide_19.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 29,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.1731029070378372,
+      "min_boundary_gap_m": 1.53105547154304,
+      "initial_gap_m": 1.0054376267794518,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        0.7693950369014959,
+        0.004450637079495049,
+        -0.07481066712782115
+      ],
+      "finish_station_m": 5.157423069314789,
+      "controller_mean_ms": 1.6025486671262317,
+      "controller_p95_ms": 2.1601350337732583,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 450,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_perturb_wide_29.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "four_obstacles_noisy",
+      "layout": "wide",
+      "seed": 41,
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.16227798314365777,
+      "min_boundary_gap_m": 1.531056891382362,
+      "initial_gap_m": 0.9844462036047295,
+      "overlap_obstacle": null,
+      "elapsed_s": 45.00000000000001,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        0.7496043692962305,
+        0.0018575050518980598,
+        -0.08535906288575702
+      ],
+      "finish_station_m": 5.152343872029198,
+      "controller_mean_ms": 2.055435109521366,
+      "controller_p95_ms": 2.6220399828162018,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 450,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_perturb_wide_41.npz"
+    },
+    {
+      "method": "flynav_core_egress",
+      "task": "single_obstacle_rejoin",
+      "recorded_replay": {
+        "frames": 209,
+        "last_route_status": "returning",
+        "path": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_first_trial_replay.json"
+      },
+      "outcome": "timeout",
+      "passed": false,
+      "min_axis_gap_m": 0.1817012023059419,
+      "min_boundary_gap_m": 1.5269451621768875,
+      "initial_gap_m": 1.0817603718446587,
+      "overlap_obstacle": null,
+      "elapsed_s": 38.0,
+      "whole_body_pass_s": null,
+      "end_pose": [
+        0.8444284071350562,
+        0.00590767520216829,
+        -0.025770480670084604
+      ],
+      "finish_station_m": 1.8074170226465127,
+      "controller_mean_ms": 1.9321563184923052,
+      "controller_p95_ms": 2.3713750008028005,
+      "params": 878,
+      "region_readout_params": 0,
+      "rejoined": false,
+      "occluded_ticks": 0,
+      "trajectory": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\runs\\paper_v1\\go2w_selected\\flynav_core_egress_first_trial.npz"
+    }
+  ]
+}

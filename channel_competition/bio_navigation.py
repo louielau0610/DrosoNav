@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from pathlib import Path
+from time import perf_counter
 import numpy as np
 import torch
 
@@ -100,15 +101,19 @@ class BioNavigator:
     def __init__(self, course, checkpoint=DEFAULT_CHECKPOINT, intent_seed=0):
         torch.set_num_threads(1)
         payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
-        self.model = model_from_checkpoint(payload).eval()
+        self.setup(course, model_from_checkpoint(payload).eval(), checkpoint, payload.get("training", {}), intent_seed)
+
+    def setup(self, course, model, checkpoint, training, intent_seed):
+        self.model = model
         self.region_readout = None
-        self.training = payload.get("training", {})
+        self.training = training
         self.course, self.checkpoint = course, str(checkpoint)
         self.state = self.model.initial(1)
-        self.intent_generator = torch.Generator().manual_seed(intent_seed)
+        self.intent_generator = None if intent_seed is None else torch.Generator().manual_seed(intent_seed)
         self.previous = np.zeros(2)
         self.last_step = None
         self.trace = []
+        self.trace_activity = None
         self.update_steps = round(self.model.p.step_s / 0.02)
         self.mode, self.switches, self.updates = 0, 0, 0
 
@@ -164,11 +169,16 @@ class BioNavigator:
     @torch.no_grad()
     def command(self, pose, twist, variance, tracks, step):
         if self.last_step is None or step - self.last_step >= self.update_steps:
+            decision_start = perf_counter()
             ego, objects = self.observation(pose, twist, variance, tracks, step)
             dt = self.model.p.step_s if self.last_step is None else (step - self.last_step) * 0.02
+            started = perf_counter()
             command, self.state, neural = self.policy_step(
                 pose, ego, objects, self.state, dt, self.intent_generator
             )
+            finished = perf_counter()
+            decision_ms = (finished - decision_start) * 1000.0
+            policy_ms = (finished - started) * 1000.0
             self.previous = command[0].numpy().copy()
             self.last_step = step
             self.updates += 1
@@ -179,7 +189,10 @@ class BioNavigator:
                     objects=objects[0].tolist(),
                     object_identities=list(self.slot_identities),
                     command=self.previous.tolist(),
-                    **{k: v[0].tolist() for k, v in neural.items()},
+                    decision_ms=decision_ms,
+                    policy_ms=policy_ms,
+                    **{k: v[0].tolist() for k, v in neural.items()
+                       if self.trace_activity is None or k in self.trace_activity},
                 )
             )
         # Diagnostics never feed back into the command or neural state.

@@ -34,3 +34,7 @@ python -m unittest discover -s tests
 实验命令使用新的输出目录。上述两例属于已见开发条件，选定权重分别在 27.56 秒和 44.84 秒无实际接触通过。Go2-W 回线结果来自实机检测驱动的运动学重放，首次实车运动使用的是 v21。[网络与训练数据](channel_competition/README.md) · [现场接入与部署](common/README.md) · [回线重放结果](channel_competition/evidence/go2w_v37_route_01.json)
 
 Go2-W 四静态障碍修复版 `go2w_v37_region_02` 已归档。同一次实机采集重建的 11 个有效起点，原增益标定版通过 6 个，修复版通过 11 个。另一个起点已与估计轮廓重叠。实车复测仍待进行。[逐条件结果](channel_competition/evidence/go2w_v37_region_02.json) · [复跑与续训材料](channel_competition/README.md#四静态障碍区域读出) · [现场配置](common/README.md#四障碍区域配置)
+
+## FlyNavCore 论文实验
+
+FlyNavCore 由五段可微回路组成，使用同一套因果观测与两种容量的 GRU 做同预算训练。论文实验覆盖足式 MuJoCo、Go2-W 离线闭环、配对镜像测试和结构消融。[实验协议和运行入口](channel_competition/README.md#flynavcore-论文实验)

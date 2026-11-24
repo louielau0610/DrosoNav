@@ -1,7 +1,7 @@
 """Simulation-only obstacle schedules, visibility, footprint and contact evaluation."""
 
 import numpy as np
-from common.go2.geometry import FOOTPRINT, rectangle, polygon_clearance, footprint_boundary_clearance
+from common.go2.geometry import FOOTPRINT, rectangle_clearances, footprint_boundary_clearance
 from common.go2.dynamic_sensing import intersects
 
 
@@ -37,16 +37,22 @@ class DynamicCourse:
                 ),
             ]
         self.objects = self.actors + self.obstacles
+        self.actor_starts = np.asarray([o["center"] for o in self.actors], dtype=float).reshape(-1, 2)
+        self.fixed_centers = np.asarray([o["center"] for o in self.obstacles], dtype=float).reshape(-1, 2)
+        self.sizes = np.asarray([o["half_size"] for o in self.objects], dtype=float).reshape(-1, 2)
+        self.yaws = np.asarray([o["yaw"] for o in self.objects], dtype=float)
+        self.schedules = [
+            (np.asarray(o["motion"]["times"]), np.asarray(o["motion"]["offsets"]), o["motion"].get("repeat", False))
+            for o in self.actors if "motion" in o
+        ]
         self.landmarks = dict(tag17=self.goal[:2] + [0.0, 3.0], tag42=self.goal[:2] + [0.0, -3.0])
 
     def centers(self, time):
-        centers = np.array([obj["center"] for obj in self.actors], dtype=float).reshape(-1, 2)
+        centers = self.actor_starts.copy()
         if "objects" in self.spec:
-            for j, obj in enumerate(self.actors):
-                motion = obj["motion"]
-                stamp = time % motion["times"][-1] if motion.get("repeat", False) else time
-                offsets = np.asarray(motion["offsets"])
-                centers[j] += [np.interp(stamp, motion["times"], offsets[:, k]) for k in range(2)]
+            for j, (times, offsets, repeat) in enumerate(self.schedules):
+                stamp = time % times[-1] if repeat else time
+                centers[j] += [np.interp(stamp, times, offsets[:, k]) for k in range(2)]
             return centers
         if self.spec.get("dynamic", False):
             t = max(0.0, time - self.spec.get("phase", 0.0))
@@ -61,11 +67,19 @@ class DynamicCourse:
         centers[:, 1] *= self.spec.get("mirror", 1)
         return centers
 
+    def center_schedule(self, times):
+        centers = np.broadcast_to(self.actor_starts, (len(times), *self.actor_starts.shape)).copy()
+        for i, (knots, offsets, repeat) in enumerate(self.schedules):
+            stamps = times % knots[-1] if repeat else times
+            for j in range(2):
+                centers[:, i, j] += np.interp(stamps, knots, offsets[:, j])
+        return centers
+
     def object_centers(self, time):
         return np.concatenate(
             (
                 self.centers(time),
-                np.array([o["center"] for o in self.obstacles], dtype=float).reshape(-1, 2),
+                self.fixed_centers,
             )
         )
 
@@ -81,27 +95,34 @@ class DynamicCourse:
         ]
 
     def clearance(self, pose, centers):
-        body = rectangle(pose[:2], FOOTPRINT, pose[2])
-        walls = [rectangle(w["center"], w["half_size"], w["yaw"]) for w in self.obstacles]
-        walls += [rectangle(c, o["half_size"], o["yaw"]) for c, o in zip(centers, self.actors)]
         boundary = footprint_boundary_clearance(pose, self.limits)
-        return min([boundary] + [polygon_clearance(body, wall) for wall in walls])
+        boxes = np.concatenate((centers, self.fixed_centers))
+        return min(boundary, rectangle_clearances(pose, FOOTPRINT, boxes, self.sizes, self.yaws).min(initial=np.inf))
 
 
 class MovingWorld:
     """Prescribed collidable mocap bodies, plus robot-only contact evaluation."""
 
-    def __init__(self, base, course):
+    def __init__(self, base, course, deadline_s=None):
         self.course, self.origin = course, base.data.time
         self.mocap = [base.model.body(o["name"] + "_body").mocapid[0] for o in course.actors]
         self.obstacle_ids = {base.model.geom(o["name"]).id for o in course.obstacles + course.actors}
         self.robot_ids = set(range(base.model.ngeom)) - self.obstacle_ids - {base.floor_id}
         self.collided, self.contact_steps = False, 0
         self.contact_events, self.active_pairs, self.pair_steps = [], set(), {}
+        self.schedule = None
+        if deadline_s is not None and "objects" in course.spec and self.mocap:
+            dt = base.model.opt.timestep
+            self.schedule = course.center_schedule(np.arange(round(deadline_s / dt) + 1) * dt)
         self.place(base, 0.0)
 
     def place(self, base, time):
-        base.data.mocap_pos[self.mocap, :2] = self.course.centers(time)
+        if self.mocap:
+            if self.schedule is None:
+                position = self.course.centers(time)
+            else:
+                position = self.schedule[round(time / base.model.opt.timestep)]
+            base.data.mocap_pos[self.mocap, :2] = position
 
     def __call__(self, base):
         pairs = {

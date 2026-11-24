@@ -13,6 +13,7 @@ from common.go2.landmark_sensing import LandmarkBearings
 from common.go2.dynamic_sensing import ObstacleDetections, ObstacleTracks
 from common.go2.detection_association import DetectionAssociation
 from common.go2.heading import HeadingEstimator, HeadingParameters
+from common.go2.geometry import footprint_boundary_clearance
 from common.go2.motion_heading import MotionHeading, CourseParameters
 from common.go2.completion import (
     ARRIVAL_MODE,
@@ -50,11 +51,65 @@ def protocol(heading_cue="landmarks"):
     return plan
 
 
+def build_navigator(nav_map, plan, seed):
+    controller = plan.get("controller", "bio_direct")
+    if controller == "bio_direct":
+        return (
+            BioNavigator(nav_map, plan["bio_checkpoint"], intent_seed=plan["intent_seed"]),
+            "bio_direct",
+            "neural",
+        )
+    if controller == "bio_v38":
+        from channel_competition.circuit_v38 import CircuitV38Config, V38Navigator
+
+        cfg = plan.get("v38_config")
+        if isinstance(cfg, dict):
+            cfg = CircuitV38Config(**cfg)
+        label = plan.get("controller_label", "bio_v38")
+        return (
+            V38Navigator(nav_map, plan["bio_checkpoint"], intent_seed=plan["intent_seed"], config=cfg),
+            label,
+            "neural",
+        )
+    if controller in ("flynav_core", "gru"):
+        from channel_competition.flynav_core import FlyNavCoreNavigator
+
+        if controller == "flynav_core":
+            navigator = FlyNavCoreNavigator(
+                nav_map, plan["controller_checkpoint"], plan.get("intent_seed"), plan.get("core_config"),
+                runtime=plan.get("controller_runtime"),
+            )
+        else:
+            from channel_competition.gru_navigation import GRUNavigator
+
+            navigator = GRUNavigator(nav_map, plan["controller_checkpoint"], plan.get("controller_runtime"))
+        return navigator, plan.get("controller_label", controller), "neural"
+    if controller in ("astar_dynamic_mppi", "astar_dwa", "apf"):
+        import json as _json
+        from channel_competition.classical_navigation import ClassicalNavigator
+
+        params = dict(plan.get("classical_parameters", {}))
+        if controller == "astar_dynamic_mppi":
+            method = "mppi"
+            default_p = Path(__file__).with_name("models") / "dynamic_mppi_parameters.json"
+            params = _json.loads(default_p.read_text(encoding="utf-8")) | params
+        elif controller == "astar_dwa":
+            method = "dwa"
+            params.setdefault("route_guidance", True)
+        else:
+            method = "apf"
+        return (
+            ClassicalNavigator(nav_map, method=method, seed=seed, parameters=params),
+            plan.get("controller_label", controller),
+            "classical",
+        )
+    raise ValueError(f"Unknown controller: {controller}")
+
+
 def navigate(job):
     folder, spec, seed, plan, video = job
     folder = Path(folder)
     started = time.perf_counter()
-    label = "bio_direct"
     course = DynamicCourse(spec)
     base = Go2Base(obstacles=course.obstacles + course.actors)
     base.set_friction(0.8)
@@ -62,7 +117,7 @@ def navigate(job):
         seed, course.start, align_after_warmup=plan.get("align_start_after_warmup", False)
     )
     initialization_seconds = float(base.data.time)
-    world = MovingWorld(base, course)
+    world = MovingWorld(base, course, plan["deadline_s"] if plan.get("paper_schedule") else None)
     localization, cues = Localization(SensorConfig(), seed), LandmarkBearings(seed)
     detector = ObstacleDetections(seed)
     tracks = ObstacleTracks(jerk_std=plan["track_jerk_std"], maximum_age_s=plan["track_maximum_age_s"])
@@ -71,7 +126,9 @@ def navigate(job):
     completion = PointArrival(PointArrivalParameters(**plan["completion"]))
     # No environment object or actor motion schedule crosses this boundary.
     nav_map = SimpleNamespace(goal=course.goal.copy(), limits=list(course.limits))
-    navigator = BioNavigator(nav_map, plan["bio_checkpoint"], intent_seed=plan["intent_seed"])
+    navigator, label, controller_kind = build_navigator(nav_map, plan, seed)
+    if isinstance(navigator, BioNavigator):
+        navigator.trace_activity = plan.get("trace_activity")
     association = DetectionAssociation(plan.get("remember_box_axes", True))
     names_for_recording = {}
     rng = np.random.default_rng(seed + 390031)
@@ -233,6 +290,9 @@ def navigate(job):
         task_complete = passed_region if success_mode == OBSTACLE_SUCCESS_MODE else reached
         fallen = truth["height_m"] < 0.22 or truth["tilt_rad"] > 0.7
         contact_stop = plan.get("stop_on_contact", False) and world.collided
+        safety_stop = plan.get("stop_on_unsafe", False) and (
+            truth["tilt_rad"] > 0.35 or footprint_boundary_clearance(actual, course.limits) < 0.0
+        )
         if video and (step % 2 == 0 or task_complete or fallen or contact_stop):
             video_qpos.append(base.data.qpos.copy())
             video_time.append((step + 1) * DT)
@@ -244,7 +304,7 @@ def navigate(job):
         recorded_tracks = {
             names_for_recording[k]: v for k, v in tracks.tracks.items() if k in names_for_recording
         }
-        if navigator.last_step == step:
+        if navigator.last_step == step and hasattr(navigator, "slot_identities"):
             navigator.trace[-1]["evaluation_object_names"] = [
                 names_for_recording.get(k) for k in navigator.slot_identities
             ]
@@ -289,7 +349,7 @@ def navigate(job):
         )
         for key in keys:
             log[key].append(values[key])
-        if fallen or task_complete or contact_stop:
+        if fallen or task_complete or contact_stop or safety_stop:
             break
     a = {key: np.asarray(value) for key, value in log.items()}
     source = folder / f"{label}_{spec['name']}_s{seed}.npz"
@@ -321,10 +381,11 @@ def navigate(job):
         else "Legacy goal-marker termination for explicit historical reproduction.",
     )
     controller_budget = navigator.budget()
+    decision_ms = np.asarray([r["decision_ms"] for r in navigator.trace])
     row = dict(
         method=label,
         navigator=label,
-        controller_kind="neural",
+        controller_kind=controller_kind,
         task=spec["name"],
         spec=spec,
         seed=seed,
@@ -355,6 +416,10 @@ def navigate(job):
         recording_interval_s=[float(video_time[0]), float(video_time[-1])] if video_time else None,
         estimator_budget=estimator.budget(),
         controller_budget=controller_budget,
+        controller_mean_ms=float(decision_ms.mean()),
+        controller_p95_ms=float(np.quantile(decision_ms, 0.95)),
+        controller_decisions=int(len(decision_ms)),
+        controller_decisions_over_100_ms=int((decision_ms > 100.0).sum()),
         controller=control_record,
         heading_cue=plan.get("heading_cue", "landmarks"),
         use_course_heading=plan.get("use_course_heading", True),

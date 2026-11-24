@@ -11,6 +11,7 @@ def directional_field(
     include_motion=False,
     measured_half_size=None,
     use_margin_uncertainty=False,
+    box_yaw=None,
 ):
     """Nearest tracked rectangle / known boundary along each body-frame bearing.
 
@@ -20,7 +21,9 @@ def directional_field(
     include_motion appends geometric retinal angular velocity (rad/s) and
     projected object angular width (rad); the original six fields are unchanged.
     """
-    angle = 0.5 * torch.atan2(objects[..., 10], objects[..., 11] + (objects[..., 7] == 0))
+    angle = box_yaw
+    if angle is None:
+        angle = 0.5 * torch.atan2(objects[..., 10], objects[..., 11] + (objects[..., 7] == 0))
     c, s = angle.cos(), angle.sin()
     center = objects[..., :2] * 4.0
     origin = torch.stack(

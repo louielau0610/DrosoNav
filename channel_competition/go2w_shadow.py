@@ -40,20 +40,35 @@ def observe_box_motion(track, detection, stamp, previous_scan):
     track["observed_velocity"] = observed_velocity
 
 
+FIELD_PROFILES = ("field-v37", "field-v37-region", "field-v38", "field-flynav-core")
+
+
 class Go2WShadow:
-    def __init__(self, site, profile="field-v37", intent_seed=0):
-        if profile not in ("field-v37", "field-v37-region"):
+    def __init__(self, site, profile="field-v37", intent_seed=0, *, checkpoint=None, runtime=None, route_mode=None):
+        if profile not in FIELD_PROFILES:
             raise ValueError("Unknown Go2-W navigation profile")
         validate_site(site)
         course = SimpleNamespace(
             goal=np.array([*site["goal_field_xy_m"], 0.0]),
             limits=site["limits_field_xmin_xmax_ymin_ymax_m"],
         )
-        self.navigator = BioNavigator(course, intent_seed=intent_seed)
+        if profile == "field-flynav-core":
+            from channel_competition.flynav_core import FlyNavCoreNavigator
+
+            self.navigator = FlyNavCoreNavigator(course, checkpoint, intent_seed=intent_seed, runtime=runtime)
+        elif profile == "field-v38":
+            from channel_competition.circuit_v38 import V38Navigator
+
+            self.navigator = V38Navigator(course, intent_seed=intent_seed)
+        else:
+            self.navigator = BioNavigator(course, intent_seed=intent_seed)
         self.tracks = ObstacleTracks(measurement_std=site["box_measurement_std_m"], maximum_age_s=1.2)
         self.profile = profile
+        region = profile == "field-v37-region" if route_mode is None else route_mode == "region"
+        if route_mode is None and profile in ("field-v38", "field-flynav-core"):
+            region = site.get("region_far_edge_m") is not None
+        self.route = ObstacleRegionRoute(site) if region else SingleObstacleRoute(site)
         if profile == "field-v37-region":
-            self.route = ObstacleRegionRoute(site)
             # Effective positive gains from the paired four-obstacle development branches.
             model = self.navigator.model
             for weight, gain in (
@@ -63,8 +78,6 @@ class Go2WShadow:
             ):
                 weight.detach().fill_(math.log(math.expm1(gain)))
             self.navigator.region_readout = RegionMotorReadout.from_checkpoint(self.route)
-        else:
-            self.route = SingleObstacleRoute(site)
         self.box_motion = "edges"
         self.last_box_stamp = None
         self.next_id = 1
@@ -154,6 +167,7 @@ class Go2WShadow:
             objects=row["objects"],
             forward_mps=row["command"][0],
             yaw_rate_rps=row["command"][1],
+            decision_ms=row["decision_ms"],
             profile=self.profile,
             route=route_info,
             pose=pose.tolist(),
@@ -161,7 +175,7 @@ class Go2WShadow:
         )
 
 
-def replay(source, dest, profile, seed):
+def replay(source, dest, profile, seed, checkpoint=None, runtime=None):
     def emit(record):
         dest.write(json.dumps(record, allow_nan=False, separators=(",", ":")) + "\n")
         dest.flush()
@@ -169,7 +183,7 @@ def replay(source, dest, profile, seed):
     header = json.loads(next(source, "{}"))
     if header.get("kind") != "session" or header.get("version") != 1:
         raise ValueError("Expected a version 1 MID-360 capture session")
-    shadow = Go2WShadow(header["site"], profile, seed)
+    shadow = Go2WShadow(header["site"], profile, seed, checkpoint=checkpoint, runtime=runtime)
     emit(
         dict(
             kind="shadow_session",
@@ -208,13 +222,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, help="Capture JSONL or - for stdin")
     parser.add_argument("--output", required=True, help="New proposal log")
-    parser.add_argument("--profile", choices=("field-v37", "field-v37-region"), default="field-v37")
+    parser.add_argument("--profile", choices=FIELD_PROFILES, default="field-v37")
+    parser.add_argument("--checkpoint")
+    parser.add_argument("--runtime", help="Exported single-tick FlyNavCore ONNX graph")
     parser.add_argument("--intent-seed", type=int, default=0)
     args = parser.parse_args()
+    if args.profile == "field-flynav-core" and args.checkpoint is None:
+        parser.error("--profile field-flynav-core requires --checkpoint")
     source = sys.stdin if args.input == "-" else open(args.input, encoding="utf-8")
     try:
         with open(args.output, "x", encoding="utf-8") as dest:
-            print(json.dumps(replay(source, dest, args.profile, args.intent_seed)), file=sys.stderr)
+            print(json.dumps(replay(source, dest, args.profile, args.intent_seed, args.checkpoint, args.runtime)),
+                  file=sys.stderr)
     finally:
         if source is not sys.stdin:
             source.close()

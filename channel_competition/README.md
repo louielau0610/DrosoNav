@@ -1,5 +1,43 @@
 # v37 网络与训练
 
+## FlyNavCore 论文实验
+
+图表的安全通过指标为车尾越过初始障碍区域和当前所有障碍，期间无 MuJoCo 接触、足迹越界或过度倾斜。Go2-W 实验采用采集框重建、底盘响应拟合和离线闭环，使用独立的几何净空与回线判据。
+
+### 实现入口
+
+| 阶段 | 入口与职责 |
+|---|---|
+| 共享感觉 | [SensoryFrontend](flynav_core.py#L36) 编码 64 列视网膜场、机身膨胀场和归一化有符号运动。小范围平移与旋转感受估计矩形车身角点净空。 |
+| 方向与运动 | [DirectionalCompetition](flynav_core.py#L137) 保留方向群体一阶和二阶矩，通过车尾到墙端的相对进展延续绕行意图。[GoalComparator](fly_navigation.py#L23) 产生偏转 PFL3 与共同 PFL2 信号。[BilateralMotor](flynav_core.py#L222) 用瞬态、适应和持续群体控制转向、释放及推挽纵动。 |
+| 对象让行 | [TrackYieldModule](flynav_core.py#L321) 按因果关联键保存每个对象的接近、背景和让行记忆。停车余量的正证据和时序迟到证据共同作用。前方横穿轨迹线的对象连续减弱上游正前进驱动。 |
+| 策略 | [FlyNavCore](flynav_core.py#L409) 直接继承 PyTorch Module，状态为 `fast`、`adaptation`、`sustained`、`intent`、`track_keys`、`track_mem`。[BodyAwareGRUNetwork](gru_navigation.py#L15) 对相同的 64 列和跟踪槽实施共享投影及循环读出。 |
+| 训练 | [train_e2e](train_e2e.py#L248) 以可微截断 BPTT 和 recurrent PPO 训练。[课程](paper_worlds.py#L218) 依次覆盖静态及竞争墙、横穿及停滞、折返及后方追近、密集混合。[代理](paper_proxy.py#L48) 负责噪声、延迟、遮挡、机身尺寸、响应和环境代价。[短出口适配](train_e2e.py#L313) 对随机轮足短出口和执行滞后单独训练。 |
+| 足式闭环 | [build_navigator](bio_simulation.py#L54) 接入视觉运动估计、控制器及经典基线。[paper_benchmark](paper_benchmark.py#L530) 预设 `pilot24` 和 `heldout100`，保留轨迹、接触几何、决策时间和消融配置。 |
+| 轮足离线 | [Go2WShadow](go2w_shadow.py#L46) 接入 `field-flynav-core`。[eval_go2w_pure_neural](eval_go2w_pure_neural.py#L219) 对 11 个有效条件和一个初始重叠条件逐回合冷启动，另运行遮挡、噪声和单障碍回线。 |
+| 证据 | [统计](paper_statistics.py#L110) 计算 Wilson 区间、配对 McNemar 和 Wilcoxon 检验。[图表](paper_figures.py#L189) 直接从结果和轨迹输出 300 DPI PNG、PDF 和 SVG。[审计](paper_report.py) 汇总验收和失败几何。 |
+
+### 复跑
+
+在仓库根目录使用 `.venv-go2\Scripts\python.exe`。论文工具需要项目的 `paper` 可选依赖。
+
+```powershell
+python -m channel_competition.train_e2e --output runs/paper_v1/egress_retrain --seeds 101 202 303
+python -m channel_competition.paper_benchmark --suite pilot24 --controllers flynav_core_s101 flynav_core_s202 flynav_core_s303 --workers 6 --output runs/paper_v1/pilot24
+python -m channel_competition.paper_benchmark --suite heldout100 --workers 6 --output runs/paper_v1/heldout100
+python -m channel_competition.eval_go2w_pure_neural --checkpoint channel_competition/models/flynav_core/flynav_core_s101.pt --output runs/paper_v1/go2w_selected
+python -m channel_competition.paper_statistics --benchmark runs/paper_v1/heldout100/benchmark_summary.json --go2w runs/paper_v1/go2w_selected/go2w_episodes.json --curves runs/paper_v1/learning_curves.json --output channel_competition/evidence/paper_v1
+python -m channel_competition.paper_figures --evidence channel_competition/evidence/paper_v1 --benchmark runs/paper_v1/heldout100 --output runs/paper_v1/figures
+python -m unittest discover -s tests
+python -m channel_competition.go2w_field_verify deployment/first_trial
+```
+
+每个主比较种子完成 442,368 个代理转移和 768 次更新。训练使用独立随机流，验证套件固定。正式测试由 50 个新布局组成，每个基础布局镜像配对。论文控制器从各运行的 `selected.pt` 发布到 `models/flynav_core`。论文评测从同一 PyTorch 策略导出单拍 ONNX 执行图，计时覆盖控制器决策。消融共享种子 101 的权重，容量对照各自独立训练。
+
+也可使用 `python -m channel_competition.policy_runtime --checkpoint <模型.pt> --output <执行图.onnx>` 单独导出。离线 `go2w_shadow` 的 `field-flynav-core` 配置接受 `--checkpoint` 和 `--runtime`。
+
+Go2-W 的四障碍条件来自三种重启位姿和四种观测或轮廓模式，原始重叠条件单独报告。现场重放和离线运动学仿真使用建议指令；实车运行需单独授权。
+
 ## 一次决策怎样产生
 
 1. `BioNavigator` 将最多八个检测框转到机身坐标，每个槽编码十二项观测和一个跟踪身份。身份随对象移动，按距离重排槽位时也能接续运动历史。[感知编码与递归状态](bio_navigation.py#L95)
