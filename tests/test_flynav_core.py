@@ -1,4 +1,5 @@
 from dataclasses import replace
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -7,7 +8,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from channel_competition.flynav_core import FlyNavCore, FlyNavCoreConfig
+from channel_competition.flynav_core import FlyNavCore, FlyNavCoreConfig, load_core
 from channel_competition.gru_navigation import BodyAwareGRUNetwork
 from channel_competition.paper_proxy import initial_plant, pack_worlds, remaining_distance, sense
 from channel_competition.paper_worlds import curriculum_batch, heldout_suite, wall
@@ -47,6 +48,22 @@ class FlyNavCoreTest(unittest.TestCase):
                 self.assertEqual(len(state), 6)
                 self.assertEqual(state[0].shape, (2, 2, n))
                 self.assertEqual(state[-1].shape, (2, 8, 3))
+
+    def test_published_mainline_layout(self):
+        package = Path(__file__).resolve().parents[1] / "channel_competition"
+        weights = package / "models/flynav_core"
+        core, _ = load_core(weights / "flynav_core_s101.pt")
+        self.assertEqual(type(core).__mro__, (FlyNavCore, nn.Module, object))
+        self.assertEqual(len(core.initial(1)), 6)
+        self.assertEqual(core.budget()["deployment_parameters"], 905)
+        evidence = package / "evidence/flynav_core"
+        for name, key in (("table1_main", "methods"), ("table2_ablations", "methods"),
+                          ("table3_go2w_pure_neural", "episodes"), ("learning_curves", "rows")):
+            with self.subTest(name=name):
+                self.assertTrue(json.loads((evidence / f"{name}.json").read_text(encoding="utf-8"))[key])
+        for obsolete in (weights / "paper_v2_screening", weights / "paper_v3",
+                         package / "evidence/paper_v1"):
+            self.assertFalse(obsolete.exists(), str(obsolete))
 
     def test_mirror_equivariance_of_actions_activity_and_state(self):
         ego = self.ego.clone()

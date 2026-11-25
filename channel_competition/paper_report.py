@@ -371,7 +371,7 @@ def main():
         *sorted((r / "figures").glob("fig_*.png")),
     ]
     if bench.get("protocol_round", 1) >= 3:
-        files.extend(sorted((module / "models/flynav_core/paper_v3").glob("*.pt")))
+        files.extend(sorted((module / "models/flynav_core").glob("*.pt")))
         files.extend(sorted((r / "figures").glob("fig_*.pdf")))
         files.extend(sorted((r / "figures").glob("fig_*.svg")))
         files.extend((r / "figures/mechanism_cases.json", r / "formal_neural.py", r / "physical_validation_endpoints.py"))

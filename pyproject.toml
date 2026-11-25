@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "malecns-fusion-nav"
 version = "0.5.0"
-description = "Fly-circuit-inspired direct neural obstacle avoidance on simulated legged Go2"
+description = "FlyNavCore recurrent neural navigation for legged Go2 simulation and offline Go2-W evaluation"
 requires-python = ">=3.12,<3.13"
 dependencies = ["numpy==2.4.6", "mujoco==3.17.0", "torch==2.11.0", "PyYAML>=6,<7"]
 
@@ -21,4 +21,4 @@ namespaces = false
 [tool.setuptools.package-data]
 "common" = ["go2w_site.example.json", "go2w_orin_mid360.json"]
 "common.go2" = ["sources.json", "vendor/*", "vendor/model/*", "vendor/model/assets/*", "vendor/policy/*", "vendor/reference/*"]
-"channel_competition" = ["models/v37.pt", "models/region_readout.pt", "models/*.json", "models/flynav_core/*.pt", "models/flynav_core/paper_v3/*.pt", "data/*.json", "data/readout_training.npz"]
+"channel_competition" = ["models/v37.pt", "models/region_readout.pt", "models/*.json", "models/flynav_core/*.pt", "evidence/flynav_core/*.json", "evidence/go2w_v37_region_02.json", "data/*.json", "data/go2w_region_02.zip", "data/readout_training.npz"]

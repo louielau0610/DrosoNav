@@ -405,7 +405,7 @@ CORE_ABLATIONS = {
 }
 CONTROLLER_PRESETS["core_no_intent"] = dict(controller="flynav_core", controller_label="core_no_intent",
                                            controller_checkpoint=str(Path(__file__).with_name("models") /
-                                                                     "flynav_core/paper_v3/flynav_core_s101.pt"),
+                                                                     "flynav_core/flynav_core_s101.pt"),
                                            core_config=CORE_ABLATIONS["core_no_intent"])
 TRAIN_SEEDS = (101, 202, 303)
 TRAINED = ("flynav_core", "gru_matched", "gru_large")
@@ -564,7 +564,7 @@ def main():
     parser.add_argument("--checkpoint", type=Path, default=DEFAULT_CHECKPOINT)
     parser.add_argument("--backend", choices=("onnxruntime", "openvino"), default="onnxruntime")
     parser.add_argument("--models", type=Path,
-                        default=Path(__file__).with_name("models") / "flynav_core" / "paper_v3")
+                        default=Path(__file__).with_name("models") / "flynav_core")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
 

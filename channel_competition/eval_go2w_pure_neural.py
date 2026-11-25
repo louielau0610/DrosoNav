@@ -16,7 +16,7 @@ from common.go2.geometry import footprint_boundary_clearance
 
 
 PACKAGE = Path(__file__).resolve().parent
-ARCHIVE = Path("runs/paper_v1/go2w_region_eval/four_obstacles_jWXKJ1")
+ARCHIVE = Path("runs/flynav_core/go2w_region_eval/four_obstacles_jWXKJ1")
 METHODS = {"v37": "field-v37", "v37_region": "field-v37-region",
            "v38_full": "field-v38", "flynav_core": "field-flynav-core",
            "flynav_core_egress": "field-flynav-core", "flynav_core_contours": "field-flynav-core"}
@@ -77,6 +77,11 @@ def far_edge(boxes):
 
 
 def reconstruct(archive):
+    if archive == ARCHIVE and not archive.is_dir():
+        import zipfile
+
+        with zipfile.ZipFile(PACKAGE / "data" / "go2w_region_02.zip") as recording:
+            recording.extractall(archive.parent)
     proposals = read_lines(archive / "proposals.jsonl")
     header = proposals[0]
     commands = read_lines(archive / "commands.jsonl")
@@ -316,11 +321,6 @@ def extend_field_protocol(args):
 
 
 def run(args):
-    if args.archive == ARCHIVE and not ARCHIVE.is_dir():
-        import zipfile
-
-        with zipfile.ZipFile(PACKAGE / "data" / "go2w_region_02.zip") as archive:
-            archive.extractall(ARCHIVE.parent)
     site, lock, layouts, starts, timeline, frames, response = reconstruct(args.archive)
     first_site, *first = read_lines(args.first_trial / "frames.jsonl")
     first_frame = next(f for f in first if f["kind"] == "frame")
@@ -393,7 +393,7 @@ def main():
     parser.add_argument("--contour-checkpoint", type=Path)
     parser.add_argument("--methods", nargs="+", choices=METHODS)
     parser.add_argument("--extend-round3", type=Path, help="Original merged Go2-W episode JSON to preserve and extend")
-    parser.add_argument("--models", type=Path, default=PACKAGE/"models/flynav_core/paper_v3")
+    parser.add_argument("--models", type=Path, default=PACKAGE/"models/flynav_core")
     args = parser.parse_args()
     torch.set_num_threads(1)
     if args.extend_round3:

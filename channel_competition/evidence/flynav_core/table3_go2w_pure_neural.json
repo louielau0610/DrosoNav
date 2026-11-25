@@ -6966,7 +6966,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6,
@@ -7006,7 +7006,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6,
@@ -7046,7 +7046,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -7086,7 +7086,7 @@
       "start_s": 0.0,
       "seed": 11,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6,
@@ -7126,7 +7126,7 @@
       "start_s": 0.0,
       "seed": 19,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6,
@@ -7166,7 +7166,7 @@
       "start_s": 0.0,
       "seed": 29,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6,
@@ -7206,7 +7206,7 @@
       "start_s": 0.0,
       "seed": 41,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6,
@@ -7246,7 +7246,7 @@
       "start_s": 0.0,
       "seed": 11,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -7286,7 +7286,7 @@
       "start_s": 0.0,
       "seed": 19,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -7326,7 +7326,7 @@
       "start_s": 0.0,
       "seed": 29,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -7366,7 +7366,7 @@
       "start_s": 0.0,
       "seed": 41,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -7406,7 +7406,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6,
@@ -7446,7 +7446,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6,
@@ -7486,7 +7486,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -7526,7 +7526,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6,
@@ -7566,7 +7566,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6,
@@ -7606,7 +7606,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -7646,7 +7646,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6,
@@ -7686,7 +7686,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6,
@@ -7726,7 +7726,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -8336,7 +8336,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6,
@@ -8376,7 +8376,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6,
@@ -8416,7 +8416,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -8456,7 +8456,7 @@
       "start_s": 0.0,
       "seed": 11,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6,
@@ -8496,7 +8496,7 @@
       "start_s": 0.0,
       "seed": 19,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6,
@@ -8536,7 +8536,7 @@
       "start_s": 0.0,
       "seed": 29,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6,
@@ -8576,7 +8576,7 @@
       "start_s": 0.0,
       "seed": 41,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6,
@@ -8616,7 +8616,7 @@
       "start_s": 0.0,
       "seed": 11,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -8656,7 +8656,7 @@
       "start_s": 0.0,
       "seed": 19,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -8696,7 +8696,7 @@
       "start_s": 0.0,
       "seed": 29,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -8736,7 +8736,7 @@
       "start_s": 0.0,
       "seed": 41,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -8776,7 +8776,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6,
@@ -8816,7 +8816,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6,
@@ -8856,7 +8856,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -8896,7 +8896,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6,
@@ -8936,7 +8936,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6,
@@ -8976,7 +8976,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -9016,7 +9016,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6,
@@ -9056,7 +9056,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6,
@@ -9096,7 +9096,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_egress_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_egress_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -9706,7 +9706,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6,
@@ -9746,7 +9746,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6,
@@ -9786,7 +9786,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -9826,7 +9826,7 @@
       "start_s": 0.0,
       "seed": 11,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6,
@@ -9866,7 +9866,7 @@
       "start_s": 0.0,
       "seed": 19,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6,
@@ -9906,7 +9906,7 @@
       "start_s": 0.0,
       "seed": 29,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6,
@@ -9946,7 +9946,7 @@
       "start_s": 0.0,
       "seed": 41,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6,
@@ -9986,7 +9986,7 @@
       "start_s": 0.0,
       "seed": 11,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -10026,7 +10026,7 @@
       "start_s": 0.0,
       "seed": 19,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -10066,7 +10066,7 @@
       "start_s": 0.0,
       "seed": 29,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -10106,7 +10106,7 @@
       "start_s": 0.0,
       "seed": 41,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -10146,7 +10146,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6,
@@ -10186,7 +10186,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6,
@@ -10226,7 +10226,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -10266,7 +10266,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6,
@@ -10306,7 +10306,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6,
@@ -10346,7 +10346,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -10386,7 +10386,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6,
@@ -10426,7 +10426,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6,
@@ -10466,7 +10466,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_contours_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_contours_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -11097,7 +11097,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6,
@@ -11137,7 +11137,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6,
@@ -11177,7 +11177,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -11217,7 +11217,7 @@
       "start_s": 0.0,
       "seed": 11,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6,
@@ -11257,7 +11257,7 @@
       "start_s": 0.0,
       "seed": 19,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6,
@@ -11297,7 +11297,7 @@
       "start_s": 0.0,
       "seed": 29,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6,
@@ -11337,7 +11337,7 @@
       "start_s": 0.0,
       "seed": 41,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6,
@@ -11377,7 +11377,7 @@
       "start_s": 0.0,
       "seed": 11,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -11417,7 +11417,7 @@
       "start_s": 0.0,
       "seed": 19,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -11457,7 +11457,7 @@
       "start_s": 0.0,
       "seed": 29,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -11497,7 +11497,7 @@
       "start_s": 0.0,
       "seed": 41,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -11537,7 +11537,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6,
@@ -11577,7 +11577,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6,
@@ -11617,7 +11617,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -11657,7 +11657,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6,
@@ -11697,7 +11697,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6,
@@ -11737,7 +11737,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -11777,7 +11777,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6,
@@ -11817,7 +11817,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6,
@@ -11857,7 +11857,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s202.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s202.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -12488,7 +12488,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6,
@@ -12528,7 +12528,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6,
@@ -12568,7 +12568,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -12608,7 +12608,7 @@
       "start_s": 0.0,
       "seed": 11,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6,
@@ -12648,7 +12648,7 @@
       "start_s": 0.0,
       "seed": 19,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6,
@@ -12688,7 +12688,7 @@
       "start_s": 0.0,
       "seed": 29,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6,
@@ -12728,7 +12728,7 @@
       "start_s": 0.0,
       "seed": 41,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6,
@@ -12768,7 +12768,7 @@
       "start_s": 0.0,
       "seed": 11,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -12808,7 +12808,7 @@
       "start_s": 0.0,
       "seed": 19,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -12848,7 +12848,7 @@
       "start_s": 0.0,
       "seed": 29,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -12888,7 +12888,7 @@
       "start_s": 0.0,
       "seed": 41,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -12928,7 +12928,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6,
@@ -12968,7 +12968,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6,
@@ -13008,7 +13008,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -13048,7 +13048,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6,
@@ -13088,7 +13088,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6,
@@ -13128,7 +13128,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -13168,7 +13168,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6,
@@ -13208,7 +13208,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6,
@@ -13248,7 +13248,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_s303.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_s303.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -13879,7 +13879,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6,
@@ -13919,7 +13919,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6,
@@ -13959,7 +13959,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -13999,7 +13999,7 @@
       "start_s": 0.0,
       "seed": 11,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6,
@@ -14039,7 +14039,7 @@
       "start_s": 0.0,
       "seed": 19,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6,
@@ -14079,7 +14079,7 @@
       "start_s": 0.0,
       "seed": 29,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6,
@@ -14119,7 +14119,7 @@
       "start_s": 0.0,
       "seed": 41,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6,
@@ -14159,7 +14159,7 @@
       "start_s": 0.0,
       "seed": 11,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -14199,7 +14199,7 @@
       "start_s": 0.0,
       "seed": 19,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -14239,7 +14239,7 @@
       "start_s": 0.0,
       "seed": 29,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -14279,7 +14279,7 @@
       "start_s": 0.0,
       "seed": 41,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -14319,7 +14319,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6,
@@ -14359,7 +14359,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6,
@@ -14399,7 +14399,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -14439,7 +14439,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6,
@@ -14479,7 +14479,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6,
@@ -14519,7 +14519,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -14559,7 +14559,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6,
@@ -14599,7 +14599,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6,
@@ -14639,7 +14639,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_coupled_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_coupled_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -15270,7 +15270,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6,
@@ -15310,7 +15310,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6,
@@ -15350,7 +15350,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -15390,7 +15390,7 @@
       "start_s": 0.0,
       "seed": 11,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6,
@@ -15430,7 +15430,7 @@
       "start_s": 0.0,
       "seed": 19,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6,
@@ -15470,7 +15470,7 @@
       "start_s": 0.0,
       "seed": 29,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6,
@@ -15510,7 +15510,7 @@
       "start_s": 0.0,
       "seed": 41,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6,
@@ -15550,7 +15550,7 @@
       "start_s": 0.0,
       "seed": 11,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -15590,7 +15590,7 @@
       "start_s": 0.0,
       "seed": 19,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -15630,7 +15630,7 @@
       "start_s": 0.0,
       "seed": 29,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -15670,7 +15670,7 @@
       "start_s": 0.0,
       "seed": 41,
       "sensor": "occlusion_noise",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -15710,7 +15710,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6,
@@ -15750,7 +15750,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6,
@@ -15790,7 +15790,7 @@
       "start_s": 0.0,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -15830,7 +15830,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6,
@@ -15870,7 +15870,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6,
@@ -15910,7 +15910,7 @@
       "start_s": 21.006363359978423,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,
@@ -15950,7 +15950,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6,
@@ -15990,7 +15990,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6,
@@ -16030,7 +16030,7 @@
       "start_s": 31.10747635201551,
       "seed": 0,
       "sensor": "occlusion",
-      "checkpoint": "C:\\Users\\86138\\Desktop\\MaleCNS\\malecns_fusion_nav\\malecns_fusion_nav\\channel_competition\\models\\flynav_core\\paper_v3\\flynav_core_domain_s101.pt",
+      "checkpoint": "channel_competition/models/flynav_core/flynav_core_domain_s101.pt",
       "limits": [
         -2,
         6.3999999999999995,

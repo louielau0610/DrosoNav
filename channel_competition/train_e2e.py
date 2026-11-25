@@ -24,7 +24,7 @@ from common.experiment import save_json
 CAPACITY = {"flynav_core": 8, "flynav_core_u4": 4, "flynav_core_u16": 16}
 METHODS = (*CAPACITY, *GRU_UNITS)
 SEEDS = (101, 202, 303)
-DEFAULT_OUTPUT = Path("runs/paper_v3")
+DEFAULT_OUTPUT = Path("runs/flynav_core")
 
 
 @dataclass
