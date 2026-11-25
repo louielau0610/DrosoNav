@@ -23,8 +23,9 @@ def positive_parameter(value, *shape):
 class GoalComparator(nn.Module):
     """PFL-like shifted heading / goal summation, nonlinearity, population sums."""
 
-    def __init__(self, angles):
+    def __init__(self, angles, stable_reduction=False):
         super().__init__()
+        self.stable_reduction = stable_reduction
         shifts = angles.new_tensor([3.0 * math.pi / 8.0, -3.0 * math.pi / 8.0, math.pi])
         # Express both representations in the robot frame; a common rotation
         # leaves the comparison unchanged. Positive yaw is leftward on Go2.
@@ -52,7 +53,8 @@ class GoalComparator(nn.Module):
         goal_columns = direction @ self.directions.T * directional_amplitude
         heading = F.softplus(self.raw_heading) * self.shifted_heading
         columns = F.elu(heading[None] + F.softplus(self.raw_goal) * goal_columns[:, None]) + 1.0
-        population = columns.mean(-1)
+        population = (columns.mean(-1, dtype=torch.float64).to(columns.dtype)
+                      if self.stable_reduction else columns.mean(-1))
         # PFL2 input increases the slope of the bilateral nonlinear readout.
         bilateral = F.softplus(
             F.softplus(self.raw_pfl3) * population[:, :2]
@@ -79,6 +81,10 @@ class MotionEvidence(nn.Module):
     def __init__(self, angles):
         super().__init__()
         self.register_buffer("angles", angles)
+        self.register_buffer("inward_side", -angles.sin().sign(), persistent=False)
+        self.register_buffer("lateral_sensitivity", angles.sin().abs(), persistent=False)
+        self.register_buffer("forward_cosine", angles.cos(), persistent=False)
+        self.register_load_state_dict_post_hook(self._refresh_directions)
         self.raw_range = positive_parameter(1.2)
         self.raw_size = positive_parameter(0.3)
         self.raw_size_width = positive_parameter(0.35)
@@ -91,6 +97,13 @@ class MotionEvidence(nn.Module):
         self.raw_front = positive_parameter(2.0)
         self.raw_mix = positive_parameter(1.0, 2)
 
+    @staticmethod
+    def _refresh_directions(module, incompatible_keys):
+        sine = module.angles.sin()
+        module.inward_side.copy_(-sine.sign())
+        module.lateral_sensitivity.copy_(sine.abs())
+        module.forward_cosine.copy_(module.angles.cos())
+
     def forward(self, field, ego):
         distance = field[:, 0] * 5.0
         confidence = torch.exp(
@@ -99,11 +112,11 @@ class MotionEvidence(nn.Module):
         )
         # Compensate estimated body rotation; all quantities are causal inputs.
         translation_flow = field[:, 6] + ego[:, 5, None] * 1.1
-        inward = -self.angles.sin().sign() * translation_flow
+        inward = self.inward_side * translation_flow
         size = torch.exp(
             -0.5 * ((field[:, 7] - F.softplus(self.raw_size)) / F.softplus(self.raw_size_width)).square()
         )
-        position = self.angles.sin().abs() * torch.sigmoid(F.softplus(self.raw_front) * self.angles.cos())
+        position = self.lateral_sensitivity * torch.sigmoid(F.softplus(self.raw_front) * self.forward_cosine)
         motion = (
             field[:, 5]
             * confidence
@@ -794,22 +807,21 @@ def body_directional_field(
     if extent.ndim == 2:
         ex, ey = ex[:, None], ey[:, None]
     padding = torch.stack((c * ex + s * ey, s * ex + c * ey), -1)
-    receptive = torch.cat((objects[..., :8], objects[..., 8:10] + padding, objects[..., 10:]), -1)
+    limits = None
     if boundaries:
         c, s = ego[:, 3].abs(), ego[:, 2].abs()
         ex, ey = extent.unbind(-1)
         x = c * ex + s * ey
         y = s * ex + c * ey
-        ego = torch.cat(
-            (ego[:, :9], ego[:, 9:] - torch.stack((y / 3.0, y / 3.0, x / 10.0, x / 10.0), -1)), -1
-        )
+        limits = ego[:, 9:] - torch.stack((y / 3.0, y / 3.0, x / 10.0, x / 10.0), -1)
     return directional_field(
         ego,
-        receptive,
+        objects,
         directions,
         measured_half_size=objects[..., 8:10] if preserve_contact_direction else None,
         use_margin_uncertainty=use_margin_uncertainty,
         box_yaw=angle,
+        receptive_half_size=objects[..., 8:10] + padding, boundary_limits=limits,
     )
 
 

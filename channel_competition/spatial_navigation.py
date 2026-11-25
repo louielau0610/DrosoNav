@@ -12,6 +12,8 @@ def directional_field(
     measured_half_size=None,
     use_margin_uncertainty=False,
     box_yaw=None,
+    receptive_half_size=None,
+    boundary_limits=None,
 ):
     """Nearest tracked rectangle / known boundary along each body-frame bearing.
 
@@ -35,7 +37,7 @@ def directional_field(
     )
     parallel = rays.abs() < 1e-6
     denominator = torch.where(parallel, torch.ones_like(rays), rays)
-    half = objects[..., 8:10]
+    half = objects[..., 8:10] if receptive_half_size is None else receptive_half_size
     a = (-half[:, :, None] - origin[:, :, None]) / denominator
     b = (half[:, :, None] - origin[:, :, None]) / denominator
     entry, leave = torch.minimum(a, b), torch.maximum(a, b)
@@ -76,8 +78,9 @@ def directional_field(
     # Map limits are already available to every current navigator.
     wx = ego[:, 3, None] * dx - ego[:, 2, None] * dy
     wy = ego[:, 2, None] * dx + ego[:, 3, None] * dy
-    bx = torch.where(wx >= 0, ego[:, 12, None] * 10.0, ego[:, 11, None] * 10.0) / wx.abs().clamp_min(1e-6)
-    by = torch.where(wy >= 0, ego[:, 9, None] * 3.0, ego[:, 10, None] * 3.0) / wy.abs().clamp_min(1e-6)
+    limits = ego[:, 9:13] if boundary_limits is None else boundary_limits
+    bx = torch.where(wx >= 0, limits[:, 3, None] * 10.0, limits[:, 2, None] * 10.0) / wx.abs().clamp_min(1e-6)
+    by = torch.where(wy >= 0, limits[:, 0, None] * 3.0, limits[:, 1, None] * 3.0) / wy.abs().clamp_min(1e-6)
     boundary = torch.minimum(bx, by).clamp_min(0.0)
     object_first = (nearest < boundary) & (nearest < maximum_range)
     ranges = torch.minimum(nearest, boundary).clamp(0.0, maximum_range)
@@ -106,11 +109,12 @@ def directional_field(
         tangent = tangent.gather(1, index[:, None]).squeeze(1)
         tangent = torch.where(object_first, tangent, ego[:, 4, None] * 0.75 * dy)
         retinal_flow = tangent / ranges.clamp_min(0.05) - ego[:, 5, None] * 1.1
-        support = (
-            half[..., 0, None] * (-c[..., None] * dy + s[..., None] * dx).abs()
-            + half[..., 1, None] * (s[..., None] * dy + c[..., None] * dx).abs()
-        )
-        width = 2.0 * torch.atan2(support, center.norm(dim=-1)[..., None].clamp_min(0.05))
-        width = width.gather(1, index[:, None]).squeeze(1) * object_first
+        # Only the nearest object contributes a width to each retinal column.
+        hx = half[..., 0].gather(1, index)
+        hy = half[..., 1].gather(1, index)
+        bc, bs = c.gather(1, index), s.gather(1, index)
+        support = hx * (-bc * dy + bs * dx).abs() + hy * (bs * dy + bc * dx).abs()
+        distance_to_center = center.norm(dim=-1).gather(1, index).clamp_min(0.05)
+        width = (2.0 * torch.atan2(support, distance_to_center)) * object_first
         field = torch.cat((field, (retinal_flow * hit)[..., None], width[..., None]), -1)
     return field.transpose(1, 2)

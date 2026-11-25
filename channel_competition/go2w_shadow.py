@@ -44,7 +44,7 @@ FIELD_PROFILES = ("field-v37", "field-v37-region", "field-v38", "field-flynav-co
 
 
 class Go2WShadow:
-    def __init__(self, site, profile="field-v37", intent_seed=0, *, checkpoint=None, runtime=None, route_mode=None):
+    def __init__(self, site, profile="field-v37", intent_seed=0, *, checkpoint=None, runtime=None, route_mode=None, backend="onnxruntime"):
         if profile not in FIELD_PROFILES:
             raise ValueError("Unknown Go2-W navigation profile")
         validate_site(site)
@@ -55,7 +55,7 @@ class Go2WShadow:
         if profile == "field-flynav-core":
             from channel_competition.flynav_core import FlyNavCoreNavigator
 
-            self.navigator = FlyNavCoreNavigator(course, checkpoint, intent_seed=intent_seed, runtime=runtime)
+            self.navigator = FlyNavCoreNavigator(course, checkpoint, intent_seed=intent_seed, runtime=runtime, backend=backend)
         elif profile == "field-v38":
             from channel_competition.circuit_v38 import V38Navigator
 
@@ -175,7 +175,7 @@ class Go2WShadow:
         )
 
 
-def replay(source, dest, profile, seed, checkpoint=None, runtime=None):
+def replay(source, dest, profile, seed, checkpoint=None, runtime=None, backend="onnxruntime"):
     def emit(record):
         dest.write(json.dumps(record, allow_nan=False, separators=(",", ":")) + "\n")
         dest.flush()
@@ -183,7 +183,7 @@ def replay(source, dest, profile, seed, checkpoint=None, runtime=None):
     header = json.loads(next(source, "{}"))
     if header.get("kind") != "session" or header.get("version") != 1:
         raise ValueError("Expected a version 1 MID-360 capture session")
-    shadow = Go2WShadow(header["site"], profile, seed, checkpoint=checkpoint, runtime=runtime)
+    shadow = Go2WShadow(header["site"], profile, seed, checkpoint=checkpoint, runtime=runtime, backend=backend)
     emit(
         dict(
             kind="shadow_session",
@@ -225,6 +225,7 @@ def main():
     parser.add_argument("--profile", choices=FIELD_PROFILES, default="field-v37")
     parser.add_argument("--checkpoint")
     parser.add_argument("--runtime", help="Exported single-tick FlyNavCore ONNX graph")
+    parser.add_argument("--backend", choices=("onnxruntime", "openvino"), default="onnxruntime")
     parser.add_argument("--intent-seed", type=int, default=0)
     args = parser.parse_args()
     if args.profile == "field-flynav-core" and args.checkpoint is None:
@@ -232,7 +233,7 @@ def main():
     source = sys.stdin if args.input == "-" else open(args.input, encoding="utf-8")
     try:
         with open(args.output, "x", encoding="utf-8") as dest:
-            print(json.dumps(replay(source, dest, args.profile, args.intent_seed, args.checkpoint, args.runtime)),
+            print(json.dumps(replay(source, dest, args.profile, args.intent_seed, args.checkpoint, args.runtime, args.backend)),
                   file=sys.stderr)
     finally:
         if source is not sys.stdin:

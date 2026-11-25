@@ -1,6 +1,7 @@
 """v37 sensor encoding, checkpoint loading and recurrent navigation interface."""
 
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from time import perf_counter
 import numpy as np
@@ -83,6 +84,13 @@ def encode_observation(pose, twist, goal, limits, objects, previous, heading_std
     return ego.clamp(-4.0, 4.0), bounded
 
 
+@lru_cache(maxsize=4)
+def single_observation_encoder(slots):
+    """Trace the shared causal encoder once for the fixed batch-one CPU input shapes."""
+    shapes = ((1, 3), (1, 2), (1, 3), (1, 4), (1, slots, 11), (1, 2), (1,))
+    return torch.jit.trace(encode_observation, tuple(torch.zeros(shape) for shape in shapes), check_trace=False)
+
+
 def model_from_checkpoint(payload):
     from channel_competition.passage_recovery import FlyPassageRecoveryNetwork
 
@@ -109,6 +117,7 @@ class BioNavigator:
         self.training = training
         self.course, self.checkpoint = course, str(checkpoint)
         self.state = self.model.initial(1)
+        self.encode = single_observation_encoder(model.p.object_slots)
         self.intent_generator = None if intent_seed is None else torch.Generator().manual_seed(intent_seed)
         self.previous = np.zeros(2)
         self.last_step = None
@@ -142,7 +151,7 @@ class BioNavigator:
         def tensor(x):
             return torch.as_tensor(np.asarray(x), dtype=torch.float32)[None]
 
-        ego, encoded = encode_observation(
+        ego, encoded = self.encode(
             tensor(pose),
             tensor(twist),
             tensor(self.course.goal),

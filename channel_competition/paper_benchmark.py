@@ -14,9 +14,7 @@ import time
 
 import numpy as np
 
-from channel_competition.bio_navigation import DEFAULT_CHECKPOINT
-from channel_competition.bio_simulation import navigate, protocol
-from channel_competition.paper_worlds import heldout_suite
+from channel_competition.paper_worlds import HELDOUT_LAYOUT_SEED, VALIDATION_LAYOUT_SEED, heldout_suite, validation_suite
 from common.experiment import save_json
 
 DATA_DIR = Path(__file__).with_name("data")
@@ -400,10 +398,15 @@ CORE_ABLATIONS = {
     "core_global_clamp": dict(source_aware_withdrawal=False, global_clamp_ablation=True),
     "core_veto_yield": dict(non_veto_yield_write=False),
     "core_no_yield_memory": dict(retain_yield_memory=False),
+    "core_no_intent": dict(no_intent_ablation=True),
     "core_unit_population": dict(unit_population_ablation=True),
     "core_single_timescale": dict(single_timescale_ablation=True),
     "core_fixed_release": dict(fixed_release_gate=0.24),
 }
+CONTROLLER_PRESETS["core_no_intent"] = dict(controller="flynav_core", controller_label="core_no_intent",
+                                           controller_checkpoint=str(Path(__file__).with_name("models") /
+                                                                     "flynav_core/paper_v3/flynav_core_s101.pt"),
+                                           core_config=CORE_ABLATIONS["core_no_intent"])
 TRAIN_SEEDS = (101, 202, 303)
 TRAINED = ("flynav_core", "gru_matched", "gru_large")
 CAPACITIES = ("flynav_core_u4", "flynav_core_u16")
@@ -414,9 +417,9 @@ FORMAL_METHODS = (
 )
 
 
-def resolve_controller(name, models, runtime_dir, reuse_graphs):
+def resolve_controller(name, models, runtime_dir, reuse_graphs, *, telemetry=True, backend="onnxruntime"):
     """Ablations share the finalized seed-101 policy weights."""
-    if name in CONTROLLER_PRESETS:
+    if name in CONTROLLER_PRESETS and name not in CORE_ABLATIONS:
         return CONTROLLER_PRESETS[name]
     import torch
     from channel_competition.flynav_core import load_core
@@ -431,14 +434,15 @@ def resolve_controller(name, models, runtime_dir, reuse_graphs):
     controller = "flynav_core" if selected.startswith("flynav_core") else "gru"
     if not reuse_graphs or not graph.is_file():
         model, _ = load_core(path, options) if controller == "flynav_core" else load_gru(path)
-        export_policy(model, graph)
+        export_policy(model, graph, telemetry=telemetry)
     return dict(
         controller=controller, controller_label=name, controller_checkpoint=str(path.resolve()),
-        controller_runtime=str(graph.resolve()), core_config=options,
+        controller_runtime=str(graph.resolve()), controller_backend=backend, core_config=options,
     )
 
 
 def _run_one(args):
+    from channel_competition.bio_simulation import navigate, protocol
     folder, case, preset_name, checkpoint, preset = args
     plan = protocol("object_axis")
     plan.update(
@@ -456,9 +460,10 @@ def _run_one(args):
     pattern = case["spec"].get("pattern", "legacy")
     keep_mechanism = (
         pattern == "symmetric_wall"
-        or (pattern in ("arc", "rear") and case.get("pair", "").endswith(("_01", "_08")))
+        or pattern in ("arc", "rear")
     )
-    plan["trace_activity"] = CORE_ACTIVITY if keep_mechanism else ()
+    plan["trace_activity"] = CORE_ACTIVITY if keep_mechanism and preset_name in (
+        "flynav_core_s101", "core_global_clamp") else ()
     ep_dir = Path(folder) / preset_name / case["spec"]["name"]
     ep_dir.mkdir(parents=True, exist_ok=True)
     row = navigate((ep_dir, case["spec"], case["seed"], plan, False))
@@ -527,27 +532,53 @@ def summarize(rows, presets):
     return table
 
 
+def physical_validation_suite():
+    cases, _ = validation_suite()
+    return [dict(family=spec["family"], pair=spec["name"].rsplit("_", 1)[0],
+                 seed=VALIDATION_LAYOUT_SEED+10+i//2, intent_seed=VALIDATION_LAYOUT_SEED+100+i//2,
+                 deadline_s=54.0, spec=spec) for i, spec in enumerate(cases)]
+
+
+def compatible_extension(previous, requested):
+    keys = ("suite", "cases", "models", "bio_checkpoint", "protocol_round", "layout_seed")
+    return (all(previous.get(k) == requested.get(k) for k in keys)
+            and previous.get("onnx_backend", "onnxruntime") == requested.get("onnx_backend", "onnxruntime")
+            and set(previous["controllers"]).issubset(requested["controllers"]))
+
+
 def main():
+    from channel_competition.bio_navigation import DEFAULT_CHECKPOINT
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--suite", choices=("pilot24", "heldout100"), default="pilot24")
+    parser.add_argument("--suite", choices=("pilot24", "heldout100", "calibration100", "validation40"), default="pilot24")
     parser.add_argument(
         "--controllers",
         nargs="+",
-        choices=(*CONTROLLER_PRESETS, *(m for m in FORMAL_METHODS if m not in CONTROLLER_PRESETS)),
+        choices=(*CONTROLLER_PRESETS, *(m for m in FORMAL_METHODS if m not in CONTROLLER_PRESETS),
+                 "flynav_core_egress_s101", "flynav_core_contours_s101", "flynav_core_coupled_s101",
+                 "flynav_core_domain_s101"),
     )
     parser.add_argument("--families", nargs="+", default=None)
+    parser.add_argument("--patterns", nargs="+", help="Restrict a diagnostic run to selected geometry patterns")
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--checkpoint", type=Path, default=DEFAULT_CHECKPOINT)
-    parser.add_argument("--models", type=Path, default=Path(__file__).with_name("models") / "flynav_core")
+    parser.add_argument("--backend", choices=("onnxruntime", "openvino"), default="onnxruntime")
+    parser.add_argument("--models", type=Path,
+                        default=Path(__file__).with_name("models") / "flynav_core" / "paper_v3")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
 
     if not 1 <= args.workers <= 6:
         parser.error("--workers must be between 1 and 6")
-    cases = benchmark_suite() if args.suite == "pilot24" else heldout_suite()
+    generators = dict(pilot24=benchmark_suite, validation40=physical_validation_suite,
+                      calibration100=lambda: heldout_suite(3_870_011), heldout100=heldout_suite)
+    cases = generators[args.suite]()
     if args.families:
         cases = [c for c in cases if c["family"] in set(args.families)]
+    if args.patterns:
+        cases = [c for c in cases if c["spec"].get("pattern") in set(args.patterns)]
+    if not cases:
+        parser.error("No scenarios match the requested families and patterns")
     preset_names = args.controllers or (FORMAL_METHODS if args.suite == "heldout100" else
                                        ["v37", "v38_yield", "v38_full", "ablation_global_clamp", "astar_dynamic_mppi"])
     args.output = args.output.resolve()
@@ -557,22 +588,45 @@ def main():
     manifest = args.output / "manifest.json"
     plan = dict(suite=args.suite, cases=cases, controllers=list(preset_names), models=str(args.models.resolve()),
                 bio_checkpoint=str(args.checkpoint.resolve()))
+    if args.backend != "onnxruntime":
+        plan["onnx_backend"] = args.backend
+    if args.suite != "pilot24":
+        plan.update(protocol_round=3, layout_seed={"heldout100": HELDOUT_LAYOUT_SEED, "calibration100": 3_870_011,
+                                                  "validation40": VALIDATION_LAYOUT_SEED}[args.suite])
     if args.resume and manifest.is_file():
         previous = json.loads(manifest.read_text(encoding="utf-8"))
         previous.setdefault("bio_checkpoint", str(DEFAULT_CHECKPOINT.resolve()))
-        if previous != plan:
+        if not compatible_extension(previous, plan):
             parser.error("The benchmark manifest differs from the prior run")
-    save_json(manifest, plan)
-    presets = {p: resolve_controller(p, args.models, runtime, args.resume) for p in preset_names}
+        plan = dict(previous, **plan)
+    old_rows = {}
+    summary_path = args.output / "benchmark_summary.json"
+    if args.resume and manifest.is_file() and summary_path.is_file():
+        published = json.loads(summary_path.read_text(encoding="utf-8"))
+        for row in published["episodes"]:
+            old_rows[row["preset"], row["case"]] = Path(row["source"]).with_name("paper_episode.json")
+    staged_manifest = manifest.with_suffix(".pending")
+    save_json(staged_manifest, plan)
+    staged_manifest.replace(manifest)
+    presets = {}
     jobs, rows = [], []
     # Interleave controller families so each receives the full range of wall-clock load.
     for case in cases:
         for p in preset_names:
-            previous = args.output / p / case["spec"]["name"] / "paper_episode.json"
+            key = (p, case["spec"]["name"])
+            previous = old_rows.get(key, args.output / p / key[1] / "paper_episode.json")
             if args.resume and previous.is_file():
-                rows.append(json.loads(previous.read_text(encoding="utf-8")))
+                row = json.loads(previous.read_text(encoding="utf-8"))
+                if (row["preset"], row["case"]) != key:
+                    raise ValueError(f"Episode identity differs from manifest at {previous}")
+                rows.append(row)
             else:
+                if key in old_rows:
+                    raise FileNotFoundError(previous)
+                if p not in presets:
+                    presets[p] = resolve_controller(p, args.models, runtime, args.resume, backend=args.backend)
                 jobs.append((str(args.output), case, p, str(args.checkpoint), presets[p]))
+    print(f"Reused {len(rows)} completed episodes; scheduled {len(jobs)} new episodes", flush=True)
     t0 = time.perf_counter()
     if args.workers <= 1:
         rows.extend(_run_one(j) for j in jobs)
@@ -585,11 +639,14 @@ def main():
                     print(f"{args.suite} {i}/{len(jobs)} new episodes complete", flush=True)
     rows.sort(key=lambda row: (row["preset"], row["case"]))
     summary = summarize(rows, preset_names)
+    staged = summary_path.with_suffix(".pending")
     save_json(
-        args.output / "benchmark_summary.json",
-        dict(suite=args.suite, wall_seconds=time.perf_counter() - t0, controllers=list(preset_names),
+        staged,
+        dict(suite=args.suite, layout_seed=plan.get("layout_seed"), protocol_round=plan.get("protocol_round"),
+             wall_seconds=time.perf_counter() - t0, controllers=list(preset_names),
              summary=summary, episodes=rows),
     )
+    staged.replace(summary_path)
     print("\n=== BENCHMARK SUMMARY ===")
     for p, s in summary.items():
         fam_str = " | ".join(f"{f}:{v['passed']}/{v['n']}" for f, v in s["by_family"].items())

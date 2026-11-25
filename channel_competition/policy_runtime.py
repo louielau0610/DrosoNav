@@ -21,10 +21,12 @@ CORE_ACTIVITY = (
 
 
 class PolicyGraph(nn.Module):
-    def __init__(self, model):
+    def __init__(self, model, telemetry=True):
         super().__init__()
         self.model = model
-        self.activity = CORE_ACTIVITY if "intent" in model.recurrent_state_names else ("motor_logits",)
+        self.activity = ()
+        if telemetry:
+            self.activity = CORE_ACTIVITY if "intent" in model.recurrent_state_names else ("motor_logits",)
 
     def forward(self, ego, objects, state, dt, intent_noise):
         mean, _, updated, trace = self.model.policy(
@@ -51,9 +53,9 @@ def _sinh(graph, x):
     return graph.op("Sinh", x)
 
 
-def export_policy(model, path):
+def export_policy(model, path, *, telemetry=True):
     """Export the same policy equation used in training, including its recurrent state."""
-    graph = PolicyGraph(model.eval()).eval()
+    graph = PolicyGraph(model.eval(), telemetry=telemetry).eval()
     state = model.initial(1)
     names = model.recurrent_state_names
     inputs = ("ego", "objects", *(f"prior_{name}" for name in names), "dt", "intent_noise")
@@ -83,26 +85,62 @@ def _session(path):
     return ort.InferenceSession(path, sess_options=options, providers=["CPUExecutionProvider"])
 
 
+@lru_cache(maxsize=4)
+def _openvino_model(path):
+    import openvino as ov
+    return ov.Core().compile_model(path, "CPU", {
+        "INFERENCE_NUM_THREADS": 1, "NUM_STREAMS": 1, "INFERENCE_PRECISION_HINT": "f32",
+        "EXECUTION_MODE_HINT": "ACCURACY", "DYNAMIC_QUANTIZATION_GROUP_SIZE": 0, "ENABLE_CPU_PINNING": False,
+    })
+
+
 class PolicyRuntime:
-    def __init__(self, path, names):
-        self.session = _session(str(Path(path).resolve()))
+    def __init__(self, path, names, backend="onnxruntime"):
+        path = str(Path(path).resolve())
+        self.backend = backend
+        if backend == "openvino":
+            compiled = _openvino_model(path)
+            self.request = compiled.create_infer_request()
+            self.inputs = {v.any_name for v in compiled.inputs}
+            outputs = [v.any_name for v in compiled.outputs]
+            self.input_arrays = {name: self.request.get_tensor(name).data for name in self.inputs}
+        elif backend == "onnxruntime":
+            from onnxruntime import RunOptions
+            self.run_options = RunOptions()
+            self.run_options.only_execute_path_to_fetches = True
+            self.session = _session(path)
+            self.inputs = {v.name for v in self.session.get_inputs()}
+            outputs = [v.name for v in self.session.get_outputs()]
+        else:
+            raise ValueError(f"Unknown ONNX CPU backend {backend}")
         self.state_count = len(names)
-        self.inputs = {v.name for v in self.session.get_inputs()}
-        self.activities = [v.name for v in self.session.get_outputs()][1 + self.state_count:]
+        self.motor_and_state = outputs[:1 + self.state_count]
+        self.activities = outputs[1 + self.state_count:]
         self.keys = ("ego", "objects", *(f"prior_{name}" for name in names), "dt", "intent_noise")
 
-    def step(self, ego, objects, state, dt, noise):
+    def step(self, ego, objects, state, dt, noise, activities=None):
         values = (ego.numpy(), objects.numpy(), *(t.numpy() for t in state), np.float32(dt), noise.numpy())
         feed = {k: np.asarray(v) for k, v in zip(self.keys, values) if k in self.inputs}
-        action, *result = map(torch.from_numpy, self.session.run(None, feed))
-        return action, tuple(result[:self.state_count]), dict(zip(self.activities, result[self.state_count:]))
+        recorded = self.activities if activities is None else [k for k in activities if k in self.activities]
+        names = self.motor_and_state + recorded
+        if self.backend == "openvino":
+            for name, value in feed.items():
+                np.copyto(self.input_arrays[name], value)
+            outputs = self.request.infer(share_outputs=True)
+            # The next inference reuses this request's storage. Recurrent state
+            # must own the values returned to the caller.
+            selected = [outputs[name].copy() for name in names]
+        else:
+            selected = self.session.run(names, feed, self.run_options)
+        action, *result = map(torch.from_numpy, selected)
+        return action, tuple(result[:self.state_count]), dict(zip(recorded, result[self.state_count:]))
 
 
 @torch.inference_mode()
-def measure_policy(model, graph, observations):
+def measure_policy(model, graph, observations, backend="onnxruntime"):
     """Time only the recurrent model on archived, causal physical observations."""
     manifest = json.loads(observations.read_text(encoding="utf-8"))
-    runtime = PolicyRuntime(graph, model.recurrent_state_names)
+    runtime = PolicyRuntime(graph, model.recurrent_state_names, backend)
     durations = []
     for episode in manifest["episodes"]:
         trace = json.loads(Path(episode["neural_trace"]).read_text(encoding="utf-8"))
@@ -113,12 +151,12 @@ def measure_policy(model, graph, observations):
         state = initial
         if not durations:
             for _ in range(48):
-                _, state, _ = runtime.step(ego[:1], objects[:1], state, model.p.step_s, torch.zeros(1, 1))
+                _, state, _ = runtime.step(ego[:1], objects[:1], state, model.p.step_s, torch.zeros(1, 1), ())
         state = initial
         for i in range(len(trace)):
             start = perf_counter()
             noise = torch.randn((1, 1), generator=generator)
-            _, state, _ = runtime.step(ego[i:i + 1], objects[i:i + 1], state, model.p.step_s, noise)
+            _, state, _ = runtime.step(ego[i:i + 1], objects[i:i + 1], state, model.p.step_s, noise, ())
             durations.append((perf_counter() - start) * 1000.0)
     return dict(
         n=len(durations), mean_ms=float(np.mean(durations)), median_ms=float(np.median(durations)),
@@ -132,6 +170,8 @@ def main():
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--observations", type=Path, help="Single-controller CPU timing trace summary")
+    parser.add_argument("--motor-only", action="store_true", help="Export only commands and recurrent state")
+    parser.add_argument("--backend", choices=("onnxruntime", "openvino"), default="onnxruntime")
     args = parser.parse_args()
     from channel_competition.flynav_core import load_core
     from common.experiment import save_json
@@ -139,9 +179,9 @@ def main():
     torch.set_num_threads(1)
     model, _ = load_core(args.checkpoint)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    export_policy(model, args.output)
+    export_policy(model, args.output, telemetry=not args.motor_only)
     if args.observations:
-        result = measure_policy(model, args.output, args.observations)
+        result = dict(measure_policy(model, args.output, args.observations, args.backend), backend=args.backend)
         save_json(args.output.with_suffix(".json"), result)
         print(result)
 

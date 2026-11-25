@@ -6,7 +6,7 @@ import torch
 from torch import nn
 
 from channel_competition.bio_navigation import BioNavigator, BioParameters
-from channel_competition.flynav_core import SensoryFrontend, columns, decode_motor
+from channel_competition.flynav_core import SensoryFrontend, columns, critic_features, decode_motor, value_network
 
 
 GRU_UNITS = {"gru_matched": 8, "gru_large": 64}
@@ -16,20 +16,21 @@ class BodyAwareGRUNetwork(nn.Module):
     architecture = "body_aware_gru_v3"
     recurrent_state_names = ("gru_hidden",)
 
-    def __init__(self, parameters=None):
+    def __init__(self, parameters=None, *, legacy=False, swept=True):
         super().__init__()
         self.p = parameters or BioParameters(units=GRU_UNITS["gru_matched"])
-        self.sensory = SensoryFrontend(columns())
+        self.sensory = SensoryFrontend(columns(), swept=swept)
         # Every column contributes to a learned shared projection before sector pooling.
         self.column_encoder = nn.Linear(18, 3)
         self.track_encoder = nn.Linear(15, 3)
-        inputs = 13 + 2 + 2 + 5 + 8 * 3 + self.p.object_slots * 3
+        inputs = 13 + 2 + 2 + len(self.sensory.receptive_offsets) + 8 * 3 + self.p.object_slots * 3
         n = self.p.units
         self.encode = nn.Linear(inputs, n)
         self.memory = nn.GRUCell(n, n)
         self.motor = nn.Linear(n, 2)
-        self.critic = nn.Sequential(nn.Linear(13 + n, 64), nn.Tanh(), nn.Linear(64, 1))
-        self.log_std = nn.Parameter(torch.tensor([-1.8, -2.3]))
+        self.legacy = legacy
+        self.critic = nn.Sequential(nn.Linear(13 + n, 64), nn.Tanh(), nn.Linear(64, 1)) if legacy else value_network(n)
+        self.log_std = nn.Parameter(torch.tensor([-0.85, -0.85]))
         with torch.no_grad():
             self.motor.weight.mul_(0.25)
             self.motor.bias.copy_(torch.tensor([0.35, 0.0]))
@@ -55,7 +56,11 @@ class BodyAwareGRUNetwork(nn.Module):
         ), -1)).tanh()
         hidden = self.memory(encoded, state[0])
         mean = self.motor(hidden)
-        value = self.critic(torch.cat((ego, state[0]), -1).detach()).squeeze(-1) if with_value else None
+        value = None
+        if with_value:
+            features = (torch.cat((ego, state[0]), -1).detach() if self.legacy else
+                        critic_features(ego, senses, objects, state[0]))
+            value = self.critic(features).squeeze(-1)
         return mean, value, (hidden,), dict(motor_logits=mean, gru_hidden=hidden)
 
     def decode(self, latent):
@@ -78,13 +83,14 @@ def load_gru(checkpoint):
     payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
     if payload["architecture"] != BodyAwareGRUNetwork.architecture:
         raise ValueError("Expected a body-aware GRU checkpoint")
-    model = BodyAwareGRUNetwork(BioParameters(**payload["parameters"]))
+    model = BodyAwareGRUNetwork(BioParameters(**payload["parameters"]), legacy="critic.4.weight" not in payload["model"],
+                                swept=len(payload["model"]["sensory.receptive_offsets"]) == 9)
     model.load_state_dict(payload["model"])
     return model.eval(), payload.get("training", {})
 
 
 class GRUNavigator(BioNavigator):
-    def __init__(self, course, checkpoint, runtime=None):
+    def __init__(self, course, checkpoint, runtime=None, backend="onnxruntime"):
         torch.set_num_threads(1)
         model, training = load_gru(checkpoint)
         self.setup(course, model, checkpoint, training, intent_seed=None)
@@ -92,9 +98,9 @@ class GRUNavigator(BioNavigator):
         if runtime is not None:
             from channel_competition.policy_runtime import PolicyRuntime
 
-            self.runtime = PolicyRuntime(runtime, model.recurrent_state_names)
+            self.runtime = PolicyRuntime(runtime, model.recurrent_state_names, backend)
 
     def policy_step(self, pose, ego, objects, state, dt, generator):
         if self.runtime is None:
             return super().policy_step(pose, ego, objects, state, dt, generator)
-        return self.runtime.step(ego, objects, state, dt, ego.new_zeros((1, 1)))
+        return self.runtime.step(ego, objects, state, dt, ego.new_zeros((1, 1)), self.trace_activity)

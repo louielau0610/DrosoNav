@@ -27,6 +27,8 @@ class FlyNavCoreConfig:
     unit_population_ablation: bool = False
     fixed_release_gate: float | None = None
     single_timescale_ablation: bool = False
+    bilateral_sweep: bool = False
+    no_intent_ablation: bool = False
 
 
 def columns():
@@ -36,13 +38,14 @@ def columns():
 class SensoryFrontend(nn.Module):
     """Shared retinal and body fields, anticipated occupancy, brake and signed flow."""
 
-    def __init__(self, angles):
+    def __init__(self, angles, swept=False):
         super().__init__()
         self.register_buffer("directions", torch.stack((angles.cos(), angles.sin()), -1))
         self.register_buffer("nominal_extent", torch.as_tensor(FOOTPRINT, dtype=torch.float32))
-        self.register_buffer("receptive_offsets", torch.tensor([
-            [0.0, 0.0], [0.22, 0.0], [-0.22, 0.0], [0.0, 0.20], [0.0, -0.20],
-        ]))
+        offsets = [[0.0, 0.0], [0.22, 0.0], [-0.22, 0.0], [0.0, 0.20], [0.0, -0.20]]
+        if swept:
+            offsets.extend([[0.22, 0.20], [0.22, -0.20], [-0.22, 0.20], [-0.22, -0.20]])
+        self.register_buffer("receptive_offsets", torch.tensor(offsets))
         self.evidence = MotionEvidence(angles)
         self.anticipation = MotionAnticipation()
         self.raw_padding_gain = positive_parameter(1.0, 2)
@@ -134,26 +137,71 @@ def track_geometry(objects):
     return center, velocity, yaw
 
 
+def critic_features(ego, senses, objects, recurrent_summary):
+    """Causal value inputs. The actor never consumes a value estimate or reward map."""
+    distance = torch.stack((senses["body"][:, 0], senses["retinal"][:, 0]), 1).reshape(-1, 2, 8, 8)
+    forecast = senses["forecast"].reshape(-1, 8, 8).amax(-1)
+    center, velocity, _ = senses["geometry"]
+    speed = velocity.norm(dim=-1)
+    axis = velocity / speed.clamp_min(1e-5)[..., None]
+    normal = torch.stack((axis[..., 1].abs(), -axis[..., 0] * axis[..., 1].sign()), -1)
+    attrs = torch.stack(((center * normal).sum(-1), -(center * axis).sum(-1), normal[..., 0],
+                         speed, senses["moving"], senses["approach"], center[..., 0], center[..., 1]), -1)
+    valid = objects[..., 7:8] > 0
+    peak = torch.where(valid, attrs, -1e4).amax(1)
+    peak = torch.where(valid.any(1), peak, 0.0)
+    avg = (attrs * valid).sum(1) / valid.sum(1).clamp_min(1)
+    return torch.cat((ego, distance.mean(-1).flatten(1), distance.amin(-1).flatten(1),
+                      senses["posture"][:, :5], senses["brake"], forecast, peak, avg, recurrent_summary), -1).detach()
+
+
+def value_network(recurrent_width):
+    return nn.Sequential(nn.Linear(76 + recurrent_width, 128), nn.Tanh(), nn.Linear(128, 64),
+                         nn.Tanh(), nn.Linear(64, 1))
+
+
 class DirectionalCompetition(nn.Module):
     """Retain the population through competition, including its first two moments."""
 
-    def __init__(self, angles, unit_population=False):
+    def __init__(self, angles, unit_population=False, legacy=False, corridor=True, smooth_sections=True, local_sections=True,
+                 no_intent=False):
         super().__init__()
         directions = torch.stack((angles.cos(), angles.sin()), -1)
         self.register_buffer("directions", directions)
         self.register_buffer("similarity", directions @ directions.T)
         self.register_buffer("second_moments", (directions[:, :, None] * directions[:, None, :]).flatten(1))
         self.unit_population = unit_population
+        self.no_intent = no_intent
         self.raw_goal = positive_parameter(3.0)
         self.raw_hazard = positive_parameter(12.0)
         self.raw_intent = positive_parameter(7.0)
         self.raw_motion = positive_parameter(3.0)
         self.raw_spread = positive_parameter(0.22)
+        self.legacy = legacy
+        self.corridor = corridor and not legacy
+        if self.corridor:
+            self.raw_corridor_gain = positive_parameter(9.0)
+        self.smooth_sections = self.corridor and smooth_sections
+        self.local_sections = self.smooth_sections and local_sections
+        if self.local_sections:
+            neighbors = (torch.arange(len(angles))[:, None] + torch.arange(-4, 5)) % len(angles)
+            self.register_buffer("section_neighbors", neighbors)
+        if self.smooth_sections:
+            self.raw_section_width = positive_parameter(0.14)
+        if not legacy:
+            self.raw_sharp_spread = positive_parameter(0.065)
+            self.raw_hazard_mix = nn.Parameter(torch.tensor(1.0))
+            self.raw_aperture_gain = positive_parameter(9.0)
         self.raw_range = positive_parameter(0.65)
         self.raw_floor = positive_parameter(0.20)
         self.raw_intent_target = positive_parameter(4.0, 2)
         self.intent_tau = nn.Parameter(torch.tensor(0.2))
         self.raw_end_hold = positive_parameter(12.0)
+
+    def local_section_distance(self, intercept, cross, section):
+        # Nine circular retinal columns centered on each candidate heading.
+        delta = (intercept[..., None] - cross[:, self.section_neighbors]).abs()
+        return (delta + 5.0*(1.0-section[:, self.section_neighbors])).amin(-1)
 
     def wall_progress(self, objects, senses, goal, lateral, geometry):
         center, _, yaw = geometry
@@ -181,16 +229,72 @@ class DirectionalCompetition(nn.Module):
         body = senses["body"]
         surface = body[:, 4] * torch.exp(-5.0 * body[:, 0] / F.softplus(self.raw_range))
         hazard = (surface + 0.5 * senses["forecast"]) @ kernel.T
+        if not self.legacy:
+            sharp = ((self.similarity - 1.0) / F.softplus(self.raw_sharp_spread).square()).softmax(-1)
+            # A boundary beyond the reference does not occlude it. Immediate contact
+            # remains represented by posture and both body fields.
+            beyond = smooth_fraction(5.0 * body[:, 0] - target.norm(dim=-1, keepdim=True), 0.0, 0.45)
+            surface = surface * (1.0 - (1.0 - body[:, 5]) * beyond)
+            if self.smooth_sections:
+                near_limit = 1.0 - smooth_fraction(5.0 * body[:, 0], 0.22, 0.70)
+                surface = surface * (body[:, 5] + (1.0 - body[:, 5]) * near_limit)
+            combined = surface + 0.5 * senses["forecast"]
+            sharp_hazard = combined @ sharp.T
+            hazard = torch.lerp(combined @ kernel.T, sharp_hazard, self.raw_hazard_mix.sigmoid())
+            raw_range = senses["retinal"][:, 0]
+            depth = raw_range @ sharp.T
+            # A deep ray flanked on BOTH sides by shorter rays describes an
+            # aperture. A single visible end still supports the bypass memory.
+            shoulders = torch.maximum(depth.roll(4, -1), depth.roll(-4, -1))
+            prominence = (depth - shoulders).relu()
+            aperture = alignment.clamp_min(0) * (0.10 * depth + prominence)
         attraction = F.softplus(self.raw_goal) * alignment
         goal_activity = attraction.softmax(-1)
         obstruction = (goal_activity * hazard).sum(-1, keepdim=True)
         lateral_flow = ((senses["flow"] * goal_activity[:, None]).sum(-1) * lateral).sum(-1, keepdim=True)
         logits = attraction - F.softplus(self.raw_hazard) * hazard - F.softplus(self.raw_motion) * lateral_flow * side
+        if not self.legacy:
+            logits = logits + F.softplus(self.raw_aperture_gain) * aperture
+        if self.corridor:
+            # Radial range grows along a planar wall at oblique incidence.
+            # Project onto the goal axis so a tangent ray cannot look deeper
+            # than a genuine opening in that wall. Depth stops at the reference.
+            progress = torch.minimum(5.0 * raw_range * alignment, target.norm(dim=-1, keepdim=True))
+            if self.smooth_sections:
+                near_ray = smooth_fraction(alignment, 0.48, 0.66) * senses["retinal"][:, 5]
+                nearest = torch.lerp(torch.full_like(progress, 5.0), progress, near_ray).amin(-1, keepdim=True)
+            else:
+                near_ray = (alignment > 0.55) & (senses["retinal"][:, 4] > 0)
+                nearest = torch.where(near_ray, progress, 5.0).amin(-1, keepdim=True)
+            cross = 5.0 * raw_range * side
+            station = nearest.clamp_min(0.20)
+            intercept = station * side / alignment.clamp_min(0.12)
+            # Retinal returns on the nearest transverse section delimit its
+            # free intervals. Suppress columns within one body radius of them.
+            if self.smooth_sections:
+                transition = F.softplus(self.raw_section_width)
+                section = smooth_fraction(progress, -0.15, 0.0) * (1.0 - smooth_fraction(
+                    progress-nearest, 0.45-transition, 0.45+transition)) * senses["retinal"][:, 5]
+                if self.local_sections:
+                    distance = self.local_section_distance(intercept, cross, section)
+                else:
+                    separation = (intercept[:, :, None] - cross[:, None]).abs()
+                    distance = (separation + 5.0*(1.0-section[:, None])).amin(-1)
+            else:
+                lateral_distance = (intercept[:, :, None] - cross[:, None]).abs()
+                section = (progress > -0.15) & (progress < nearest + 0.45) & (senses["retinal"][:, 4] > 0)
+                distance = torch.where(section[:, None], lateral_distance, 5.0).amin(-1)
+            radius = senses["extent"][..., 1:2]
+            fit = torch.sigmoid((distance - radius - 0.09) / 0.10)
+            through = smooth_fraction(progress - nearest, 0.08, 0.55) @ sharp.T
+            open_bearing = through * fit * alignment.clamp_min(0.0)
+            logits = logits + F.softplus(self.raw_corridor_gain) * open_bearing
         prechoice = logits.softmax(-1)
         unbiased = prechoice @ self.directions
         if self.unit_population:
             unbiased = F.normalize(unbiased, dim=-1, eps=1e-6)
-            logits = F.softplus(self.raw_goal) * (unbiased @ self.directions.T)
+            if not self.local_sections:
+                logits = F.softplus(self.raw_goal) * (unbiased @ self.directions.T)
         gains = F.softplus(self.raw_intent_target)
         asymmetry = (unbiased * lateral).sum(-1, keepdim=True)
         dispersion = 0.0 if self.unit_population else (prechoice * side.square()).sum(-1, keepdim=True) - asymmetry.square()
@@ -198,34 +302,66 @@ class DirectionalCompetition(nn.Module):
         proposal = (gains[0] * asymmetry + 0.25 * gains[1] * motor_choice).tanh()
         hold = self.wall_progress(objects, senses, goal, lateral, geometry)
         tau = (0.15 + 1.85 * self.intent_tau.sigmoid()) * (1.0 + F.softplus(self.raw_end_hold) * hold * prior.abs().tanh())
+        if not self.legacy:
+            gap = (smooth_fraction(prominence, 0.10, 0.35) * smooth_fraction(alignment, 0.65, 0.95)
+                   * (1.0 - smooth_fraction(sharp_hazard, 0.10, 0.45))).amax(-1, keepdim=True)
+            blocked = smooth_fraction(obstruction, 0.045, 0.26) * (1.0 - gap)
+            if self.corridor:
+                near_wall = (senses["retinal"][:, 5] * alignment.clamp_min(0).pow(7)
+                             * torch.exp(-5.0 * raw_range / 1.25)).amax(-1, keepdim=True)
+                blocked = smooth_fraction(near_wall, 0.055, 0.30) * (1.0 - gap)
+                centered = (open_bearing * smooth_fraction(alignment, 0.65, 0.92)).amax(-1, keepdim=True)
+                blocked = blocked * (1.0 - centered)
+            hold = hold * blocked
+            tau = 0.09 + blocked * (0.15 + 1.85 * self.intent_tau.sigmoid()) * (
+                1.0 + F.softplus(self.raw_end_hold) * hold * prior.abs().tanh())
+            proposal = proposal * blocked
+            noise = noise * blocked
         retention = torch.exp(-dt / tau)
         # Reparameterized Gaussian update for training and fixed-seed deployment.
         intent = retention * prior + (1.0 - retention) * proposal
         intent = intent + noise * 0.33 * (1.0 - retention.square()).clamp_min(1e-8).sqrt()
         bias = F.softplus(self.raw_intent) * obstruction * intent.tanh() * (1.0 + 0.3 * dispersion)
-        population = (logits + bias * side).softmax(-1)
-        vector = population @ self.directions
-        covariance = (population @ self.second_moments).reshape(-1, 2, 2) - vector[:, :, None] * vector[:, None, :]
-        covariance_lateral = (covariance @ lateral[:, :, None]).squeeze(-1)
-        floor = F.softplus(self.raw_floor)
-        if self.unit_population:
-            direction = F.normalize(vector, dim=-1, eps=1e-6)
+        if self.no_intent:
+            intent = torch.zeros_like(prior)
+            bias = torch.zeros_like(prior)
+        if self.unit_population and self.local_sections:
+            # A single bearing carries no directional dispersion. The histogram
+            # below only visualizes its bearing and is never read by the motor.
+            direction = F.normalize(unbiased + bias * lateral, dim=-1, eps=1e-6)
+            vector = direction
+            column = (direction @ self.directions.T).argmax(-1)
+            population = F.one_hot(column, self.directions.shape[0]).to(direction.dtype)
+            covariance = direction.new_zeros((direction.shape[0], 2, 2))
+            covariance_lateral = torch.zeros_like(direction)
         else:
-            direction = vector * ((1.0 + floor.square()) / (vector.square().sum(-1, keepdim=True) + floor.square())).sqrt()
+            population = (logits + bias * side).softmax(-1)
+            vector = population @ self.directions
+            covariance = (population @ self.second_moments).reshape(-1, 2, 2) - vector[:, :, None] * vector[:, None, :]
+            covariance_lateral = (covariance @ lateral[:, :, None]).squeeze(-1)
+            if self.unit_population:
+                direction = F.normalize(vector, dim=-1, eps=1e-6)
+            else:
+                floor = F.softplus(self.raw_floor)
+                direction = vector * ((1.0 + floor.square()) / (vector.square().sum(-1, keepdim=True) + floor.square())).sqrt()
         return direction, intent, dict(
             local_goal_population=population, local_goal_direction=direction, local_goal_resultant=vector,
             population_covariance=covariance, covariance_lateral=covariance_lateral,
             wall_progress_hold=hold, intent=intent, local_goal_hazard=obstruction,
+            **({} if self.legacy else dict(aperture=aperture, sharp_hazard=sharp_hazard, clear_gap=gap)),
         )
 
 
 class BilateralMotor(nn.Module):
     """DNa02 transient and DNa01 sustained steering with shared bilateral weights."""
 
-    def __init__(self, angles, config):
+    def __init__(self, angles, config, retreat=False, swept=False):
         super().__init__()
         n = config.units
         self.config = config
+        self.swept = swept
+        if swept:
+            self.raw_sweep_reverse = positive_parameter(2.0)
         self.register_buffer("fore", angles.cos())
         self.register_buffer("tau_min", torch.tensor([[0.08], [0.25], [0.45]]))
         self.register_buffer("tau_span", torch.tensor([[0.12], [0.40], [1.05]]))
@@ -245,6 +381,11 @@ class BilateralMotor(nn.Module):
         self.raw_velocity_feedback = positive_parameter(0.12)
         self.raw_yaw_feedback = positive_parameter(0.20)
         self.raw_postural_turn = positive_parameter(0.65, 2, n)
+        self.retreat = retreat
+        if retreat:
+            self.raw_postural_retreat = positive_parameter(2.2)
+            self.sensory_drive = nn.Linear(10, 2, bias=False)
+            nn.init.zeros_(self.sensory_drive.weight)
         self.raw_postural_brake = positive_parameter(2.8)
         self.raw_contact_range = positive_parameter(0.14)
         with torch.no_grad():
@@ -264,7 +405,7 @@ class BilateralMotor(nn.Module):
         spatial = self.raw_spatial.softmax(-1).T
         same = torch.stack((columns[:, 32:] @ spatial, columns[:, :32].flip(-1) @ spatial), 1)
         opponent = same.flip(1)
-        here, forward, reverse, left, right = senses["posture"].unbind(-1)
+        here, forward, reverse, left, right = senses["posture"][:, :5].unbind(-1)
         contact_range = F.softplus(self.raw_contact_range)
         pressure = torch.exp(-here.relu() / contact_range)
         torque = ((left - right) / contact_range).tanh() * pressure
@@ -272,6 +413,13 @@ class BilateralMotor(nn.Module):
         drive = F.softplus(self.raw_goal_drive)[None, :, None] * pfl3[:, None, :, None]
         drive = drive + F.softplus(self.raw_avoid_drive)[None, :, None] * (opponent - same)[:, None]
         drive = drive + F.softplus(self.raw_postural_turn)[None, :, None] * bilateral_torque[:, None, :, None]
+        if self.retreat:
+            left_field = senses["body"][:, 0, 32:].reshape(-1, 4, 8).mean(-1)
+            right_field = senses["body"][:, 0, :32].flip(-1).reshape(-1, 4, 8).mean(-1)
+            own = torch.stack((left_field, right_field), 1)
+            bearing = torch.stack((direction[:, 1], -direction[:, 1]), -1)
+            receptive = torch.cat((own, own.flip(1), bearing[..., None], bilateral_torque[..., None]), -1)
+            drive = drive + self.sensory_drive(receptive).transpose(1, 2)[..., None]
         fast_drive, slow_drive = drive.unbind(1)
         fast_tau, adaptation_tau, slow_tau = (self.raw_tau.sigmoid() * self.tau_span + self.tau_min).unbind(0)
         fast = fast + (-dt / fast_tau).expm1().neg() * (fast_drive.tanh() - fast)
@@ -309,9 +457,37 @@ class BilateralMotor(nn.Module):
             F.softplus(self.raw_pfl2_brake) * pfl2 + F.softplus(self.raw_turn_brake) * turn.abs()
         )[:, None]
         approaching = (here[:, None] - torch.stack((forward, reverse), -1)).relu() / 0.22
+        if self.retreat:
+            # Opposed fore/aft receptors recruit the reverse motor population
+            # when advancing closes clearance and backing up opens turning room.
+            release_room = ((reverse - forward) / 0.22).clamp(-1.0, 1.0)
+            native = native - F.softplus(self.raw_postural_retreat) * pressure * release_room
+        if self.swept:
+            fore_left, fore_right, aft_left, aft_right = senses["posture"][:, 5:].unbind(-1)
+            side = (1.0 + (turn / 0.25).tanh()) * 0.5
+            gain = F.softplus(self.raw_sweep_reverse) * pressure
+            if self.config.bilateral_sweep:
+                # A fore-left sweep can open room while a fore-right sweep
+                # penetrates the corner. Rectify each receptor before pooling.
+                scale = here.relu() + 0.2 * contact_range
+                costs = ((here[:, None]-senses["posture"][:, 5:]).relu()/scale[:, None]).tanh()
+                fl, fr, al, ar = costs.unbind(-1)
+                forward_choice = 0.5 * (1.0 + native.tanh())
+                turn = turn + gain * torch.lerp(ar-al, fr-fl, forward_choice)
+                native = native + gain * torch.lerp(ar-fr, al-fl, side)
+            else:
+                fore_gap = torch.lerp(fore_right, fore_left, side)
+                aft_gap = torch.lerp(aft_right, aft_left, side)
+                closing = ((here-fore_gap).relu() / contact_range).tanh()
+                native = native - gain * closing * ((aft_gap-fore_gap).relu()/contact_range).tanh()
         inhibition = inhibition + F.softplus(self.raw_postural_brake) * pressure[:, None] * approaching
         yaw_room = torch.where(turn >= 0.0, left, right)
         turn = turn * torch.exp(-F.softplus(self.raw_postural_brake) * pressure * (here - yaw_room).relu() / 0.20)
+        if self.retreat:
+            # A small change in angular clearance matters when the initial
+            # body margin is only centimetres. Compare loss with remaining room.
+            closing_sweep = (here - yaw_room).relu() / yaw_room.clamp_min(0.008)
+            turn = turn / (1.0 + F.softplus(self.raw_postural_brake) * pressure * closing_sweep)
         return native, turn, inhibition, (fast, adaptation, sustained), dict(
             fast=fast, adaptation=adaptation, sustained=sustained, release_gate=release,
             transient=transient, native_forward=native, motor_inhibition=inhibition,
@@ -410,20 +586,23 @@ class FlyNavCore(nn.Module):
     architecture = "flynav_core_v1"
     recurrent_state_names = ("fast", "adaptation", "sustained", "intent", "track_keys", "track_mem")
 
-    def __init__(self, config=None, parameters=None):
+    def __init__(self, config=None, parameters=None, *, legacy=False, corridor=True, smooth_sections=True, local_sections=True):
         super().__init__()
         self.config = config or FlyNavCoreConfig(units=parameters.units if parameters is not None else 8)
         self.p = parameters or BioParameters(units=self.config.units)
         if self.p.units != self.config.units:
             raise ValueError("BioParameters and FlyNavCoreConfig must specify the same unit count")
         angles = columns()
-        self.sensory = SensoryFrontend(angles)
-        self.directional = DirectionalCompetition(angles, self.config.unit_population_ablation)
-        self.goal = GoalComparator(angles)
-        self.motor = BilateralMotor(angles, self.config)
+        swept = local_sections and smooth_sections and corridor and not legacy
+        self.sensory = SensoryFrontend(angles, swept=swept)
+        self.directional = DirectionalCompetition(angles, self.config.unit_population_ablation, legacy, corridor,
+                                                 smooth_sections, local_sections, self.config.no_intent_ablation)
+        self.goal = GoalComparator(angles, stable_reduction=self.directional.smooth_sections)
+        self.motor = BilateralMotor(angles, self.config, retreat=corridor and not legacy, swept=swept)
         self.track_yield = TrackYieldModule(self.config, self.p)
-        self.critic = nn.Sequential(nn.Linear(13 + 2 * self.p.units, 64), nn.Tanh(), nn.Linear(64, 1))
-        self.log_std = nn.Parameter(torch.tensor([-1.8, -2.3]))
+        self.critic = (nn.Sequential(nn.Linear(13 + 2 * self.p.units, 64), nn.Tanh(), nn.Linear(64, 1))
+                       if legacy else value_network(2 * self.p.units + 1))
+        self.log_std = nn.Parameter(torch.tensor([-0.85, -0.85]))
 
     def initial(self, batch, device=None):
         origin = self.sensory.directions
@@ -450,7 +629,11 @@ class FlyNavCore(nn.Module):
         inhibition = brake + torch.stack((yield_brake, torch.zeros_like(yield_brake)), -1)
         locomotor = 0.5 * torch.stack((travel.abs() + travel, travel.abs() - travel), -1) * torch.exp(-inhibition)
         mean = torch.stack((locomotor[:, 0] - locomotor[:, 1], turn), -1)
-        value = self.critic(torch.cat((ego, sustained.flatten(1)), -1).detach()).squeeze(-1) if with_value else None
+        value = None
+        if with_value:
+            features = (torch.cat((ego, sustained.flatten(1)), -1).detach() if self.directional.legacy else
+                        critic_features(ego, senses, objects, torch.cat((sustained.flatten(1), prior), -1)))
+            value = self.critic(features).squeeze(-1)
         return mean, value, (*motor, intent, *tracks), dict(
             **population, **activity, **track_activity, motor_logits=mean, pfl2_brake=pfl2,
             locomotor_populations=locomotor,
@@ -476,7 +659,7 @@ class FlyNavCore(nn.Module):
 class FlyNavCoreNavigator(BioNavigator):
     """Causal track adapter shared by MuJoCo and offline Go2-W replay."""
 
-    def __init__(self, course, checkpoint, intent_seed=0, config=None, *, model=None, runtime=None):
+    def __init__(self, course, checkpoint, intent_seed=0, config=None, *, model=None, runtime=None, backend="onnxruntime"):
         torch.set_num_threads(1)
         if model is None:
             model, training = load_core(checkpoint, config)
@@ -487,13 +670,13 @@ class FlyNavCoreNavigator(BioNavigator):
         if runtime is not None:
             from channel_competition.policy_runtime import PolicyRuntime
 
-            self.runtime = PolicyRuntime(runtime, model.recurrent_state_names)
+            self.runtime = PolicyRuntime(runtime, model.recurrent_state_names, backend)
 
     def policy_step(self, pose, ego, objects, state, dt, generator):
         if self.runtime is None:
             return super().policy_step(pose, ego, objects, state, dt, generator)
         noise = torch.zeros_like(state[3]) if generator is None else torch.randn(state[3].shape, generator=generator)
-        return self.runtime.step(ego, objects, state, dt, noise)
+        return self.runtime.step(ego, objects, state, dt, noise, self.trace_activity)
 
 
 def load_core(checkpoint, config=None):
@@ -502,6 +685,10 @@ def load_core(checkpoint, config=None):
         raise ValueError("Expected a FlyNavCore checkpoint")
     overrides = asdict(config) if isinstance(config, FlyNavCoreConfig) else config or {}
     cfg = FlyNavCoreConfig(**(payload["config"] | overrides))
-    model = FlyNavCore(cfg, BioParameters(**payload["parameters"]))
+    model = FlyNavCore(cfg, BioParameters(**payload["parameters"]),
+                       legacy="directional.raw_sharp_spread" not in payload["model"],
+                       corridor="directional.raw_corridor_gain" in payload["model"],
+                       smooth_sections="directional.raw_section_width" in payload["model"],
+                       local_sections="directional.section_neighbors" in payload["model"])
     model.load_state_dict(payload["model"])
     return model.eval(), payload.get("training", {})

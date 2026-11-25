@@ -4,6 +4,8 @@ v37 根据目标方向、机身运动和逐对象障碍观测，直接输出纵�
 
 ## 从干净检出开始
 
+Round 3 的 FlyNavCore、同预算 GRU 与论文基准入口见[模块说明](channel_competition/README.md)。可在仓库根目录使用 `.venv-go2\Scripts\python.exe -m channel_competition.train_e2e --output runs/paper_v3` 运行五阶段课程。
+
 使用 Python 3.12。在仓库根目录运行以下命令，核对单障碍采集中的 209 次 v37 决策和四障碍采集片段中的 9 次区域决策。
 
 ```sh
@@ -37,4 +39,8 @@ Go2-W 四静态障碍修复版 `go2w_v37_region_02` 已归档。同一次实机�
 
 ## FlyNavCore 论文实验
 
-FlyNavCore 由五段可微回路组成，使用同一套因果观测与两种容量的 GRU 做同预算训练。论文实验覆盖足式 MuJoCo、Go2-W 离线闭环、配对镜像测试和结构消融。[实验协议和运行入口](channel_competition/README.md#flynavcore-论文实验)
+Round 3.5 使用相同权重补齐推理比较与轮足因果闭环。种子 101 在完整可容车的四障碍穿越通过 11/11，阴影预热接管通过 7/8，原冷启动诊断为 4/11。新增去意图消融通过 92/100，完整模型与去意图模型在竞争墙均为 20/20。主表同时报告 300 个种子与场景配对、50 个基础布局的簇区间和 Pilot24 的串行延迟检验。[审计报告](runs/paper_v3/audit.md) · [逐条件轮足结果](channel_competition/evidence/paper_v1/table3_go2w_pure_neural.json)
+
+Round 3 在相同的 100 个未见场景上评测三个从零训练的 FlyNavCore，分别安全通过 91、89 和 91 场。五个家族包含 50 个基础布局及各自的镜像。相同训练预算下，matched GRU 通过 73、78、79 场，large GRU 通过 72、72、71 场。MPPI 384 安全通过 81 场。种子 101 在六个紧迫追近场景全部逃逸，全局降速消融发生六次追尾。竞争墙上的完整回路与单位方向消融均通过 20/20。四次轮足 PPO 适配中，四障碍最高通过 5/11，遮挡噪声最高通过 4/8，各权重保持单障碍回线 1/1。[主表](channel_competition/evidence/paper_v1/table1_main.json) · [消融](channel_competition/evidence/paper_v1/table2_ablations.json) · [轮足迁移](channel_competition/evidence/paper_v1/table3_go2w_pure_neural.json) · [实验审计](runs/paper_v3/audit.md)
+
+FlyNavCore 由五段可微回路组成。Round 2 使用双尺度方向感受野、共享障碍感知 critic 和长视野 recurrent PPO，与两种容量的 GRU 同预算比较。种子 101 的主预算权重在足式 `pilot24` 通过 23/24，Go2-W 离线四障碍通过 5/11，单障碍回线通过 1/1。增加到 314.6 万步后，固定代理验证通过 19/40，低于 34/40 的正式测试启动门槛。开发实验与逐例轨迹保存在 `runs/paper_v2/`。[实验协议和运行入口](channel_competition/README.md#flynavcore-论文实验)

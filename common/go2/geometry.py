@@ -12,11 +12,11 @@ def rectangle(center, half_size, yaw):
     )
 
 
-def footprint_boundary_clearance(pose, limits):
+def footprint_boundary_clearance(pose, limits, extent=FOOTPRINT):
     """Signed gap from the conservative footprint to map bounds, separate from objects."""
     pose = np.asarray(pose)
     c, s = abs(np.cos(pose[..., 2])), abs(np.sin(pose[..., 2]))
-    x_extent, y_extent = FOOTPRINT[0] * c + FOOTPRINT[1] * s, FOOTPRINT[0] * s + FOOTPRINT[1] * c
+    x_extent, y_extent = extent[0] * c + extent[1] * s, extent[0] * s + extent[1] * c
     lx, hx, ly, hy = limits
     return np.minimum.reduce(
         (

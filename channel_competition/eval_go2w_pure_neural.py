@@ -19,7 +19,9 @@ PACKAGE = Path(__file__).resolve().parent
 ARCHIVE = Path("runs/paper_v1/go2w_region_eval/four_obstacles_jWXKJ1")
 METHODS = {"v37": "field-v37", "v37_region": "field-v37-region",
            "v38_full": "field-v38", "flynav_core": "field-flynav-core",
-           "flynav_core_egress": "field-flynav-core"}
+           "flynav_core_egress": "field-flynav-core", "flynav_core_contours": "field-flynav-core"}
+for variant in ("s202", "s303", "coupled", "domain"):
+    METHODS[f"flynav_core_{variant}"] = "field-flynav-core"
 STARTS = (0.0, 21.0, 31.11)
 LAYOUTS = ("recorded", "lock", "narrow", "wide")
 PERTURBATION_SEEDS = (11, 19, 29, 41)
@@ -102,10 +104,10 @@ def reconstruct(archive):
     return site, station, layouts, starts, time, raw, response
 
 
-def make_shadow(site, method, seed, checkpoint, runtime, single):
+def make_shadow(site, method, seed, checkpoint, runtime, single, backend="onnxruntime"):
     profile = METHODS[method]
     route = "region" if not single or method == "v37_region" else "single"
-    shadow = Go2WShadow(site, profile, seed, checkpoint=checkpoint, runtime=runtime, route_mode=route)
+    shadow = Go2WShadow(site, profile, seed, checkpoint=checkpoint, runtime=runtime, route_mode=route, backend=backend)
     if single and method == "v37_region":
         shadow.route = SingleObstacleRoute(site)
     shadow.navigator.trace_activity = CORE_ACTIVITY if profile == "field-flynav-core" else ()
@@ -120,7 +122,7 @@ def frame(stamp, pose, velocity, boxes, std):
 
 @torch.inference_mode()
 def closed_loop(shadow, geometry, start, initial_velocity, response, out, *, seed=0, sensor="complete",
-                replay=None, single=False, seconds=45.0):
+                replay=None, single=False, seconds=45.0, takeover=None):
     pose, velocity = start.copy(), initial_velocity.copy()
     route = shadow.route
     limits = route.limits.flatten()
@@ -138,6 +140,7 @@ def closed_loop(shadow, geometry, start, initial_velocity, response, out, *, see
     phase = "approach"
     first_pass = None
     sigma = shadow.tracks.measurement_std
+    epoch = takeover["stamp"] if takeover else 10.0
     for k in range(round(seconds / 0.1)):
         if outcome != "timeout":
             break
@@ -148,7 +151,7 @@ def closed_loop(shadow, geometry, start, initial_velocity, response, out, *, see
             detections = rows[j]["boxes"]
         else:
             ids = np.arange(len(geometry)) if sensor == "complete" else visible(pose, geometry)
-            missing += int(len(ids) < len(geometry))
+            missing += int(len(ids) < len(geometry) and (not takeover or k > 0))
             box_noise = rng.normal(0, [sigma, sigma, 0.027], (len(geometry), 3)) if sensor == "occlusion_noise" else np.zeros((len(geometry), 3))
             detections = [dict(center=(geometry[i, :2] + box_noise[i, :2]).tolist(),
                                half_size=geometry[i, 2:4].tolist(), yaw=float(geometry[i, 4] + box_noise[i, 2]))
@@ -156,7 +159,9 @@ def closed_loop(shadow, geometry, start, initial_velocity, response, out, *, see
         estimate = pose.copy()
         if sensor == "occlusion_noise":
             estimate += rng.normal(0, [0.007, 0.007, 0.018])
-        proposal = shadow.frame(frame(10.0 + t, estimate, velocity, detections, 0.02))
+        # The real sample at takeover already advanced the shadow at t=0.
+        proposal = (takeover["proposal"] if takeover and k == 0 else
+                    shadow.frame(frame(epoch + t, estimate, velocity, detections, 0.02)))
         if proposal is not None:
             action = np.array([proposal["forward_mps"], proposal["yaw_rate_rps"]])
             durations.append(proposal["decision_ms"])
@@ -167,7 +172,13 @@ def closed_loop(shadow, geometry, start, initial_velocity, response, out, *, see
             dt = 0.025
             instant = t + (sub + 0.5) * dt
             ij = np.searchsorted(stamps, instant - response_delay, side="right") - 1
-            u = np.array([commands[i][j] if i >= 0 else 0.0 for j, i in enumerate(ij)]) * response_gain
+            u = np.array([commands[i][j] if i >= 0 else 0.0 for j, i in enumerate(ij)])
+            if takeover:
+                for axis in np.flatnonzero(ij < 0):
+                    h = np.searchsorted(takeover["command_times"], instant - response_delay[axis], side="right") - 1
+                    if h >= 0:
+                        u[axis] = takeover["commands"][h, axis]
+            u *= response_gain
             next_velocity = u + (velocity - u) * np.exp(-dt / response_tau)
             v, w = (velocity + next_velocity) * 0.5
             heading = pose[2] + 0.5 * dt * w
@@ -216,6 +227,94 @@ def first_trial_recorded(shadow, frames, path):
     return dict(frames=len(proposals), last_route_status=proposals[-1]["route"]["status"], path=str(path))
 
 
+def traversal_site(site, finish):
+    field = "limits_field_xmin_xmax_ymin_ymax_m"
+    limits = list(site[field])
+    xmin, xmax, _, _ = site["self_body_xmin_xmax_ymin_ymax_m"]
+    limits[1] = max(limits[1], finish + (xmax - xmin) + 0.31)
+    return dict(site, **{field: limits}, region_far_edge_m=finish)
+
+
+def warm_shadow(shadow, packets, recorded_commands, start_stamp, stop_stamp):
+    history = [f for f in packets if start_stamp <= f["stamp_s"] <= stop_stamp]
+    proposals = [p for f in history if (p := shadow.frame(f)) is not None]
+    if not proposals or proposals[-1]["stamp_s"] != stop_stamp:
+        raise ValueError("The handover must coincide with a recorded policy decision")
+    # Commands already in the physical actuator delay line came from the original driver.
+    applied = [c for c in recorded_commands if c["stamp_s"] < stop_stamp]
+    return dict(stamp=stop_stamp, proposal=proposals[-1], frame_count=len(history),
+                first_stamp=history[0]["stamp_s"], proposal_count=len(proposals),
+                command_times=np.array([c["stamp_s"]-stop_stamp for c in applied]),
+                commands=np.array([[c["command"]["x"], c["command"]["z"]] for c in applied]))
+
+
+def extend_field_protocol(args):
+    """Preserve published diagnostic rows and add pose-conditioned ray observations."""
+    old = json.loads(args.extend_round3.read_text(encoding="utf-8"))
+    site, lock, layouts, starts, timeline, frames, response = reconstruct(args.archive)
+    packets = [f for f in read_lines(args.archive/"frames.jsonl") if f["kind"] == "frame"]
+    commands = read_lines(args.archive/"commands.jsonl")
+    epoch = commands[0]["stamp_s"]
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    collected = []
+    for method, profile in METHODS.items():
+        folder = output/method
+        folder.mkdir(exist_ok=True)
+        checkpoint = runtime = None
+        if profile == "field-flynav-core":
+            stem = method if method.endswith(("_s202", "_s303")) else method + "_s101"
+            checkpoint = (args.models/(stem+".pt")).resolve()
+            model, _ = load_core(checkpoint)
+            runtime = folder/"policy.onnx"
+            export_policy(model, runtime)
+        rows = [r for r in old["episodes"] if r["method"] == method]
+        if not rows and method == "v37_region":
+            historical = argparse.Namespace(**vars(args))
+            historical.output, historical.methods = folder, [method]
+            run(historical)
+            rows = json.loads((folder/"go2w_episodes.json").read_text(encoding="utf-8"))["episodes"]
+        if len(rows) != 21:
+            raise ValueError(f"Expected all 21 historical records for {method}")
+        def episode(task, layout, start, seed=0, noisy=False):
+            geometry = layouts[layout]
+            finish = max(lock, far_edge(geometry))
+            scene = traversal_site(site, finish)
+            shadow = make_shadow(scene, method, seed, checkpoint, runtime, False, args.backend)
+            exact, pose, velocity = starts[start]
+            takeover = None
+            if start > 0:
+                # Use acquisition timestamps rather than reconstructing absolute time by addition.
+                stop_stamp = frames[int(np.abs(timeline-exact).argmin())]["stamp_s"]
+                takeover = warm_shadow(shadow, packets, commands, epoch, stop_stamp)
+            sensor = "occlusion_noise" if noisy else "occlusion"
+            path = folder/f"{task}_{layout}_{start:g}_{seed}.npz"
+            metrics = closed_loop(shadow, geometry, pose, velocity, response, path, seed=seed, sensor=sensor,
+                                  takeover=takeover)
+            return dict(method=method, task=task, layout=layout, start_s=exact, seed=seed, sensor=sensor,
+                        checkpoint=str(checkpoint) if checkpoint else None,
+                        limits=scene["limits_field_xmin_xmax_ymin_ymax_m"],
+                        warmup_frames=takeover["frame_count"] if takeover else 0,
+                        warmup_proposals=takeover["proposal_count"] if takeover else 0,
+                        warmup_first_stamp=takeover["first_stamp"] if takeover else None,
+                        warmup_last_stamp=takeover["stamp"] if takeover else None, **metrics)
+        traverse, takeover = "four_obstacles_causal_traverse", "four_obstacles_shadow_takeover"
+        rows.extend(episode(traverse, layout, 0.0) for layout in ("lock", "narrow", "wide"))
+        rows.extend(episode(traverse, layout, 0.0, seed, True)
+                    for layout in ("narrow", "wide") for seed in PERTURBATION_SEEDS)
+        rows.extend(episode(takeover, layout, t) for t in STARTS for layout in ("lock", "narrow", "wide"))
+        collected.extend(rows)
+        save_json(folder/"go2w_episodes.json", dict(method=method, backend=args.backend,
+                  scope="Historical diagnostics plus pose-conditioned traversal and shadow takeover.",
+                  checkpoint=str(checkpoint) if checkpoint else None, response_tau_delay_gain=response.tolist(), episodes=rows))
+        print(method, [(key, sum(q["passed"] for q in rows if q["task"] == key)) for key in (traverse,takeover)], flush=True)
+    save_json(output/"go2w_episodes.json", dict(old, episodes=collected, historical_source=str(args.extend_round3.resolve()),
+              scope="Original offline diagnostics plus two causal closed-loop protocols. New protocols keep the reconstructed "
+                    "obstacles fixed, extend forward collection space, and generate visible measurements at the simulated pose. "
+                    "Takeover uses real frames through the inclusive handover tick. The first control interval applies its "
+                    "last shadow proposal with previously applied commands in the actuator delay line."))
+
+
 def run(args):
     if args.archive == ARCHIVE and not ARCHIVE.is_dir():
         import zipfile
@@ -230,8 +329,13 @@ def run(args):
     one_site = dict(first_site["site"], region_far_edge_m=far_edge(first_geometry))
     args.output.mkdir(parents=True, exist_ok=True)
     args.output = args.output.resolve()
-    policies = {m: p for m, p in (("flynav_core", args.checkpoint), ("flynav_core_egress", args.egress_checkpoint))
+    policies = {m: p for m, p in (("flynav_core", args.checkpoint), ("flynav_core_egress", args.egress_checkpoint),
+                                  ("flynav_core_contours", args.contour_checkpoint))
                 if m in args.methods}
+    for method in args.methods:
+        if METHODS[method] == "field-flynav-core" and method not in policies:
+            stem = method if method.endswith(("_s202", "_s303")) else method + "_s101"
+            policies[method] = args.models/(stem + ".pt")
     rows = []
     for method in args.methods:
         checkpoint = policies.get(method)
@@ -242,7 +346,7 @@ def run(args):
             export_policy(model, runtime)
 
         def reset(current_site, seed=0, single=False):
-            return make_shadow(current_site, method, seed, checkpoint, runtime, single)
+            return make_shadow(current_site, method, seed, checkpoint, runtime, single, args.backend)
 
         for t, (exact_t, p, v) in starts.items():
             for layout in LAYOUTS:
@@ -270,8 +374,9 @@ def run(args):
         rows.append(dict(method=method, task="single_obstacle_rejoin", recorded_replay=replay, **row))
         print(method, "single_obstacle_rejoin", row["outcome"], flush=True)
         save_json(args.output / "go2w_episodes.json", dict(
-            archive=str(args.archive.resolve()), checkpoint=str(args.checkpoint.resolve()) if args.checkpoint else None,
+            archive=str(args.archive.resolve()), backend=args.backend, checkpoint=str(args.checkpoint.resolve()) if args.checkpoint else None,
             egress_checkpoint=str(args.egress_checkpoint.resolve()) if args.egress_checkpoint else None,
+            contour_checkpoint=str(args.contour_checkpoint.resolve()) if args.contour_checkpoint else None,
             scope="Offline reconstructed geometry, original restarts with fresh recurrent state, recorded replay and planar kinematic closed loop.",
             response_tau_delay_gain=response.tolist(), episodes=rows,
         ))
@@ -279,20 +384,33 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--backend", choices=("onnxruntime", "openvino"), default="onnxruntime")
     parser.add_argument("--archive", type=Path, default=ARCHIVE)
     parser.add_argument("--first-trial", type=Path, default=Path("deployment/first_trial"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--egress-checkpoint", type=Path)
+    parser.add_argument("--contour-checkpoint", type=Path)
     parser.add_argument("--methods", nargs="+", choices=METHODS)
+    parser.add_argument("--extend-round3", type=Path, help="Original merged Go2-W episode JSON to preserve and extend")
+    parser.add_argument("--models", type=Path, default=PACKAGE/"models/flynav_core/paper_v3")
     args = parser.parse_args()
+    torch.set_num_threads(1)
+    if args.extend_round3:
+        extend_field_protocol(args)
+        return
     if args.methods is None:
-        args.methods = list(METHODS) if args.egress_checkpoint else list(METHODS)[:-1]
+        args.methods = ["v37", "v38_full", "flynav_core"]
+        if args.egress_checkpoint:
+            args.methods.append("flynav_core_egress")
+        if args.contour_checkpoint:
+            args.methods.append("flynav_core_contours")
     if "flynav_core" in args.methods and args.checkpoint is None:
         parser.error("FlyNavCore requires --checkpoint")
     if "flynav_core_egress" in args.methods and args.egress_checkpoint is None:
         parser.error("The Go2-W adaptation requires --egress-checkpoint")
-    torch.set_num_threads(1)
+    if "flynav_core_contours" in args.methods and args.contour_checkpoint is None:
+        parser.error("The partial-contour policy requires --contour-checkpoint")
     run(args)
 
 

@@ -77,12 +77,13 @@ def build_navigator(nav_map, plan, seed):
         if controller == "flynav_core":
             navigator = FlyNavCoreNavigator(
                 nav_map, plan["controller_checkpoint"], plan.get("intent_seed"), plan.get("core_config"),
-                runtime=plan.get("controller_runtime"),
+                runtime=plan.get("controller_runtime"), backend=plan.get("controller_backend", "onnxruntime"),
             )
         else:
             from channel_competition.gru_navigation import GRUNavigator
 
-            navigator = GRUNavigator(nav_map, plan["controller_checkpoint"], plan.get("controller_runtime"))
+            navigator = GRUNavigator(nav_map, plan["controller_checkpoint"], plan.get("controller_runtime"),
+                                     plan.get("controller_backend", "onnxruntime"))
         return navigator, plan.get("controller_label", controller), "neural"
     if controller in ("astar_dynamic_mppi", "astar_dwa", "apf"):
         import json as _json

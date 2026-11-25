@@ -10,16 +10,18 @@ import numpy as np
 from channel_competition.go2w_shadow import Go2WShadow
 
 
-def verify_region(reference):
+def verify_region(reference, *, with_errors=False):
     clips = json.loads(reference.read_text(encoding="utf-8"))
     count = 0
+    max_error = np.zeros(2)
     for clip in clips:
         shadow = Go2WShadow(clip["site"], "field-v37-region", clip["seed"])
         rows = [shadow.frame(frame) for frame in clip["frames"]]
         decisions = [[r["forward_mps"], r["yaw_rate_rps"]] for r in rows if r is not None]
         np.testing.assert_allclose(decisions, clip["commands"], atol=1e-4, rtol=0)
+        max_error = np.maximum(max_error, np.abs(np.asarray(decisions) - clip["commands"]).max(axis=0))
         count += len(decisions)
-    return count
+    return (count, max_error.tolist()) if with_errors else count
 
 
 def verify(directory):
@@ -51,7 +53,7 @@ def verify(directory):
     )
     reference = directory / "region_reference.json"
     if reference.is_file():
-        result["region_clip_decisions"] = verify_region(reference)
+        result["region_clip_decisions"], result["region_max_abs_forward_yaw_error"] = verify_region(reference, with_errors=True)
     return result
 
 

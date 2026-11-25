@@ -2,39 +2,68 @@
 
 ## FlyNavCore 论文实验
 
+Round 3 的 [PPO 训练器](train_e2e.py#L136) 使用策略自身的高斯动作分布、重放的意图创新和 Huber 价值损失。每个种子按 5 个阶段各训练 26 轮，每轮收集 64 × 256 个转移，执行 4 个优化 epoch。第一个阶段包含空场目标、单障碍和简单双墙或慢速横穿。[终止奖励](paper_proxy.py#L367) 仅在成功时清零下一状态的剩余距离。原地停留的时间代价高于有界距离产生的折扣收益。验证每个起点只计首次回合，最长 54 秒。
+
+[局部走廊估计](flynav_core.py#L162) 使用每列左右各 4 个邻居计算体宽净空。单位群体消融先压缩为一个平面方向，再施加意图偏置。[姿态通道](flynav_core.py#L91) 同时比较平移和转角的净空，两种 GRU 也接收这四个额外感受值。训练、验证验卷记录、逐回合清单和独立的计算时间测量保存在 [Round 3 实验目录](../runs/paper_v3/)。
+
 图表的安全通过指标为车尾越过初始障碍区域和当前所有障碍，期间无 MuJoCo 接触、足迹越界或过度倾斜。Go2-W 实验采用采集框重建、底盘响应拟合和离线闭环，使用独立的几何净空与回线判据。
+
+Round 3 的三个主权重在同一套 100 个正式布局上通过 91、89、91 场，其中静态杂波合计 58/60，竞争墙 60/60，折返与追近 48/60。种子 101 完整回路通过六个紧迫追近条件，全局降速发生六次追尾。单位方向消融与完整回路在竞争墙均为 20/20。主模型有 905 个部署参数、6 个递归张量。在逻辑核 0 的五布局串行闭环中，OpenVINO FP32 执行 ONNX 的策略均值为 0.948 ms，含因果编码为 1.606 ms，MPPI 384 为 128.434 ms。同一主权重的 ONNX Runtime CPU 策略均值为 2.125 ms。轮足额外四次 PPO 适配中，四障碍最高为 5/11，遮挡噪声最高为 4/8，各权重单障碍回线均为 1/1。[正式权重](models/flynav_core/paper_v3/) · [串行计时](../runs/paper_v3/cpu_latency.json) · [审计与统计](../runs/paper_v3/audit.md) · [逐例失败轨迹](../runs/paper_v3/failure_cases.md)
+
+Round 2 种子 101 的 209.7 万步主预算权重在 Pilot24 通过 23/24，同布局的 40 个足式回合通过 21 个，代理验证通过 18/40。追加末段进场课程后，代理通过 19/40，Pilot24 通过 22/24。该轮四障碍、遮挡噪声和单障碍回线分别通过 5/11、4/8、1/1。[Round 2 审计](../runs/paper_v2/audit.md)
 
 ### 实现入口
 
 | 阶段 | 入口与职责 |
 |---|---|
-| 共享感觉 | [SensoryFrontend](flynav_core.py#L36) 编码 64 列视网膜场、机身膨胀场和归一化有符号运动。小范围平移与旋转感受估计矩形车身角点净空。 |
-| 方向与运动 | [DirectionalCompetition](flynav_core.py#L137) 保留方向群体一阶和二阶矩，通过车尾到墙端的相对进展延续绕行意图。[GoalComparator](fly_navigation.py#L23) 产生偏转 PFL3 与共同 PFL2 信号。[BilateralMotor](flynav_core.py#L222) 用瞬态、适应和持续群体控制转向、释放及推挽纵动。 |
-| 对象让行 | [TrackYieldModule](flynav_core.py#L321) 按因果关联键保存每个对象的接近、背景和让行记忆。停车余量的正证据和时序迟到证据共同作用。前方横穿轨迹线的对象连续减弱上游正前进驱动。 |
-| 策略 | [FlyNavCore](flynav_core.py#L409) 直接继承 PyTorch Module，状态为 `fast`、`adaptation`、`sustained`、`intent`、`track_keys`、`track_mem`。[BodyAwareGRUNetwork](gru_navigation.py#L15) 对相同的 64 列和跟踪槽实施共享投影及循环读出。 |
-| 训练 | [train_e2e](train_e2e.py#L248) 以可微截断 BPTT 和 recurrent PPO 训练。[课程](paper_worlds.py#L218) 依次覆盖静态及竞争墙、横穿及停滞、折返及后方追近、密集混合。[代理](paper_proxy.py#L48) 负责噪声、延迟、遮挡、机身尺寸、响应和环境代价。[短出口适配](train_e2e.py#L313) 对随机轮足短出口和执行滞后单独训练。 |
-| 足式闭环 | [build_navigator](bio_simulation.py#L54) 接入视觉运动估计、控制器及经典基线。[paper_benchmark](paper_benchmark.py#L530) 预设 `pilot24` 和 `heldout100`，保留轨迹、接触几何、决策时间和消融配置。 |
+| 共享感觉 | [SensoryFrontend](flynav_core.py#L37) 编码 64 列视网膜场、机身膨胀场和归一化有符号运动。小范围平移与旋转感受估计矩形车身角点净空。 |
+| 方向与运动 | [DirectionalCompetition](flynav_core.py#L162) 保留方向群体一阶和二阶矩，通过车尾到墙端的相对进展延续绕行意图。[GoalComparator](fly_navigation.py#L23) 产生偏转 PFL3 与共同 PFL2 信号。[BilateralMotor](flynav_core.py#L349) 用瞬态、适应和持续群体控制转向、释放及推挽纵动。 |
+| 对象让行 | [TrackYieldModule](flynav_core.py#L491) 按因果关联键保存每个对象的接近、背景和让行记忆。停车余量的正证据和时序迟到证据共同作用。前方横穿轨迹线的对象连续减弱上游正前进驱动。 |
+| 策略 | [FlyNavCore](flynav_core.py#L579) 直接继承 PyTorch Module，状态为 `fast`、`adaptation`、`sustained`、`intent`、`track_keys`、`track_mem`。[BodyAwareGRUNetwork](gru_navigation.py#L15) 对相同的 64 列和跟踪槽实施共享投影及循环读出。 |
+| 训练 | [train_e2e](train_e2e.py#L299) 以 256 步采样、32 步循环块和四个 PPO epoch 训练。[共享 critic](flynav_core.py#L139) 读取自车、扇区距离、姿态和运动对象。[课程](paper_worlds.py#L231) 依次覆盖静态及竞争墙、横穿及停滞、折返及后方追近、密集混合。[代理](paper_proxy.py#L134) 负责噪声、延迟、遮挡、机身尺寸、响应和环境代价。[短出口适配](train_e2e.py) 在合成轮足近角起点和约 30% 足式复习场景上运行相同 PPO。 |
+| 足式闭环 | [build_navigator](bio_simulation.py#L54) 接入视觉运动估计、控制器及经典基线。[paper_benchmark](paper_benchmark.py#L537) 预设 `pilot24`、开发校准集 `calibration100`、固定验证布局的物理复核 `validation40` 和正式集 `heldout100`，保留轨迹、接触几何、决策时间和消融配置。 |
 | 轮足离线 | [Go2WShadow](go2w_shadow.py#L46) 接入 `field-flynav-core`。[eval_go2w_pure_neural](eval_go2w_pure_neural.py#L219) 对 11 个有效条件和一个初始重叠条件逐回合冷启动，另运行遮挡、噪声和单障碍回线。 |
-| 证据 | [统计](paper_statistics.py#L110) 计算 Wilson 区间、配对 McNemar 和 Wilcoxon 检验。[图表](paper_figures.py#L189) 直接从结果和轨迹输出 300 DPI PNG、PDF 和 SVG。[审计](paper_report.py) 汇总验收和失败几何。 |
+| 证据 | [统计](paper_statistics.py) 计算 Wilson 区间、配对 McNemar 和 Wilcoxon 检验。[图表](paper_figures.py) 从实测轨迹选择成对例证，输出 300 DPI PNG、PDF 和 SVG。[串行延迟](paper_latency.py#L9) 在相同五个物理布局按每次实际决策计时。[审计](paper_report.py) 汇总验收和失败几何。 |
 
 ### 复跑
 
-在仓库根目录使用 `.venv-go2\Scripts\python.exe`。论文工具需要项目的 `paper` 可选依赖。
+Round 3.5 使用封存权重。主表保留 Round 3 的 2,300 条整程记录，追加种子 101 去意图的 100 条。去意图通过 92/100，竞争墙与完整回路均为 20/20。统计同时给出按种子和场景配对的两个 GRU 对照，以及按基础布局保留镜像的 10,000 次成簇重抽。轮足新协议中，主权重在当前位姿可见的四障碍穿越通过 11/11，阴影预热接管通过 7/8。历史冷启动为 4/11。新协议同时改变了观测来源和纵向余量，两个协议的分差不能单独归因于某一项。[逐方法协议结果](evidence/paper_v1/table3_go2w_pure_neural.json) · [原始 Round 3 汇总](../runs/paper_v3/round35/original/)
+
+在全部 24 个 Pilot24 布局的绑核串行计时中，OpenVINO 执行主策略平均 0.895 ms，含编码的完整决策为 1.492 ms，MPPI 384 为 126.193 ms。配对双侧 Wilcoxon 检验在 24 场上为 1.19 × 10⁻⁷，在 12 组镜像均值上为 0.000488。[完整单核计时](../runs/paper_v3/cpu_latency.json) · [上一轮五布局计时](../runs/paper_v3/round35/original/cpu_latency.json)
 
 ```powershell
-python -m channel_competition.train_e2e --output runs/paper_v1/egress_retrain --seeds 101 202 303
-python -m channel_competition.paper_benchmark --suite pilot24 --controllers flynav_core_s101 flynav_core_s202 flynav_core_s303 --workers 6 --output runs/paper_v1/pilot24
-python -m channel_competition.paper_benchmark --suite heldout100 --workers 6 --output runs/paper_v1/heldout100
-python -m channel_competition.eval_go2w_pure_neural --checkpoint channel_competition/models/flynav_core/flynav_core_s101.pt --output runs/paper_v1/go2w_selected
-python -m channel_competition.paper_statistics --benchmark runs/paper_v1/heldout100/benchmark_summary.json --go2w runs/paper_v1/go2w_selected/go2w_episodes.json --curves runs/paper_v1/learning_curves.json --output channel_competition/evidence/paper_v1
-python -m channel_competition.paper_figures --evidence channel_competition/evidence/paper_v1 --benchmark runs/paper_v1/heldout100 --output runs/paper_v1/figures
+python -m channel_competition.paper_benchmark --suite heldout100 --models runs/paper_v3/trained_models --backend openvino --workers 6 --resume --output runs/paper_v3/heldout100
+python -m channel_competition.eval_go2w_pure_neural --extend-round3 runs/paper_v3/round35/original/go2w_episodes.json --archive runs/paper_v3/go2w_region_eval/four_obstacles_jWXKJ1 --backend openvino --output runs/paper_v3/round35/field
+python -m channel_competition.paper_latency --models channel_competition/models/flynav_core/paper_v3 --backend openvino --workers 1 --pin-performance-core --include-ablations --output runs/paper_v3/cpu_latency.json
+python -m channel_competition.paper_statistics --benchmark runs/paper_v3/heldout100/benchmark_summary.json --go2w runs/paper_v3/round35/field/go2w_episodes.json --curves runs/paper_v3/round35/original/evidence/learning_curves.json --transfer-reference runs/paper_v3/round35/original/evidence/table3_go2w_pure_neural.json --latency runs/paper_v3/cpu_latency.json --output runs/paper_v3/evidence
+```
+
+在仓库根目录使用 `.venv-go2\Scripts\python.exe`。训练与统计使用项目的 `paper` 可选依赖，单线程 OpenVINO 后端另需 `paper-cpu`。Round 3 的命令如下。基准的模型目录使用 `方法_s种子.pt` 命名的权重。
+
+```powershell
+python -m channel_competition.train_e2e --output runs/paper_v3 --resume
+python -m channel_competition.paper_benchmark --suite heldout100 --models runs/paper_v3/trained_models --backend openvino --workers 4 --output runs/paper_v3/heldout_reproduction
+python -m channel_competition.paper_latency --models runs/paper_v3/trained_models --backend openvino --include-ablations --workers 1 --pin-performance-core --output runs/paper_v3/cpu_latency.json
+```
+
+贴墙适配额外使用合成四障碍与足式复习场。传入 `train_e2e --egress-checkpoint` 开始适配，增加 `--partial-wheel-returns` 可在训练时模拟不完整可见轮廓，并用考虑机身朝向和平移的[位姿距离](pose_potential.py)计算奖励。轮足对照 `--bilateral-sweep` 让左、右侧分别响应前移或后移并转向时损失的净空，再合成纵动和转向。两个通道共用原有姿态增益。`--wide-wheel-domain` 额外采样全角度矩形，在三分之一轮足场景提供完整无噪声框。每个适配权重另行评测足式与轮足闭环。
+
+以下命令用于复现 Round 2 的既有开发记录。
+
+```powershell
+python -m channel_competition.train_e2e --output runs/paper_v2/corrected --seeds 101 --models flynav_core gru_large gru_matched --resume
+python -m channel_competition.eval_go2w_pure_neural --checkpoint runs/paper_v2/corrected/train/flynav_core/seed_101/selected.pt --methods flynav_core --output runs/paper_v2/field_corrected
+python -m channel_competition.paper_benchmark --suite calibration100 --families returning_and_rear --controllers v38_full astar_dynamic_mppi --workers 4 --output runs/paper_v2/f4_reproduction
+python -m channel_competition.train_e2e --approach-parent-dir runs/paper_v2/corrected --output runs/paper_v2/approach_training --models gru_large flynav_core gru_matched --seeds 101 --rounds 16 --resume
 python -m unittest discover -s tests
 python -m channel_competition.go2w_field_verify deployment/first_trial
 ```
 
-每个主比较种子完成 442,368 个代理转移和 768 次更新。训练使用独立随机流，验证套件固定。正式测试由 50 个新布局组成，每个基础布局镜像配对。论文控制器从各运行的 `selected.pt` 发布到 `models/flynav_core`。论文评测从同一 PyTorch 策略导出单拍 ONNX 执行图，计时覆盖控制器决策。消融共享种子 101 的权重，容量对照各自独立训练。
+Round 2 的每个主训练预算为 2,097,152 个代理转移、8,192 次更新。策略与 critic 均只接收当前因果观测及循环状态。训练奖励使用静态障碍测地距离差，终止吸收态势能为零。相同种子在各方法间共享布局、传感噪声和探索随机流。每次 PPO 重放同一意图创新和持续动作噪声，按独立高斯动作的条件密度计算比率。验证只统计每个起点的首次终局。末段进场续训对三个方法使用相同的合成进场位姿、全程复习比例和时间与进展代价，累计到 3,145,728 个转移。足式续训以起点至目标的方向计算车尾净空，轮足按场地 x 轴清场。全程验证保留初次固定的代理口径。追加训练曲线保留父权重的交互计数。
 
-也可使用 `python -m channel_competition.policy_runtime --checkpoint <模型.pt> --output <执行图.onnx>` 单独导出。离线 `go2w_shadow` 的 `field-flynav-core` 配置接受 `--checkpoint` 和 `--runtime`。
+种子 101 的 Round 2 模型位于 `models/flynav_core/paper_v2_screening/`。其中方法名加 `_s101.pt` 对应 209.7 万步主预算，`_s101_approach.pt` 对应追加课程，`flynav_core_egress_s101.pt` 对应轮足适配。全量实验使用通过开发验收的权重。用 `--models` 指定含 `方法_s种子.pt` 的目录，执行 `paper_benchmark --suite heldout100` 和 `paper_latency --workers 1 --pin-performance-core`，再将串行计时 JSON 以 `paper_statistics --latency` 加入 Table 1。消融共享种子 101 的权重，容量模型独立训练。Round 1 的既有权重可由兼容读取器载入。开发审计支持 `paper_figures --development-root runs/paper_v2 --output runs/paper_v2/figures`，图题注明 Pilot24、代理验证或开发校准集。
+
+也可使用 `python -m channel_competition.policy_runtime --checkpoint <模型.pt> --output <执行图.onnx>` 单独导出。需要纯部署图时加 `--motor-only`，该图仅返回动作和下一拍循环状态。离线 `go2w_shadow` 的 `field-flynav-core` 配置接受 `--checkpoint` 和 `--runtime`，指定 `--backend openvino` 即可使用与正式评测相同的 ONNX 执行后端。
 
 Go2-W 的四障碍条件来自三种重启位姿和四种观测或轮廓模式，原始重叠条件单独报告。现场重放和离线运动学仿真使用建议指令；实车运行需单独授权。
 
