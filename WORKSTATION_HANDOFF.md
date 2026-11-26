@@ -1,6 +1,8 @@
 # DrosoNav 工作站交接 · 2026-11-26
 
-**接手后的第一项训练是 P1 的 `flynav_core_retrain_undirected_yield_s303`。** s101 和 s202 的最终权重已经保存，队列会跳过两者。GitHub 私有仓库的 `workstation/rss-stage1-handoff` 分支包含训练代码、15 个定稿策略、冻结回放、仿真资产、测试与审计脚本。同一版本的 Release 提供续跑包和独立论文包。[下载资产](https://github.com/louielau0610/malecns-fusion-nav/releases/tag/rss-workstation-2026-11-26)
+> **进度更新（2026-11-26 晚）**：Phase 0–3（P1 全部 12 份终模训练、1,400 场 heldout、60,786 拍单核计时及 RSS 2027 Stage-1 6 页匿名定稿）已全部完成并经独立复算验真，详见 [STAGE1_SUMMARY.md](STAGE1_SUMMARY.md) 与 Release ss-stage1-final-2026-11-26。工作站下一阶段任务为 **Phase 4（C3BF-QP/ORCA 修复、0–250 ms 抗时延域随机化、GRU+M2-large 与 Track-Attention 对照）**。
+
+**接手后的第一项训练是 P1 的 `flynav_core_retrain_undirected_yield_s303`。** s101 和 s202 的最终权重已经保存，队列会跳过两者。GitHub 私有仓库的 `workstation/rss-stage1-handoff` 分支包含训练代码、15 个定稿策略、冻结回放、仿真资产、测试与审计脚本。同一版本的 Release 提供续跑包和独立论文包。[下载资产](https://github.com/louielau0610/DrosoNav/releases/tag/rss-workstation-2026-11-26)
 
 ## 1. 在 Linux / A100 工作站恢复
 
@@ -9,7 +11,7 @@
 ```bash
 mkdir -p ~/MaleCNS/malecns_fusion_nav
 cd ~/MaleCNS/malecns_fusion_nav
-gh repo clone louielau0610/malecns-fusion-nav malecns_fusion_nav -- --branch workstation/rss-stage1-handoff
+gh repo clone louielau0610/DrosoNav malecns_fusion_nav -- --branch workstation/rss-stage1-handoff
 cd malecns_fusion_nav
 gh release download rss-workstation-2026-11-26 --pattern rss-workstation-resume.zip --dir ..
 python3.12 workstation/restore.py ../rss-workstation-resume.zip
