@@ -18,7 +18,7 @@ from common.go2.geometry import FOOTPRINT
 DT = 0.1
 WORLD_SLOTS = 9
 POLICY_SLOTS = 8
-RESPONSE = Path(__file__).with_name("models") / "response.json"
+RESPONSE = Path(__file__).with_name("data") / "go2_body_response.json"
 GAMMA = 0.99
 REWARD = dict(geodesic=4.0, progress=4.0, time=0.14, clearance=8.0, smooth=0.02, success=24.0, failure=20.0)
 

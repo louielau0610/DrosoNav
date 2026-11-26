@@ -1,5 +1,4 @@
 from dataclasses import replace
-import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -9,7 +8,6 @@ import torch
 from torch import nn
 
 from channel_competition.flynav_core import FlyNavCore, FlyNavCoreConfig, load_core
-from channel_competition.gru_navigation import BodyAwareGRUNetwork
 from channel_competition.paper_proxy import initial_plant, pack_worlds, remaining_distance, sense
 from channel_competition.paper_worlds import curriculum_batch, heldout_suite, wall
 from channel_competition.policy_runtime import export_policy, PolicyRuntime
@@ -56,14 +54,9 @@ class FlyNavCoreTest(unittest.TestCase):
         self.assertEqual(type(core).__mro__, (FlyNavCore, nn.Module, object))
         self.assertEqual(len(core.initial(1)), 6)
         self.assertEqual(core.budget()["deployment_parameters"], 905)
-        evidence = package / "evidence/flynav_core"
-        for name, key in (("table1_main", "methods"), ("table2_ablations", "methods"),
-                          ("table3_go2w_pure_neural", "episodes"), ("learning_curves", "rows")):
-            with self.subTest(name=name):
-                self.assertTrue(json.loads((evidence / f"{name}.json").read_text(encoding="utf-8"))[key])
-        for obsolete in (weights / "paper_v2_screening", weights / "paper_v3",
-                         package / "evidence/paper_v1"):
-            self.assertFalse(obsolete.exists(), str(obsolete))
+        for seed in (202, 303):
+            other, _ = load_core(weights / f"flynav_core_s{seed}.pt")
+            self.assertEqual(other.budget()["deployment_parameters"], 905)
 
     def test_mirror_equivariance_of_actions_activity_and_state(self):
         ego = self.ego.clone()
@@ -101,6 +94,41 @@ class FlyNavCoreTest(unittest.TestCase):
         for obj in (observation(-0.9, 0.0, 1.1, 0.0)[1], observation(-0.2, -0.25, 0.0, 0.65)[1]):
             _, _, trace = self.model.step(self.ego, obj, self.model.initial(1))
             self.assertEqual(trace["upstream_withdrawal"][0], 0.0)
+
+    def test_p0_default_and_directional_interventions(self):
+        explicit = self.ablated(mask_only_yield_ablation=False, undirected_yield_trigger=False,
+                                m2_single_scale_ablation=False, m2_no_aperture_corridor_ablation=False)
+        baseline = self.model.step(self.ego, self.objects, self.model.initial(1))
+        command, state, trace = explicit.step(self.ego, self.objects, explicit.initial(1))
+        for a, b in [(command, baseline[0]), *zip(state, baseline[1]),
+                     *((trace[k], v) for k, v in baseline[2].items() if torch.is_tensor(v))]:
+            self.assertTrue(torch.equal(a, b))
+        for option in ("m2_single_scale_ablation", "m2_no_aperture_corridor_ablation"):
+            model = self.ablated(**{option: True})
+            _, _, changed = model.step(self.ego, self.objects, model.initial(1))
+            self.assertFalse(torch.equal(changed["local_goal_population"], trace["local_goal_population"]))
+            self.assertTrue(torch.equal(changed["yield_trigger"], trace["yield_trigger"]))
+
+    def test_p0_m5_read_mask_and_unsigned_writer(self):
+        ego, rear = observation(-0.75, 0.03, 1.18, 0.0)
+        mask = self.ablated(mask_only_yield_ablation=True)
+        unsigned = self.ablated(mask_only_yield_ablation=True, undirected_yield_trigger=True)
+        for objects in (rear, self.objects):
+            senses = self.model.sensory(ego, objects)
+            keys = objects[..., 12]
+            memory = self.model.initial(1)[-1]
+            memory[0, 0, 2] = 0.8
+            args = (ego, objects, senses, senses["geometry"], keys, memory, torch.ones(1), 0.1)
+            _, brake, _, original = self.model.track_yield(*args)
+            _, comparison_brake, _, read = mask.track_yield(*args)
+            self.assertTrue(torch.equal(brake, comparison_brake))
+            for name in ("yield_memory", "yield_trigger", "stopping_room_m", "fast_pass_lateness_m"):
+                self.assertTrue(torch.equal(original[name], read[name]))
+            self.assertTrue(torch.equal(read["upstream_withdrawal_by_track"], read["yield_memory"] * senses["moving"]))
+            if objects is rear:
+                _, _, _, write = unsigned.track_yield(*args)
+                self.assertEqual(float(read["yield_trigger"][0, 0]), 0.0)
+                self.assertGreater(float(write["yield_trigger"][0, 0]), 0.0)
 
     def test_ablation_switches_change_the_targeted_computation(self):
         _, state, normal = self.model.step(self.ego, self.objects, self.model.initial(1))
@@ -152,12 +180,11 @@ class FlyNavCoreTest(unittest.TestCase):
             _, _, prior, _ = self.model.policy(ego, boxes*0, prior)
         self.assertLess(abs(prior[3].item()), 0.025)
 
-    def test_obstacles_reach_both_critics(self):
-        for model in (self.model, BodyAwareGRUNetwork()):
-            state = model.initial(1)
-            _, v, _, _ = model.policy(self.ego, self.objects, state)
-            _, empty, _, _ = model.policy(self.ego, self.objects*0, state)
-            self.assertGreater((v-empty).abs().item(), 1e-5)
+    def test_obstacles_reach_critic(self):
+        state = self.model.initial(1)
+        _, v, _, _ = self.model.policy(self.ego, self.objects, state)
+        _, empty, _, _ = self.model.policy(self.ego, self.objects*0, state)
+        self.assertGreater((v-empty).abs().item(), 1e-5)
 
     def test_geodesic_is_reward_only_and_detours(self):
         spec = dict(pattern="wall", start=[0,0,0], goal=[4,0,0], limits=[-1,5,-2.5,2.5],
@@ -408,7 +435,7 @@ class FlyNavCoreTest(unittest.TestCase):
 
     def test_resume_accepts_only_extension_of_same_physical_protocol(self):
         from channel_competition.paper_benchmark import compatible_extension
-        previous = dict(suite="heldout100", cases=["a"], models="final", bio_checkpoint="v37",
+        previous = dict(suite="heldout100", cases=["a"], models="final", 
                         onnx_backend="openvino", protocol_round=3, layout_seed=10, controllers=["a","b"])
         requested = dict(previous, controllers=["a","b","core_no_intent"])
         self.assertTrue(compatible_extension(previous, requested))
@@ -423,7 +450,7 @@ class FlyNavCoreTest(unittest.TestCase):
             return dict(preset=f"{method}_s{seed}", case="same_layout", safe_completed=passed,
                         completion_time_s=1.0 if passed else None, min_clearance_m=.1, mean_ms=2.)
         ours = [observation("core", 101, True), observation("core", 202, False)]
-        other = [observation("gru", 202, True), observation("gru", 101, False)]
+        other = [observation("core_no_intent", 202, True), observation("core_no_intent", 101, False)]
         test = paired(ours, other, by_seed=True)
         self.assertEqual((test["n"], test["mcnemar"]["ours_only"], test["mcnemar"]["other_only"]), (2,1,1))
         with self.assertRaises(ValueError):

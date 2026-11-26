@@ -8,7 +8,7 @@ from statistics import NormalDist
 import numpy as np
 from scipy.stats import binomtest, wilcoxon
 
-from channel_competition.paper_benchmark import CORE_ABLATIONS, FORMAL_BASELINES, TRAIN_SEEDS, TRAINED
+from channel_competition.paper_benchmark import TRAIN_SEEDS
 from channel_competition.paper_worlds import FAMILIES
 from common.experiment import save_json
 
@@ -117,133 +117,57 @@ def aggregate_seeds(groups):
     return mean
 
 
-def mirror_pair_intervals(data):
-    """Resample the ten layout pairs within each family, keeping trained seeds fixed."""
-    rng = np.random.default_rng(7483)
-    samples = rng.integers(0, 10, size=(10000, len(FAMILIES), 10))
-    draws, observed = {}, {}
-    for method in (*TRAINED, *FORMAL_BASELINES):
-        rows = ([row for seed in TRAIN_SEEDS for row in data[f"{method}_s{seed}"]]
-                if method in TRAINED else data[method])
-        pair_values = []
-        for family in FAMILIES:
-            groups = {}
-            for row in rows:
-                if row["family"] == family:
-                    groups.setdefault(row["layout_pair"], []).append(float(row["safe_completed"]))
-            pair_values.append([np.mean(groups[key]) for key in sorted(groups)])
-        values = np.asarray(pair_values)
-        draws[method] = values[np.arange(len(FAMILIES))[None,:,None], samples].mean(2)
-        observed[method] = values.mean(1)
-    def effect(distribution, estimate):
-        # Bootstrap distribution recentered under H0: paired mean difference is zero.
-        extreme = np.abs(distribution-estimate) >= abs(estimate)-1e-12
-        return dict(difference=float(estimate), ci95=np.quantile(distribution,[.025,.975]).tolist(),
-                    ci99=np.quantile(distribution,[.005,.995]).tolist(),
-                    p_empirical=float((1+extreme.sum())/(len(distribution)+1)))
-    contrasts = {}
-    for method in (*TRAINED[1:], *FORMAL_BASELINES):
-        diff = draws["flynav_core"]-draws[method]
-        estimate = observed["flynav_core"]-observed[method]
-        contrasts[method] = effect(diff.mean(1),estimate.mean())
-    f4 = FAMILIES.index("returning_and_rear")
-    other = "astar_dynamic_mppi"
-    returning = effect(draws["flynav_core"][:,f4]-draws[other][:,f4], observed["flynav_core"][f4]-observed[other][f4])
-    returning.update(base_layouts=10, reflected_cases=20, replicates=len(samples), comparator=other)
-    return dict(replicates=len(samples), seed=7483, base_layouts=50,
-                scope="Percentile intervals resample 10 base layouts within each family with replacement. "
-                      "All methods, training seeds and reflections stay paired. Training seeds are fixed. "
-                      "Deterministic baselines enter each case once. Two-sided empirical p uses the absolute "
-                      "centered bootstrap difference with a plus-one correction.",
-                safe_pass95={m:np.quantile(x.mean(1),[.025,.975]).tolist() for m,x in draws.items()},
-                paired_ours_minus_other95={m:x["ci95"] for m,x in contrasts.items()},
-                paired_differences=contrasts, f4_mppi_pooled=returning)
-
-
 def tables_for_benchmark(benchmark):
-    rows = benchmark["episodes"]
-    data = {label: [r for r in rows if r["preset"] == label] for label in benchmark["controllers"]}
-    expected = {r["case"] for r in rows}
-    if benchmark["suite"] != "heldout100" or len(expected) != 100 or any(
-        len(r) != 100 or {x["case"] for x in r} != expected for r in data.values()
-    ):
-        raise ValueError("Tables 1 and 2 require all 100 paired episodes for each included method")
-    by_method = {
-        method: aggregate_seeds({seed: data[f"{method}_s{seed}"] for seed in TRAIN_SEEDS}) for method in TRAINED
-    }
-    by_method.update({name: series(data[name]) for name in FORMAL_BASELINES})
-    per_seed, f4 = {}, {}
-    for seed in TRAIN_SEEDS:
-        ours = data[f"flynav_core_s{seed}"]
-        baselines = {name: data[name] for name in FORMAL_BASELINES}
-        baselines.update({name: data[f"{name}_s{seed}"] for name in TRAINED[1:]})
-        per_seed[str(seed)] = {name: paired(ours, baseline) for name, baseline in baselines.items()}
-        holm(per_seed[str(seed)])
-        family = "returning_and_rear"
-        f4[str(seed)] = paired([r for r in ours if r["family"] == family],
-                               [r for r in data["astar_dynamic_mppi"] if r["family"] == family])
-    holm(f4)
-    base = data["flynav_core_s101"]
-    ablations = ("flynav_core_s101", *(name for name in CORE_ABLATIONS if name in data), "flynav_core_u4_s101", "flynav_core_u16_s101")
-    matrix = {name: series(data[name]) for name in ablations}
-    ablation_tests = {name: paired(base, data[name]) for name in ablations if name != "flynav_core_s101"}
-    holm(ablation_tests)
-    mechanism_tests = {}
-    for name, group, key in (("core_unit_population", "family", "competing_walls"),
-                             ("core_unit_population", "pattern", "staggered"),
-                             ("core_unit_population", "family", "dense_mixed"),
-                             ("core_no_intent", "family", "competing_walls"),
-                             ("core_no_intent", "pattern", "symmetric_wall"),
-                             ("core_global_clamp", "family", "returning_and_rear"),
-                             ("core_global_clamp", "pattern", "rear")):
-        if name not in data:
-            continue
-        mechanism_tests[f"{name}_{key}"] = paired([r for r in base if r[group] == key],
-                                                  [r for r in data[name] if r[group] == key])
-    holm(mechanism_tests)
-    dense_exploratory = {
-        name: paired([r for r in base if r["family"] == "dense_mixed"],
-                     [r for r in data[name] if r["family"] == "dense_mixed"])
-        for name in ("core_single_timescale", "core_no_intent") if name in data
-    }
-    holm(dense_exploratory)
-    scope = dict(
-        episodes_per_seed=100, distinct_layouts=50, mirror_pairs=True,
-        protocol_round=benchmark.get("protocol_round", 1), layout_seed=benchmark.get("layout_seed"),
-        safe_pass="MuJoCo whole-body obstacle-region clearance without contact, boundary excursion or excessive tilt",
-        latency="CPU decision update including native input encoding, excluding the shared estimator, held steps and trace serialization",
-        sampling="Wilson intervals use episode counts. Reflections and repeated layout evaluations across training seeds are correlated.",
-        pairing="Exact two-sided McNemar and two-sided paired Wilcoxon. Completion time uses mutual safe passes. "
-                "Holm adjusts binary tests across comparators within each seed, separately across the three F4 "
-                "seed comparisons, the overall ablations and the mechanism subgroups. Pooled tests pair (seed, case). "
-                "Holm corrects the two learned comparators separately for each pooled endpoint.",
-        seed_primary=101,
-    )
-    if "core_no_intent" in data:
-        scope.update(analysis_round="3.5", evaluated_configurations=len(data), heldout_episodes=len(rows))
-    main = dict(protocol=scope, methods=by_method, paired_by_training_seed=per_seed, f4_mppi_by_training_seed=f4)
-    if scope["protocol_round"] >= 3:
-        def pooled(name):
-            return [row for seed in TRAIN_SEEDS for row in data[f"{name}_s{seed}"]]
-        comparisons = {name: paired(pooled("flynav_core"), pooled(name), by_seed=True) for name in TRAINED[1:]}
-        holm(comparisons)
-        for field in ("completion_time_s", "min_clearance_m", "decision_ms"):
-            adjust_holm(row["wilcoxon"][field] for row in comparisons.values())
-        main["paired_pooled_across_seeds"] = comparisons
-        main["layout_pair_bootstrap"] = mirror_pair_intervals(data)
-        main["f4_mppi_pooled"] = main["layout_pair_bootstrap"]["f4_mppi_pooled"]
-        witnesses = {}
+    """Summarize DorsoNav and pair each intervention with its seed-matched policy."""
+    episodes = benchmark["episodes"]
+    if benchmark["suite"] != "heldout100":
+        raise ValueError("The formal analysis requires heldout100")
+    data = {name: [row for row in episodes if row["preset"] == name] for name in benchmark["controllers"]}
+    controls = {seed: data[f"flynav_core_s{seed}"] for seed in TRAIN_SEEDS}
+    cases = {row["case"] for row in controls[101]}
+    if len(cases) != 100 or any(len(rows) != 100 or {r["case"] for r in rows} != cases for rows in data.values()):
+        raise ValueError("Expected 100 matched episodes for each controller")
+    layout = {row["case"]: (row["family"], row["layout_pair"]) for row in controls[101]}
+    families = [[key for key in sorted(set(layout.values())) if key[0] == family] for family in FAMILIES]
+    keys = [key for group in families for key in group]
+    if any(len(group) != 10 for group in families) or any(list(layout.values()).count(key) != 2 for key in keys):
+        raise ValueError("Expected ten mirrored base layouts in each of five families")
+    if any(layout[r["case"]] != (r["family"], r["layout_pair"]) for r in episodes):
+        raise ValueError("Layout identity differs between paired controllers")
+
+    def clusters(rows, field):
+        cells = {key: [] for key in keys}
         for row in rows:
-            if row["safe_completed"] and row["case"] not in witnesses:
-                witnesses[row["case"]] = dict(method=row["preset"], trajectory=row["source"])
-        main["observed_layout_feasibility"] = dict(passed_by_some_controller=rate(len(witnesses), len(expected)),
-                                                    without_witness=sorted(expected-witnesses.keys()),
-                                                    witnesses=witnesses)
-    return (
-        main,
-        dict(protocol=scope, methods=matrix, paired_vs_full=ablation_tests, mechanism_subgroups=mechanism_tests,
-             dense_motor_and_intent_exploratory=dense_exploratory),
-    )
+            cells[layout[row["case"]]].append(row[field])
+        return np.array([np.mean(cells[key]) for key in keys]).reshape(5, 10)
+
+    samples = np.random.default_rng(101).integers(0, 10, (10000, 5, 10))
+    def resampled_means(values):
+        return values[np.arange(5)[None, :, None], samples].mean(axis=(1, 2))
+
+    pooled = [row for group in controls.values() for row in group]
+    policy = aggregate_seeds(controls)
+    policy["safe_pass"]["layout_ci95"] = np.quantile(
+        resampled_means(clusters(pooled, "safe_completed")), [.025,.975]).tolist()
+    comparisons = {}
+    for name, group in data.items():
+        if name in {f"flynav_core_s{s}" for s in TRAIN_SEEDS}:
+            continue
+        seed_suffix = name.rsplit("_s", 1)[-1]
+        seed = int(seed_suffix) if seed_suffix.isdecimal() else 101
+        reference = controls[seed]
+        delta = 100 * (clusters(group, "safe_completed") - clusters(reference, "safe_completed"))
+        draws = resampled_means(delta)
+        estimate = float(delta.mean())
+        gap = clusters(group, "min_clearance_m") - clusters(reference, "min_clearance_m")
+        comparisons[name] = dict(reference_seed=seed, delta_pp=estimate,
+            ci95_pp=np.quantile(draws, [.025,.975]).tolist(),
+            two_sided_p=float((1+np.count_nonzero(abs(draws-estimate) >= abs(estimate)-1e-10))/(len(draws)+1)),
+            clearance_wilcoxon=wilcoxon_pair(gap.ravel().round(12), np.zeros(50)))
+    protocol = dict(distinct_layouts=50, resamples=10000, bootstrap_seed=101, families=list(FAMILIES),
+                    interval="Percentile, stratified by family, keeping mirrors and training seeds paired.")
+    return (dict(protocol=protocol, methods={"flynav_core": policy}),
+            dict(methods={k:series(v) for k,v in data.items()}, paired_vs_full=comparisons))
 
 
 def table_for_go2w(experiment):
@@ -294,90 +218,37 @@ def curves_with_intervals(curves):
         for family in row["by_family"].values():
             family["safe_pass_wilson95"] = rate(family["passed"], family["n"])["wilson95"]
             family["contact_wilson95"] = rate(family["contacts"], family["n"])["wilson95"]
-    if not all("episodes" in r for r in curves["rows"]):
-        return curves
-    # Integrate each validation case over the same checkpoints before pairing.
-    comparisons = {}
-    for seed in TRAIN_SEEDS:
-        by_model = {name: sorted((r for r in curves["rows"] if r["method"] == name and r["seed"] == seed),
-                                 key=lambda r: r["environment_steps"]) for name in TRAINED}
-        if not all(by_model.values()):
-            continue
-        x = np.asarray([r["environment_steps"] for r in by_model["flynav_core"]], dtype=float)
-        if len(x) < 2:
-            continue
-        cases = sorted(e["case"] for e in by_model["flynav_core"][0]["episodes"])
-        areas = {}
-        for method, rows in by_model.items():
-            if [r["environment_steps"] for r in rows] != x.tolist():
-                raise ValueError("Validation efficiency comparisons require a common training budget")
-            outcomes = [{e["case"]: float(e["safe"]) for e in row["episodes"]} for row in rows]
-            y = np.asarray([[score[c] for c in cases] for score in outcomes])
-            areas[method] = ((y[1:]+y[:-1])*0.5*np.diff(x)[:,None]).sum(0)/(x[-1]-x[0])
-        for method in TRAINED[1:]:
-            test = wilcoxon_pair(areas["flynav_core"], areas[method])
-            comparisons[f"{method}_s{seed}"] = dict(**test, core_mean_auc=float(areas["flynav_core"].mean()),
-                                                    comparator_mean_auc=float(areas[method].mean()))
-    ordered = sorted(comparisons.values(), key=lambda t: t["p"])
-    adjusted = 0.0
-    for i, test in enumerate(ordered):
-        adjusted = max(adjusted, min(1.0, (len(ordered)-i)*test["p"]))
-        test["p_holm"] = adjusted
-    curves["paired_sample_efficiency"] = dict(
-        metric="Area under validation safe-pass versus environment steps, normalized by training budget. "
-               "Two-sided signed-rank over paired cases, with Holm correction across GRUs and seeds. "
-               "Mirror layouts are correlated.", tests=comparisons)
     return curves
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--benchmark", type=Path, required=True)
-    parser.add_argument("--go2w", type=Path, required=True)
-    parser.add_argument("--curves", type=Path, required=True)
+    parser.add_argument("--go2w", type=Path)
+    parser.add_argument("--curves", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--latency", type=Path, help="Serial CPU benchmark on matched pilot layouts")
     parser.add_argument("--transfer-reference", type=Path, help="Previous Table 3 with the frozen adapters' legged transfer results")
     args = parser.parse_args()
     load = lambda path: json.loads(path.read_text(encoding="utf-8"))
     benchmark = load(args.benchmark)
-    if benchmark.get("protocol_round", 1) >= 2 and args.latency is None:
-        parser.error("Table 1 requires --latency from the serial CPU benchmark")
     main_table, ablations = tables_for_benchmark(benchmark)
     if args.latency:
         serial = load(args.latency)
         main_table["serial_cpu_latency"] = serial
-        for method, row in main_table["methods"].items():
-            sample = serial["methods"][method]
-            row["heldout_pool_mean_decision_ms"] = row["mean_decision_ms"]
-            row.update(mean_decision_ms=sample["mean_ms"], p95_decision_ms=sample["p95_ms"], backend=sample["backend"])
-        for name, test in (*main_table["paired_by_training_seed"]["101"].items(), *ablations["paired_vs_full"].items()):
-            if name in serial["paired_vs_core"]:
-                latency = serial["paired_vs_core"][name]
-                test["wilcoxon"]["serial_decision_ms"] = latency.get("all_24_layouts", latency)
-                if "base_12_mirror_pairs" in latency:
-                    test["wilcoxon"]["serial_decision_base12_ms"] = latency["base_12_mirror_pairs"]
-        for name, row in ablations["methods"].items():
-            key = "flynav_core" if name == "flynav_core_s101" else name
-            if key in serial["methods"]:
-                sample = serial["methods"][key]
-                row["heldout_pool_mean_decision_ms"] = row["mean_decision_ms"]
-                row.update(mean_decision_ms=sample["mean_ms"], p95_decision_ms=sample["p95_ms"], backend=sample["backend"])
-        main_table["protocol"] = dict(main_table["protocol"], latency=serial["scope"],
-            paired_latency_scope=serial["pairing"])
     args.output.mkdir(parents=True, exist_ok=True)
-    field = table_for_go2w(load(args.go2w))
-    if args.transfer_reference:
-        field["legged_transfer"] = load(args.transfer_reference)["legged_transfer"]
-    for name, table in (
-        ("table1_main", main_table), ("table2_ablations", ablations),
-        ("table3_go2w_pure_neural", field),
-        ("learning_curves", curves_with_intervals(load(args.curves))),
-    ):
+    tables = {"table1_main": main_table, "table2_ablations": ablations}
+    if args.go2w:
+        tables["table3_go2w_pure_neural"] = table_for_go2w(load(args.go2w))
+        if args.transfer_reference:
+            tables["table3_go2w_pure_neural"]["legged_transfer"] = load(args.transfer_reference)["legged_transfer"]
+    if args.curves:
+        tables["learning_curves"] = curves_with_intervals(load(args.curves))
+    for name, table in tables.items():
         save_json(args.output / f"{name}.json", table)
     for name, row in main_table["methods"].items():
         value = row["safe_pass"]
-        print(name, f"{value['count']}/{value['n']}", value["wilson95"], f"{row['mean_decision_ms']:.3f} ms")
+        print(name, f"{value['count']}/{value['n']}", value["layout_ci95"], f"{row['mean_decision_ms']:.3f} ms")
 
 
 if __name__ == "__main__":

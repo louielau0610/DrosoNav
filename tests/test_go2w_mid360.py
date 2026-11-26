@@ -75,10 +75,25 @@ def scan(t, settings):
 
 
 class Mid360Tests(unittest.TestCase):
+    def test_hesai_cloud_timestamps_are_absolute_seconds(self):
+        settings = dict(site(), cloud_format="hesai_pointcloud2")
+        validate_site(settings)
+        points = np.array([(1., 2., 3., 10.), (2., 3., 4., 10.08)],
+                          dtype=[("x", "<f4"), ("y", "<f4"), ("z", "<f4"), ("timestamp", "<f8")])
+        fields = [NS(name=name, offset=points.dtype.fields[name][1],
+                     datatype=8 if name == "timestamp" else 7) for name in points.dtype.names]
+        msg = NS(header=header(10., "laser"), fields=fields, is_bigendian=False,
+                 height=1, width=2, point_step=20, row_step=40, data=points.tobytes())
+        xyz, times = decode_cloud(msg, settings)
+        np.testing.assert_allclose(xyz, [[1, 2, 3], [2, 3, 4]])
+        np.testing.assert_allclose(times, [10., 10.08])
+        with self.assertRaisesRegex(ValueError, "scan stamps"):
+            decode_cloud(msg, dict(settings, cloud_format="livox_pointcloud2"))
+
     def test_region_reference_tracks_lateral_offset_until_the_rear_clears(self):
         # Along this course the finish coordinate is field y, lateral offset is field x.
         shadow = Go2WShadow(
-            dict(site(), goal_field_xy_m=[0.0, 3.5], region_far_edge_m=2.5), "field-v37-region"
+            dict(site(), goal_field_xy_m=[0.0, 3.5], region_far_edge_m=2.5), "field-flynav-core"
         )
         route = shadow.route
         for x in (-0.8, 0.8):
@@ -90,38 +105,6 @@ class Mid360Tests(unittest.TestCase):
         close = type(route)(dict(site(), goal_field_xy_m=[3.0, 0.0], region_far_edge_m=2.8))
         target, _ = close.update([], [2.9, 0.4, 0.0], 0.0)
         self.assertGreater(target[0] - 0.4, 2.8)
-
-    def test_region_consumer_accepts_only_its_armed_profile_and_stops_at_the_finish(self):
-        from common.go2w_route_drive import route_command
-
-        row = dict(kind="proposal", profile="field-v37-region", box_motion="edges",
-                   cloud_start_s=10.0, forward_mps=-0.1, yaw_rate_rps=0.3, route={"status": "approach"})
-        with self.assertRaises(ValueError):
-            route_command(row, 10.1)
-        self.assertEqual(route_command(row, 10.1, "field-v37-region")[1], dict(x=-0.1, y=0.0, z=0.3))
-        row["route"]["status"] = "passed"
-        self.assertEqual(route_command(row, 10.1, "field-v37-region"), ("passed", None))
-
-    def test_region_motor_readout_reflects_steering_and_ignores_slot_order(self):
-        import torch
-
-        settings = dict(site(), goal_field_xy_m=[4.7, 0.0], region_far_edge_m=4.2)
-        readout = Go2WShadow(settings, "field-v37-region").navigator.region_readout
-        pose = torch.tensor([[4.32, 0.4, 0.8]])
-        ego = torch.zeros(1, 13)
-        ego[:, 2], ego[:, 3] = pose[:, 2].sin(), pose[:, 2].cos()
-        ego[:, 4:8] = torch.tensor([[0.2, 0.3, 0.1, -0.2]])
-        objects = torch.zeros(1, 8, 13)
-        objects[0, 0, [0, 1, 7, 8, 9, 11]] = torch.tensor([0.17, -0.15, 1.0, 0.15, 0.3, 1.0])
-        native = torch.tensor([[0.3, -0.15]])
-        with torch.no_grad():
-            actual = readout(pose, ego, objects, native)
-            pose[:, 1:] *= -1
-            ego[:, [2, 5, 7]] *= -1
-            objects[..., [1, 10]] *= -1
-            reflection = torch.tensor([1.0, -1.0])
-            reflected = readout(pose, ego, objects.flip(1), native * reflection)
-        torch.testing.assert_close(reflected, actual * reflection)
 
     def test_site_report_keeps_missing_field_measurements_visible(self):
         profile = Path(__file__).resolve().parents[1] / "common" / "go2w_orin_mid360.json"
@@ -197,7 +180,7 @@ class Mid360Tests(unittest.TestCase):
         self.assertAlmostEqual(report["max_odom_gap_s"], 0.20)
         self.assertAlmostEqual(report["max_paired_scan_age_s"], 0.24)
         self.assertAlmostEqual(report["arrival_age_range_s"]["cloud"][0], 0.101)
-        shadow = Go2WShadow(settings, "field-v37", 0)
+        shadow = Go2WShadow(settings, "field-flynav-core", 0)
         self.assertIsNone(shadow.frame(rows[0]))
         self.assertIsNotNone(shadow.frame(rows[1]))
         # An actual 1 ms overshoot must wait for more odometry.
@@ -249,7 +232,7 @@ class Mid360Tests(unittest.TestCase):
             np.testing.assert_allclose(box["half_size"], [0.5, 0.05], atol=0.055)
             self.assertLess(abs(np.sin(box["yaw"])), 0.03)
         predictions = io.StringIO()
-        stats = replay(io.StringIO(output.getvalue()), predictions, "field-v37", 7)
+        stats = replay(io.StringIO(output.getvalue()), predictions, "field-flynav-core", 7)
         results = [json.loads(line) for line in predictions.getvalue().splitlines()][1:]
         self.assertEqual(stats, dict(frames=6, proposals=6, drops=0))
         self.assertEqual(len(results[0]["ego"]), 13)
@@ -328,7 +311,7 @@ class Mid360Tests(unittest.TestCase):
             field_frame(xyz, times, history, settings, 12.0)
 
     def test_visible_edge_motion_and_reacquisition(self):
-        shadow = Go2WShadow(site(), "field-v37", 0)
+        shadow = Go2WShadow(site(), "field-flynav-core", 0)
 
         def observe(step, center, half):
             shadow.update_tracks([dict(center=center, half_size=half, yaw=np.pi / 2)], step)
@@ -343,9 +326,8 @@ class Mid360Tests(unittest.TestCase):
             velocity = observe(25 + 5 * i, [1.16, 0.09 - 0.04 * i], [0.29, 0.1])
             np.testing.assert_allclose(velocity, [0.0, -0.4 if i == 2 else 0.0], atol=1e-8)
 
-    def test_v37_must_clear_box_and_hold_route_heading_before_stop(self):
+    def test_route_waits_for_clearance_and_heading(self):
         from channel_competition.go2w_route import SingleObstacleRoute
-        from common.go2w_route_drive import route_command
 
         settings = dict(
             site(), goal_field_xy_m=[0.0, 4.0], limits_field_xmin_xmax_ymin_ymax_m=[-3.0, 3.0, -2.0, 6.0]
@@ -355,22 +337,13 @@ class Mid360Tests(unittest.TestCase):
 
         def check(x, y, angle, stamp):
             _, info = route.update([box], [x, y, np.pi / 2 + angle], stamp)
-            row = dict(
-                kind="proposal",
-                profile="field-v37",
-                box_motion="edges",
-                route=info,
-                cloud_start_s=stamp - 0.15,
-                forward_mps=0.25,
-                yaw_rate_rps=-0.2,
-            )
-            return route_command(row, stamp)
+            return info["status"]
 
-        self.assertEqual(check(0.0, 0.0, 0.0, 1.0)[0], "approach")
-        self.assertEqual(check(0.8, 2.5, -0.4, 2.0)[0], "returning")
-        self.assertEqual(check(0.0, 3.0, -0.5, 3.0)[0], "returning")
-        self.assertEqual(check(0.03, 3.3, 0.02, 3.2)[1]["x"], 0.25)
-        self.assertEqual(check(0.03, 3.4, 0.02, 3.6), ("rejoined", None))
+        self.assertEqual(check(0.0, 0.0, 0.0, 1.0), "approach")
+        self.assertEqual(check(0.8, 2.5, -0.4, 2.0), "returning")
+        self.assertEqual(check(0.0, 3.0, -0.5, 3.0), "returning")
+        self.assertEqual(check(0.03, 3.3, 0.02, 3.2), "returning")
+        self.assertEqual(check(0.03, 3.4, 0.02, 3.6), "rejoined")
 
     def test_return_reference_stays_ahead_at_original_marker(self):
         from channel_competition.go2w_route import SingleObstacleRoute
@@ -393,7 +366,7 @@ class Mid360Tests(unittest.TestCase):
         empty = NS(header=header(10.0, "laser"), timebase=10**10, points=[])
         with self.assertRaisesRegex(ValueError, "Empty"):
             decode_cloud(empty, settings)
-        shadow = Go2WShadow(settings, "field-v37", 0)
+        shadow = Go2WShadow(settings, "field-flynav-core", 0)
         for i in range(19):
             t = 10 + i * 0.1
             boxes = [dict(center=[1.0 + i * 0.05, 0.0], half_size=[0.3, 0.1], yaw=0.0)] if i < 6 else []

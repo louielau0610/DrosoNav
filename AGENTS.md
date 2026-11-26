@@ -1,20 +1,10 @@
-# MaleCNS 工作约定
+# DorsoNav 工作约定
 
-## 唯一维护主线
+本仓库的导航策略是 [DorsoNav](channel_competition/flynav_core.py)，Python 类名为 `FlyNavCore`。训练、MuJoCo 仿真、ONNX 导出和离线回放入口见[模块说明](channel_competition/README.md)。
 
-当前唯一维护主线是 [FlyNavCore](channel_competition/flynav_core.py)。定稿权重统一放在 [models/flynav_core](channel_competition/models/flynav_core/)，正式统计证据统一放在 [evidence/flynav_core](channel_competition/evidence/flynav_core/)。新开发、训练和论文评测从[模块说明](channel_competition/README.md)所列入口开展。策略仅使用因果观测。环境真值用于环境推进、训练奖励与评价。
-
-## 只读冻结范围
-
-禁止对 v37、v37_region、v38 和经典规划基线开展新开发。以下文件的算法、参数和验收资产保持冻结，主线可以调用既有接口。
-
-- `channel_competition/` 下的 `bio_navigation.py`、`fly_navigation.py`、`spatial_navigation.py`、`object_motion.py`、`crossing_choice.py`、`passage_intent.py`、`passage_recovery.py`、`region_readout.py`、`circuit_v38.py`、`classical_navigation.py`、`train.py`、`simulate.py`。
-- `channel_competition/models/` 下的 `v37.pt`、`region_readout.pt`、`response.json`、`dynamic_mppi_parameters.json`，以及 `channel_competition/data/`、`deployment/` 和保留的 v37 现场标定。[四障碍标定](channel_competition/evidence/go2w_v37_region_02.json) · [单障碍回线记录](channel_competition/evidence/go2w_v37_route_01.json)
-- `python -m channel_competition.go2w_field_verify deployment/first_trial` 是冻结的离线验收协议。209 帧主决策与 9 帧区域决策的前进、偏航误差均须为零。
-
-## Git、实验输出与现场操作
-
-- 严禁自动执行 `git push`，包括分支、标签和强制推送。远程发布由用户决定并操作。
-- Git 追踪树保留 FlyNavCore 工程、测试、定稿权重、正式证据及冻结基线的必要依赖。运行输出写入被忽略的 `runs/` 或 `results/`。本地 `runs/paper_v3/` 是论文原始记录归档。
-- Windows 下每次只运行一个 PyTorch/MuJoCo 多进程评测池，`--workers` 最大为 6。区分足式 MuJoCo、轮足离线回放、运动学闭环和实车记录。实机动作需用户单独明确授权。
-- 代码、配置、文档、日志和交付物中禁止写入任何哈希值。校验与实际风险相称。
+- 控制器仅接收因果观测。环境真值用于仿真推进、训练奖励与评价。
+- 定稿权重只读。独立训练和评测写入新的 `runs/` 子目录。
+- 在验证集或 `calibration100` 上选参。锁定后在 `heldout100` 上评测一次。五家族内分别重采样十个基础布局，保留镜像和训练种子，重复 10,000 次。净空使用 50 个配对布局均值的双侧 Wilcoxon 检验。
+- 每台机器同一时间只运行一个 MuJoCo / OpenVINO 评测池，最多六个 worker。单核延迟计时在训练与其他高负载任务结束后单独执行。
+- 区分足式仿真、旧机 MID-360 离线回放和新机 PandarXT-16 静态测量。实机动作需要单独授权。
+- 禁止自动执行 `git push`。代码、日志及交付材料中禁止计算或记录哈希值。

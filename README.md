@@ -16,8 +16,10 @@ python -m channel_competition.train_e2e --models flynav_core \
   --seeds 101 202 303 --device cuda --output runs/dorsonav/training
 ```
 
-在足式 Go2 的 MuJoCo 评测中，完整策略安全通过 **271/300** 场，按布局分层的 95% 区间为 **84.0%–95.7%**。三个训练种子共享五个场景家族，每家族十个基础布局，各有两个镜像。统计时保留镜像和训练种子的配对关系。超参数在验证或校准布局上锁定。
+在足式 Go2 的 MuJoCo 评测中，完整策略安全通过 **271/300** 场，按布局分层的 95% 区间为 **84.0%–95.7%**。三个训练种子共享五个场景家族，每家族十个基础布局，各有两个镜像。统计时保留镜像和训练种子的配对关系。超参数在验证或校准布局上锁定。[三种子结果](channel_competition/evidence/flynav_core/legged_results.json) · [主策略消融](channel_competition/evidence/flynav_core/table2_ablations.json)
 
 ## 仿真与现场证据
 
 旧机 MID-360 记录支持因果离线回放及运动学穿越实验。新机 PandarXT-16 已有静态延迟测量，在线闭环穿越仍待实测。[训练、对照实验与论文进度](https://github.com/louielau0610/DorsoNav/issues/2)
+
+导出、仿真评测和离线回放的命令见[模块说明](channel_competition/README.md)。实验交接与历史复现材料保存在[工作站交接分支](https://github.com/louielau0610/DorsoNav/tree/workstation/rss-stage1-handoff)和[工作站 Release](https://github.com/louielau0610/DorsoNav/releases/tag/rss-workstation-2026-11-26)。

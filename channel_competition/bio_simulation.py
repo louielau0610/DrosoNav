@@ -24,7 +24,7 @@ from common.go2.completion import (
     obstacle_tail_clearances,
 )
 from common.go2.world import DynamicCourse, MovingWorld
-from channel_competition.bio_navigation import BioNavigator
+from channel_competition.flynav_core import FlyNavCoreNavigator
 from channel_competition.evaluation import episode_metrics
 
 
@@ -51,60 +51,13 @@ def protocol(heading_cue="landmarks"):
     return plan
 
 
-def build_navigator(nav_map, plan, seed):
-    controller = plan.get("controller", "bio_direct")
-    if controller == "bio_direct":
-        return (
-            BioNavigator(nav_map, plan["bio_checkpoint"], intent_seed=plan["intent_seed"]),
-            "bio_direct",
-            "neural",
-        )
-    if controller == "bio_v38":
-        from channel_competition.circuit_v38 import CircuitV38Config, V38Navigator
-
-        cfg = plan.get("v38_config")
-        if isinstance(cfg, dict):
-            cfg = CircuitV38Config(**cfg)
-        label = plan.get("controller_label", "bio_v38")
-        return (
-            V38Navigator(nav_map, plan["bio_checkpoint"], intent_seed=plan["intent_seed"], config=cfg),
-            label,
-            "neural",
-        )
-    if controller in ("flynav_core", "gru"):
-        from channel_competition.flynav_core import FlyNavCoreNavigator
-
-        if controller == "flynav_core":
-            navigator = FlyNavCoreNavigator(
-                nav_map, plan["controller_checkpoint"], plan.get("intent_seed"), plan.get("core_config"),
-                runtime=plan.get("controller_runtime"), backend=plan.get("controller_backend", "onnxruntime"),
-            )
-        else:
-            from channel_competition.gru_navigation import GRUNavigator
-
-            navigator = GRUNavigator(nav_map, plan["controller_checkpoint"], plan.get("controller_runtime"),
-                                     plan.get("controller_backend", "onnxruntime"))
-        return navigator, plan.get("controller_label", controller), "neural"
-    if controller in ("astar_dynamic_mppi", "astar_dwa", "apf"):
-        import json as _json
-        from channel_competition.classical_navigation import ClassicalNavigator
-
-        params = dict(plan.get("classical_parameters", {}))
-        if controller == "astar_dynamic_mppi":
-            method = "mppi"
-            default_p = Path(__file__).with_name("models") / "dynamic_mppi_parameters.json"
-            params = _json.loads(default_p.read_text(encoding="utf-8")) | params
-        elif controller == "astar_dwa":
-            method = "dwa"
-            params.setdefault("route_guidance", True)
-        else:
-            method = "apf"
-        return (
-            ClassicalNavigator(nav_map, method=method, seed=seed, parameters=params),
-            plan.get("controller_label", controller),
-            "classical",
-        )
-    raise ValueError(f"Unknown controller: {controller}")
+def build_navigator(nav_map, plan):
+    if plan["controller"] != "flynav_core":
+        raise ValueError(f"Unknown DorsoNav controller: {plan['controller']}")
+    return FlyNavCoreNavigator(
+        nav_map, plan["controller_checkpoint"], plan.get("intent_seed"), plan.get("core_config"),
+        runtime=plan.get("controller_runtime"), backend=plan.get("controller_backend", "onnxruntime"),
+    )
 
 
 def navigate(job):
@@ -127,9 +80,9 @@ def navigate(job):
     completion = PointArrival(PointArrivalParameters(**plan["completion"]))
     # No environment object or actor motion schedule crosses this boundary.
     nav_map = SimpleNamespace(goal=course.goal.copy(), limits=list(course.limits))
-    navigator, label, controller_kind = build_navigator(nav_map, plan, seed)
-    if isinstance(navigator, BioNavigator):
-        navigator.trace_activity = plan.get("trace_activity")
+    navigator = build_navigator(nav_map, plan)
+    navigator.trace_activity = plan.get("trace_activity")
+    label = plan.get("controller_label", "flynav_core")
     association = DetectionAssociation(plan.get("remember_box_axes", True))
     names_for_recording = {}
     rng = np.random.default_rng(seed + 390031)
@@ -386,7 +339,7 @@ def navigate(job):
     row = dict(
         method=label,
         navigator=label,
-        controller_kind=controller_kind,
+        controller_kind="neural",
         task=spec["name"],
         spec=spec,
         seed=seed,

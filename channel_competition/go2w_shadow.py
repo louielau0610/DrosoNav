@@ -2,16 +2,15 @@
 
 import argparse
 import json
-import math
 import sys
+from pathlib import Path
 from time import perf_counter
 from types import SimpleNamespace
 
 import numpy as np
 
-from channel_competition.bio_navigation import BioNavigator
+from channel_competition.flynav_core import FlyNavCoreNavigator
 from channel_competition.go2w_route import ObstacleRegionRoute, SingleObstacleRoute
-from channel_competition.region_readout import RegionMotorReadout
 from common.go2.dynamic_sensing import ObstacleTracks
 from common.go2.localization import DT
 from common.go2w_mid360 import validate_site, vector
@@ -40,11 +39,11 @@ def observe_box_motion(track, detection, stamp, previous_scan):
     track["observed_velocity"] = observed_velocity
 
 
-FIELD_PROFILES = ("field-v37", "field-v37-region", "field-v38", "field-flynav-core")
+FIELD_PROFILES = ("field-flynav-core",)
 
 
 class Go2WShadow:
-    def __init__(self, site, profile="field-v37", intent_seed=0, *, checkpoint=None, runtime=None, route_mode=None, backend="onnxruntime"):
+    def __init__(self, site, profile="field-flynav-core", intent_seed=0, *, checkpoint=None, runtime=None, route_mode=None, backend="onnxruntime"):
         if profile not in FIELD_PROFILES:
             raise ValueError("Unknown Go2-W navigation profile")
         validate_site(site)
@@ -52,32 +51,13 @@ class Go2WShadow:
             goal=np.array([*site["goal_field_xy_m"], 0.0]),
             limits=site["limits_field_xmin_xmax_ymin_ymax_m"],
         )
-        if profile == "field-flynav-core":
-            from channel_competition.flynav_core import FlyNavCoreNavigator
-
-            self.navigator = FlyNavCoreNavigator(course, checkpoint, intent_seed=intent_seed, runtime=runtime, backend=backend)
-        elif profile == "field-v38":
-            from channel_competition.circuit_v38 import V38Navigator
-
-            self.navigator = V38Navigator(course, intent_seed=intent_seed)
-        else:
-            self.navigator = BioNavigator(course, intent_seed=intent_seed)
+        if checkpoint is None:
+            checkpoint = Path(__file__).with_name("models") / "flynav_core/flynav_core_s101.pt"
+        self.navigator = FlyNavCoreNavigator(course, checkpoint, intent_seed=intent_seed, runtime=runtime, backend=backend)
         self.tracks = ObstacleTracks(measurement_std=site["box_measurement_std_m"], maximum_age_s=1.2)
         self.profile = profile
-        region = profile == "field-v37-region" if route_mode is None else route_mode == "region"
-        if route_mode is None and profile in ("field-v38", "field-flynav-core"):
-            region = site.get("region_far_edge_m") is not None
+        region = site.get("region_far_edge_m") is not None if route_mode is None else route_mode == "region"
         self.route = ObstacleRegionRoute(site) if region else SingleObstacleRoute(site)
-        if profile == "field-v37-region":
-            # Effective positive gains from the paired four-obstacle development branches.
-            model = self.navigator.model
-            for weight, gain in (
-                (model.raw_local_goal, 2.5),
-                (model.raw_local_hazard, 10.0),
-                (model.raw_local_choice, 7.5),
-            ):
-                weight.detach().fill_(math.log(math.expm1(gain)))
-            self.navigator.region_readout = RegionMotorReadout.from_checkpoint(self.route)
         self.box_motion = "edges"
         self.last_box_stamp = None
         self.next_id = 1
@@ -222,14 +202,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, help="Capture JSONL or - for stdin")
     parser.add_argument("--output", required=True, help="New proposal log")
-    parser.add_argument("--profile", choices=FIELD_PROFILES, default="field-v37")
+    parser.add_argument("--profile", choices=FIELD_PROFILES, default="field-flynav-core")
     parser.add_argument("--checkpoint")
     parser.add_argument("--runtime", help="Exported single-tick FlyNavCore ONNX graph")
     parser.add_argument("--backend", choices=("onnxruntime", "openvino"), default="onnxruntime")
     parser.add_argument("--intent-seed", type=int, default=0)
     args = parser.parse_args()
-    if args.profile == "field-flynav-core" and args.checkpoint is None:
-        parser.error("--profile field-flynav-core requires --checkpoint")
     source = sys.stdin if args.input == "-" else open(args.input, encoding="utf-8")
     try:
         with open(args.output, "x", encoding="utf-8") as dest:

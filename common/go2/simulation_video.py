@@ -37,7 +37,7 @@ def render(source, output, label=None, clearance_audit=None):
         raise ValueError("Episode has no recorded joint configurations")
     budget = row.get("controller_budget", row.get("neural_budget", {}))
     architecture = budget.get("architecture", "hDeltaK/PFG")
-    authority = "v37 neural navigation"
+    authority = "DorsoNav"
     command_columns = list(row.get("command_columns", ("forward", "yaw")))
     yaw_column = command_columns.index("yaw")
     command_interface = " / ".join(command_columns)

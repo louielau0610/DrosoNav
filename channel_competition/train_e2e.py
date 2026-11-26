@@ -1,4 +1,4 @@
-"""Identical sensing, curriculum and optimizer budgets for FlyNavCore and GRU."""
+"""Train DorsoNav with recurrent PPO on the five-family curriculum."""
 
 import argparse
 from dataclasses import asdict, dataclass
@@ -13,16 +13,19 @@ import torch
 from torch.nn import functional as F
 from torch.utils._pytree import tree_leaves, tree_map
 
-from channel_competition.bio_navigation import BioParameters
 from channel_competition.flynav_core import FlyNavCore, FlyNavCoreConfig, load_core
-from channel_competition.gru_navigation import BodyAwareGRUNetwork, GRU_UNITS, load_gru
 from channel_competition.paper_proxy import REWARD, advance, initial_plant, pack_worlds, sense
 from channel_competition.paper_worlds import approach_curriculum, curriculum_batch, egress_batch, validation_suite, VALIDATION_LAYOUT_SEED
 from common.experiment import save_json
 
 
 CAPACITY = {"flynav_core": 8, "flynav_core_u4": 4, "flynav_core_u16": 16}
-METHODS = (*CAPACITY, *GRU_UNITS)
+RETRAIN = {
+    "flynav_core_retrain_undirected_yield": dict(mask_only_yield_ablation=True, undirected_yield_trigger=True),
+    "flynav_core_retrain_single_timescale": dict(single_timescale_ablation=True),
+}
+DEFAULT_METHODS = ("flynav_core",)
+METHODS = (*CAPACITY, *RETRAIN)
 SEEDS = (101, 202, 303)
 DEFAULT_OUTPUT = Path("runs/flynav_core")
 
@@ -46,9 +49,11 @@ class TrainingSchedule:
 
 
 def new_model(method):
+    if method in RETRAIN:
+        return FlyNavCore(FlyNavCoreConfig(**RETRAIN[method]))
     if method in CAPACITY:
         return FlyNavCore(FlyNavCoreConfig(units=CAPACITY[method]))
-    return BodyAwareGRUNetwork(BioParameters(units=GRU_UNITS[method]))
+    raise ValueError(f"Unknown DorsoNav model: {method}")
 
 
 def select(a, reset, fallback):
@@ -288,7 +293,7 @@ def checkpoint(folder, model, optimizer, method, seed, config, rows, round_index
                       initialization="fresh PyTorch initialization with architectural priors",
                       validation_layout_seed=VALIDATION_LAYOUT_SEED) | provenance,
     )
-    if method in CAPACITY:
+    if isinstance(model, FlyNavCore):
         payload["config"] = asdict(model.config)
     staged = path.with_suffix(".pending")
     torch.save(payload, staged)
@@ -392,11 +397,7 @@ def save_curves(output, config):
 def train_egress(output, initial_checkpoint, config, device, graphs, *, partial_wheel=False, bilateral_sweep=False,
                  wide_wheel_domain=False):
     """Offline transfer on synthetic fields using direct reward and delayed wheel response."""
-    architecture = torch.load(initial_checkpoint, map_location="cpu", weights_only=True)["architecture"]
-    loader = load_gru if architecture == BodyAwareGRUNetwork.architecture else load_core
-    if bilateral_sweep and loader is not load_core:
-        raise ValueError("Bilateral sweep receptors belong to FlyNavCore")
-    model, parent = loader(initial_checkpoint, {"bilateral_sweep":True}) if bilateral_sweep else loader(initial_checkpoint)
+    model, parent = load_core(initial_checkpoint, {"bilateral_sweep": True} if bilateral_sweep else None)
     model = model.to(device)
     with torch.no_grad():
         model.log_std.clamp_(min=-0.70)
@@ -472,7 +473,7 @@ def main():
                         help="Sample all rectangle orientations and include complete packets in wheel adaptation")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--device", default="cuda")
-    parser.add_argument("--models", nargs="+", choices=METHODS, default=METHODS)
+    parser.add_argument("--models", nargs="+", choices=METHODS, default=DEFAULT_METHODS)
     parser.add_argument("--seeds", nargs="+", type=int, default=SEEDS)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--approach-parent-dir", type=Path,
@@ -480,7 +481,7 @@ def main():
     parser.add_argument("--validation-route-axis", action="store_true",
                         help="Use the MuJoCo course direction for a separate checkpoint validation")
     parser.add_argument("--validation-checkpoint", type=Path, help="Evaluate one checkpoint on the fixed validation set")
-    parser.add_argument("--egress-checkpoint", type=Path, help="Adapt a trained core or GRU to synthetic Go2-W short exits")
+    parser.add_argument("--egress-checkpoint", type=Path, help="Adapt a trained DorsoNav policy to synthetic Go2-W short exits")
     parser.add_argument("--partial-wheel-returns", action="store_true",
                         help="Include partial rectangular contours and displaced scan viewpoints during wheel adaptation")
     parser.add_argument("--eager", action="store_true", help="Use uncaptured PyTorch windows")
@@ -494,9 +495,7 @@ def main():
     device = torch.device(args.device)
     torch.set_num_threads(1)
     if args.validation_checkpoint is not None:
-        payload = torch.load(args.validation_checkpoint, map_location="cpu", weights_only=True)
-        loader = load_gru if payload["architecture"] == BodyAwareGRUNetwork.architecture else load_core
-        model, _ = loader(args.validation_checkpoint)
+        model, _ = load_core(args.validation_checkpoint)
         model.to(device)
         cases, rng = validation_suite(schedule.validation_pairs)
         world = pack_worlds(cases, rng, schedule.validation_steps, device, randomized=False,

@@ -1,0 +1,4547 @@
+{
+  "protocol": {
+    "episodes_per_seed": 100,
+    "distinct_layouts": 50,
+    "mirror_pairs": true,
+    "protocol_round": 3,
+    "layout_seed": 4000079,
+    "safe_pass": "MuJoCo whole-body obstacle-region clearance without contact, boundary excursion or excessive tilt",
+    "latency": "All decision ticks including causal encoding, across all 24 pilot layouts. One controller at a time with rotating serial order. Estimator, held commands, serialization and model loading are outside the timer.",
+    "sampling": "Wilson intervals use episode counts. Reflections and repeated layout evaluations across training seeds are correlated."
+  },
+  "methods": {
+    "flynav_core": {
+      "safe_pass": {
+        "n": 300,
+        "count": 271,
+        "rate": 0.9033333333333333,
+        "wilson95": [
+          0.8646182980304887,
+          0.9318497051817106
+        ],
+        "seed_mean": 0.9033333333333333,
+        "seed_sd": 0.011547005383792525
+      },
+      "contact": {
+        "n": 300,
+        "count": 27,
+        "rate": 0.09,
+        "wilson95": [
+          0.06259022560547937,
+          0.12777701079864834
+        ],
+        "seed_mean": 0.09000000000000001,
+        "seed_sd": 0.017320508075688773
+      },
+      "timeout": {
+        "n": 300,
+        "count": 2,
+        "rate": 0.006666666666666667,
+        "wilson95": [
+          0.0018301483579117872,
+          0.023977583250306963
+        ],
+        "seed_mean": 0.006666666666666667,
+        "seed_sd": 0.005773502691896258
+      },
+      "boundary": {
+        "n": 300,
+        "count": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.012642971224546029
+        ],
+        "seed_mean": 0.0,
+        "seed_sd": 0.0
+      },
+      "tilt": {
+        "n": 300,
+        "count": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.012642971224546029
+        ],
+        "seed_mean": 0.0,
+        "seed_sd": 0.0
+      },
+      "fall": {
+        "n": 300,
+        "count": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.012642971224546029
+        ],
+        "seed_mean": 0.0,
+        "seed_sd": 0.0
+      },
+      "mean_success_time_s": 13.32110701107011,
+      "mean_episode_min_clearance_m": 0.12460652185264347,
+      "worst_clearance_m": -0.2322497002766456,
+      "mean_decision_ms": 1.492116267863827,
+      "episode_p95_mean_ms": 4.634065215708688,
+      "mean_state_to_command_tick_ms": 1.2307642743927243,
+      "decisions_over_100_ms": {
+        "n": 39861,
+        "count": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          9.636207445255356e-05
+        ]
+      },
+      "params": 905,
+      "by_family": {
+        "static_clutter": {
+          "safe_pass": {
+            "n": 60,
+            "count": 58,
+            "rate": 0.9666666666666667,
+            "wilson95": [
+              0.886362257256914,
+              0.9908106807438021
+            ],
+            "seed_mean": 0.9666666666666667,
+            "seed_sd": 0.028867513459481315
+          },
+          "contact": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "timeout": {
+            "n": 60,
+            "count": 2,
+            "rate": 0.03333333333333333,
+            "wilson95": [
+              0.009189319256197877,
+              0.11363774274308597
+            ],
+            "seed_mean": 0.03333333333333333,
+            "seed_sd": 0.02886751345948129
+          },
+          "boundary": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "tilt": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "fall": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "mean_success_time_s": 14.555862068965517,
+          "mean_episode_min_clearance_m": 0.12180255608678513,
+          "worst_clearance_m": -0.01563053172220208,
+          "mean_decision_ms": 3.5509678083877576,
+          "episode_p95_mean_ms": 4.809218160711073,
+          "mean_state_to_command_tick_ms": 1.3153415311097787,
+          "decisions_over_100_ms": {
+            "n": 9522,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.00040326713784817695
+            ]
+          },
+          "params": 905
+        },
+        "competing_walls": {
+          "safe_pass": {
+            "n": 60,
+            "count": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ],
+            "seed_mean": 1.0,
+            "seed_sd": 0.0
+          },
+          "contact": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "timeout": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "boundary": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "tilt": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "fall": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "mean_success_time_s": 8.613666666666665,
+          "mean_episode_min_clearance_m": 0.2031386531583016,
+          "worst_clearance_m": 0.058429748864242514,
+          "mean_decision_ms": 3.3371716814159527,
+          "episode_p95_mean_ms": 4.514450414280872,
+          "mean_state_to_command_tick_ms": 1.1264507957564855,
+          "decisions_over_100_ms": {
+            "n": 5169,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0007426206372792837
+            ]
+          },
+          "params": 905
+        },
+        "dynamic_crossing": {
+          "safe_pass": {
+            "n": 60,
+            "count": 54,
+            "rate": 0.9,
+            "wilson95": [
+              0.7985053527602123,
+              0.9533571655261158
+            ],
+            "seed_mean": 0.9,
+            "seed_sd": 0.08660254037844388
+          },
+          "contact": {
+            "n": 60,
+            "count": 6,
+            "rate": 0.1,
+            "wilson95": [
+              0.046642834473884176,
+              0.2014946472397877
+            ],
+            "seed_mean": 0.09999999999999999,
+            "seed_sd": 0.08660254037844387
+          },
+          "timeout": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "boundary": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "tilt": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "fall": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "mean_success_time_s": 10.372222222222222,
+          "mean_episode_min_clearance_m": 0.29302860783091883,
+          "worst_clearance_m": -0.19468117867896273,
+          "mean_decision_ms": 3.354788104758862,
+          "episode_p95_mean_ms": 4.640151175747936,
+          "mean_state_to_command_tick_ms": 1.1653965226612581,
+          "decisions_over_100_ms": {
+            "n": 6357,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0006039230572815335
+            ]
+          },
+          "params": 905
+        },
+        "returning_and_rear": {
+          "safe_pass": {
+            "n": 60,
+            "count": 48,
+            "rate": 0.8,
+            "wilson95": [
+              0.6821819419437212,
+              0.881714946771025
+            ],
+            "seed_mean": 0.7999999999999999,
+            "seed_sd": 0.04999999999999999
+          },
+          "contact": {
+            "n": 60,
+            "count": 12,
+            "rate": 0.2,
+            "wilson95": [
+              0.11828505322897497,
+              0.31781805805627894
+            ],
+            "seed_mean": 0.19999999999999998,
+            "seed_sd": 0.05
+          },
+          "timeout": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "boundary": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "tilt": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "fall": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "mean_success_time_s": 11.859166666666667,
+          "mean_episode_min_clearance_m": -0.005840172910597481,
+          "worst_clearance_m": -0.2322497002766456,
+          "mean_decision_ms": 3.4062130418105823,
+          "episode_p95_mean_ms": 4.591781909596951,
+          "mean_state_to_command_tick_ms": 1.1911930616864947,
+          "decisions_over_100_ms": {
+            "n": 6160,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0006232247935574087
+            ]
+          },
+          "params": 905
+        },
+        "dense_mixed": {
+          "safe_pass": {
+            "n": 60,
+            "count": 51,
+            "rate": 0.85,
+            "wilson95": [
+              0.7388541093022145,
+              0.9190255941983225
+            ],
+            "seed_mean": 0.85,
+            "seed_sd": 0.04999999999999999
+          },
+          "contact": {
+            "n": 60,
+            "count": 9,
+            "rate": 0.15,
+            "wilson95": [
+              0.08097440580167743,
+              0.26114589069778543
+            ],
+            "seed_mean": 0.15,
+            "seed_sd": 0.05
+          },
+          "timeout": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "boundary": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "tilt": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "fall": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "mean_success_time_s": 21.95333333333333,
+          "mean_episode_min_clearance_m": 0.010902965097809263,
+          "worst_clearance_m": -0.19870619987846688,
+          "mean_decision_ms": 3.430218713976542,
+          "episode_p95_mean_ms": 4.614724418206606,
+          "mean_state_to_command_tick_ms": 1.3554394607496048,
+          "decisions_over_100_ms": {
+            "n": 12653,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.00030350848852712524
+            ]
+          },
+          "params": 905
+        }
+      },
+      "by_pattern": {
+        "arc": {
+          "safe_pass": {
+            "n": 24,
+            "count": 19,
+            "rate": 0.7916666666666666,
+            "wilson95": [
+              0.5952954674681133,
+              0.9075517464714814
+            ],
+            "seed_mean": 0.7916666666666666,
+            "seed_sd": 0.14433756729740646
+          },
+          "contact": {
+            "n": 24,
+            "count": 5,
+            "rate": 0.20833333333333334,
+            "wilson95": [
+              0.09244825352851854,
+              0.40470453253188654
+            ],
+            "seed_mean": 0.20833333333333334,
+            "seed_sd": 0.14433756729740646
+          },
+          "timeout": {
+            "n": 24,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.13797620467498012
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "boundary": {
+            "n": 24,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.13797620467498012
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "tilt": {
+            "n": 24,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.13797620467498012
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "fall": {
+            "n": 24,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.13797620467498012
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "mean_success_time_s": 14.284210526315789,
+          "mean_episode_min_clearance_m": -0.0676806320611964,
+          "worst_clearance_m": -0.2322497002766456,
+          "mean_decision_ms": 3.3644257748610946,
+          "episode_p95_mean_ms": 4.590541255796173,
+          "mean_state_to_command_tick_ms": 1.1709467850039499,
+          "decisions_over_100_ms": {
+            "n": 2924,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0013120446836767676
+            ]
+          },
+          "params": 905
+        },
+        "continuous_crossing": {
+          "safe_pass": {
+            "n": 36,
+            "count": 30,
+            "rate": 0.8333333333333334,
+            "wilson95": [
+              0.6810920568872054,
+              0.9212955240498188
+            ],
+            "seed_mean": 0.8333333333333334,
+            "seed_sd": 0.14433756729740646
+          },
+          "contact": {
+            "n": 36,
+            "count": 6,
+            "rate": 0.16666666666666666,
+            "wilson95": [
+              0.07870447595018114,
+              0.3189079431127946
+            ],
+            "seed_mean": 0.16666666666666666,
+            "seed_sd": 0.14433756729740646
+          },
+          "timeout": {
+            "n": 36,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.09641862859446362
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "boundary": {
+            "n": 36,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.09641862859446362
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "tilt": {
+            "n": 36,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.09641862859446362
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "fall": {
+            "n": 36,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.09641862859446362
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "mean_success_time_s": 12.474,
+          "mean_episode_min_clearance_m": 0.23952823460800296,
+          "worst_clearance_m": -0.19468117867896273,
+          "mean_decision_ms": 3.4092109003259377,
+          "episode_p95_mean_ms": 4.743884037209984,
+          "mean_state_to_command_tick_ms": 1.2049806122544278,
+          "decisions_over_100_ms": {
+            "n": 4497,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0008534979194091983
+            ]
+          },
+          "params": 905
+        },
+        "cut_in": {
+          "safe_pass": {
+            "n": 18,
+            "count": 12,
+            "rate": 0.6666666666666666,
+            "wilson95": [
+              0.437494672959451,
+              0.8372122524916629
+            ],
+            "seed_mean": 0.6666666666666666,
+            "seed_sd": 0.0
+          },
+          "contact": {
+            "n": 18,
+            "count": 6,
+            "rate": 0.3333333333333333,
+            "wilson95": [
+              0.16278774750833697,
+              0.5625053270405489
+            ],
+            "seed_mean": 0.3333333333333333,
+            "seed_sd": 0.0
+          },
+          "timeout": {
+            "n": 18,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.17587922364665756
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "boundary": {
+            "n": 18,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.17587922364665756
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "tilt": {
+            "n": 18,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.17587922364665756
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "fall": {
+            "n": 18,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.17587922364665756
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "mean_success_time_s": 10.4,
+          "mean_episode_min_clearance_m": 0.11924936543920106,
+          "worst_clearance_m": -0.1680661356984946,
+          "mean_decision_ms": 3.328716183118191,
+          "episode_p95_mean_ms": 4.53163220113816,
+          "mean_state_to_command_tick_ms": 1.1914867367457884,
+          "decisions_over_100_ms": {
+            "n": 1491,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.002569810194938476
+            ]
+          },
+          "params": 905
+        },
+        "interleaved": {
+          "safe_pass": {
+            "n": 60,
+            "count": 51,
+            "rate": 0.85,
+            "wilson95": [
+              0.7388541093022145,
+              0.9190255941983225
+            ],
+            "seed_mean": 0.85,
+            "seed_sd": 0.04999999999999999
+          },
+          "contact": {
+            "n": 60,
+            "count": 9,
+            "rate": 0.15,
+            "wilson95": [
+              0.08097440580167743,
+              0.26114589069778543
+            ],
+            "seed_mean": 0.15,
+            "seed_sd": 0.05
+          },
+          "timeout": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "boundary": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "tilt": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "fall": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "mean_success_time_s": 21.95333333333333,
+          "mean_episode_min_clearance_m": 0.010902965097809263,
+          "worst_clearance_m": -0.19870619987846688,
+          "mean_decision_ms": 3.430218713976542,
+          "episode_p95_mean_ms": 4.614724418206606,
+          "mean_state_to_command_tick_ms": 1.3554394607496048,
+          "decisions_over_100_ms": {
+            "n": 12653,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.00030350848852712524
+            ]
+          },
+          "params": 905
+        },
+        "rear": {
+          "safe_pass": {
+            "n": 18,
+            "count": 17,
+            "rate": 0.9444444444444444,
+            "wilson95": [
+              0.7424269921812742,
+              0.9901248090216969
+            ],
+            "seed_mean": 0.9444444444444445,
+            "seed_sd": 0.0962250448649376
+          },
+          "contact": {
+            "n": 18,
+            "count": 1,
+            "rate": 0.05555555555555555,
+            "wilson95": [
+              0.00987519097830307,
+              0.25757300781872583
+            ],
+            "seed_mean": 0.05555555555555555,
+            "seed_sd": 0.09622504486493763
+          },
+          "timeout": {
+            "n": 18,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.17587922364665756
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "boundary": {
+            "n": 18,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.17587922364665756
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "tilt": {
+            "n": 18,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.17587922364665756
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "fall": {
+            "n": 18,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.17587922364665756
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "mean_success_time_s": 10.178823529411764,
+          "mean_episode_min_clearance_m": -0.04847576572626413,
+          "worst_clearance_m": -0.09177464480243014,
+          "mean_decision_ms": 3.5394262564356245,
+          "episode_p95_mean_ms": 4.6535858231234455,
+          "mean_state_to_command_tick_ms": 1.2178944222039279,
+          "decisions_over_100_ms": {
+            "n": 1745,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.002196573509461833
+            ]
+          },
+          "params": 905
+        },
+        "shifted_apertures": {
+          "safe_pass": {
+            "n": 30,
+            "count": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260314,
+              1.0
+            ],
+            "seed_mean": 1.0,
+            "seed_sd": 0.0
+          },
+          "contact": {
+            "n": 30,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.11351339317396873
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "timeout": {
+            "n": 30,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.11351339317396873
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "boundary": {
+            "n": 30,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.11351339317396873
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "tilt": {
+            "n": 30,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.11351339317396873
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "fall": {
+            "n": 30,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.11351339317396873
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "mean_success_time_s": 12.010666666666669,
+          "mean_episode_min_clearance_m": 0.14955541717310916,
+          "worst_clearance_m": 0.04113116542325962,
+          "mean_decision_ms": 3.5800863594202474,
+          "episode_p95_mean_ms": 4.865329988145579,
+          "mean_state_to_command_tick_ms": 1.3502518696369457,
+          "decisions_over_100_ms": {
+            "n": 3603,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.001065047872093092
+            ]
+          },
+          "params": 905
+        },
+        "staggered": {
+          "safe_pass": {
+            "n": 30,
+            "count": 28,
+            "rate": 0.9333333333333333,
+            "wilson95": [
+              0.7867654163738309,
+              0.9815229762087296
+            ],
+            "seed_mean": 0.9333333333333332,
+            "seed_sd": 0.05773502691896257
+          },
+          "contact": {
+            "n": 30,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.11351339317396873
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "timeout": {
+            "n": 30,
+            "count": 2,
+            "rate": 0.06666666666666667,
+            "wilson95": [
+              0.01847702379127039,
+              0.21323458362616918
+            ],
+            "seed_mean": 0.06666666666666667,
+            "seed_sd": 0.05773502691896258
+          },
+          "boundary": {
+            "n": 30,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.11351339317396873
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "tilt": {
+            "n": 30,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.11351339317396873
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "fall": {
+            "n": 30,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.11351339317396873
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "mean_success_time_s": 17.282857142857143,
+          "mean_episode_min_clearance_m": 0.09404969500046106,
+          "worst_clearance_m": -0.01563053172220208,
+          "mean_decision_ms": 3.5218492573552664,
+          "episode_p95_mean_ms": 4.753106333276566,
+          "mean_state_to_command_tick_ms": 1.2804311925826117,
+          "decisions_over_100_ms": {
+            "n": 5919,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0006485837663226938
+            ]
+          },
+          "params": 905
+        },
+        "stalled_after_crossing": {
+          "safe_pass": {
+            "n": 24,
+            "count": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250198,
+              1.0
+            ],
+            "seed_mean": 1.0,
+            "seed_sd": 0.0
+          },
+          "contact": {
+            "n": 24,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.13797620467498012
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "timeout": {
+            "n": 24,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.13797620467498012
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "boundary": {
+            "n": 24,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.13797620467498012
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "tilt": {
+            "n": 24,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.13797620467498012
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "fall": {
+            "n": 24,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.13797620467498012
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "mean_success_time_s": 7.745,
+          "mean_episode_min_clearance_m": 0.37327916766529273,
+          "worst_clearance_m": 0.04646324868837609,
+          "mean_decision_ms": 3.273153911408251,
+          "episode_p95_mean_ms": 4.484551883554861,
+          "mean_state_to_command_tick_ms": 1.1060203882715032,
+          "decisions_over_100_ms": {
+            "n": 1860,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0020610437666327714
+            ]
+          },
+          "params": 905
+        },
+        "symmetric_wall": {
+          "safe_pass": {
+            "n": 60,
+            "count": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ],
+            "seed_mean": 1.0,
+            "seed_sd": 0.0
+          },
+          "contact": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "timeout": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "boundary": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "tilt": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "fall": {
+            "n": 60,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.06017185214208983
+            ],
+            "seed_mean": 0.0,
+            "seed_sd": 0.0
+          },
+          "mean_success_time_s": 8.613666666666665,
+          "mean_episode_min_clearance_m": 0.2031386531583016,
+          "worst_clearance_m": 0.058429748864242514,
+          "mean_decision_ms": 3.3371716814159527,
+          "episode_p95_mean_ms": 4.514450414280872,
+          "mean_state_to_command_tick_ms": 1.1264507957564855,
+          "decisions_over_100_ms": {
+            "n": 5169,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0007426206372792837
+            ]
+          },
+          "params": 905
+        }
+      },
+      "by_seed": {
+        "101": {
+          "safe_pass": {
+            "n": 100,
+            "count": 91,
+            "rate": 0.91,
+            "wilson95": [
+              0.837737871472837,
+              0.9519274599974348
+            ]
+          },
+          "contact": {
+            "n": 100,
+            "count": 8,
+            "rate": 0.08,
+            "wilson95": [
+              0.04109346148438063,
+              0.14998107700948732
+            ]
+          },
+          "timeout": {
+            "n": 100,
+            "count": 1,
+            "rate": 0.01,
+            "wilson95": [
+              0.0017674320641406435,
+              0.054486196178705294
+            ]
+          },
+          "boundary": {
+            "n": 100,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.03699349820698566
+            ]
+          },
+          "tilt": {
+            "n": 100,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.03699349820698566
+            ]
+          },
+          "fall": {
+            "n": 100,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.03699349820698566
+            ]
+          },
+          "mean_success_time_s": 13.015824175824177,
+          "mean_episode_min_clearance_m": 0.12562115331742438,
+          "worst_clearance_m": -0.2322497002766456,
+          "mean_decision_ms": 3.5888706382080295,
+          "episode_p95_mean_ms": 4.789505298889708,
+          "mean_state_to_command_tick_ms": 1.2960612835407506,
+          "decisions_over_100_ms": {
+            "n": 12992,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.00029559138843501375
+            ]
+          },
+          "params": 905,
+          "by_family": {
+            "static_clutter": {
+              "safe_pass": {
+                "n": 20,
+                "count": 19,
+                "rate": 0.95,
+                "wilson95": [
+                  0.763868806553258,
+                  0.9911185511992047
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 1,
+                "rate": 0.05,
+                "wilson95": [
+                  0.008881448800795375,
+                  0.236131193446742
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 13.318947368421053,
+              "mean_episode_min_clearance_m": 0.12344630002363244,
+              "worst_clearance_m": -0.010265429950136351,
+              "mean_decision_ms": 3.818279667195847,
+              "episode_p95_mean_ms": 5.127503745607099,
+              "mean_state_to_command_tick_ms": 1.4031421832835869,
+              "decisions_over_100_ms": {
+                "n": 3070,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0012497257494106194
+                ]
+              },
+              "params": 905
+            },
+            "competing_walls": {
+              "safe_pass": {
+                "n": 20,
+                "count": 20,
+                "rate": 1.0,
+                "wilson95": [
+                  0.8388748419471808,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 8.279,
+              "mean_episode_min_clearance_m": 0.20617199541465783,
+              "worst_clearance_m": 0.058429748864242514,
+              "mean_decision_ms": 3.5645381782970893,
+              "episode_p95_mean_ms": 4.599605244293343,
+              "mean_state_to_command_tick_ms": 1.2039556658283468,
+              "decisions_over_100_ms": {
+                "n": 1658,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0023115675687981506
+                ]
+              },
+              "params": 905
+            },
+            "dynamic_crossing": {
+              "safe_pass": {
+                "n": 20,
+                "count": 20,
+                "rate": 1.0,
+                "wilson95": [
+                  0.8388748419471808,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 11.115,
+              "mean_episode_min_clearance_m": 0.30217081219652564,
+              "worst_clearance_m": -0.13448534196879414,
+              "mean_decision_ms": 3.3918008709648753,
+              "episode_p95_mean_ms": 4.5360905065899715,
+              "mean_state_to_command_tick_ms": 1.1922899160525364,
+              "decisions_over_100_ms": {
+                "n": 2222,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.001725845659613791
+                ]
+              },
+              "params": 905
+            },
+            "returning_and_rear": {
+              "safe_pass": {
+                "n": 20,
+                "count": 15,
+                "rate": 0.75,
+                "wilson95": [
+                  0.531299122381256,
+                  0.8881382985923343
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 5,
+                "rate": 0.25,
+                "wilson95": [
+                  0.11186170140766566,
+                  0.46870087761874396
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 11.472,
+              "mean_episode_min_clearance_m": -0.0102731003708806,
+              "worst_clearance_m": -0.2322497002766456,
+              "mean_decision_ms": 3.571927381505404,
+              "episode_p95_mean_ms": 4.885791248525492,
+              "mean_state_to_command_tick_ms": 1.250766900622025,
+              "decisions_over_100_ms": {
+                "n": 1934,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.001982339062470006
+                ]
+              },
+              "params": 905
+            },
+            "dense_mixed": {
+              "safe_pass": {
+                "n": 20,
+                "count": 17,
+                "rate": 0.85,
+                "wilson95": [
+                  0.6395811352592431,
+                  0.9476312541037835
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 3,
+                "rate": 0.15,
+                "wilson95": [
+                  0.052368745896216595,
+                  0.3604188647407569
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 21.848235294117647,
+              "mean_episode_min_clearance_m": 0.006589759323186675,
+              "worst_clearance_m": -0.19870619987846688,
+              "mean_decision_ms": 3.597807093076934,
+              "episode_p95_mean_ms": 4.798535749432631,
+              "mean_state_to_command_tick_ms": 1.430151751917258,
+              "decisions_over_100_ms": {
+                "n": 4108,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0009342429320696333
+                ]
+              },
+              "params": 905
+            }
+          },
+          "by_pattern": {
+            "arc": {
+              "safe_pass": {
+                "n": 8,
+                "count": 5,
+                "rate": 0.625,
+                "wilson95": [
+                  0.3057423946026274,
+                  0.8631557141764026
+                ]
+              },
+              "contact": {
+                "n": 8,
+                "count": 3,
+                "rate": 0.375,
+                "wilson95": [
+                  0.13684428582359742,
+                  0.6942576053973726
+                ]
+              },
+              "timeout": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "boundary": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "tilt": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "fall": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "mean_success_time_s": 13.767999999999997,
+              "mean_episode_min_clearance_m": -0.09974902044346205,
+              "worst_clearance_m": -0.2322497002766456,
+              "mean_decision_ms": 3.488543874965205,
+              "episode_p95_mean_ms": 4.730462506267941,
+              "mean_state_to_command_tick_ms": 1.210484012703264,
+              "decisions_over_100_ms": {
+                "n": 822,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.004651569353492796
+                ]
+              },
+              "params": 905
+            },
+            "continuous_crossing": {
+              "safe_pass": {
+                "n": 12,
+                "count": 12,
+                "rate": 1.0,
+                "wilson95": [
+                  0.7575059933447593,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 12,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.2424940066552408
+                ]
+              },
+              "timeout": {
+                "n": 12,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.2424940066552408
+                ]
+              },
+              "boundary": {
+                "n": 12,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.2424940066552408
+                ]
+              },
+              "tilt": {
+                "n": 12,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.2424940066552408
+                ]
+              },
+              "fall": {
+                "n": 12,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.2424940066552408
+                ]
+              },
+              "mean_success_time_s": 13.356666666666667,
+              "mean_episode_min_clearance_m": 0.23511461547278287,
+              "worst_clearance_m": -0.13448534196879414,
+              "mean_decision_ms": 3.4045058848957246,
+              "episode_p95_mean_ms": 4.537272923334967,
+              "mean_state_to_command_tick_ms": 1.220929322061352,
+              "decisions_over_100_ms": {
+                "n": 1603,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.002390689386066425
+                ]
+              },
+              "params": 905
+            },
+            "cut_in": {
+              "safe_pass": {
+                "n": 6,
+                "count": 4,
+                "rate": 0.6666666666666666,
+                "wilson95": [
+                  0.2999933151383921,
+                  0.9032285888942196
+                ]
+              },
+              "contact": {
+                "n": 6,
+                "count": 2,
+                "rate": 0.3333333333333333,
+                "wilson95": [
+                  0.09677141110578047,
+                  0.700006684861608
+                ]
+              },
+              "timeout": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "boundary": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "tilt": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "fall": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "mean_success_time_s": 10.184999999999999,
+              "mean_episode_min_clearance_m": 0.14707608831597355,
+              "worst_clearance_m": -0.14707822895290368,
+              "mean_decision_ms": 3.5015392948519057,
+              "episode_p95_mean_ms": 4.8781658154136185,
+              "mean_state_to_command_tick_ms": 1.2638550292938322,
+              "decisions_over_100_ms": {
+                "n": 487,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00782627211222885
+                ]
+              },
+              "params": 905
+            },
+            "interleaved": {
+              "safe_pass": {
+                "n": 20,
+                "count": 17,
+                "rate": 0.85,
+                "wilson95": [
+                  0.6395811352592431,
+                  0.9476312541037835
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 3,
+                "rate": 0.15,
+                "wilson95": [
+                  0.052368745896216595,
+                  0.3604188647407569
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 21.848235294117647,
+              "mean_episode_min_clearance_m": 0.006589759323186675,
+              "worst_clearance_m": -0.19870619987846688,
+              "mean_decision_ms": 3.597807093076934,
+              "episode_p95_mean_ms": 4.798535749432631,
+              "mean_state_to_command_tick_ms": 1.430151751917258,
+              "decisions_over_100_ms": {
+                "n": 4108,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0009342429320696333
+                ]
+              },
+              "params": 905
+            },
+            "rear": {
+              "safe_pass": {
+                "n": 6,
+                "count": 6,
+                "rate": 1.0,
+                "wilson95": [
+                  0.6096657120978348,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "timeout": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "boundary": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "tilt": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "fall": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "mean_success_time_s": 10.416666666666666,
+              "mean_episode_min_clearance_m": -0.04832106229429284,
+              "worst_clearance_m": -0.07182521638464529,
+              "mean_decision_ms": 3.7534934768791657,
+              "episode_p95_mean_ms": 5.100521671314101,
+              "mean_state_to_command_tick_ms": 1.291389289175232,
+              "decisions_over_100_ms": {
+                "n": 625,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0061087874643288515
+                ]
+              },
+              "params": 905
+            },
+            "shifted_apertures": {
+              "safe_pass": {
+                "n": 10,
+                "count": 10,
+                "rate": 1.0,
+                "wilson95": [
+                  0.7224672001371109,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "timeout": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "boundary": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "tilt": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "fall": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "mean_success_time_s": 11.39,
+              "mean_episode_min_clearance_m": 0.13814749516996058,
+              "worst_clearance_m": 0.08385355313299164,
+              "mean_decision_ms": 3.9044684245676313,
+              "episode_p95_mean_ms": 5.162113998085259,
+              "mean_state_to_command_tick_ms": 1.4614016933769771,
+              "decisions_over_100_ms": {
+                "n": 1138,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.003364266370798642
+                ]
+              },
+              "params": 905
+            },
+            "staggered": {
+              "safe_pass": {
+                "n": 10,
+                "count": 9,
+                "rate": 0.9,
+                "wilson95": [
+                  0.5958499732047616,
+                  0.982123786904927
+                ]
+              },
+              "contact": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "timeout": {
+                "n": 10,
+                "count": 1,
+                "rate": 0.1,
+                "wilson95": [
+                  0.017876213095072896,
+                  0.40415002679523837
+                ]
+              },
+              "boundary": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "tilt": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "fall": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "mean_success_time_s": 15.462222222222225,
+              "mean_episode_min_clearance_m": 0.10874510487730431,
+              "worst_clearance_m": -0.010265429950136351,
+              "mean_decision_ms": 3.7320909098240627,
+              "episode_p95_mean_ms": 5.092893493128939,
+              "mean_state_to_command_tick_ms": 1.3448826731901957,
+              "decisions_over_100_ms": {
+                "n": 1932,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.001984387101118458
+                ]
+              },
+              "params": 905
+            },
+            "stalled_after_crossing": {
+              "safe_pass": {
+                "n": 8,
+                "count": 8,
+                "rate": 1.0,
+                "wilson95": [
+                  0.6755924351161198,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "timeout": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "boundary": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "tilt": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "fall": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "mean_success_time_s": 7.7524999999999995,
+              "mean_episode_min_clearance_m": 0.4027551072821397,
+              "worst_clearance_m": 0.09003462602900986,
+              "mean_decision_ms": 3.3727433500686006,
+              "episode_p95_mean_ms": 4.534316881472478,
+              "mean_state_to_command_tick_ms": 1.1493308070393133,
+              "decisions_over_100_ms": {
+                "n": 619,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.006167635063933688
+                ]
+              },
+              "params": 905
+            },
+            "symmetric_wall": {
+              "safe_pass": {
+                "n": 20,
+                "count": 20,
+                "rate": 1.0,
+                "wilson95": [
+                  0.8388748419471808,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 8.279,
+              "mean_episode_min_clearance_m": 0.20617199541465783,
+              "worst_clearance_m": 0.058429748864242514,
+              "mean_decision_ms": 3.5645381782970893,
+              "episode_p95_mean_ms": 4.599605244293343,
+              "mean_state_to_command_tick_ms": 1.2039556658283468,
+              "decisions_over_100_ms": {
+                "n": 1658,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0023115675687981506
+                ]
+              },
+              "params": 905
+            }
+          }
+        },
+        "202": {
+          "safe_pass": {
+            "n": 100,
+            "count": 89,
+            "rate": 0.89,
+            "wilson95": [
+              0.8136870349691969,
+              0.9374580364293543
+            ]
+          },
+          "contact": {
+            "n": 100,
+            "count": 11,
+            "rate": 0.11,
+            "wilson95": [
+              0.0625419635706457,
+              0.1863129650308031
+            ]
+          },
+          "timeout": {
+            "n": 100,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.03699349820698566
+            ]
+          },
+          "boundary": {
+            "n": 100,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.03699349820698566
+            ]
+          },
+          "tilt": {
+            "n": 100,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.03699349820698566
+            ]
+          },
+          "fall": {
+            "n": 100,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.03699349820698566
+            ]
+          },
+          "mean_success_time_s": 13.906966292134832,
+          "mean_episode_min_clearance_m": 0.1105077217537277,
+          "worst_clearance_m": -0.19468117867896273,
+          "mean_decision_ms": 3.3301873591050875,
+          "episode_p95_mean_ms": 4.579100197239313,
+          "mean_state_to_command_tick_ms": 1.198998245894743,
+          "decisions_over_100_ms": {
+            "n": 13612,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.00028213157683365406
+            ]
+          },
+          "params": 905,
+          "by_family": {
+            "static_clutter": {
+              "safe_pass": {
+                "n": 20,
+                "count": 20,
+                "rate": 1.0,
+                "wilson95": [
+                  0.8388748419471808,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 16.595999999999997,
+              "mean_episode_min_clearance_m": 0.1139512050565187,
+              "worst_clearance_m": -0.01563053172220208,
+              "mean_decision_ms": 3.3733971880951863,
+              "episode_p95_mean_ms": 4.52404299430782,
+              "mean_state_to_command_tick_ms": 1.2614602278238165,
+              "decisions_over_100_ms": {
+                "n": 3319,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0011560764689801033
+                ]
+              },
+              "params": 905
+            },
+            "competing_walls": {
+              "safe_pass": {
+                "n": 20,
+                "count": 20,
+                "rate": 1.0,
+                "wilson95": [
+                  0.8388748419471808,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 9.072999999999999,
+              "mean_episode_min_clearance_m": 0.17719340182800997,
+              "worst_clearance_m": 0.06495442031624556,
+              "mean_decision_ms": 3.2815977882209717,
+              "episode_p95_mean_ms": 4.49029099981999,
+              "mean_state_to_command_tick_ms": 1.1162222869280747,
+              "decisions_over_100_ms": {
+                "n": 1814,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.002113197937066652
+                ]
+              },
+              "params": 905
+            },
+            "dynamic_crossing": {
+              "safe_pass": {
+                "n": 20,
+                "count": 17,
+                "rate": 0.85,
+                "wilson95": [
+                  0.6395811352592431,
+                  0.9476312541037835
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 3,
+                "rate": 0.15,
+                "wilson95": [
+                  0.052368745896216595,
+                  0.3604188647407569
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 10.129411764705882,
+              "mean_episode_min_clearance_m": 0.27611908575773614,
+              "worst_clearance_m": -0.19468117867896273,
+              "mean_decision_ms": 3.4356255180798043,
+              "episode_p95_mean_ms": 4.950574004324151,
+              "mean_state_to_command_tick_ms": 1.183162174937528,
+              "decisions_over_100_ms": {
+                "n": 2115,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0018129996487949622
+                ]
+              },
+              "params": 905
+            },
+            "returning_and_rear": {
+              "safe_pass": {
+                "n": 20,
+                "count": 16,
+                "rate": 0.8,
+                "wilson95": [
+                  0.5839825677481065,
+                  0.9193423374202019
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 4,
+                "rate": 0.2,
+                "wilson95": [
+                  0.08065766257979806,
+                  0.4160174322518935
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 12.29,
+              "mean_episode_min_clearance_m": -0.010956348025128949,
+              "worst_clearance_m": -0.18034978636490595,
+              "mean_decision_ms": 3.232545822230416,
+              "episode_p95_mean_ms": 4.451869991025887,
+              "mean_state_to_command_tick_ms": 1.1269151704910585,
+              "decisions_over_100_ms": {
+                "n": 2102,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0018241918472083859
+                ]
+              },
+              "params": 905
+            },
+            "dense_mixed": {
+              "safe_pass": {
+                "n": 20,
+                "count": 16,
+                "rate": 0.8,
+                "wilson95": [
+                  0.5839825677481065,
+                  0.9193423374202019
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 4,
+                "rate": 0.2,
+                "wilson95": [
+                  0.08065766257979806,
+                  0.4160174322518935
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 22.21875,
+              "mean_episode_min_clearance_m": -0.0037687358484974356,
+              "worst_clearance_m": -0.18890180389706762,
+              "mean_decision_ms": 3.3277704788990548,
+              "episode_p95_mean_ms": 4.478722996718715,
+              "mean_state_to_command_tick_ms": 1.307231369293238,
+              "decisions_over_100_ms": {
+                "n": 4262,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0009005160781938923
+                ]
+              },
+              "params": 905
+            }
+          },
+          "by_pattern": {
+            "arc": {
+              "safe_pass": {
+                "n": 8,
+                "count": 7,
+                "rate": 0.875,
+                "wilson95": [
+                  0.5291118177871466,
+                  0.9775825085499432
+                ]
+              },
+              "contact": {
+                "n": 8,
+                "count": 1,
+                "rate": 0.125,
+                "wilson95": [
+                  0.02241749145005667,
+                  0.47088818221285345
+                ]
+              },
+              "timeout": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "boundary": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "tilt": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "fall": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "mean_success_time_s": 14.734285714285715,
+              "mean_episode_min_clearance_m": -0.0491252191489617,
+              "worst_clearance_m": -0.18034978636490595,
+              "mean_decision_ms": 3.227927832886588,
+              "episode_p95_mean_ms": 4.523063130909577,
+              "mean_state_to_command_tick_ms": 1.1176568809211287,
+              "decisions_over_100_ms": {
+                "n": 1070,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0035773053732837444
+                ]
+              },
+              "params": 905
+            },
+            "continuous_crossing": {
+              "safe_pass": {
+                "n": 12,
+                "count": 9,
+                "rate": 0.75,
+                "wilson95": [
+                  0.4676946650664344,
+                  0.9110583316059453
+                ]
+              },
+              "contact": {
+                "n": 12,
+                "count": 3,
+                "rate": 0.25,
+                "wilson95": [
+                  0.08894166839405476,
+                  0.5323053349335656
+                ]
+              },
+              "timeout": {
+                "n": 12,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.2424940066552408
+                ]
+              },
+              "boundary": {
+                "n": 12,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.2424940066552408
+                ]
+              },
+              "tilt": {
+                "n": 12,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.2424940066552408
+                ]
+              },
+              "fall": {
+                "n": 12,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.2424940066552408
+                ]
+              },
+              "mean_success_time_s": 12.18,
+              "mean_episode_min_clearance_m": 0.24243643722372188,
+              "worst_clearance_m": -0.19468117867896273,
+              "mean_decision_ms": 3.4849971028610724,
+              "episode_p95_mean_ms": 5.113542501446013,
+              "mean_state_to_command_tick_ms": 1.2231187131573422,
+              "decisions_over_100_ms": {
+                "n": 1488,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0025749779227417433
+                ]
+              },
+              "params": 905
+            },
+            "cut_in": {
+              "safe_pass": {
+                "n": 6,
+                "count": 4,
+                "rate": 0.6666666666666666,
+                "wilson95": [
+                  0.2999933151383921,
+                  0.9032285888942196
+                ]
+              },
+              "contact": {
+                "n": 6,
+                "count": 2,
+                "rate": 0.3333333333333333,
+                "wilson95": [
+                  0.09677141110578047,
+                  0.700006684861608
+                ]
+              },
+              "timeout": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "boundary": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "tilt": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "fall": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "mean_success_time_s": 10.96,
+              "mean_episode_min_clearance_m": 0.07748058237464285,
+              "worst_clearance_m": -0.16164017428253974,
+              "mean_decision_ms": 3.1669704057159787,
+              "episode_p95_mean_ms": 4.414077469846234,
+              "mean_state_to_command_tick_ms": 1.1221292251777353,
+              "decisions_over_100_ms": {
+                "n": 519,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.007347272783911982
+                ]
+              },
+              "params": 905
+            },
+            "interleaved": {
+              "safe_pass": {
+                "n": 20,
+                "count": 16,
+                "rate": 0.8,
+                "wilson95": [
+                  0.5839825677481065,
+                  0.9193423374202019
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 4,
+                "rate": 0.2,
+                "wilson95": [
+                  0.08065766257979806,
+                  0.4160174322518935
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 22.21875,
+              "mean_episode_min_clearance_m": -0.0037687358484974356,
+              "worst_clearance_m": -0.18890180389706762,
+              "mean_decision_ms": 3.3277704788990548,
+              "episode_p95_mean_ms": 4.478722996718715,
+              "mean_state_to_command_tick_ms": 1.307231369293238,
+              "decisions_over_100_ms": {
+                "n": 4262,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0009005160781938923
+                ]
+              },
+              "params": 905
+            },
+            "rear": {
+              "safe_pass": {
+                "n": 6,
+                "count": 5,
+                "rate": 0.8333333333333334,
+                "wilson95": [
+                  0.4364971778135299,
+                  0.9699466302516934
+                ]
+              },
+              "contact": {
+                "n": 6,
+                "count": 1,
+                "rate": 0.16666666666666666,
+                "wilson95": [
+                  0.030053369748306635,
+                  0.5635028221864702
+                ]
+              },
+              "timeout": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "boundary": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "tilt": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "fall": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "mean_success_time_s": 9.931999999999999,
+              "mean_episode_min_clearance_m": -0.04850145025979041,
+              "worst_clearance_m": -0.09177464480243014,
+              "mean_decision_ms": 3.304278557869958,
+              "episode_p95_mean_ms": 4.394738325693954,
+              "mean_state_to_command_tick_ms": 1.144045501897621,
+              "decisions_over_100_ms": {
+                "n": 513,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.007432567096028624
+                ]
+              },
+              "params": 905
+            },
+            "shifted_apertures": {
+              "safe_pass": {
+                "n": 10,
+                "count": 10,
+                "rate": 1.0,
+                "wilson95": [
+                  0.7224672001371109,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "timeout": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "boundary": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "tilt": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "fall": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "mean_success_time_s": 12.238000000000001,
+              "mean_episode_min_clearance_m": 0.14425123194335218,
+              "worst_clearance_m": 0.04113116542325962,
+              "mean_decision_ms": 3.3933534029851087,
+              "episode_p95_mean_ms": 4.538868482923135,
+              "mean_state_to_command_tick_ms": 1.280286032729812,
+              "decisions_over_100_ms": {
+                "n": 1224,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0031286277174446715
+                ]
+              },
+              "params": 905
+            },
+            "staggered": {
+              "safe_pass": {
+                "n": 10,
+                "count": 10,
+                "rate": 1.0,
+                "wilson95": [
+                  0.7224672001371109,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "timeout": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "boundary": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "tilt": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "fall": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "mean_success_time_s": 20.954,
+              "mean_episode_min_clearance_m": 0.08365117816968523,
+              "worst_clearance_m": -0.01563053172220208,
+              "mean_decision_ms": 3.3534409732052644,
+              "episode_p95_mean_ms": 4.509217505692504,
+              "mean_state_to_command_tick_ms": 1.242634422917821,
+              "decisions_over_100_ms": {
+                "n": 2095,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.001830275843156147
+                ]
+              },
+              "params": 905
+            },
+            "stalled_after_crossing": {
+              "safe_pass": {
+                "n": 8,
+                "count": 8,
+                "rate": 1.0,
+                "wilson95": [
+                  0.6755924351161198,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "timeout": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "boundary": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "tilt": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "fall": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "mean_success_time_s": 7.8225,
+              "mean_episode_min_clearance_m": 0.3266430585587575,
+              "worst_clearance_m": 0.04646324868837609,
+              "mean_decision_ms": 3.3615681409079032,
+              "episode_p95_mean_ms": 4.7061212586413586,
+              "mean_state_to_command_tick_ms": 1.1232273676078068,
+              "decisions_over_100_ms": {
+                "n": 627,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.006089420355909094
+                ]
+              },
+              "params": 905
+            },
+            "symmetric_wall": {
+              "safe_pass": {
+                "n": 20,
+                "count": 20,
+                "rate": 1.0,
+                "wilson95": [
+                  0.8388748419471808,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 9.072999999999999,
+              "mean_episode_min_clearance_m": 0.17719340182800997,
+              "worst_clearance_m": 0.06495442031624556,
+              "mean_decision_ms": 3.2815977882209717,
+              "episode_p95_mean_ms": 4.49029099981999,
+              "mean_state_to_command_tick_ms": 1.1162222869280747,
+              "decisions_over_100_ms": {
+                "n": 1814,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.002113197937066652
+                ]
+              },
+              "params": 905
+            }
+          }
+        },
+        "303": {
+          "safe_pass": {
+            "n": 100,
+            "count": 91,
+            "rate": 0.91,
+            "wilson95": [
+              0.837737871472837,
+              0.9519274599974348
+            ]
+          },
+          "contact": {
+            "n": 100,
+            "count": 8,
+            "rate": 0.08,
+            "wilson95": [
+              0.04109346148438063,
+              0.14998107700948732
+            ]
+          },
+          "timeout": {
+            "n": 100,
+            "count": 1,
+            "rate": 0.01,
+            "wilson95": [
+              0.0017674320641406435,
+              0.054486196178705294
+            ]
+          },
+          "boundary": {
+            "n": 100,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.03699349820698566
+            ]
+          },
+          "tilt": {
+            "n": 100,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.03699349820698566
+            ]
+          },
+          "fall": {
+            "n": 100,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.03699349820698566
+            ]
+          },
+          "mean_success_time_s": 13.053406593406592,
+          "mean_episode_min_clearance_m": 0.13769069048677834,
+          "worst_clearance_m": -0.19728858784707115,
+          "mean_decision_ms": 3.328557612896701,
+          "episode_p95_mean_ms": 4.533590150997043,
+          "mean_state_to_command_tick_ms": 1.1972332937426793,
+          "decisions_over_100_ms": {
+            "n": 13257,
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.000289684393906912
+            ]
+          },
+          "params": 905,
+          "by_family": {
+            "static_clutter": {
+              "safe_pass": {
+                "n": 20,
+                "count": 19,
+                "rate": 0.95,
+                "wilson95": [
+                  0.763868806553258,
+                  0.9911185511992047
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 1,
+                "rate": 0.05,
+                "wilson95": [
+                  0.008881448800795375,
+                  0.236131193446742
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 13.645263157894734,
+              "mean_episode_min_clearance_m": 0.12801016318020422,
+              "worst_clearance_m": 0.03508852714062552,
+              "mean_decision_ms": 3.4612265698722373,
+              "episode_p95_mean_ms": 4.776107742218301,
+              "mean_state_to_command_tick_ms": 1.281422182221933,
+              "decisions_over_100_ms": {
+                "n": 3133,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0012246263864857017
+                ]
+              },
+              "params": 905
+            },
+            "competing_walls": {
+              "safe_pass": {
+                "n": 20,
+                "count": 20,
+                "rate": 1.0,
+                "wilson95": [
+                  0.8388748419471808,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 8.488999999999999,
+              "mean_episode_min_clearance_m": 0.22605056223223693,
+              "worst_clearance_m": 0.10313744117153717,
+              "mean_decision_ms": 3.165379077729797,
+              "episode_p95_mean_ms": 4.453454998729283,
+              "mean_state_to_command_tick_ms": 1.059174434513034,
+              "decisions_over_100_ms": {
+                "n": 1697,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0022585637248974757
+                ]
+              },
+              "params": 905
+            },
+            "dynamic_crossing": {
+              "safe_pass": {
+                "n": 20,
+                "count": 17,
+                "rate": 0.85,
+                "wilson95": [
+                  0.6395811352592431,
+                  0.9476312541037835
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 3,
+                "rate": 0.15,
+                "wilson95": [
+                  0.052368745896216595,
+                  0.3604188647407569
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 9.741176470588234,
+              "mean_episode_min_clearance_m": 0.3007959255384949,
+              "worst_clearance_m": -0.17240593392417386,
+              "mean_decision_ms": 3.236937925231909,
+              "episode_p95_mean_ms": 4.433789016329683,
+              "mean_state_to_command_tick_ms": 1.1207374769937093,
+              "decisions_over_100_ms": {
+                "n": 2020,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0018981026423544893
+                ]
+              },
+              "params": 905
+            },
+            "returning_and_rear": {
+              "safe_pass": {
+                "n": 20,
+                "count": 17,
+                "rate": 0.85,
+                "wilson95": [
+                  0.6395811352592431,
+                  0.9476312541037835
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 3,
+                "rate": 0.15,
+                "wilson95": [
+                  0.052368745896216595,
+                  0.3604188647407569
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 11.795294117647058,
+              "mean_episode_min_clearance_m": 0.0037089296642170977,
+              "worst_clearance_m": -0.19728858784707115,
+              "mean_decision_ms": 3.4141659216959277,
+              "episode_p95_mean_ms": 4.437684489239473,
+              "mean_state_to_command_tick_ms": 1.1958971139464012,
+              "decisions_over_100_ms": {
+                "n": 2124,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.001805331315812956
+                ]
+              },
+              "params": 905
+            },
+            "dense_mixed": {
+              "safe_pass": {
+                "n": 20,
+                "count": 18,
+                "rate": 0.9,
+                "wilson95": [
+                  0.6989663547715128,
+                  0.9721335187862319
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 2,
+                "rate": 0.1,
+                "wilson95": [
+                  0.027866481213768224,
+                  0.30103364522848725
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 21.81666666666667,
+              "mean_episode_min_clearance_m": 0.029887871818738542,
+              "worst_clearance_m": -0.16713472600314094,
+              "mean_decision_ms": 3.3650785699536363,
+              "episode_p95_mean_ms": 4.5669145084684715,
+              "mean_state_to_command_tick_ms": 1.3289352610383187,
+              "decisions_over_100_ms": {
+                "n": 4283,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0008961047096318102
+                ]
+              },
+              "params": 905
+            }
+          },
+          "by_pattern": {
+            "arc": {
+              "safe_pass": {
+                "n": 8,
+                "count": 7,
+                "rate": 0.875,
+                "wilson95": [
+                  0.5291118177871466,
+                  0.9775825085499432
+                ]
+              },
+              "contact": {
+                "n": 8,
+                "count": 1,
+                "rate": 0.125,
+                "wilson95": [
+                  0.02241749145005667,
+                  0.47088818221285345
+                ]
+              },
+              "timeout": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "boundary": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "tilt": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "fall": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "mean_success_time_s": 14.202857142857143,
+              "mean_episode_min_clearance_m": -0.05416765659116544,
+              "worst_clearance_m": -0.19728858784707115,
+              "mean_decision_ms": 3.37680561673149,
+              "episode_p95_mean_ms": 4.518098130211001,
+              "mean_state_to_command_tick_ms": 1.1846994613874566,
+              "decisions_over_100_ms": {
+                "n": 1032,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0037085393599399137
+                ]
+              },
+              "params": 905
+            },
+            "continuous_crossing": {
+              "safe_pass": {
+                "n": 12,
+                "count": 9,
+                "rate": 0.75,
+                "wilson95": [
+                  0.4676946650664344,
+                  0.9110583316059453
+                ]
+              },
+              "contact": {
+                "n": 12,
+                "count": 3,
+                "rate": 0.25,
+                "wilson95": [
+                  0.08894166839405476,
+                  0.5323053349335656
+                ]
+              },
+              "timeout": {
+                "n": 12,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.2424940066552408
+                ]
+              },
+              "boundary": {
+                "n": 12,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.2424940066552408
+                ]
+              },
+              "tilt": {
+                "n": 12,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.2424940066552408
+                ]
+              },
+              "fall": {
+                "n": 12,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.2424940066552408
+                ]
+              },
+              "mean_success_time_s": 11.591111111111111,
+              "mean_episode_min_clearance_m": 0.2410336511275041,
+              "worst_clearance_m": -0.17240593392417386,
+              "mean_decision_ms": 3.3381297132210164,
+              "episode_p95_mean_ms": 4.580836686848973,
+              "mean_state_to_command_tick_ms": 1.1708938015445896,
+              "decisions_over_100_ms": {
+                "n": 1406,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.002724745251786986
+                ]
+              },
+              "params": 905
+            },
+            "cut_in": {
+              "safe_pass": {
+                "n": 6,
+                "count": 4,
+                "rate": 0.6666666666666666,
+                "wilson95": [
+                  0.2999933151383921,
+                  0.9032285888942196
+                ]
+              },
+              "contact": {
+                "n": 6,
+                "count": 2,
+                "rate": 0.3333333333333333,
+                "wilson95": [
+                  0.09677141110578047,
+                  0.700006684861608
+                ]
+              },
+              "timeout": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "boundary": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "tilt": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "fall": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "mean_success_time_s": 10.055,
+              "mean_episode_min_clearance_m": 0.13319142562698671,
+              "worst_clearance_m": -0.1680661356984946,
+              "mean_decision_ms": 3.317638848786689,
+              "episode_p95_mean_ms": 4.302653318154626,
+              "mean_state_to_command_tick_ms": 1.188475955765798,
+              "decisions_over_100_ms": {
+                "n": 485,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.007858291786382957
+                ]
+              },
+              "params": 905
+            },
+            "interleaved": {
+              "safe_pass": {
+                "n": 20,
+                "count": 18,
+                "rate": 0.9,
+                "wilson95": [
+                  0.6989663547715128,
+                  0.9721335187862319
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 2,
+                "rate": 0.1,
+                "wilson95": [
+                  0.027866481213768224,
+                  0.30103364522848725
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 21.81666666666667,
+              "mean_episode_min_clearance_m": 0.029887871818738542,
+              "worst_clearance_m": -0.16713472600314094,
+              "mean_decision_ms": 3.3650785699536363,
+              "episode_p95_mean_ms": 4.5669145084684715,
+              "mean_state_to_command_tick_ms": 1.3289352610383187,
+              "decisions_over_100_ms": {
+                "n": 4283,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0008961047096318102
+                ]
+              },
+              "params": 905
+            },
+            "rear": {
+              "safe_pass": {
+                "n": 6,
+                "count": 6,
+                "rate": 1.0,
+                "wilson95": [
+                  0.6096657120978348,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "timeout": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "boundary": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "tilt": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "fall": {
+                "n": 6,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.39033428790216523
+                ]
+              },
+              "mean_success_time_s": 10.146666666666667,
+              "mean_episode_min_clearance_m": -0.04860478462470914,
+              "worst_clearance_m": -0.08248500624794464,
+              "mean_decision_ms": 3.5605067345577504,
+              "episode_p95_mean_ms": 4.465497472362283,
+              "mean_state_to_command_tick_ms": 1.21824847553893,
+              "decisions_over_100_ms": {
+                "n": 607,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.006288798452073866
+                ]
+              },
+              "params": 905
+            },
+            "shifted_apertures": {
+              "safe_pass": {
+                "n": 10,
+                "count": 10,
+                "rate": 1.0,
+                "wilson95": [
+                  0.7224672001371109,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "timeout": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "boundary": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "tilt": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "fall": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "mean_success_time_s": 12.404,
+              "mean_episode_min_clearance_m": 0.16626752440601478,
+              "worst_clearance_m": 0.049707529654710085,
+              "mean_decision_ms": 3.4424372507080023,
+              "episode_p95_mean_ms": 4.895007483428344,
+              "mean_state_to_command_tick_ms": 1.3090678828040474,
+              "decisions_over_100_ms": {
+                "n": 1241,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0030859020588319304
+                ]
+              },
+              "params": 905
+            },
+            "staggered": {
+              "safe_pass": {
+                "n": 10,
+                "count": 9,
+                "rate": 0.9,
+                "wilson95": [
+                  0.5958499732047616,
+                  0.982123786904927
+                ]
+              },
+              "contact": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "timeout": {
+                "n": 10,
+                "count": 1,
+                "rate": 0.1,
+                "wilson95": [
+                  0.017876213095072896,
+                  0.40415002679523837
+                ]
+              },
+              "boundary": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "tilt": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "fall": {
+                "n": 10,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.27753279986288915
+                ]
+              },
+              "mean_success_time_s": 15.024444444444445,
+              "mean_episode_min_clearance_m": 0.08975280195439361,
+              "worst_clearance_m": 0.03508852714062552,
+              "mean_decision_ms": 3.4800158890364736,
+              "episode_p95_mean_ms": 4.6572080010082555,
+              "mean_state_to_command_tick_ms": 1.2537764816398185,
+              "decisions_over_100_ms": {
+                "n": 1892,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.002026255308860952
+                ]
+              },
+              "params": 905
+            },
+            "stalled_after_crossing": {
+              "safe_pass": {
+                "n": 8,
+                "count": 8,
+                "rate": 1.0,
+                "wilson95": [
+                  0.6755924351161198,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "timeout": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "boundary": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "tilt": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "fall": {
+                "n": 8,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.3244075648838801
+                ]
+              },
+              "mean_success_time_s": 7.66,
+              "mean_episode_min_clearance_m": 0.39043933715498114,
+              "worst_clearance_m": 0.15003260445379887,
+              "mean_decision_ms": 3.085150243248248,
+              "episode_p95_mean_ms": 4.213217510550748,
+              "mean_state_to_command_tick_ms": 1.0455029901673893,
+              "decisions_over_100_ms": {
+                "n": 614,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.006217547828574849
+                ]
+              },
+              "params": 905
+            },
+            "symmetric_wall": {
+              "safe_pass": {
+                "n": 20,
+                "count": 20,
+                "rate": 1.0,
+                "wilson95": [
+                  0.8388748419471808,
+                  1.0
+                ]
+              },
+              "contact": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "timeout": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "boundary": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "tilt": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "fall": {
+                "n": 20,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1611251580528193
+                ]
+              },
+              "mean_success_time_s": 8.488999999999999,
+              "mean_episode_min_clearance_m": 0.22605056223223693,
+              "worst_clearance_m": 0.10313744117153717,
+              "mean_decision_ms": 3.165379077729797,
+              "episode_p95_mean_ms": 4.453454998729283,
+              "mean_state_to_command_tick_ms": 1.059174434513034,
+              "decisions_over_100_ms": {
+                "n": 1697,
+                "count": 0,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0022585637248974757
+                ]
+              },
+              "params": 905
+            }
+          }
+        }
+      },
+      "heldout_pool_mean_decision_ms": 3.4158718700699393,
+      "p95_decision_ms": 2.0382600370794535,
+      "backend": "OpenVINO CPU FP32 (ONNX)"
+    }
+  },
+  "layout_pair_bootstrap": {
+    "replicates": 10000,
+    "seed": 101,
+    "base_layouts": 50,
+    "safe_pass95": {
+      "flynav_core": [
+        0.8399999999999999,
+        0.9566666666666667
+      ]
+    },
+    "source": "RSS Stage-1 mechanism_matrix.json, full policy, family-stratified paired layouts"
+  }
+}

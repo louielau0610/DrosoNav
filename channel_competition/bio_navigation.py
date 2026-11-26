@@ -1,13 +1,11 @@
-"""v37 sensor encoding, checkpoint loading and recurrent navigation interface."""
+"""Shared causal observations, policy parameters and simulation adapter."""
+
 
 from dataclasses import dataclass
 from functools import lru_cache
-from pathlib import Path
 from time import perf_counter
 import numpy as np
 import torch
-
-DEFAULT_CHECKPOINT = Path(__file__).resolve().parent / "models" / "v37.pt"
 
 
 @dataclass
@@ -91,29 +89,13 @@ def single_observation_encoder(slots):
     return torch.jit.trace(encode_observation, tuple(torch.zeros(shape) for shape in shapes), check_trace=False)
 
 
-def model_from_checkpoint(payload):
-    from channel_competition.passage_recovery import FlyPassageRecoveryNetwork
-
-    if payload["architecture"] != FlyPassageRecoveryNetwork.architecture:
-        raise ValueError("Expected a v37 passage recovery checkpoint")
-    model = FlyPassageRecoveryNetwork(BioParameters(**payload["parameters"]))
-    model.load_state_dict(payload["model"])
-    return model
-
-
 class BioNavigator:
     """Simulation adapter. All conditional labels below are reporting only."""
 
     direct_motor = True
 
-    def __init__(self, course, checkpoint=DEFAULT_CHECKPOINT, intent_seed=0):
-        torch.set_num_threads(1)
-        payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
-        self.setup(course, model_from_checkpoint(payload).eval(), checkpoint, payload.get("training", {}), intent_seed)
-
     def setup(self, course, model, checkpoint, training, intent_seed):
         self.model = model
-        self.region_readout = None
         self.training = training
         self.course, self.checkpoint = course, str(checkpoint)
         self.state = self.model.initial(1)
@@ -166,14 +148,7 @@ class BioNavigator:
         return ego, encoded
 
     def policy_step(self, pose, ego, objects, state, dt, generator):
-        command, state, neural = self.model.step(ego, objects, state, dt, generator=generator)
-        if self.region_readout is not None:
-            native = neural["motor_logits"]
-            position = torch.as_tensor(pose, dtype=ego.dtype, device=ego.device).reshape(-1, 3)
-            logits = self.region_readout(position, ego, objects, native)
-            command = self.model.decode(logits)
-            neural.update(native_motor_logits=native, motor_logits=logits)
-        return command, state, neural
+        return self.model.step(ego, objects, state, dt, generator=generator)
 
     @torch.no_grad()
     def command(self, pose, twist, variance, tracks, step):
