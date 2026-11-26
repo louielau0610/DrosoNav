@@ -1,4 +1,4 @@
-# DorsoNav 仿真与传感器
+# DrosoNav 仿真与传感器
 
 [Go2 仿真](go2/)提供 MuJoCo 机身、固定步态策略、几何净空、定位和障碍物跟踪。步态资产及其来源、许可保存在 [vendor](go2/vendor/) 中。
 

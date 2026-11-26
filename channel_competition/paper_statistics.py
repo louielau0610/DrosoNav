@@ -118,7 +118,7 @@ def aggregate_seeds(groups):
 
 
 def tables_for_benchmark(benchmark):
-    """Summarize DorsoNav and pair each intervention with its seed-matched policy."""
+    """Summarize DrosoNav and pair each intervention with its seed-matched policy."""
     episodes = benchmark["episodes"]
     if benchmark["suite"] != "heldout100":
         raise ValueError("The formal analysis requires heldout100")

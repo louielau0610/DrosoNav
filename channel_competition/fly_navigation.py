@@ -1,4 +1,4 @@
-"""Sensory and steering components used by DorsoNav."""
+"""Sensory and steering components used by DrosoNav."""
 
 
 import math

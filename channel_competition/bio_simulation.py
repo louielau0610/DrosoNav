@@ -53,7 +53,7 @@ def protocol(heading_cue="landmarks"):
 
 def build_navigator(nav_map, plan):
     if plan["controller"] != "flynav_core":
-        raise ValueError(f"Unknown DorsoNav controller: {plan['controller']}")
+        raise ValueError(f"Unknown DrosoNav controller: {plan['controller']}")
     return FlyNavCoreNavigator(
         nav_map, plan["controller_checkpoint"], plan.get("intent_seed"), plan.get("core_config"),
         runtime=plan.get("controller_runtime"), backend=plan.get("controller_backend", "onnxruntime"),

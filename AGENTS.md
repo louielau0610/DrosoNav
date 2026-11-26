@@ -1,6 +1,6 @@
-# DorsoNav 工作约定
+# DrosoNav 工作约定
 
-本仓库的导航策略是 [DorsoNav](channel_competition/flynav_core.py)，Python 类名为 `FlyNavCore`。训练、MuJoCo 仿真、ONNX 导出和离线回放入口见[模块说明](channel_competition/README.md)。
+本仓库的导航策略是 [DrosoNav](channel_competition/flynav_core.py)，Python 类名为 `FlyNavCore`。训练、MuJoCo 仿真、ONNX 导出和离线回放入口见[模块说明](channel_competition/README.md)。
 
 - 控制器仅接收因果观测。环境真值用于仿真推进、训练奖励与评价。
 - 定稿权重只读。独立训练和评测写入新的 `runs/` 子目录。

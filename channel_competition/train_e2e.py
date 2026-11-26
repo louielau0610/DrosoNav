@@ -1,4 +1,4 @@
-"""Train DorsoNav with recurrent PPO on the five-family curriculum."""
+"""Train DrosoNav with recurrent PPO on the five-family curriculum."""
 
 import argparse
 from dataclasses import asdict, dataclass
@@ -53,7 +53,7 @@ def new_model(method):
         return FlyNavCore(FlyNavCoreConfig(**RETRAIN[method]))
     if method in CAPACITY:
         return FlyNavCore(FlyNavCoreConfig(units=CAPACITY[method]))
-    raise ValueError(f"Unknown DorsoNav model: {method}")
+    raise ValueError(f"Unknown DrosoNav model: {method}")
 
 
 def select(a, reset, fallback):
@@ -481,7 +481,7 @@ def main():
     parser.add_argument("--validation-route-axis", action="store_true",
                         help="Use the MuJoCo course direction for a separate checkpoint validation")
     parser.add_argument("--validation-checkpoint", type=Path, help="Evaluate one checkpoint on the fixed validation set")
-    parser.add_argument("--egress-checkpoint", type=Path, help="Adapt a trained DorsoNav policy to synthetic Go2-W short exits")
+    parser.add_argument("--egress-checkpoint", type=Path, help="Adapt a trained DrosoNav policy to synthetic Go2-W short exits")
     parser.add_argument("--partial-wheel-returns", action="store_true",
                         help="Include partial rectangular contours and displaced scan viewpoints during wheel adaptation")
     parser.add_argument("--eager", action="store_true", help="Use uncaptured PyTorch windows")

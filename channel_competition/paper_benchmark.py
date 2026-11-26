@@ -1,4 +1,4 @@
-"""Run DorsoNav and its interventions on matched legged MuJoCo layouts."""
+"""Run DrosoNav and its interventions on matched legged MuJoCo layouts."""
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed

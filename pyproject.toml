@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "DorsoNav"
+name = "DrosoNav"
 version = "0.5.0"
-description = "DorsoNav recurrent neural navigation for legged Go2 simulation and offline Go2-W evaluation"
+description = "DrosoNav recurrent neural navigation for legged Go2 simulation and offline Go2-W evaluation"
 requires-python = ">=3.12,<3.13"
 dependencies = ["numpy==2.4.6", "mujoco==3.17.0", "torch==2.11.0", "PyYAML>=6,<7"]
 
