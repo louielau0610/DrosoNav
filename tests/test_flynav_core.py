@@ -102,6 +102,41 @@ class FlyNavCoreTest(unittest.TestCase):
             _, _, trace = self.model.step(self.ego, obj, self.model.initial(1))
             self.assertEqual(trace["upstream_withdrawal"][0], 0.0)
 
+    def test_p0_default_and_directional_interventions(self):
+        explicit = self.ablated(mask_only_yield_ablation=False, undirected_yield_trigger=False,
+                                m2_single_scale_ablation=False, m2_no_aperture_corridor_ablation=False)
+        baseline = self.model.step(self.ego, self.objects, self.model.initial(1))
+        command, state, trace = explicit.step(self.ego, self.objects, explicit.initial(1))
+        for a, b in [(command, baseline[0]), *zip(state, baseline[1]),
+                     *((trace[k], v) for k, v in baseline[2].items() if torch.is_tensor(v))]:
+            self.assertTrue(torch.equal(a, b))
+        for option in ("m2_single_scale_ablation", "m2_no_aperture_corridor_ablation"):
+            model = self.ablated(**{option: True})
+            _, _, changed = model.step(self.ego, self.objects, model.initial(1))
+            self.assertFalse(torch.equal(changed["local_goal_population"], trace["local_goal_population"]))
+            self.assertTrue(torch.equal(changed["yield_trigger"], trace["yield_trigger"]))
+
+    def test_p0_m5_read_mask_and_unsigned_writer(self):
+        ego, rear = observation(-0.75, 0.03, 1.18, 0.0)
+        mask = self.ablated(mask_only_yield_ablation=True)
+        unsigned = self.ablated(mask_only_yield_ablation=True, undirected_yield_trigger=True)
+        for objects in (rear, self.objects):
+            senses = self.model.sensory(ego, objects)
+            keys = objects[..., 12]
+            memory = self.model.initial(1)[-1]
+            memory[0, 0, 2] = 0.8
+            args = (ego, objects, senses, senses["geometry"], keys, memory, torch.ones(1), 0.1)
+            _, brake, _, original = self.model.track_yield(*args)
+            _, comparison_brake, _, read = mask.track_yield(*args)
+            self.assertTrue(torch.equal(brake, comparison_brake))
+            for name in ("yield_memory", "yield_trigger", "stopping_room_m", "fast_pass_lateness_m"):
+                self.assertTrue(torch.equal(original[name], read[name]))
+            self.assertTrue(torch.equal(read["upstream_withdrawal_by_track"], read["yield_memory"] * senses["moving"]))
+            if objects is rear:
+                _, _, _, write = unsigned.track_yield(*args)
+                self.assertEqual(float(read["yield_trigger"][0, 0]), 0.0)
+                self.assertGreater(float(write["yield_trigger"][0, 0]), 0.0)
+
     def test_ablation_switches_change_the_targeted_computation(self):
         _, state, normal = self.model.step(self.ego, self.objects, self.model.initial(1))
         _, _, veto = self.ablated(non_veto_yield_write=False).step(self.ego, self.objects, self.model.initial(1))

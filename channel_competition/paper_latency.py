@@ -7,7 +7,12 @@ from pathlib import Path
 
 
 def pin_performance_core():
-    """Bind this Windows measurement process to the first available highest-class CPU."""
+    """Record a Linux taskset binding or bind Windows to its highest available CPU class."""
+    if hasattr(os, "sched_getaffinity"):
+        allowed = os.sched_getaffinity(0)
+        if len(allowed) != 1:
+            raise ValueError("Run the Linux timing process with taskset -c and one allocated CPU")
+        return dict(logical_processor=next(iter(allowed)), binding="Linux taskset")
     import ctypes
     import struct
     from ctypes import wintypes
@@ -40,7 +45,8 @@ def pin_performance_core():
                 classes=sorted(set(efficiency for efficiency, _ in entries)))
 
 
-def measure(models, output, *, pin_core=False, backend="onnxruntime", include_ablations=False):
+def measure(models, output, *, pin_core=False, backend="onnxruntime", include_ablations=False,
+            controllers=None, reference_models=None):
     # Set native thread pools before importing NumPy, PyTorch or MuJoCo.
     for name in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "BLIS_NUM_THREADS"):
         os.environ[name] = "1"
@@ -59,6 +65,8 @@ def measure(models, output, *, pin_core=False, backend="onnxruntime", include_ab
     torch.set_num_interop_threads(1)
     cases = benchmark_suite()
     directory = "latency_pilot24_pinned" if pin_core else "latency_pilot24"
+    if controllers is not None:
+        directory = "pilot24" if pin_core else "pilot24_unpinned"
     runtime = output.parent / directory / "runtime"
     runtime.mkdir(parents=True, exist_ok=True)
     learned = ("flynav_core", "gru_matched", "gru_large")
@@ -67,6 +75,10 @@ def measure(models, output, *, pin_core=False, backend="onnxruntime", include_ab
         methods = (*methods, "flynav_core_ort")
     if include_ablations:
         methods = (*methods, *CORE_ABLATIONS, "flynav_core_u4_s101", "flynav_core_u16_s101")
+    if controllers is not None:
+        methods = tuple(controllers)
+        if "flynav_core" not in methods:
+            raise ValueError("Include flynav_core (reference seed 101) for paired timing")
     presets = {}
     for method in methods:
         if method.endswith("_eager"):
@@ -76,7 +88,9 @@ def measure(models, output, *, pin_core=False, backend="onnxruntime", include_ab
             preset = dict(presets["flynav_core"], controller_backend="onnxruntime")
         else:
             key = method + "_s101" if method in learned else method
-            preset = dict(resolve_controller(key, models, runtime, False, telemetry=False, backend=backend))
+            directory = reference_models if reference_models and key in (
+                "flynav_core_s101", "flynav_core_s202", "flynav_core_s303") else models
+            preset = dict(resolve_controller(key, directory, runtime, False, telemetry=False, backend=backend))
         presets[method] = preset
     samples = {name: dict(decisions=[], policy=[], episodes=[]) for name in methods}
     for i, case in enumerate(cases):
@@ -90,9 +104,14 @@ def measure(models, output, *, pin_core=False, backend="onnxruntime", include_ab
             sample["policy"].extend(t["policy_ms"] for t in trace if "policy_ms" in t)
             sample["episodes"].append(dict(case=row["case"], decisions=row["decisions"], source=row["neural_trace"],
                                            safe_completed=row["safe_completed"], collision=row["collision"],
-                                           mean_ms=row["mean_ms"], p95_ms=row["p95_ms"]))
+                                           mean_ms=row["mean_ms"], p95_ms=row["p95_ms"],
+                                           **({"infeasible_decisions": row["infeasible_decisions"]}
+                                              if "infeasible_decisions" in row else {})))
     def summary(values):
-        return dict(n=len(values), mean_ms=float(np.mean(values)), p95_ms=float(np.quantile(values, 0.95)))
+        values = np.asarray(values)
+        over = int(np.count_nonzero(values > 100.))
+        return dict(n=len(values), mean_ms=float(np.mean(values)), p95_ms=float(np.quantile(values, 0.95)),
+                    over_100_ms=over, over_100_ms_rate=over / len(values))
 
     results = {}
     for method, sample in samples.items():
@@ -119,7 +138,13 @@ def measure(models, output, *, pin_core=False, backend="onnxruntime", include_ab
             paired_tests[method] = dict(
                 all_24_layouts=wilcoxon_pair(list(reference.values()), [other[k] for k in reference]),
                 base_12_mirror_pairs=wilcoxon_pair(mirror_means(reference), mirror_means(other)))
+    pooled = {}
+    if controllers is not None:
+        for method in methods:
+            base = method.rsplit("_s", 1)[0] if method.endswith(("_s101", "_s202", "_s303")) else method
+            pooled.setdefault(base, []).extend(samples[method]["decisions"])
     save_json(output, dict(workers=1, native_threads=1, affinity=affinity, methods=results, paired_vs_core=paired_tests,
+                           pooled_decisions={k: summary(v) for k, v in pooled.items()},
                            mirror_pairs=pairs, pairing="Two-sided Wilcoxon on each of 24 case means and on the 12 equally weighted mirror-pair means.",
                            onnx_outputs="command and recurrent state", processor=platform.processor(),
                            torch_version=str(torch.__version__), ort_version=onnxruntime.__version__,
@@ -136,8 +161,10 @@ if __name__ == "__main__":
     parser.add_argument("--workers", type=int, choices=(1,), default=1)
     parser.add_argument("--backend", choices=("onnxruntime", "openvino"), default="onnxruntime")
     parser.add_argument("--include-ablations", action="store_true")
+    parser.add_argument("--controllers", nargs="+", help="Time only these controllers in rotating order")
+    parser.add_argument("--reference-models", type=Path, help="Directory of the frozen FlyNavCore timing weights")
     parser.add_argument("--pin-performance-core", action="store_true",
                         help="Pin all methods to the same Windows performance-class logical processor")
     args = parser.parse_args()
     measure(args.models, args.output, pin_core=args.pin_performance_core, backend=args.backend,
-            include_ablations=args.include_ablations)
+            include_ablations=args.include_ablations, controllers=args.controllers, reference_models=args.reference_models)

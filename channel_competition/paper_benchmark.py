@@ -346,6 +346,8 @@ def benchmark_suite():
 
 
 CONTROLLER_PRESETS = {
+    "orca": dict(controller="orca"),
+    "c3bf_qp": dict(controller="c3bf_qp"),
     "v37": dict(controller="bio_direct", controller_label="v37"),
     "v38_yield": dict(
         controller="bio_v38",
@@ -409,6 +411,25 @@ CONTROLLER_PRESETS["core_no_intent"] = dict(controller="flynav_core", controller
                                            core_config=CORE_ABLATIONS["core_no_intent"])
 TRAIN_SEEDS = (101, 202, 303)
 TRAINED = ("flynav_core", "gru_matched", "gru_large")
+P1_TRAINED = ("flynav_core_retrain_undirected_yield", "gru_m2_matched", "flynav_core_retrain_single_timescale",
+              "cfc_m2_matched")
+P0_INITIAL = tuple(f"{method}_init_s101" for method in TRAINED)
+P0_ABLATIONS = {
+    "core_mask_only_yield": dict(mask_only_yield_ablation=True),
+    "core_undirected_yield": dict(mask_only_yield_ablation=True, undirected_yield_trigger=True),
+    "core_m2_single_scale": dict(m2_single_scale_ablation=True),
+    "core_m2_no_aperture_corridor": dict(m2_no_aperture_corridor_ablation=True),
+}
+BIO_ABLATIONS = {
+    "core_no_pfl3": dict(no_pfl3_ablation=True),
+    "core_no_mutual_inhib": dict(no_mutual_inhibition_ablation=True),
+    "core_no_self_excit": dict(no_self_excitation_ablation=True),
+    "core_no_intent_no_mutual_inhib": dict(no_intent_ablation=True, no_mutual_inhibition_ablation=True),
+}
+SEEDED_ABLATIONS = {
+    f"{name}_s{seed}": (seed, flags)
+    for name, flags in (CORE_ABLATIONS | P0_ABLATIONS | BIO_ABLATIONS).items() for seed in TRAIN_SEEDS
+}
 CAPACITIES = ("flynav_core_u4", "flynav_core_u16")
 FORMAL_BASELINES = ("v38_full", "v37", "astar_dynamic_mppi", "astar_dynamic_mppi_64", "astar_dwa", "apf")
 FORMAL_METHODS = (
@@ -418,7 +439,7 @@ FORMAL_METHODS = (
 
 
 def resolve_controller(name, models, runtime_dir, reuse_graphs, *, telemetry=True, backend="onnxruntime"):
-    """Ablations share the finalized seed-101 policy weights."""
+    """Resolve frozen interventions against their named seed (101 when omitted)."""
     if name in CONTROLLER_PRESETS and name not in CORE_ABLATIONS:
         return CONTROLLER_PRESETS[name]
     import torch
@@ -427,8 +448,8 @@ def resolve_controller(name, models, runtime_dir, reuse_graphs, *, telemetry=Tru
     from channel_competition.policy_runtime import export_policy
 
     torch.set_num_threads(1)
-    options = CORE_ABLATIONS.get(name)
-    selected = "flynav_core_s101" if options is not None else name
+    seed, options = SEEDED_ABLATIONS.get(name, (101, (CORE_ABLATIONS | P0_ABLATIONS | BIO_ABLATIONS).get(name)))
+    selected = f"flynav_core_s{seed}" if options is not None else name
     path = models / f"{selected}.pt"
     graph = runtime_dir / f"{name}.onnx"
     controller = "flynav_core" if selected.startswith("flynav_core") else "gru"
@@ -462,8 +483,9 @@ def _run_one(args):
         pattern == "symmetric_wall"
         or pattern in ("arc", "rear")
     )
-    plan["trace_activity"] = CORE_ACTIVITY if keep_mechanism and preset_name in (
-        "flynav_core_s101", "core_global_clamp") else ()
+    trace_mask_probe = pattern in ("arc", "rear") and preset_name in ("core_mask_only_yield", "core_undirected_yield")
+    plan["trace_activity"] = CORE_ACTIVITY if trace_mask_probe or (keep_mechanism and preset_name in (
+        "flynav_core_s101", "core_global_clamp")) else ()
     ep_dir = Path(folder) / preset_name / case["spec"]["name"]
     ep_dir.mkdir(parents=True, exist_ok=True)
     row = navigate((ep_dir, case["spec"], case["seed"], plan, False))
@@ -496,6 +518,9 @@ def _run_one(args):
         actual_initial_pose=row["actual_initial_pose"],
     )
     staged = ep_dir / "paper_episode.pending"
+    for field in ("infeasible_decisions", "slack_active", "hard_satisfied"):
+        if field in row["controller_budget"]:
+            result[field] = row["controller_budget"][field]
     save_json(staged, result)
     staged.replace(ep_dir / "paper_episode.json")
     return result
@@ -540,7 +565,7 @@ def physical_validation_suite():
 
 
 def compatible_extension(previous, requested):
-    keys = ("suite", "cases", "models", "bio_checkpoint", "protocol_round", "layout_seed")
+    keys = ("planner_tuning", "suite", "cases", "models", "bio_checkpoint", "protocol_round", "layout_seed")
     return (all(previous.get(k) == requested.get(k) for k in keys)
             and previous.get("onnx_backend", "onnxruntime") == requested.get("onnx_backend", "onnxruntime")
             and set(previous["controllers"]).issubset(requested["controllers"]))
@@ -554,10 +579,13 @@ def main():
     parser.add_argument(
         "--controllers",
         nargs="+",
-        choices=(*CONTROLLER_PRESETS, *(m for m in FORMAL_METHODS if m not in CONTROLLER_PRESETS),
+        choices=(*CONTROLLER_PRESETS, *P0_INITIAL, *P0_ABLATIONS, *BIO_ABLATIONS, *SEEDED_ABLATIONS, *(m for m in FORMAL_METHODS if m not in CONTROLLER_PRESETS),
+                 *(f"{m}_s{s}" for m in (*P1_TRAINED, "gru_m2_large") for s in TRAIN_SEEDS),
                  "flynav_core_egress_s101", "flynav_core_contours_s101", "flynav_core_coupled_s101",
                  "flynav_core_domain_s101"),
     )
+    parser.add_argument("--planner-tuning", type=json.loads, default={},
+                        help="JSON mapping of geometric controller names to calibration settings")
     parser.add_argument("--families", nargs="+", default=None)
     parser.add_argument("--patterns", nargs="+", help="Restrict a diagnostic run to selected geometry patterns")
     parser.add_argument("--workers", type=int, default=6)
@@ -588,6 +616,8 @@ def main():
     manifest = args.output / "manifest.json"
     plan = dict(suite=args.suite, cases=cases, controllers=list(preset_names), models=str(args.models.resolve()),
                 bio_checkpoint=str(args.checkpoint.resolve()))
+    if args.planner_tuning:
+        plan["planner_tuning"] = args.planner_tuning
     if args.backend != "onnxruntime":
         plan["onnx_backend"] = args.backend
     if args.suite != "pilot24":
@@ -625,6 +655,8 @@ def main():
                     raise FileNotFoundError(previous)
                 if p not in presets:
                     presets[p] = resolve_controller(p, args.models, runtime, args.resume, backend=args.backend)
+                    if p in args.planner_tuning:
+                        presets[p] = dict(presets[p], planner_tuning=args.planner_tuning[p])
                 jobs.append((str(args.output), case, p, str(args.checkpoint), presets[p]))
     print(f"Reused {len(rows)} completed episodes; scheduled {len(jobs)} new episodes", flush=True)
     t0 = time.perf_counter()
@@ -643,6 +675,7 @@ def main():
     save_json(
         staged,
         dict(suite=args.suite, layout_seed=plan.get("layout_seed"), protocol_round=plan.get("protocol_round"),
+             workers=args.workers, backend=args.backend,
              wall_seconds=time.perf_counter() - t0, controllers=list(preset_names),
              summary=summary, episodes=rows),
     )

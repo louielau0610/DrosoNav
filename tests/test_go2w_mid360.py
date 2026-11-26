@@ -75,6 +75,35 @@ def scan(t, settings):
 
 
 class Mid360Tests(unittest.TestCase):
+    def test_hesai_cloud_timestamps_are_absolute_seconds(self):
+        settings = dict(site(), cloud_format="hesai_pointcloud2")
+        validate_site(settings)
+        points = np.array([(1., 2., 3., 10.), (2., 3., 4., 10.08)],
+                          dtype=[("x", "<f4"), ("y", "<f4"), ("z", "<f4"), ("timestamp", "<f8")])
+        fields = [NS(name=name, offset=points.dtype.fields[name][1],
+                     datatype=8 if name == "timestamp" else 7) for name in points.dtype.names]
+        msg = NS(header=header(10., "laser"), fields=fields, is_bigendian=False,
+                 height=1, width=2, point_step=20, row_step=40, data=points.tobytes())
+        xyz, times = decode_cloud(msg, settings)
+        np.testing.assert_allclose(xyz, [[1, 2, 3], [2, 3, 4]])
+        np.testing.assert_allclose(times, [10., 10.08])
+        with self.assertRaisesRegex(ValueError, "scan stamps"):
+            decode_cloud(msg, dict(settings, cloud_format="livox_pointcloud2"))
+
+    def test_flynav_core_drive_maps_signed_outputs_and_accepts_both_route_finishes(self):
+        from common.go2w_route_drive import route_command
+
+        row = dict(kind="proposal", profile="field-flynav-core", box_motion="edges",
+                   cloud_start_s=10., forward_mps=-0.12, yaw_rate_rps=0.43,
+                   route={"status": "returning"})
+        with self.assertRaises(ValueError):
+            route_command(row, 10.1)
+        self.assertEqual(route_command(row, 10.1, row["profile"]),
+                         ("returning", dict(x=-0.12, y=0., z=0.43)))
+        for status in ("passed", "rejoined"):
+            row["route"]["status"] = status
+            self.assertEqual(route_command(row, 10.1, row["profile"]), (status, None))
+
     def test_region_reference_tracks_lateral_offset_until_the_rear_clears(self):
         # Along this course the finish coordinate is field y, lateral offset is field x.
         shadow = Go2WShadow(

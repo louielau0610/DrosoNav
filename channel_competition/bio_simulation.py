@@ -85,6 +85,10 @@ def build_navigator(nav_map, plan, seed):
             navigator = GRUNavigator(nav_map, plan["controller_checkpoint"], plan.get("controller_runtime"),
                                      plan.get("controller_backend", "onnxruntime"))
         return navigator, plan.get("controller_label", controller), "neural"
+    if controller in ("orca", "c3bf_qp"):
+        from channel_competition.modern_baselines import ModernNavigator
+
+        return ModernNavigator(nav_map, controller, plan.get("planner_tuning")), plan.get("controller_label", controller), "classical"
     if controller in ("astar_dynamic_mppi", "astar_dwa", "apf"):
         import json as _json
         from channel_competition.classical_navigation import ClassicalNavigator

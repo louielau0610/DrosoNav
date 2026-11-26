@@ -1,4 +1,4 @@
-"""Explicitly armed consumer for live Go2-W v37 route proposals."""
+"""Explicitly armed consumer for live Go2-W route proposals."""
 
 import argparse
 import json
@@ -17,10 +17,14 @@ def route_command(row, now_s, profile="field-v37"):
     if not 0 <= now_s - row["cloud_start_s"] <= 0.30:
         raise ValueError("Stale acquisition")
     status = row["route"]["status"]
-    terminal = "passed" if profile == "field-v37-region" else "rejoined"
-    if status in (terminal, "outside_field"):
+    terminals = {
+        "field-v37": ("rejoined",),
+        "field-v37-region": ("passed",),
+        "field-flynav-core": ("rejoined", "passed"),
+    }
+    if status == "outside_field" or status in terminals[profile]:
         return status, None
-    if status != "approach" and not (profile == "field-v37" and status == "returning"):
+    if status != "approach" and not (profile != "field-v37-region" and status == "returning"):
         raise ValueError(f"Unexpected route state for {profile}: {status}")
     v, w = row["forward_mps"], row["yaw_rate_rps"]
     if not all(map(math.isfinite, (v, w))):
@@ -37,10 +41,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("proposals")
     parser.add_argument("log")
-    parser.add_argument("--profile", choices=("field-v37", "field-v37-region"), default="field-v37")
+    parser.add_argument("--profile", choices=("field-v37", "field-v37-region", "field-flynav-core"), default="field-v37")
     args = parser.parse_args()
     rclpy.init()
-    node = rclpy.create_node("go2w_v37_route_trial")
+    node = rclpy.create_node("go2w_route_trial")
     pub = node.create_publisher(Request, "/api/sport/request", 10)
     now = time.monotonic
     sport = wheel = None

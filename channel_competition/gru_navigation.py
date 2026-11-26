@@ -6,27 +6,37 @@ import torch
 from torch import nn
 
 from channel_competition.bio_navigation import BioNavigator, BioParameters
-from channel_competition.flynav_core import SensoryFrontend, columns, critic_features, decode_motor, value_network
+from channel_competition.flynav_core import DirectionalCompetition, SensoryFrontend, columns, critic_features, decode_motor, value_network
 
 
-GRU_UNITS = {"gru_matched": 8, "gru_large": 64}
+GRU_UNITS = {"gru_matched": 8, "gru_large": 64, "gru_m2_matched": 8, "gru_m2_large": 64, "cfc_m2_matched": 8}
+M2_GRU = "body_aware_gru_m2"
+M2_CFC = "body_aware_cfc_m2"
 
 
 class BodyAwareGRUNetwork(nn.Module):
     architecture = "body_aware_gru_v3"
     recurrent_state_names = ("gru_hidden",)
 
-    def __init__(self, parameters=None, *, legacy=False, swept=True):
+    def __init__(self, parameters=None, *, legacy=False, swept=True, architecture=None):
         super().__init__()
         self.p = parameters or BioParameters(units=GRU_UNITS["gru_matched"])
         self.sensory = SensoryFrontend(columns(), swept=swept)
+        self.architecture = architecture or type(self).architecture
+        self.directional = (DirectionalCompetition(columns(), spatial_only=True)
+                            if self.architecture in (M2_GRU, M2_CFC) else None)
         # Every column contributes to a learned shared projection before sector pooling.
-        self.column_encoder = nn.Linear(18, 3)
+        self.column_encoder = nn.Linear(22 if self.directional is not None else 18, 3)
         self.track_encoder = nn.Linear(15, 3)
         inputs = 13 + 2 + 2 + len(self.sensory.receptive_offsets) + 8 * 3 + self.p.object_slots * 3
         n = self.p.units
-        self.encode = nn.Linear(inputs, n)
-        self.memory = nn.GRUCell(n, n)
+        self.encode = nn.Linear(inputs + (2 if self.directional is not None else 0), n)
+        if self.architecture == M2_CFC:
+            from channel_competition.modern_baselines import CfCCell
+            self.memory = CfCCell(n)
+            self.recurrent_state_names = ("cfc_hidden",)
+        else:
+            self.memory = nn.GRUCell(n, n)
         self.motor = nn.Linear(n, 2)
         self.legacy = legacy
         self.critic = nn.Sequential(nn.Linear(13 + n, 64), nn.Tanh(), nn.Linear(64, 1)) if legacy else value_network(n)
@@ -44,6 +54,11 @@ class BodyAwareGRUNetwork(nn.Module):
             senses["retinal"], senses["body"], senses["flow"], senses["forecast"][:, None],
             senses["collision"][:, None],
         ), 1)
+        bearing = ()
+        if self.directional is not None:
+            spatial, resultant = self.directional(ego, objects, senses)
+            columns = torch.cat((columns, spatial), 1)
+            bearing = (resultant,)
         sectors = self.column_encoder(columns.transpose(1, 2)).tanh().reshape(-1, 8, 8, 3).mean(2)
         per_track = torch.cat((
             objects[..., :12], senses["frontal_context"][..., None], senses["moving"][..., None],
@@ -52,16 +67,17 @@ class BodyAwareGRUNetwork(nn.Module):
         tracks = self.track_encoder(per_track).tanh() * objects[..., 7:8]
         extent = senses["extent"].expand(ego.shape[0], -1)
         encoded = self.encode(torch.cat((
-            ego, extent, senses["brake"], senses["posture"].clamp(-1.0, 2.0), sectors.flatten(1), tracks.flatten(1),
+            ego, extent, senses["brake"], senses["posture"].clamp(-1.0, 2.0), sectors.flatten(1), tracks.flatten(1), *bearing,
         ), -1)).tanh()
-        hidden = self.memory(encoded, state[0])
+        hidden = (self.memory(encoded, state[0], self.p.step_s if dt is None else dt)
+                  if self.architecture == M2_CFC else self.memory(encoded, state[0]))
         mean = self.motor(hidden)
         value = None
         if with_value:
             features = (torch.cat((ego, state[0]), -1).detach() if self.legacy else
                         critic_features(ego, senses, objects, state[0]))
             value = self.critic(features).squeeze(-1)
-        return mean, value, (hidden,), dict(motor_logits=mean, gru_hidden=hidden)
+        return mean, value, (hidden,), {"motor_logits": mean, self.recurrent_state_names[0]: hidden}
 
     def decode(self, latent):
         return decode_motor(latent, self.p)
@@ -81,10 +97,11 @@ class BodyAwareGRUNetwork(nn.Module):
 
 def load_gru(checkpoint):
     payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
-    if payload["architecture"] != BodyAwareGRUNetwork.architecture:
+    if payload["architecture"] not in (BodyAwareGRUNetwork.architecture, M2_GRU, M2_CFC):
         raise ValueError("Expected a body-aware GRU checkpoint")
     model = BodyAwareGRUNetwork(BioParameters(**payload["parameters"]), legacy="critic.4.weight" not in payload["model"],
-                                swept=len(payload["model"]["sensory.receptive_offsets"]) == 9)
+                                swept=len(payload["model"]["sensory.receptive_offsets"]) == 9,
+                                architecture=payload["architecture"])
     model.load_state_dict(payload["model"])
     return model.eval(), payload.get("training", {})
 

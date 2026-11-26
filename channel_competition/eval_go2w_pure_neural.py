@@ -127,7 +127,8 @@ def frame(stamp, pose, velocity, boxes, std):
 
 @torch.inference_mode()
 def closed_loop(shadow, geometry, start, initial_velocity, response, out, *, seed=0, sensor="complete",
-                replay=None, single=False, seconds=45.0, takeover=None):
+                replay=None, single=False, seconds=45.0, takeover=None,
+                estimated_boxes=None, clearance_finish=None):
     pose, velocity = start.copy(), initial_velocity.copy()
     route = shadow.route
     limits = route.limits.flatten()
@@ -137,6 +138,9 @@ def closed_loop(shadow, geometry, start, initial_velocity, response, out, *, see
     obstacle = int(initial.argmin() + 1) if outcome == "initial_overlap" else None
     minimum, boundary = float(initial.min()), float(footprint_boundary_clearance(pose, limits))
     finish = far_edge(geometry) if single else route.far_edge
+    if clearance_finish is not None:
+        finish = clearance_finish
+    estimates = geometry if estimated_boxes is None else estimated_boxes
     rng = np.random.default_rng(seed)
     response_tau, response_delay, response_gain = response.T
     action = np.zeros(2)
@@ -158,8 +162,8 @@ def closed_loop(shadow, geometry, start, initial_velocity, response, out, *, see
             ids = np.arange(len(geometry)) if sensor == "complete" else visible(pose, geometry)
             missing += int(len(ids) < len(geometry) and (not takeover or k > 0))
             box_noise = rng.normal(0, [sigma, sigma, 0.027], (len(geometry), 3)) if sensor == "occlusion_noise" else np.zeros((len(geometry), 3))
-            detections = [dict(center=(geometry[i, :2] + box_noise[i, :2]).tolist(),
-                               half_size=geometry[i, 2:4].tolist(), yaw=float(geometry[i, 4] + box_noise[i, 2]))
+            detections = [dict(center=(estimates[i, :2] + box_noise[i, :2]).tolist(),
+                               half_size=estimates[i, 2:4].tolist(), yaw=float(estimates[i, 4] + box_noise[i, 2]))
                           for i in ids]
         estimate = pose.copy()
         if sensor == "occlusion_noise":

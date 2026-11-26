@@ -1,4 +1,4 @@
-"""Go2-W field geometry for single MID-360 scans and body odometry (NumPy only)."""
+"""Go2-W field geometry for field scans and body odometry (NumPy only)."""
 
 import numpy as np
 
@@ -14,7 +14,7 @@ def validate_inputs(site):
     for name in ("odom_topic", "cloud_topic", "world_frame", "cloud_frame", "odom_child_frame"):
         if not isinstance(site[name], str) or not site[name].strip():
             raise ValueError(f"Missing site setting {name}")
-    if site["cloud_format"] not in ("registered", "livox_custom", "livox_pointcloud2"):
+    if site["cloud_format"] not in ("registered", "livox_custom", "livox_pointcloud2", "hesai_pointcloud2"):
         raise ValueError("Unknown cloud_format")
     if not 0 < site.get("max_odom_gap_s", 0.12) <= 0.30:
         raise ValueError("Odometry interpolation interval must fit the 0.30 s freshness budget")
@@ -45,14 +45,12 @@ def validate_site(site):
     if site["cloud_format"] == "registered":
         if site["cloud_frame"] != site["world_frame"] or site["body_from_cloud_xyz_xyzw"] is not None:
             raise ValueError("Registered scans must already be in the odometry world frame")
-    elif site["cloud_format"] in ("livox_custom", "livox_pointcloud2"):
+    else:
         if site["cloud_frame"] == site["world_frame"]:
-            raise ValueError("Raw Livox points need a sensor or body frame")
+            raise ValueError("Raw points need a sensor or body frame")
         extrinsic = vector(site["body_from_cloud_xyz_xyzw"], 7, "body_from_cloud_xyz_xyzw")
         if not np.isclose(np.linalg.norm(extrinsic[3:]), 1.0, atol=0.001):
             raise ValueError("Mount quaternion must be unit xyzw")
-    else:
-        raise ValueError("cloud_format must be livox_custom, livox_pointcloud2 or registered")
     vector(site["field_in_world_xy_yaw"], 3, "field_in_world_xy_yaw")
     vector(site["goal_field_xy_m"], 2, "goal_field_xy_m")
     for name, size in [
@@ -168,6 +166,11 @@ def decode_cloud(msg, site):
                     f"PointCloud2 needs the configured Livox time field and datatype: {time_name}"
                 )
             names.append(time_name)
+        elif mode == "hesai_pointcloud2":
+            time_name = "timestamp"
+            if time_name not in fields or fields[time_name].datatype != 8:
+                raise ValueError("Hesai PointCloud2 needs a FLOAT64 timestamp in seconds")
+            names.append(time_name)
         endian = ">" if msg.is_bigendian else "<"
         formats = {6: endian + "u4", 7: endian + "f4", 8: endian + "f8"}
         dtype = np.dtype(
@@ -184,6 +187,8 @@ def decode_cloud(msg, site):
         xyz = np.column_stack([data[n] for n in names[:3]])
         if mode == "registered":
             times = np.full(len(xyz), start)
+        elif mode == "hesai_pointcloud2":
+            times = data[time_name]
         elif time_name == "offset_time":
             times = start + data[time_name].astype(np.float64) * 1e-9
         else:
@@ -195,7 +200,7 @@ def decode_cloud(msg, site):
         raise ValueError("Empty or invalid scan")
     xyz, times = xyz[valid], times[valid]
     if times.min() < start - 0.002 or times.max() - start > 0.25 or start <= 0:
-        raise ValueError("Unusable scan stamps; check Livox format and synchronization")
+        raise ValueError("Unusable scan stamps; check the point timestamps and synchronization")
     return xyz, times
 
 

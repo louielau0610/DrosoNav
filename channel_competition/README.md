@@ -60,6 +60,30 @@ $evidence = 'channel_competition/evidence/flynav_core'
 & $py -m channel_competition.paper_figures --evidence "$out/evidence" --benchmark "$raw/heldout100" --output "$out/figures"
 ```
 
+## RSS P0 冻结策略补充实验
+
+以下命令在仓库根目录依次运行。准备步骤读取训练归档里的第零轮权重与验证记录。两次 MuJoCo 评测共新增 700 场，使用同一组 100 个未见场景。输出均位于 `runs/rss_supplement/p0/`。
+
+```powershell
+$p0 = 'runs/rss_supplement/p0'
+& $py -m channel_competition.rss_p0_summary --prepare
+& $py -m channel_competition.paper_benchmark --suite heldout100 --backend openvino --workers 6 --resume --controllers flynav_core_init_s101 gru_matched_init_s101 gru_large_init_s101 --models "$p0/init_models" --output "$p0/heldout100_init"
+& $py -m channel_competition.paper_benchmark --suite heldout100 --backend openvino --workers 6 --resume --controllers core_mask_only_yield core_undirected_yield core_m2_single_scale core_m2_no_aperture_corridor --output "$p0/heldout100_ablations"
+& $py -m channel_competition.rss_p0_summary
+& $py -m channel_competition.rss_p0_track_activity
+& $py -m channel_competition.eval_go2w_sensitivity
+```
+
+M5 第一档只取消撤回端的对象方向筛选。第二档还沿轨迹的无符号法向计算写入证据，保留停止余量、迟到、记忆衰减和增益。M2 两组分别只关掉危险场的锐利核混合、只关掉孔径和走廊对方向 logits 的直接贡献。回放扫描将重建框作为雷达估计，改变物理障碍真值或执行器延迟，并在每个闭环位姿重新计算遮挡。[布局配对统计](rss_p0_summary.py) · [逐拍 M5 诊断](rss_p0_track_activity.py) · [离线扰动扫描](eval_go2w_sensitivity.py)
+
+## RSS Stage-2 核心机制与动态避障
+
+[训练注册](train_e2e.py#L53)保留五阶段课程、奖励、非对称 critic 模板和最终第 130 轮。每个策略从头训练 101、202、303 三个种子，各消费 2,129,920 次转移和 8,320 次 PPO 更新。M5 重训采用 P0 的 `core_undirected_yield`，移除撤回读取端的方向筛选并沿无符号轨迹法向写入证据。该冻结消融在 P0 的 seed 101 通过 80/100，完整模型为 91/100。另一项重训只启用单时间尺度消融。
+
+[共享 M2](flynav_core.py#L167)在意图写入前输出双尺度混合危险场、锐利核危险场、孔径、局部走廊净空与归一化无意图合向量。[GRU 对照](gru_navigation.py#L17)将四个场拼到 M1 的 18 列通道，共用逐列线性编码和八扇区平均池化。二维合向量并入 GRU 输入投影。CfC 使用相同前端及八维状态，隐状态由两个候选值按含实际步长的 sigmoid 门插值。[CfC 单元](modern_baselines.py#L12) · [Hasani 等，2022](https://www.nature.com/articles/s42256-022-00556-7)
+
+历史 P1 几何对照采用双圆机身和硬投影，已完成 ORCA 与 C3BF-QP 各 100 场。Stage-1 审计版改用三圆机身和密集墙体圆覆盖，ORCA 对非合作障碍承担全部修正，C3BF-QP 使用共享非负松弛与硬速度、加速度边界。锁参后的 heldout100 安全通过数分别为 54 和 18。跨机器续跑时，工作站入口会复用已完成回合，并为历史 P1 的单核计时选用对应版本。[几何控制器](modern_baselines.py) · [工作站恢复与收口](../WORKSTATION_HANDOFF.md)
+
 ## 冻结基线（只读对照）
 
 v37 及区域读出、v38、经典规划器、现场标定与部署资产只供论文比较和回归。FlyNavCore 复用其稳定接口。[冻结清单](../AGENTS.md) · [现场接口](../common/README.md)

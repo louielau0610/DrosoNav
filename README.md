@@ -2,6 +2,8 @@
 
 FlyNavCore 是本仓库唯一维护的导航主线。策略用 64 列视网膜与机身方向场、延迟到达的对象观测和自身运动状态，每拍直接给出纵向速度与偏航角速度。五个可微模块直接组合在 `nn.Module` 中，MRO 深度为 2（FlyNavCore → nn.Module → object）。主模型有 **905 个部署参数、6 个显式递归张量**。足式 Go2 在 MuJoCo 中评价整车清场，轮足 Go2-W 使用现场记录驱动的离线运动学闭环。[回路实现](channel_competition/flynav_core.py) · [定稿权重](channel_competition/models/flynav_core/)
 
+工作站接手从[恢复断点与训练 Handoff](WORKSTATION_HANDOFF.md)开始。私有发布包保留 P1 的两个最终权重、s303 断点及 342 个已完成回合。
+
 ## 定稿实测
 
 | 条件 | FlyNavCore | 配对对照 |
@@ -27,6 +29,8 @@ $py = '.\.venv-go2\Scripts\python.exe'
 ```
 
 独立复现主模型的三种子 PPO 训练时，使用 CUDA 环境并单独指定输出目录。课程、GRU 对照、正式评测与制图命令见[模块说明](channel_competition/README.md)。
+
+RSS Stage-2 的 M2 特征对照、从头重训消融、ORCA 和碰撞锥安全滤波器共用同一足式仿真入口。训练、heldout100 与单核 Pilot24 的复现命令见 [P1 实验说明](channel_competition/README.md#rss-stage-2-核心机制与动态避障)。
 
 ```powershell
 & $py -m channel_competition.train_e2e --models flynav_core --seeds 101 202 303 --device cuda --output runs/flynav_core/training
