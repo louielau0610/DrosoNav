@@ -413,6 +413,13 @@ TRAIN_SEEDS = (101, 202, 303)
 TRAINED = ("flynav_core", "gru_matched", "gru_large")
 P1_TRAINED = ("flynav_core_retrain_undirected_yield", "gru_m2_matched", "flynav_core_retrain_single_timescale",
               "cfc_m2_matched")
+V2_TRAINED = (
+    "flynav_core_v2",
+    "flynav_core_v2_retrain_undirected_yield",
+    "flynav_core_v2_retrain_no_retreat_turn",
+    "flynav_core_v2_retrain_single_timescale",
+    "gru_m2_maxpool_large",
+)
 P0_INITIAL = tuple(f"{method}_init_s101" for method in TRAINED)
 P0_ABLATIONS = {
     "core_mask_only_yield": dict(mask_only_yield_ablation=True),
@@ -426,9 +433,16 @@ BIO_ABLATIONS = {
     "core_no_self_excit": dict(no_self_excitation_ablation=True),
     "core_no_intent_no_mutual_inhib": dict(no_intent_ablation=True, no_mutual_inhibition_ablation=True),
 }
+V2_ABLATIONS = {
+    "core_v2_undirected_yield": dict(mask_only_yield_ablation=True, undirected_yield_trigger=True),
+    "core_v2_no_retreat": dict(no_yield_retreat_ablation=True),
+    "core_v2_no_yield_steer": dict(no_yield_steering_ablation=True),
+    "core_v2_no_retreat_turn": dict(no_yield_retreat_ablation=True, no_yield_steering_ablation=True),
+    "core_v2_single_timescale": dict(single_timescale_ablation=True),
+}
 SEEDED_ABLATIONS = {
     f"{name}_s{seed}": (seed, flags)
-    for name, flags in (CORE_ABLATIONS | P0_ABLATIONS | BIO_ABLATIONS).items() for seed in TRAIN_SEEDS
+    for name, flags in (CORE_ABLATIONS | P0_ABLATIONS | BIO_ABLATIONS | V2_ABLATIONS).items() for seed in TRAIN_SEEDS
 }
 CAPACITIES = ("flynav_core_u4", "flynav_core_u16")
 FORMAL_BASELINES = ("v38_full", "v37", "astar_dynamic_mppi", "astar_dynamic_mppi_64", "astar_dwa", "apf")
@@ -448,8 +462,12 @@ def resolve_controller(name, models, runtime_dir, reuse_graphs, *, telemetry=Tru
     from channel_competition.policy_runtime import export_policy
 
     torch.set_num_threads(1)
-    seed, options = SEEDED_ABLATIONS.get(name, (101, (CORE_ABLATIONS | P0_ABLATIONS | BIO_ABLATIONS).get(name)))
-    selected = f"flynav_core_s{seed}" if options is not None else name
+    seed, options = SEEDED_ABLATIONS.get(name, (101, (CORE_ABLATIONS | P0_ABLATIONS | BIO_ABLATIONS | V2_ABLATIONS).get(name)))
+    base_name = name.rsplit("_s", 1)[0] if name in SEEDED_ABLATIONS else name
+    if options is not None:
+        selected = f"flynav_core_v2_s{seed}" if base_name in V2_ABLATIONS else f"flynav_core_s{seed}"
+    else:
+        selected = name
     path = models / f"{selected}.pt"
     graph = runtime_dir / f"{name}.onnx"
     controller = "flynav_core" if selected.startswith("flynav_core") else "gru"
@@ -568,6 +586,7 @@ def compatible_extension(previous, requested):
     keys = ("planner_tuning", "suite", "cases", "models", "bio_checkpoint", "protocol_round", "layout_seed")
     return (all(previous.get(k) == requested.get(k) for k in keys)
             and previous.get("onnx_backend", "onnxruntime") == requested.get("onnx_backend", "onnxruntime")
+            and previous.get("command_delay_steps", 0) == requested.get("command_delay_steps", 0)
             and set(previous["controllers"]).issubset(requested["controllers"]))
 
 
@@ -579,11 +598,16 @@ def main():
     parser.add_argument(
         "--controllers",
         nargs="+",
-        choices=(*CONTROLLER_PRESETS, *P0_INITIAL, *P0_ABLATIONS, *BIO_ABLATIONS, *SEEDED_ABLATIONS, *(m for m in FORMAL_METHODS if m not in CONTROLLER_PRESETS),
-                 *(f"{m}_s{s}" for m in (*P1_TRAINED, "gru_m2_large") for s in TRAIN_SEEDS),
+        choices=(*CONTROLLER_PRESETS, *P0_INITIAL, *P0_ABLATIONS, *BIO_ABLATIONS, *V2_ABLATIONS, *SEEDED_ABLATIONS,
+                 *(m for m in FORMAL_METHODS if m not in CONTROLLER_PRESETS),
+                 *(f"{m}_s{s}" for m in (*P1_TRAINED, "gru_m2_large", *V2_TRAINED) for s in (*TRAIN_SEEDS, 404, 505)),
                  "flynav_core_egress_s101", "flynav_core_contours_s101", "flynav_core_coupled_s101",
                  "flynav_core_domain_s101"),
     )
+    parser.add_argument("--layout-seed", type=int, default=None,
+                        help="Override layout seed for heldout100 suite (e.g. blind confirmation seeds)")
+    parser.add_argument("--command-delay-steps", type=int, default=0,
+                        help="Extra 50 Hz command delay steps for closed-loop delay stress testing (5=100ms, 10=200ms)")
     parser.add_argument("--planner-tuning", type=json.loads, default={},
                         help="JSON mapping of geometric controller names to calibration settings")
     parser.add_argument("--families", nargs="+", default=None)
@@ -599,7 +623,8 @@ def main():
     if not 1 <= args.workers <= 6:
         parser.error("--workers must be between 1 and 6")
     generators = dict(pilot24=benchmark_suite, validation40=physical_validation_suite,
-                      calibration100=lambda: heldout_suite(3_870_011), heldout100=heldout_suite)
+                      calibration100=lambda: heldout_suite(3_870_011),
+                      heldout100=lambda: heldout_suite(HELDOUT_LAYOUT_SEED if args.layout_seed is None else args.layout_seed))
     cases = generators[args.suite]()
     if args.families:
         cases = [c for c in cases if c["family"] in set(args.families)]
@@ -616,13 +641,18 @@ def main():
     manifest = args.output / "manifest.json"
     plan = dict(suite=args.suite, cases=cases, controllers=list(preset_names), models=str(args.models.resolve()),
                 bio_checkpoint=str(args.checkpoint.resolve()))
+    if args.command_delay_steps > 0:
+        plan["command_delay_steps"] = args.command_delay_steps
     if args.planner_tuning:
         plan["planner_tuning"] = args.planner_tuning
     if args.backend != "onnxruntime":
         plan["onnx_backend"] = args.backend
     if args.suite != "pilot24":
-        plan.update(protocol_round=3, layout_seed={"heldout100": HELDOUT_LAYOUT_SEED, "calibration100": 3_870_011,
-                                                  "validation40": VALIDATION_LAYOUT_SEED}[args.suite])
+        plan.update(protocol_round=3, layout_seed={
+            "heldout100": HELDOUT_LAYOUT_SEED if args.layout_seed is None else args.layout_seed,
+            "calibration100": 3_870_011,
+            "validation40": VALIDATION_LAYOUT_SEED,
+        }[args.suite])
     if args.resume and manifest.is_file():
         previous = json.loads(manifest.read_text(encoding="utf-8"))
         previous.setdefault("bio_checkpoint", str(DEFAULT_CHECKPOINT.resolve()))
@@ -657,6 +687,8 @@ def main():
                     presets[p] = resolve_controller(p, args.models, runtime, args.resume, backend=args.backend)
                     if p in args.planner_tuning:
                         presets[p] = dict(presets[p], planner_tuning=args.planner_tuning[p])
+                    if args.command_delay_steps > 0:
+                        presets[p] = dict(presets[p], command_delay_steps=args.command_delay_steps)
                 jobs.append((str(args.output), case, p, str(args.checkpoint), presets[p]))
     print(f"Reused {len(rows)} completed episodes; scheduled {len(jobs)} new episodes", flush=True)
     t0 = time.perf_counter()

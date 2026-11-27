@@ -1,5 +1,6 @@
 """Shared physical execution; selected controllers receive only causal estimates."""
 
+from collections import deque
 from dataclasses import asdict
 from pathlib import Path
 import time
@@ -172,6 +173,8 @@ def navigate(job):
     sensor_log, obstacle_log, orientation_log, history = [], [], [], {}
     video_qpos, video_time, video_mocap = [], [], []
     command = np.zeros(2)
+    command_delay_steps = int(plan.get("command_delay_steps", 0))
+    command_queue = deque() if command_delay_steps > 0 else None
     reported = False
     object_names = [o["name"] for o in course.objects]
     object_indices = {name: j for j, name in enumerate(object_names)}
@@ -273,7 +276,11 @@ def navigate(job):
         measured = np.array([localization.velocity_world @ forward, yaw_rate])
         desired = navigator.command(observed, measured, estimator.covariance[0, 0], tracks, step)
         reported |= completion.update(observed, localization.velocity_world, course.goal)
-        command = desired.copy()
+        if command_queue is not None:
+            command_queue.append(desired.copy())
+            command = command_queue.popleft() if len(command_queue) > command_delay_steps else np.zeros(2)
+        else:
+            command = desired.copy()
         latency = (time.perf_counter() - tick) * 1000
         heading_error = float(wrap(estimator.heading - pose[2]))
         true_v = float((base.data.xmat[base.base_id].reshape(3, 3).T @ base.data.qvel[:3])[0])

@@ -141,7 +141,7 @@ def measure(models, output, *, pin_core=False, backend="onnxruntime", include_ab
     pooled = {}
     if controllers is not None:
         for method in methods:
-            base = method.rsplit("_s", 1)[0] if method.endswith(("_s101", "_s202", "_s303")) else method
+            base = method.rsplit("_s", 1)[0] if method.endswith(("_s101", "_s202", "_s303", "_s404", "_s505")) else method
             pooled.setdefault(base, []).extend(samples[method]["decisions"])
     save_json(output, dict(workers=1, native_threads=1, affinity=affinity, methods=results, paired_vs_core=paired_tests,
                            pooled_decisions={k: summary(v) for k, v in pooled.items()},
