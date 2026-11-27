@@ -7,6 +7,7 @@ from typing import NamedTuple
 import numpy as np
 import torch
 from scipy.ndimage import distance_transform_edt
+from scipy.signal import lfilter
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 from torch.nn import functional as F
@@ -22,8 +23,8 @@ RESPONSE = Path(__file__).with_name("models") / "response.json"
 GAMMA = 0.99
 REWARD = dict(geodesic=4.0, progress=4.0, time=0.14, clearance=8.0, smooth=0.02, success=24.0, failure=20.0)
 REWARD_V2 = dict(
-    geodesic=4.0, progress=4.0, time=0.14, clearance=14.0, clearance_margin=0.24,
-    smooth=0.02, success=24.0, failure=36.0,
+    geodesic=4.0, progress=4.0, time=0.10, clearance=24.0, clearance_margin=0.32,
+    smooth=0.02, success=24.0, failure=40.0, velocity_lag_max=0.28,
 )
 
 
@@ -143,7 +144,7 @@ def remaining_distance(world, pose):
 def pack_worlds(specs, rng, steps, device, *, randomized, potential_horizon_m=0.0, timeout_penalty=0.0,
                 time_cost=REWARD["time"], progress_gain=REWARD["progress"], route_axis=False, heading_potential=False,
                 action_delay_max=0, clearance_gain=REWARD["clearance"], clearance_margin=0.19,
-                failure_penalty=REWARD["failure"]):
+                failure_penalty=REWARD["failure"], velocity_lag_max=0.0):
     matrix = np.asarray(json.loads(RESPONSE.read_text(encoding="utf-8"))["body_response"])
     n = len(specs)
     actors = np.zeros((n, steps + 1, WORLD_SLOTS, 11), dtype=np.float32)
@@ -163,6 +164,10 @@ def pack_worlds(specs, rng, steps, device, *, randomized, potential_horizon_m=0.
             response[i, 1, 1] -= 0.07
             response[i, 1, 4] += 0.07
             response[i, 2] *= 0.25
+        vel_alpha = 0.0
+        if velocity_lag_max > 0.0 and not spec.get("region_task", False):
+            tau_v = float(rng.uniform(0.06, velocity_lag_max)) if randomized else min(0.18, float(velocity_lag_max))
+            vel_alpha = float(-np.expm1(-DT / max(tau_v, 1e-4)))
         for j, box in enumerate(spec["objects"]):
             obj = actors[i, :, j]
             obj[:, :2] = box["center"]
@@ -173,6 +178,10 @@ def pack_worlds(specs, rng, steps, device, *, randomized, potential_horizon_m=0.
                 obj[:, :2] += np.stack([np.interp(t, motion["times"], component) for component in offset.T], -1)
                 # A backwards finite difference at acquisition, including actor stops.
                 obj[1:, 2:4] = (obj[1:, :2] - obj[:-1, :2]) / DT
+                if vel_alpha > 0.0:
+                    # Two-stage causal low-pass emulating the MuJoCo constant-acceleration KF velocity lag.
+                    b, a = [vel_alpha], [1.0, -(1.0 - vel_alpha)]
+                    obj[:, 2:4] = lfilter(b, a, lfilter(b, a, obj[:, 2:4], axis=0), axis=0).astype(np.float32)
             obj[:, 4] = np.linalg.norm(box["half_size"])
             obj[:, 7] = 1.0
             obj[:, 8:10] = box["half_size"]

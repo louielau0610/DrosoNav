@@ -330,21 +330,23 @@ def train_one(output, method, seed, config, device, graphs, resume, approach_par
     folder = output / "train" / method / f"seed_{seed}"
     folder.mkdir(parents=True, exist_ok=True)
     v2_profile = profile == "v2"
-    delay_max = (2 if v2_profile else 0) if action_delay_max is None else int(action_delay_max)
+    delay_max = (1 if v2_profile else 0) if action_delay_max is None else int(action_delay_max)
     provenance = {}
     reward_options = dict(route_axis=True)
     if v2_profile:
         reward_options.update(
             action_delay_max=delay_max,
+            time_cost=REWARD_V2["time"],
             clearance_gain=REWARD_V2["clearance"],
             clearance_margin=REWARD_V2["clearance_margin"],
             failure_penalty=REWARD_V2["failure"],
+            velocity_lag_max=REWARD_V2["velocity_lag_max"],
         )
         provenance.update(
             profile="v2",
             action_delay_max=delay_max,
             reward=REWARD_V2,
-            curriculum="aligned v2 multi-crosser, balanced stage4, uncapped validation",
+            curriculum="aligned v2.1 multi-crosser, balanced stage4, KF velocity-lag DR, uncapped validation",
         )
     elif delay_max > 0:
         reward_options["action_delay_max"] = delay_max
@@ -531,9 +533,9 @@ def main():
     parser.add_argument("--partial-wheel-returns", action="store_true",
                         help="Include partial rectangular contours and displaced scan viewpoints during wheel adaptation")
     parser.add_argument("--profile", choices=("v1", "v2"), default="v1",
-                        help="Training environment profile: v1 (frozen Stage-1) or v2 (aligned curriculum, safety reward, 0-200 ms action delay DR)")
+                        help="Training environment profile: v1 (frozen Stage-1) or v2 (aligned curriculum, clearance reward, KF velocity-lag & action-delay DR)")
     parser.add_argument("--action-delay-max", type=int, default=None,
-                        help="Override max legged action delay ticks (0-2; defaults to 0 for v1 and 2 for v2)")
+                        help="Override max legged action delay ticks (0-2; defaults to 0 for v1 and 1 for v2)")
     parser.add_argument("--eager", action="store_true", help="Use uncaptured PyTorch windows")
     for key, value in asdict(TrainingSchedule()).items():
         parser.add_argument("--" + key.replace("_", "-"), type=type(value), default=value)

@@ -435,7 +435,7 @@ def main():
     parser.add_argument("--methods", nargs="+", default=None, help="Explicit subset of methods to run")
     parser.add_argument("--seeds", nargs="+", type=int, default=[101, 202, 303])
     parser.add_argument("--rounds-per-stage", type=int, default=40, help="Rounds per stage (5*40=200 total rounds)")
-    parser.add_argument("--action-delay-max", type=int, default=2, help="Max legged command delay ticks during training (2=200ms)")
+    parser.add_argument("--action-delay-max", type=int, default=1, help="Max legged command delay ticks during training (1=100ms)")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--backend", choices=("openvino", "onnxruntime"), default="openvino")

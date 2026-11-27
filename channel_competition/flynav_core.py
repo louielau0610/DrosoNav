@@ -61,7 +61,7 @@ class SensoryFrontend(nn.Module):
         self.register_buffer("receptive_offsets", torch.tensor(offsets))
         self.evidence = MotionEvidence(angles)
         self.anticipation = MotionAnticipation()
-        self.raw_padding_gain = positive_parameter(0.10 if padding_floor else 1.0, 2)
+        self.raw_padding_gain = positive_parameter(0.15 if padding_floor else 1.0, 2)
         self.raw_motion_normalization = positive_parameter(1.0)
         self.raw_frontal_width = positive_parameter(0.25)
         self.raw_body_motion_mix = nn.Parameter(torch.tensor(-0.4))
@@ -215,7 +215,7 @@ class DirectionalCompetition(nn.Module):
             self.raw_sharp_spread = positive_parameter(0.065)
             self.raw_hazard_mix = nn.Parameter(torch.tensor(1.0))
             self.raw_aperture_gain = positive_parameter(9.0)
-        self.raw_range = positive_parameter(0.65)
+        self.raw_range = positive_parameter(0.85 if self.motion_corridor else 0.65)
         if not spatial_only:
             self.raw_floor = positive_parameter(0.20)
             self.raw_intent_target = positive_parameter(4.0, 2)
@@ -414,7 +414,7 @@ class BilateralMotor(nn.Module):
         self.raw_brake = positive_parameter(2.0, 2)
         if config.dynamic_v2:
             self.raw_dynamic_brake = nn.Parameter(
-                torch.tensor([math.log(math.expm1(1.6)), math.log(math.expm1(0.4))])
+                torch.tensor([math.log(math.expm1(2.0)), math.log(math.expm1(0.4))])
             )
         self.raw_pfl2_brake = positive_parameter(0.65)
         self.raw_turn_brake = positive_parameter(0.45)
@@ -573,17 +573,17 @@ class TrackYieldModule(nn.Module):
         self.raw_late_yield_gain = positive_parameter(2.3)
         self.raw_stop_gain = positive_parameter(0.55)
         self.raw_upstream_withdrawal = nn.Parameter(torch.tensor(2.0))
-        self.raw_yield_tau = positive_parameter(0.85)
+        self.raw_yield_tau = positive_parameter(0.40 if config.dynamic_v2 else 0.85)
         self.raw_approach_tau = positive_parameter(0.25)
         self.raw_background_tau = positive_parameter(1.9)
         self.raw_pass_gain = positive_parameter(0.28)
         self.raw_yield_brake = positive_parameter(1.0)
-        self.raw_response_lag = positive_parameter(0.19)
+        self.raw_response_lag = positive_parameter(0.10 if config.dynamic_v2 else 0.19)
         if config.dynamic_v2:
-            self.raw_gate_width = positive_parameter(0.18)
-            self.raw_yield_retreat = positive_parameter(2.2)
+            self.raw_gate_width = positive_parameter(0.08)
+            self.raw_yield_retreat = positive_parameter(2.0)
             self.raw_pass_speed_ratio = nn.Parameter(torch.tensor(0.0))
-            self.raw_yield_turn_gain = positive_parameter(1.1)
+            self.raw_yield_turn_gain = nn.Parameter(torch.tensor(0.0))
 
     def forward(self, ego, objects, senses, geometry, old_keys, old_memory, native, dt, *, diagnostics=False):
         keys = objects[..., 12]
@@ -609,7 +609,7 @@ class TrackYieldModule(nn.Module):
         width, horizon = senses["width"], senses["horizon"]
         vmax = self.p.forward_limit_mps
         forward = (0.75 * ego[:, 4:5]).clamp_min(0.0)
-        lag = F.softplus(self.raw_response_lag)
+        lag = (0.14 + F.softplus(self.raw_response_lag)) if self.config.dynamic_v2 else F.softplus(self.raw_response_lag)
         if self.config.dynamic_v2:
             # Cover shallow-oblique and head-on oncoming tracks ahead (x > 0, axis_x < 0)
             # while leaving rear pursuers (x <= 0, axis_x > 0) completely unattenuated.
@@ -647,7 +647,7 @@ class TrackYieldModule(nn.Module):
             write_eligible = smooth_fraction(vmax * write_nx * horizon - near, 0.0, width) * arrival
         stop = near - lag * forward * write_nx
         distance = far.relu() / write_nx.clamp_min(0.05)
-        v_clear = vmax * (0.45 + 0.55 * self.raw_pass_speed_ratio.sigmoid()) if self.config.dynamic_v2 else vmax
+        v_clear = vmax * (0.45 + 0.35 * self.raw_pass_speed_ratio.sigmoid()) if self.config.dynamic_v2 else vmax
         pass_time = (distance / v_clear + lag * (1.0 - forward / vmax)).relu()
         late = speed * pass_time - write_ax * distance - entry
         stop_norm = (stop / width).clamp(0.0 if self.config.non_veto_yield_write else -4.0, 4.0)
@@ -657,13 +657,23 @@ class TrackYieldModule(nn.Module):
         onset = (moving - background).relu()
         contrast = (0.83 + 0.17 * (approach + onset)).clamp(max=1.0)
         trigger = smooth_fraction(logits, 0.0, 2.0) * write_eligible * moving * write_nx * contrast * write_holding
-        decay = torch.exp(-dt / F.softplus(self.raw_yield_tau))
-        retained = torch.maximum(trigger, past_yield * decay * write_holding) if self.config.retain_yield_memory else trigger
+        yield_tau = (0.65 + F.softplus(self.raw_yield_tau)) if self.config.dynamic_v2 else F.softplus(self.raw_yield_tau)
+        decay = torch.exp(-dt / yield_tau)
+        memory_hold = (
+            smooth_fraction(eff_along + span_u + 0.30, 0.0, width) * smooth_fraction(far, 0.0, width)
+            if (self.config.dynamic_v2 and not self.config.undirected_yield_trigger)
+            else write_holding
+        )
+        retained = torch.maximum(trigger, past_yield * decay * memory_hold) if self.config.retain_yield_memory else trigger
         retreat_drive = torch.zeros_like(native)
         yield_turn = torch.zeros_like(native)
+        wait_hold = torch.zeros_like(native)
         if self.config.dynamic_v2:
-            gate_w = F.softplus(self.raw_gate_width)
-            front_gate = smooth_fraction(eff_across + 0.15 * eff_span_n, 0.0, gate_w)
+            gate_w = 0.18 + F.softplus(self.raw_gate_width)
+            # Commit-or-Retreat: hold upstream of the centerline, but once committed near/past the centerline
+            # at speed on a crossing track (where 8x slower reverse cannot clear), release to clear forward.
+            commit_offset = torch.lerp(0.16 + 0.14 * (forward / vmax), torch.zeros_like(eff_across), oncoming_blend)
+            front_gate = smooth_fraction(eff_across - commit_offset, 0.0, gate_w)
             dir_gate = smooth_fraction(forward_nx, 0.25, 0.55)
             if self.config.global_clamp_ablation:
                 relative = center - torch.stack((forward[:, 0], torch.zeros_like(forward[:, 0])), -1)[:, None] * 0.5
@@ -681,15 +691,24 @@ class TrackYieldModule(nn.Module):
             activity = F.softplus(self.raw_yield_brake) * retained * front_gate * brake_dir
             if (not self.config.no_yield_retreat_ablation and not self.config.mask_only_yield_ablation
                     and not self.config.global_clamp_ablation and self.config.source_aware_withdrawal):
-                encroach = smooth_fraction(0.12 - near, 0.0, gate_w) * smooth_fraction(eff_across + 0.05, 0.0, gate_w)
-                retreat_drive = F.softplus(self.raw_yield_retreat) * (withdrawal * encroach).amax(-1)
+                # Step back only when the front nose intrudes while the body center is still upstream
+                # and the obstacle is actively moving (never freeze on the tracks or back up at arc pauses).
+                encroach = smooth_fraction(0.14 - near, 0.0, gate_w) * smooth_fraction(eff_across - 0.28, 0.0, gate_w)
+                retreat_drive = F.softplus(self.raw_yield_retreat) * (withdrawal * moving * encroach).amax(-1)
             if (not self.config.no_yield_steering_ablation and not self.config.mask_only_yield_ablation
                     and not self.config.global_clamp_ablation and self.config.source_aware_withdrawal):
-                trail_mask = (
-                    retained * front_gate * smooth_fraction(normal_x, 0.25, 0.55)
-                    * smooth_fraction(along + span_u, 0.0, width) * valid
+                # Assist trailing-side bypass only while the obstacle crosses near our front line (vacating tail),
+                # never spinning in place while waiting far upstream or turning into an upstream approach.
+                pass_band = (
+                    smooth_fraction(along + span_u, 0.0, width)
+                    * smooth_fraction(span_u + 0.35 - along, 0.0, 0.50)
+                    * smooth_fraction(0.65 - near, 0.0, 0.45)
                 )
-                yield_turn = F.softplus(self.raw_yield_turn_gain) * (trail_mask * (-axis[..., 1])).sum(-1).tanh()
+                trail_mask = retained * moving * front_gate * smooth_fraction(normal_x, 0.25, 0.55) * pass_band * valid
+                yield_turn = (0.65 * self.raw_yield_turn_gain.sigmoid()) * (trail_mask * (-axis[..., 1])).sum(-1).tanh()
+            if (not self.config.mask_only_yield_ablation and not self.config.global_clamp_ablation
+                    and self.config.source_aware_withdrawal):
+                wait_hold = (withdrawal * smooth_fraction(near, 0.10, 0.45)).amax(-1)
             pace = F.softplus(self.raw_pass_gain) * (eligible * holding * moving * normal_x * approach * (1.0 - retained))
             drive = native + pace.amax(-1) - self.raw_upstream_withdrawal.sigmoid() * withdrawal.amax(-1) * native.relu() - retreat_drive
         else:
@@ -715,7 +734,7 @@ class TrackYieldModule(nn.Module):
             upstream_withdrawal=withdrawal.amax(-1), track_across_m=across, track_normal_x=normal_x,
         )
         if self.config.dynamic_v2:
-            trace.update(yield_retreat=retreat_drive, yield_turn=yield_turn)
+            trace.update(yield_retreat=retreat_drive, yield_turn=yield_turn, wait_hold=wait_hold)
         if diagnostics:
             across_gate_val = front_gate if self.config.dynamic_v2 else smooth_fraction(across, 0.0, width)
             normal_gate_val = dir_gate if self.config.dynamic_v2 else smooth_fraction(normal_x, 0.25, 0.55)
@@ -801,7 +820,9 @@ class FlyNavCore(nn.Module):
             ego, objects, senses, geometry, keys, memory, native, dt
         )
         if self.config.dynamic_v2:
-            turn = self.motor.damp_turn(turn + track_activity["yield_turn"], senses)
+            turn = self.motor.damp_turn(
+                turn * (1.0 - 0.70 * track_activity["wait_hold"]) + track_activity["yield_turn"], senses
+            )
         inhibition = brake + torch.stack((yield_brake, torch.zeros_like(yield_brake)), -1)
         locomotor = 0.5 * torch.stack((travel.abs() + travel, travel.abs() - travel), -1) * torch.exp(-inhibition)
         mean = torch.stack((locomotor[:, 0] - locomotor[:, 1], turn), -1)

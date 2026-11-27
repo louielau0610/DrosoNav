@@ -89,21 +89,45 @@ class FlyNavCoreV2Test(unittest.TestCase):
             torch.testing.assert_close(la["yield_retreat"], lb["yield_retreat"], atol=2e-6, rtol=1e-5)
 
     def test_v2_fixes_encroachment_oblique_oncoming_and_preserves_rear(self):
-        # 1. Close encroachment (across=0.10m, nose inside crossing corridor): v2 holds withdrawal & steps back.
-        ego, encroach = make_obs(x=0.10, y=0.65, vx=0.0, vy=-0.66)
+        # 1a. Entry-band nose encroachment (body center upstream x=0.55m, obstacle approaching at y=0.75m):
+        #     v2 holds withdrawal and steps back cleanly out of the swept corridor while v1 still creeps forward.
+        ego_slow = torch.tensor([[1.6, 0.0, 0.0, 1.0, 0.15, 0.0, 0.0, 0.0, 0.08, 0.9, 0.9, 0.1, 0.9]])
+        _, entry_encroach = make_obs(x=0.55, y=0.75, vx=0.0, vy=-0.75)
         with torch.no_grad():
-            cmd1, _, tr1 = self.v1.step(ego, encroach, self.v1.initial(1))
-            cmd2, _, tr2 = self.v2.step(ego, encroach, self.v2.initial(1))
-        self.assertGreater(tr2["upstream_withdrawal"].item(), 0.80)
-        self.assertGreater(tr2["upstream_withdrawal"].item(), tr1["upstream_withdrawal"].item() + 0.50)
-        self.assertGreater(tr2["yield_retreat"].item(), 1.0)
-        self.assertLess(cmd2[0, 0].item(), 0.0)
-        self.assertGreater(cmd1[0, 0].item(), 0.20)
-        # Moving -y -> trailing side is +y -> positive yaw turn assist.
-        self.assertGreater(tr2["yield_turn"].item(), 0.3)
+            cmd1, _, tr1 = self.v1.step(ego_slow, entry_encroach, self.v1.initial(1))
+            cmd2, _, tr2 = self.v2.step(ego_slow, entry_encroach, self.v2.initial(1))
+        self.assertGreater(tr2["upstream_withdrawal"].item(), 0.70)
+        self.assertGreater(tr2["yield_retreat"].item(), 0.50)
+        self.assertLess(cmd2[0, 0].item(), -0.05)
+        self.assertGreater(cmd1[0, 0].item(), 0.0)
+        # Crossing near front line (y=0.35m) moving -y -> bounded positive trailing-side yaw assist.
+        _, crossing_front = make_obs(x=0.55, y=0.35, vx=0.0, vy=-0.75)
+        with torch.no_grad():
+            _, _, tr2_cf = self.v2.step(ego_slow, crossing_front, self.v2.initial(1))
+        self.assertGreater(tr2_cf["yield_turn"].item(), 0.05)
+        self.assertLessEqual(tr2_cf["yield_turn"].item(), 0.65)
+
+        # 1b. Commit-or-Retreat: once body center is already on the crossing centerline at speed
+        #     (x=0.10m, v=0.75m/s, where 8x slower reverse cannot clear), v2.1 releases withdrawal/retreat
+        #     and commits forward instead of freezing on the tracks.
+        ego_fast = torch.tensor([[1.6, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.0, 0.08, 0.9, 0.9, 0.1, 0.9]])
+        _, on_tracks = make_obs(x=0.10, y=0.75, vx=0.0, vy=-0.85)
+        with torch.no_grad():
+            cmd2_c, _, tr2_c = self.v2.step(ego_fast, on_tracks, self.v2.initial(1))
+        self.assertEqual(tr2_c["upstream_withdrawal"].item(), 0.0)
+        self.assertEqual(tr2_c["yield_retreat"].item(), 0.0)
+        self.assertGreater(cmd2_c[0, 0].item(), 0.35)
+
+        # 1c. Waiting far upstream (x=1.50m, y=1.10m): zero yield_turn spin and active calm wait_hold.
+        _, upstream_wait = make_obs(x=1.50, y=1.10, vx=0.0, vy=-0.75)
+        with torch.no_grad():
+            _, _, tr2_w = self.v2.step(ego_slow, upstream_wait, self.v2.initial(1))
+        self.assertGreater(tr2_w["upstream_withdrawal"].item(), 0.60)
+        self.assertEqual(tr2_w["yield_turn"].item(), 0.0)
+        self.assertGreater(tr2_w["wait_hold"].item(), 0.50)
 
         # 2. Shallow oblique oncoming obstacle (x=1.5m, vx=-0.9, vy=-0.2): v1 is blind, v2 yields strongly.
-        _, oncoming = make_obs(x=1.50, y=0.20, vx=-0.90, vy=-0.20)
+        ego, oncoming = make_obs(x=1.50, y=0.20, vx=-0.90, vy=-0.20)
         with torch.no_grad():
             _, _, tr1_on = self.v1.step(ego, oncoming, self.v1.initial(1))
             cmd2_on, _, tr2_on = self.v2.step(ego, oncoming, self.v2.initial(1))
@@ -130,14 +154,18 @@ class FlyNavCoreV2Test(unittest.TestCase):
         ego, moving_obs = make_obs(x=1.10, y=0.60, vx=0.0, vy=-0.75)
         slow_obs = moving_obs.clone()
         slow_obs[..., 2:4] *= 0.05  # Instantaneous slowdown at arc reversal apex
+        # Even if PPO pushes raw_yield_tau very negative, the physical floor (>=0.65s) preserves turnaround memory.
         with torch.no_grad():
+            self.v2.track_yield.raw_yield_tau.fill_(-10.0)
             _, state, tr_move = self.v2.step(ego, moving_obs, self.v2.initial(1))
             _, _, tr_slow = self.v2.step(ego, slow_obs, state)
         self.assertGreater(tr_move["upstream_withdrawal"].item(), 0.5)
         self.assertGreater(tr_slow["upstream_withdrawal"].item(), 0.4)
+        self.assertEqual(tr_slow["yield_retreat"].item(), 0.0)
 
     def test_v2_ablation_switches_and_gradients(self):
-        ego, obs = make_obs(x=0.12, y=0.60, vx=0.0, vy=-0.70)
+        ego = torch.tensor([[1.6, 0.0, 0.0, 1.0, 0.15, 0.0, 0.0, 0.0, 0.08, 0.9, 0.9, 0.1, 0.9]])
+        _, obs = make_obs(x=0.55, y=0.35, vx=0.0, vy=-0.70)
         no_rt = FlyNavCore(replace(self.v2.config, no_yield_retreat_ablation=True, no_yield_steering_ablation=True))
         no_rt.load_state_dict(self.v2.state_dict())
         with torch.no_grad():
@@ -183,14 +211,24 @@ class FlyNavCoreV2Test(unittest.TestCase):
             self.assertEqual(reloaded.architecture, M2_GRU_V2)
 
     def test_proxy_action_delay_and_v2_reward(self):
+        mover = dict(
+            name="cut_in", center=[2.0, -1.5], half_size=[0.25, 0.25], yaw=0.0,
+            motion=dict(times=[0.0, 0.2, 2.0], offsets=[[0.0, 0.0], [0.0, 0.0], [0.0, 1.8]], repeat=False),
+        )
         spec = dict(pattern="wall", start=[0, 0, 0], goal=[6, 0, 0], limits=[-1, 8, -2.5, 2.5],
-                    objects=[wall("w", 4.0, 1.5, 0.2, 0.4)])
-        w0 = pack_worlds([spec], np.random.default_rng(1), 8, "cpu", randomized=False, action_delay_max=0)
-        w1 = pack_worlds([spec], np.random.default_rng(1), 8, "cpu", randomized=False, action_delay_max=2,
-                         clearance_gain=REWARD_V2["clearance"], clearance_margin=REWARD_V2["clearance_margin"],
-                         failure_penalty=REWARD_V2["failure"])
+                    objects=[mover])
+        w0 = pack_worlds([spec], np.random.default_rng(1), 12, "cpu", randomized=False, action_delay_max=0)
+        w1 = pack_worlds([spec], np.random.default_rng(1), 12, "cpu", randomized=False, action_delay_max=1,
+                         time_cost=REWARD_V2["time"], clearance_gain=REWARD_V2["clearance"],
+                         clearance_margin=REWARD_V2["clearance_margin"], failure_penalty=REWARD_V2["failure"],
+                         velocity_lag_max=REWARD_V2["velocity_lag_max"])
         self.assertEqual(w0.action_delay.item(), 0)
         self.assertEqual(w1.action_delay.item(), 1)
+        # Positions remain exact while velocity ramps smoothly under causal KF lag emulation.
+        torch.testing.assert_close(w0.actors[..., :2], w1.actors[..., :2])
+        self.assertGreater(w0.actors[0, 3, 0, 3].item(), 0.90)
+        self.assertLess(w1.actors[0, 3, 0, 3].item(), 0.50)
+        self.assertGreater(w1.actors[0, 9, 0, 3].item(), w1.actors[0, 3, 0, 3].item() + 0.30)
         p0, p1 = initial_plant(w0), initial_plant(w1)
         cmd = torch.tensor([[0.8, 0.0]])
         n0, *_ = advance(w0, p0, cmd, p0.tracks, p0.age)
