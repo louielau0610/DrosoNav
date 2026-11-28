@@ -580,7 +580,7 @@ class TrackYieldModule(nn.Module):
         self.raw_yield_brake = positive_parameter(1.0)
         self.raw_response_lag = positive_parameter(0.10 if config.dynamic_v2 else 0.19)
         if config.dynamic_v2:
-            self.raw_gate_width = positive_parameter(0.08)
+            self.raw_gate_width = nn.Parameter(torch.tensor(0.0))
             self.raw_yield_retreat = positive_parameter(2.0)
             self.raw_pass_speed_ratio = nn.Parameter(torch.tensor(0.0))
             self.raw_yield_turn_gain = nn.Parameter(torch.tensor(0.0))
@@ -611,9 +611,14 @@ class TrackYieldModule(nn.Module):
         forward = (0.75 * ego[:, 4:5]).clamp_min(0.0)
         lag = (0.14 + F.softplus(self.raw_response_lag)) if self.config.dynamic_v2 else F.softplus(self.raw_response_lag)
         if self.config.dynamic_v2:
-            # Cover shallow-oblique and head-on oncoming tracks ahead (x > 0, axis_x < 0)
-            # while leaving rear pursuers (x <= 0, axis_x > 0) completely unattenuated.
-            oncoming = (-axis[..., 0]).relu() * smooth_fraction(center[..., 0], 0.05, 0.45)
+            # Cover genuine shallow-oblique / head-on oncoming tracks ahead (x > 0, axis_x < 0, low normal_x)
+            # without overriding oblique crossing obstacles already passed on their crossing normal (across < 0).
+            oncoming = (
+                (-axis[..., 0]).relu()
+                * smooth_fraction(center[..., 0], 0.05, 0.45)
+                * smooth_fraction(across + 0.20, 0.0, 0.20)
+                * smooth_fraction(0.45 - normal_x, 0.0, 0.20)
+            )
             forward_nx = torch.maximum(normal_x, oncoming)
             oncoming_blend = smooth_fraction(oncoming - normal_x, 0.0, 0.25)
             headon_span_n = half[..., 0] * yaw.cos().abs() + half[..., 1] * yaw.sin().abs() + extent[..., 0]
@@ -669,10 +674,10 @@ class TrackYieldModule(nn.Module):
         yield_turn = torch.zeros_like(native)
         wait_hold = torch.zeros_like(native)
         if self.config.dynamic_v2:
-            gate_w = 0.18 + F.softplus(self.raw_gate_width)
-            # Commit-or-Retreat: hold upstream of the centerline, but once committed near/past the centerline
-            # at speed on a crossing track (where 8x slower reverse cannot clear), release to clear forward.
-            commit_offset = torch.lerp(0.16 + 0.14 * (forward / vmax), torch.zeros_like(eff_across), oncoming_blend)
+            # Bound gate_w tightly in [0.14, 0.24] m so front_gate stays firm upstream (across >= 0.35 m)
+            # while releasing cleanly once committed near/past the centerline at speed (across <= 0.16 m).
+            gate_w = 0.14 + 0.10 * self.raw_gate_width.sigmoid()
+            commit_offset = torch.lerp(0.08 + 0.08 * (forward / vmax), torch.zeros_like(eff_across), oncoming_blend)
             front_gate = smooth_fraction(eff_across - commit_offset, 0.0, gate_w)
             dir_gate = smooth_fraction(forward_nx, 0.25, 0.55)
             if self.config.global_clamp_ablation:
@@ -693,7 +698,7 @@ class TrackYieldModule(nn.Module):
                     and not self.config.global_clamp_ablation and self.config.source_aware_withdrawal):
                 # Step back only when the front nose intrudes while the body center is still upstream
                 # and the obstacle is actively moving (never freeze on the tracks or back up at arc pauses).
-                encroach = smooth_fraction(0.14 - near, 0.0, gate_w) * smooth_fraction(eff_across - 0.28, 0.0, gate_w)
+                encroach = smooth_fraction(0.14 - near, 0.0, gate_w) * smooth_fraction(eff_across - 0.16, 0.0, gate_w)
                 retreat_drive = F.softplus(self.raw_yield_retreat) * (withdrawal * moving * encroach).amax(-1)
             if (not self.config.no_yield_steering_ablation and not self.config.mask_only_yield_ablation
                     and not self.config.global_clamp_ablation and self.config.source_aware_withdrawal):
@@ -708,7 +713,7 @@ class TrackYieldModule(nn.Module):
                 yield_turn = (0.65 * self.raw_yield_turn_gain.sigmoid()) * (trail_mask * (-axis[..., 1])).sum(-1).tanh()
             if (not self.config.mask_only_yield_ablation and not self.config.global_clamp_ablation
                     and self.config.source_aware_withdrawal):
-                wait_hold = (withdrawal * smooth_fraction(near, 0.10, 0.45)).amax(-1)
+                wait_hold = (withdrawal * smooth_fraction(near, 0.15, 0.45)).amax(-1)
             pace = F.softplus(self.raw_pass_gain) * (eligible * holding * moving * normal_x * approach * (1.0 - retained))
             drive = native + pace.amax(-1) - self.raw_upstream_withdrawal.sigmoid() * withdrawal.amax(-1) * native.relu() - retreat_drive
         else:

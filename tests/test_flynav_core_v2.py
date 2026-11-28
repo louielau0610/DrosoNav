@@ -126,14 +126,35 @@ class FlyNavCoreV2Test(unittest.TestCase):
         self.assertEqual(tr2_w["yield_turn"].item(), 0.0)
         self.assertGreater(tr2_w["wait_hold"].item(), 0.50)
 
-        # 2. Shallow oblique oncoming obstacle (x=1.5m, vx=-0.9, vy=-0.2): v1 is blind, v2 yields strongly.
+        # 1d. Bounded gate_width prevents upstream front_gate collapse even if PPO pushes raw_gate_width huge.
+        _, mid_upstream = make_obs(x=0.48, y=0.75, vx=0.0, vy=-0.80)
+        saved_gw = self.v2.track_yield.raw_gate_width.detach().clone()
+        with torch.no_grad():
+            self.v2.track_yield.raw_gate_width.fill_(10.0)
+            _, _, tr2_gw = self.v2.step(ego_fast, mid_upstream, self.v2.initial(1))
+            self.v2.track_yield.raw_gate_width.copy_(saved_gw)
+        self.assertGreater(tr2_gw["upstream_withdrawal"].item(), 0.75)
+
+        # 1e. Oblique crossing obstacle already past its normal (across < 0, normal_x=0.60) must NOT falsely
+        #     trigger head-on oncoming yield (prevents dense_mixed_04_L oblique-turn freeze).
+        _, oblique_passed = make_obs(x=1.80, y=-1.70, vx=-0.80, vy=0.60)
+        with torch.no_grad():
+            _, _, tr2_op = self.v2.step(ego_slow, oblique_passed, self.v2.initial(1))
+        self.assertLess(tr2_op["track_across_m"][0, 0].item(), -0.20)
+        self.assertEqual(tr2_op["upstream_withdrawal"].item(), 0.0)
+
+        # 2. Shallow oblique & pure head-on oncoming obstacles: v1 is blind, v2 yields strongly.
         ego, oncoming = make_obs(x=1.50, y=0.20, vx=-0.90, vy=-0.20)
+        _, headon = make_obs(x=1.50, y=0.0, vx=-1.0, vy=0.0)
         with torch.no_grad():
             _, _, tr1_on = self.v1.step(ego, oncoming, self.v1.initial(1))
             cmd2_on, _, tr2_on = self.v2.step(ego, oncoming, self.v2.initial(1))
+            cmd2_ho, _, tr2_ho = self.v2.step(ego, headon, self.v2.initial(1))
         self.assertLess(tr1_on["upstream_withdrawal"].item(), 0.05)
         self.assertGreater(tr2_on["upstream_withdrawal"].item(), 0.80)
         self.assertLess(cmd2_on[0, 0].item(), 0.15)
+        self.assertGreater(tr2_ho["upstream_withdrawal"].item(), 0.85)
+        self.assertLess(cmd2_ho[0, 0].item(), 0.15)
 
         # 3. Rear pursuer: zero withdrawal, zero retreat, full escape speed.
         _, rear = make_obs(x=-0.85, y=0.04, vx=1.15, vy=0.02)
