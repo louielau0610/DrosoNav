@@ -1,0 +1,55 @@
+{
+  "protocol": "DrosoNav v2 blind300 confirmation",
+  "locked_at_utc": "2026-11-28T05:11:10.365659+00:00",
+  "profile": "v2",
+  "rounds_per_stage": 40,
+  "total_rounds": 200,
+  "transitions_per_seed": 3276800,
+  "updates_per_seed": 12800,
+  "action_delay_max_ticks": 1,
+  "selection": "fixed final checkpoint (round_200.pt), zero test peeking",
+  "methods": [
+    "flynav_core_v2",
+    "flynav_core_v2_retrain_undirected_yield",
+    "flynav_core_v2_retrain_no_retreat_turn",
+    "flynav_core_v2_retrain_single_timescale",
+    "gru_m2_maxpool_large",
+    "gru_m2_large",
+    "gru_m2_matched",
+    "cfc_m2_matched"
+  ],
+  "reference_method": "flynav_core_v2",
+  "training_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "blind_confirm_seeds": [
+    6000311,
+    6000419,
+    6000523
+  ],
+  "dev_confirm_seeds": [
+    5000113,
+    5000227
+  ],
+  "historical_seed": 4000079,
+  "delay_sweep_steps": [
+    0,
+    5,
+    10
+  ],
+  "bootstrap_draws": 10000,
+  "bootstrap_rng_seed": 101,
+  "holm_family": [
+    "flynav_core_v2_retrain_undirected_yield",
+    "flynav_core_v2_retrain_no_retreat_turn",
+    "flynav_core_v2_retrain_single_timescale",
+    "gru_m2_maxpool_large",
+    "gru_m2_large",
+    "gru_m2_matched",
+    "cfc_m2_matched"
+  ]
+}
