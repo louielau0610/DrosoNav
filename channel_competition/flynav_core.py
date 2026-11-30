@@ -38,6 +38,9 @@ class FlyNavCoreConfig:
     no_pfl3_ablation: bool = False
     no_mutual_inhibition_ablation: bool = False
     no_self_excitation_ablation: bool = False
+    dynamic_v2: bool = False
+    no_yield_retreat_ablation: bool = False
+    no_yield_steering_ablation: bool = False
 
 
 def columns():
@@ -47,8 +50,9 @@ def columns():
 class SensoryFrontend(nn.Module):
     """Shared retinal and body fields, anticipated occupancy, brake and signed flow."""
 
-    def __init__(self, angles, swept=False):
+    def __init__(self, angles, swept=False, padding_floor=False):
         super().__init__()
+        self.padding_floor = padding_floor
         self.register_buffer("directions", torch.stack((angles.cos(), angles.sin()), -1))
         self.register_buffer("nominal_extent", torch.as_tensor(FOOTPRINT, dtype=torch.float32))
         offsets = [[0.0, 0.0], [0.22, 0.0], [-0.22, 0.0], [0.0, 0.20], [0.0, -0.20]]
@@ -57,14 +61,15 @@ class SensoryFrontend(nn.Module):
         self.register_buffer("receptive_offsets", torch.tensor(offsets))
         self.evidence = MotionEvidence(angles)
         self.anticipation = MotionAnticipation()
-        self.raw_padding_gain = positive_parameter(1.0, 2)
+        self.raw_padding_gain = positive_parameter(0.15 if padding_floor else 1.0, 2)
         self.raw_motion_normalization = positive_parameter(1.0)
         self.raw_frontal_width = positive_parameter(0.25)
         self.raw_body_motion_mix = nn.Parameter(torch.tensor(-0.4))
 
     def forward(self, ego, objects, body_extent=None):
         extent = self.nominal_extent if body_extent is None else body_extent
-        padding = extent * F.softplus(self.raw_padding_gain)
+        gain = (1.0 + F.softplus(self.raw_padding_gain)) if self.padding_floor else F.softplus(self.raw_padding_gain)
+        padding = extent * gain
         geometry = track_geometry(objects)
         yaw = geometry[2]
         retinal = directional_field(ego, objects, self.directions, include_motion=True, box_yaw=yaw)
@@ -173,7 +178,7 @@ class DirectionalCompetition(nn.Module):
     """Retain the population through competition, including its first two moments."""
 
     def __init__(self, angles, unit_population=False, legacy=False, corridor=True, smooth_sections=True, local_sections=True,
-                 no_intent=False, single_scale=False, no_aperture_corridor=False, *, spatial_only=False):
+                 no_intent=False, single_scale=False, no_aperture_corridor=False, *, spatial_only=False, motion_corridor=False):
         super().__init__()
         directions = torch.stack((angles.cos(), angles.sin()), -1)
         self.register_buffer("directions", directions)
@@ -194,6 +199,11 @@ class DirectionalCompetition(nn.Module):
         self.corridor = corridor and not legacy
         if self.corridor:
             self.raw_corridor_gain = positive_parameter(9.0)
+        self.motion_corridor = motion_corridor and self.corridor
+        if self.motion_corridor:
+            self.raw_corridor_motion_veto = positive_parameter(2.0)
+            with torch.no_grad():
+                self.raw_motion.copy_(positive_parameter(5.0))
         self.smooth_sections = self.corridor and smooth_sections
         self.local_sections = self.smooth_sections and local_sections
         if self.local_sections:
@@ -205,7 +215,7 @@ class DirectionalCompetition(nn.Module):
             self.raw_sharp_spread = positive_parameter(0.065)
             self.raw_hazard_mix = nn.Parameter(torch.tensor(1.0))
             self.raw_aperture_gain = positive_parameter(9.0)
-        self.raw_range = positive_parameter(0.65)
+        self.raw_range = positive_parameter(0.85 if self.motion_corridor else 0.65)
         if not spatial_only:
             self.raw_floor = positive_parameter(0.20)
             self.raw_intent_target = positive_parameter(4.0, 2)
@@ -264,6 +274,10 @@ class DirectionalCompetition(nn.Module):
             shoulders = torch.maximum(depth.roll(4, -1), depth.roll(-4, -1))
             prominence = (depth - shoulders).relu()
             aperture = alignment.clamp_min(0) * (0.10 * depth + prominence)
+            if self.motion_corridor:
+                # Suppress static doorway/corridor attraction along columns predicted to be occupied by movers.
+                motion_clear = torch.exp(-F.softplus(self.raw_corridor_motion_veto) * (senses["forecast"] @ sharp.T))
+                aperture = aperture * motion_clear
         attraction = F.softplus(self.raw_goal) * alignment
         goal_activity = attraction.softmax(-1)
         obstruction = (goal_activity * hazard).sum(-1, keepdim=True)
@@ -304,6 +318,8 @@ class DirectionalCompetition(nn.Module):
             fit = torch.sigmoid((distance - radius - 0.09) / 0.10)
             through = smooth_fraction(progress - nearest, 0.08, 0.55) @ sharp.T
             open_bearing = through * fit * alignment.clamp_min(0.0)
+            if self.motion_corridor:
+                open_bearing = open_bearing * motion_clear
             if not self.no_aperture_corridor:
                 logits = logits + F.softplus(self.raw_corridor_gain) * open_bearing
         prechoice = logits.softmax(-1)
@@ -396,6 +412,10 @@ class BilateralMotor(nn.Module):
         self.travel_readout = nn.Linear(4 * n, 1, bias=False)
         self.raw_advance = positive_parameter(2.25)
         self.raw_brake = positive_parameter(2.0, 2)
+        if config.dynamic_v2:
+            self.raw_dynamic_brake = nn.Parameter(
+                torch.tensor([math.log(math.expm1(2.0)), math.log(math.expm1(0.4))])
+            )
         self.raw_pfl2_brake = positive_parameter(0.65)
         self.raw_turn_brake = positive_parameter(0.45)
         self.raw_velocity_feedback = positive_parameter(0.12)
@@ -419,7 +439,20 @@ class BilateralMotor(nn.Module):
             self.release.weight[indices, n + indices] += 1.0
             self.travel_readout.weight.mul_(0.12)
 
-    def forward(self, ego, senses, pfl3, advance, pfl2, direction, state, dt):
+    def damp_turn(self, turn, senses):
+        here, _, _, left, right = senses["posture"][:, :5].unbind(-1)
+        contact_range = F.softplus(self.raw_contact_range)
+        pressure = torch.exp(-here.relu() / contact_range)
+        yaw_room = torch.where(turn >= 0.0, left, right)
+        turn = turn * torch.exp(-F.softplus(self.raw_postural_brake) * pressure * (here - yaw_room).relu() / 0.20)
+        if self.retreat:
+            # A small change in angular clearance matters when the initial
+            # body margin is only centimetres. Compare loss with remaining room.
+            closing_sweep = (here - yaw_room).relu() / yaw_room.clamp_min(0.008)
+            turn = turn / (1.0 + F.softplus(self.raw_postural_brake) * pressure * closing_sweep)
+        return turn
+
+    def forward(self, ego, senses, pfl3, advance, pfl2, direction, state, dt, *, apply_yaw_damp=True):
         fast, adaptation, sustained = state
         columns = senses["collision"]
         spatial = self.raw_spatial.softmax(-1).T
@@ -449,7 +482,8 @@ class BilateralMotor(nn.Module):
         surface = torch.exp(-body_range / 0.32)
         fore = (surface * self.fore.clamp_min(0.0).pow(8)).amax(-1)
         aft = (surface * (-self.fore).clamp_min(0.0).pow(8)).amax(-1)
-        front_back = torch.stack((fore, aft), -1) + 0.60 * senses["brake"]
+        static_fb = torch.stack((fore, aft), -1)
+        front_back = static_fb + 0.60 * senses["brake"]
         common = torch.cat((front_back, ego[:, 4:5], ego[:, 6:7]), -1)
         release = self.release(torch.cat((
             fast_drive, fast_drive.flip(1), sustained, sustained.flip(1), same, opponent,
@@ -477,9 +511,19 @@ class BilateralMotor(nn.Module):
         velocity_feedback = F.softplus(self.raw_velocity_feedback) * ego[:, 4]
         travel = F.softplus(self.raw_advance) * direction[:, 0] + self.travel_readout(travel_features).squeeze(-1)
         native = advance * travel - velocity_feedback
-        inhibition = F.softplus(self.raw_brake) * front_back + (
-            F.softplus(self.raw_pfl2_brake) * pfl2 + F.softplus(self.raw_turn_brake) * turn.abs()
-        )[:, None]
+        if self.config.dynamic_v2:
+            # Decouple dynamic anticipation braking from static narrow-door proximity braking,
+            # and apply turning/PFL2 braking only to forward travel so active reverse step-back is not suppressed.
+            turn_pfl2 = F.softplus(self.raw_pfl2_brake) * pfl2 + F.softplus(self.raw_turn_brake) * turn.abs()
+            inhibition = (
+                F.softplus(self.raw_brake) * static_fb
+                + F.softplus(self.raw_dynamic_brake) * senses["brake"]
+                + torch.stack((turn_pfl2, torch.zeros_like(turn_pfl2)), -1)
+            )
+        else:
+            inhibition = F.softplus(self.raw_brake) * front_back + (
+                F.softplus(self.raw_pfl2_brake) * pfl2 + F.softplus(self.raw_turn_brake) * turn.abs()
+            )[:, None]
         approaching = (here[:, None] - torch.stack((forward, reverse), -1)).relu() / 0.22
         if self.retreat:
             # Opposed fore/aft receptors recruit the reverse motor population
@@ -505,13 +549,14 @@ class BilateralMotor(nn.Module):
                 closing = ((here-fore_gap).relu() / contact_range).tanh()
                 native = native - gain * closing * ((aft_gap-fore_gap).relu()/contact_range).tanh()
         inhibition = inhibition + F.softplus(self.raw_postural_brake) * pressure[:, None] * approaching
-        yaw_room = torch.where(turn >= 0.0, left, right)
-        turn = turn * torch.exp(-F.softplus(self.raw_postural_brake) * pressure * (here - yaw_room).relu() / 0.20)
-        if self.retreat:
-            # A small change in angular clearance matters when the initial
-            # body margin is only centimetres. Compare loss with remaining room.
-            closing_sweep = (here - yaw_room).relu() / yaw_room.clamp_min(0.008)
-            turn = turn / (1.0 + F.softplus(self.raw_postural_brake) * pressure * closing_sweep)
+        if apply_yaw_damp:
+            yaw_room = torch.where(turn >= 0.0, left, right)
+            turn = turn * torch.exp(-F.softplus(self.raw_postural_brake) * pressure * (here - yaw_room).relu() / 0.20)
+            if self.retreat:
+                # A small change in angular clearance matters when the initial
+                # body margin is only centimetres. Compare loss with remaining room.
+                closing_sweep = (here - yaw_room).relu() / yaw_room.clamp_min(0.008)
+                turn = turn / (1.0 + F.softplus(self.raw_postural_brake) * pressure * closing_sweep)
         return native, turn, inhibition, (fast, adaptation, sustained), dict(
             fast=fast, adaptation=adaptation, sustained=sustained, release_gate=release,
             transient=transient, native_forward=native, motor_inhibition=inhibition,
@@ -528,12 +573,17 @@ class TrackYieldModule(nn.Module):
         self.raw_late_yield_gain = positive_parameter(2.3)
         self.raw_stop_gain = positive_parameter(0.55)
         self.raw_upstream_withdrawal = nn.Parameter(torch.tensor(2.0))
-        self.raw_yield_tau = positive_parameter(0.85)
+        self.raw_yield_tau = positive_parameter(0.40 if config.dynamic_v2 else 0.85)
         self.raw_approach_tau = positive_parameter(0.25)
         self.raw_background_tau = positive_parameter(1.9)
         self.raw_pass_gain = positive_parameter(0.28)
         self.raw_yield_brake = positive_parameter(1.0)
-        self.raw_response_lag = positive_parameter(0.19)
+        self.raw_response_lag = positive_parameter(0.10 if config.dynamic_v2 else 0.19)
+        if config.dynamic_v2:
+            self.raw_gate_width = nn.Parameter(torch.tensor(0.0))
+            self.raw_yield_retreat = positive_parameter(2.0)
+            self.raw_pass_speed_ratio = nn.Parameter(torch.tensor(0.0))
+            self.raw_yield_turn_gain = nn.Parameter(torch.tensor(0.0))
 
     def forward(self, ego, objects, senses, geometry, old_keys, old_memory, native, dt, *, diagnostics=False):
         keys = objects[..., 12]
@@ -556,16 +606,40 @@ class TrackYieldModule(nn.Module):
         extent = extent[:, None] if extent.ndim == 2 else extent
         span_n = oriented_span(half, yaw, normal) + (extent * normal.abs()).sum(-1)
         span_u = oriented_span(half, yaw, axis) + (extent * axis.abs()).sum(-1)
-        near, far, entry = across - span_n, across + span_n, along - span_u
         width, horizon = senses["width"], senses["horizon"]
         vmax = self.p.forward_limit_mps
         forward = (0.75 * ego[:, 4:5]).clamp_min(0.0)
-        lag = F.softplus(self.raw_response_lag)
-        holding = smooth_fraction(along + span_u, 0.0, width) * smooth_fraction(far, 0.0, width)
-        arrival = smooth_fraction(speed * horizon - entry, 0.0, width)
-        eligible = smooth_fraction(vmax * normal_x * horizon - near, 0.0, width) * arrival
-        write_across, write_nx, write_ax = across, normal_x, axis[..., 0]
-        write_holding, write_eligible = holding, eligible
+        lag = (0.14 + F.softplus(self.raw_response_lag)) if self.config.dynamic_v2 else F.softplus(self.raw_response_lag)
+        if self.config.dynamic_v2:
+            # Cover genuine shallow-oblique / head-on oncoming tracks ahead (x > 0, axis_x < 0, low normal_x)
+            # without overriding oblique crossing obstacles already passed on their crossing normal (across < 0).
+            oncoming = (
+                (-axis[..., 0]).relu()
+                * smooth_fraction(center[..., 0], 0.05, 0.45)
+                * smooth_fraction(across + 0.20, 0.0, 0.20)
+                * smooth_fraction(0.45 - normal_x, 0.0, 0.20)
+            )
+            forward_nx = torch.maximum(normal_x, oncoming)
+            oncoming_blend = smooth_fraction(oncoming - normal_x, 0.0, 0.25)
+            headon_span_n = half[..., 0] * yaw.cos().abs() + half[..., 1] * yaw.sin().abs() + extent[..., 0]
+            eff_across = torch.lerp(across, center[..., 0], oncoming_blend)
+            eff_span_n = torch.lerp(span_n, headon_span_n, oncoming_blend)
+            eff_along = torch.lerp(along, center[..., 0].relu(), oncoming_blend)
+            near, far, entry = eff_across - eff_span_n, eff_across + eff_span_n, eff_along - span_u
+            holding = smooth_fraction(eff_along + span_u, 0.0, width) * smooth_fraction(far, 0.0, width)
+            arrival = smooth_fraction(speed * horizon - entry, 0.0, width)
+            eligible = smooth_fraction(vmax * forward_nx * horizon - near, 0.0, width) * arrival
+            write_across = eff_across
+            write_nx = forward_nx
+            write_ax = torch.lerp(axis[..., 0], -torch.ones_like(axis[..., 0]), oncoming_blend)
+            write_holding, write_eligible = holding, eligible
+        else:
+            near, far, entry = across - span_n, across + span_n, along - span_u
+            holding = smooth_fraction(along + span_u, 0.0, width) * smooth_fraction(far, 0.0, width)
+            arrival = smooth_fraction(speed * horizon - entry, 0.0, width)
+            eligible = smooth_fraction(vmax * normal_x * horizon - near, 0.0, width) * arrival
+            write_across, write_nx, write_ax = across, normal_x, axis[..., 0]
+            write_holding, write_eligible = holding, eligible
         if self.config.undirected_yield_trigger:
             # Evaluate the same stop/late writer along the unsigned trajectory
             # normal. In this frame the tangent has zero forward projection.
@@ -578,7 +652,8 @@ class TrackYieldModule(nn.Module):
             write_eligible = smooth_fraction(vmax * write_nx * horizon - near, 0.0, width) * arrival
         stop = near - lag * forward * write_nx
         distance = far.relu() / write_nx.clamp_min(0.05)
-        pass_time = (distance / vmax + lag * (1.0 - forward / vmax)).relu()
+        v_clear = vmax * (0.45 + 0.35 * self.raw_pass_speed_ratio.sigmoid()) if self.config.dynamic_v2 else vmax
+        pass_time = (distance / v_clear + lag * (1.0 - forward / vmax)).relu()
         late = speed * pass_time - write_ax * distance - entry
         stop_norm = (stop / width).clamp(0.0 if self.config.non_veto_yield_write else -4.0, 4.0)
         logits = F.softplus(self.raw_stop_gain) * stop_norm + F.softplus(self.raw_late_yield_gain) * (
@@ -587,37 +662,94 @@ class TrackYieldModule(nn.Module):
         onset = (moving - background).relu()
         contrast = (0.83 + 0.17 * (approach + onset)).clamp(max=1.0)
         trigger = smooth_fraction(logits, 0.0, 2.0) * write_eligible * moving * write_nx * contrast * write_holding
-        decay = torch.exp(-dt / F.softplus(self.raw_yield_tau))
-        retained = torch.maximum(trigger, past_yield * decay * write_holding) if self.config.retain_yield_memory else trigger
-        if self.config.global_clamp_ablation:
-            # Proximity attends to any approaching source, including rear followers.
-            relative = center - torch.stack((forward[:, 0], torch.zeros_like(forward[:, 0])), -1)[:, None] * 0.5
-            closing = -(relative * velocity).sum(-1) / relative.norm(dim=-1).clamp_min(0.1)
-            near_any = smooth_fraction(2.0 - relative.norm(dim=-1), 0.0, 1.1)
-            withdrawal = moving * near_any * smooth_fraction(closing, 0.0, 0.55)
-        elif self.config.mask_only_yield_ablation:
-            withdrawal = retained * moving
-        elif self.config.source_aware_withdrawal:
-            withdrawal = retained * moving * smooth_fraction(across, 0.0, width) * smooth_fraction(normal_x, 0.25, 0.55)
+        yield_tau = (0.65 + F.softplus(self.raw_yield_tau)) if self.config.dynamic_v2 else F.softplus(self.raw_yield_tau)
+        decay = torch.exp(-dt / yield_tau)
+        memory_hold = (
+            smooth_fraction(eff_along + span_u + 0.30, 0.0, width) * smooth_fraction(far, 0.0, width)
+            if (self.config.dynamic_v2 and not self.config.undirected_yield_trigger)
+            else write_holding
+        )
+        retained = torch.maximum(trigger, past_yield * decay * memory_hold) if self.config.retain_yield_memory else trigger
+        retreat_drive = torch.zeros_like(native)
+        yield_turn = torch.zeros_like(native)
+        wait_hold = torch.zeros_like(native)
+        if self.config.dynamic_v2:
+            # Bound gate_w tightly in [0.14, 0.24] m so front_gate stays firm upstream (across >= 0.35 m)
+            # while releasing cleanly once committed near/past the centerline at speed (across <= 0.16 m).
+            gate_w = 0.14 + 0.10 * self.raw_gate_width.sigmoid()
+            commit_offset = torch.lerp(0.08 + 0.08 * (forward / vmax), torch.zeros_like(eff_across), oncoming_blend)
+            front_gate = smooth_fraction(eff_across - commit_offset, 0.0, gate_w)
+            dir_gate = smooth_fraction(forward_nx, 0.25, 0.55)
+            if self.config.global_clamp_ablation:
+                relative = center - torch.stack((forward[:, 0], torch.zeros_like(forward[:, 0])), -1)[:, None] * 0.5
+                closing = -(relative * velocity).sum(-1) / relative.norm(dim=-1).clamp_min(0.1)
+                near_any = smooth_fraction(2.0 - relative.norm(dim=-1), 0.0, 1.1)
+                withdrawal = moving * near_any * smooth_fraction(closing, 0.0, 0.55)
+            elif self.config.mask_only_yield_ablation:
+                withdrawal = retained * valid
+            elif self.config.source_aware_withdrawal:
+                # Retain withdrawal smoothly across brief arc-reversal slowdowns; trigger already gates on moving.
+                withdrawal = retained * front_gate * dir_gate * valid
+            else:
+                withdrawal = torch.zeros_like(retained)
+            brake_dir = valid if self.config.mask_only_yield_ablation else dir_gate * valid
+            activity = F.softplus(self.raw_yield_brake) * retained * front_gate * brake_dir
+            if (not self.config.no_yield_retreat_ablation and not self.config.mask_only_yield_ablation
+                    and not self.config.global_clamp_ablation and self.config.source_aware_withdrawal):
+                # Step back only when the front nose intrudes while the body center is still upstream
+                # and the obstacle is actively moving (never freeze on the tracks or back up at arc pauses).
+                encroach = smooth_fraction(0.14 - near, 0.0, gate_w) * smooth_fraction(eff_across - 0.16, 0.0, gate_w)
+                retreat_drive = F.softplus(self.raw_yield_retreat) * (withdrawal * moving * encroach).amax(-1)
+            if (not self.config.no_yield_steering_ablation and not self.config.mask_only_yield_ablation
+                    and not self.config.global_clamp_ablation and self.config.source_aware_withdrawal):
+                # Assist trailing-side bypass only while the obstacle crosses near our front line (vacating tail),
+                # never spinning in place while waiting far upstream or turning into an upstream approach.
+                pass_band = (
+                    smooth_fraction(along + span_u, 0.0, width)
+                    * smooth_fraction(span_u + 0.35 - along, 0.0, 0.50)
+                    * smooth_fraction(0.65 - near, 0.0, 0.45)
+                )
+                trail_mask = retained * moving * front_gate * smooth_fraction(normal_x, 0.25, 0.55) * pass_band * valid
+                yield_turn = (0.65 * self.raw_yield_turn_gain.sigmoid()) * (trail_mask * (-axis[..., 1])).sum(-1).tanh()
+            if (not self.config.mask_only_yield_ablation and not self.config.global_clamp_ablation
+                    and self.config.source_aware_withdrawal):
+                wait_hold = (withdrawal * smooth_fraction(near, 0.15, 0.45)).amax(-1)
+            pace = F.softplus(self.raw_pass_gain) * (eligible * holding * moving * normal_x * approach * (1.0 - retained))
+            drive = native + pace.amax(-1) - self.raw_upstream_withdrawal.sigmoid() * withdrawal.amax(-1) * native.relu() - retreat_drive
         else:
-            withdrawal = torch.zeros_like(retained)
-        activity = F.softplus(self.raw_yield_brake) * retained * smooth_fraction(across, 0.0, width)
-        pace = F.softplus(self.raw_pass_gain) * (eligible * holding * moving * normal_x * approach * (1.0 - retained))
-        drive = native + pace.amax(-1) - self.raw_upstream_withdrawal.sigmoid() * withdrawal.amax(-1) * native.relu()
+            if self.config.global_clamp_ablation:
+                # Proximity attends to any approaching source, including rear followers.
+                relative = center - torch.stack((forward[:, 0], torch.zeros_like(forward[:, 0])), -1)[:, None] * 0.5
+                closing = -(relative * velocity).sum(-1) / relative.norm(dim=-1).clamp_min(0.1)
+                near_any = smooth_fraction(2.0 - relative.norm(dim=-1), 0.0, 1.1)
+                withdrawal = moving * near_any * smooth_fraction(closing, 0.0, 0.55)
+            elif self.config.mask_only_yield_ablation:
+                withdrawal = retained * moving
+            elif self.config.source_aware_withdrawal:
+                withdrawal = retained * moving * smooth_fraction(across, 0.0, width) * smooth_fraction(normal_x, 0.25, 0.55)
+            else:
+                withdrawal = torch.zeros_like(retained)
+            activity = F.softplus(self.raw_yield_brake) * retained * smooth_fraction(across, 0.0, width)
+            pace = F.softplus(self.raw_pass_gain) * (eligible * holding * moving * normal_x * approach * (1.0 - retained))
+            drive = native + pace.amax(-1) - self.raw_upstream_withdrawal.sigmoid() * withdrawal.amax(-1) * native.relu()
         memory = torch.stack((approach, background, retained if self.config.retain_yield_memory else torch.zeros_like(retained)), -1)
         trace = dict(
             stopping_room_m=stop, fast_pass_lateness_m=late, yield_trigger=trigger,
             yield_memory=retained, upstream_withdrawal_by_track=withdrawal,
             upstream_withdrawal=withdrawal.amax(-1), track_across_m=across, track_normal_x=normal_x,
         )
+        if self.config.dynamic_v2:
+            trace.update(yield_retreat=retreat_drive, yield_turn=yield_turn, wait_hold=wait_hold)
         if diagnostics:
+            across_gate_val = front_gate if self.config.dynamic_v2 else smooth_fraction(across, 0.0, width)
+            normal_gate_val = dir_gate if self.config.dynamic_v2 else smooth_fraction(normal_x, 0.25, 0.55)
             trace.update(moving=moving, native_eligible=eligible, native_holding=holding,
                          writer_across_m=write_across, writer_normal_x=write_nx,
                          writer_eligible=write_eligible, writer_holding=write_holding,
                          stop_norm=stop_norm, evidence_gate=smooth_fraction(logits, 0.0, 2.0),
                          contrast=contrast, past_yield=past_yield, decay=decay,
-                         across_gate=smooth_fraction(across, 0.0, width),
-                         normal_gate=smooth_fraction(normal_x, 0.25, 0.55), brake=activity)
+                         across_gate=across_gate_val,
+                         normal_gate=normal_gate_val, brake=activity)
         return drive, activity.amax(-1), (keys, memory * valid[..., None]), trace
 
 
@@ -640,11 +772,12 @@ class FlyNavCore(nn.Module):
             raise ValueError("BioParameters and FlyNavCoreConfig must specify the same unit count")
         angles = columns()
         swept = local_sections and smooth_sections and corridor and not legacy
-        self.sensory = SensoryFrontend(angles, swept=swept)
+        self.sensory = SensoryFrontend(angles, swept=swept, padding_floor=self.config.dynamic_v2)
         self.directional = DirectionalCompetition(angles, self.config.unit_population_ablation, legacy, corridor,
                                                  smooth_sections, local_sections, self.config.no_intent_ablation,
                                                  self.config.m2_single_scale_ablation,
-                                                 self.config.m2_no_aperture_corridor_ablation)
+                                                 self.config.m2_no_aperture_corridor_ablation,
+                                                 motion_corridor=self.config.dynamic_v2)
         self.goal = GoalComparator(angles, stable_reduction=self.directional.smooth_sections)
         self.motor = BilateralMotor(angles, self.config, retreat=corridor and not legacy, swept=swept)
         self.track_yield = TrackYieldModule(self.config, self.p)
@@ -685,11 +818,16 @@ class FlyNavCore(nn.Module):
         if self.config.no_pfl3_ablation:
             pfl3 = self.linear_goal_steering(ego, direction, advance)
         native, turn, brake, motor, activity = self.motor(
-            ego, senses, pfl3, advance, pfl2, direction, (fast, adaptation, sustained), dt
+            ego, senses, pfl3, advance, pfl2, direction, (fast, adaptation, sustained), dt,
+            apply_yaw_damp=not self.config.dynamic_v2,
         )
         travel, yield_brake, tracks, track_activity = self.track_yield(
             ego, objects, senses, geometry, keys, memory, native, dt
         )
+        if self.config.dynamic_v2:
+            turn = self.motor.damp_turn(
+                turn * (1.0 - 0.70 * track_activity["wait_hold"]) + track_activity["yield_turn"], senses
+            )
         inhibition = brake + torch.stack((yield_brake, torch.zeros_like(yield_brake)), -1)
         locomotor = 0.5 * torch.stack((travel.abs() + travel, travel.abs() - travel), -1) * torch.exp(-inhibition)
         mean = torch.stack((locomotor[:, 0] - locomotor[:, 1], turn), -1)

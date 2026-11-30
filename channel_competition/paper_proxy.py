@@ -7,6 +7,7 @@ from typing import NamedTuple
 import numpy as np
 import torch
 from scipy.ndimage import distance_transform_edt
+from scipy.signal import lfilter
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 from torch.nn import functional as F
@@ -21,6 +22,10 @@ POLICY_SLOTS = 8
 RESPONSE = Path(__file__).with_name("data") / "go2_body_response.json"
 GAMMA = 0.99
 REWARD = dict(geodesic=4.0, progress=4.0, time=0.14, clearance=8.0, smooth=0.02, success=24.0, failure=20.0)
+REWARD_V2 = dict(
+    geodesic=4.0, progress=4.0, time=0.10, clearance=24.0, clearance_margin=0.32,
+    smooth=0.02, success=24.0, failure=40.0, velocity_lag_max=0.28,
+)
 
 
 class World(NamedTuple):
@@ -47,6 +52,10 @@ class World(NamedTuple):
     starts_uncleared: torch.Tensor
     wheel_distance: torch.Tensor
     complete_packet: torch.Tensor
+    action_delay: torch.Tensor
+    clearance_gain: torch.Tensor
+    clearance_margin: torch.Tensor
+    failure_penalty: torch.Tensor
 
 
 class Plant(NamedTuple):
@@ -133,7 +142,9 @@ def remaining_distance(world, pose):
 
 
 def pack_worlds(specs, rng, steps, device, *, randomized, potential_horizon_m=0.0, timeout_penalty=0.0,
-                time_cost=REWARD["time"], progress_gain=REWARD["progress"], route_axis=False, heading_potential=False):
+                time_cost=REWARD["time"], progress_gain=REWARD["progress"], route_axis=False, heading_potential=False,
+                action_delay_max=0, clearance_gain=REWARD["clearance"], clearance_margin=0.19,
+                failure_penalty=REWARD["failure"], velocity_lag_max=0.0):
     matrix = np.asarray(json.loads(RESPONSE.read_text(encoding="utf-8"))["body_response"])
     n = len(specs)
     actors = np.zeros((n, steps + 1, WORLD_SLOTS, 11), dtype=np.float32)
@@ -153,6 +164,10 @@ def pack_worlds(specs, rng, steps, device, *, randomized, potential_horizon_m=0.
             response[i, 1, 1] -= 0.07
             response[i, 1, 4] += 0.07
             response[i, 2] *= 0.25
+        vel_alpha = 0.0
+        if velocity_lag_max > 0.0 and not spec.get("region_task", False):
+            tau_v = float(rng.uniform(0.06, velocity_lag_max)) if randomized else min(0.18, float(velocity_lag_max))
+            vel_alpha = float(-np.expm1(-DT / max(tau_v, 1e-4)))
         for j, box in enumerate(spec["objects"]):
             obj = actors[i, :, j]
             obj[:, :2] = box["center"]
@@ -163,6 +178,10 @@ def pack_worlds(specs, rng, steps, device, *, randomized, potential_horizon_m=0.
                 obj[:, :2] += np.stack([np.interp(t, motion["times"], component) for component in offset.T], -1)
                 # A backwards finite difference at acquisition, including actor stops.
                 obj[1:, 2:4] = (obj[1:, :2] - obj[:-1, :2]) / DT
+                if vel_alpha > 0.0:
+                    # Two-stage causal low-pass emulating the MuJoCo constant-acceleration KF velocity lag.
+                    b, a = [vel_alpha], [1.0, -(1.0 - vel_alpha)]
+                    obj[:, 2:4] = lfilter(b, a, lfilter(b, a, obj[:, 2:4], axis=0), axis=0).astype(np.float32)
             obj[:, 4] = np.linalg.norm(box["half_size"])
             obj[:, 7] = 1.0
             obj[:, 8:10] = box["half_size"]
@@ -212,6 +231,10 @@ def pack_worlds(specs, rng, steps, device, *, randomized, potential_horizon_m=0.
             if distance is not None:
                 pose_maps[i] = distance/(1 + distance/potential_horizon_m) if potential_horizon_m > 0 else distance
                 axis_gain[i] = 0.6
+    action_delay = np.zeros(n, dtype=np.int64)
+    if action_delay_max > 0:
+        action_delay = rng.integers(0, action_delay_max + 1, (n,)) if randomized else np.full(n, min(1, action_delay_max), dtype=np.int64)
+        action_delay[region] = 0
     return World(
         *(torch.as_tensor(x, dtype=body, device=device) for x in floats),
         torch.as_tensor(delays, device=device),
@@ -229,6 +252,10 @@ def pack_worlds(specs, rng, steps, device, *, randomized, potential_horizon_m=0.
         torch.as_tensor(axis, dtype=body, device=device), torch.as_tensor(starts_uncleared, device=device),
         torch.as_tensor(pose_maps, device=device),
         torch.tensor([s.get("complete_packet", False) for s in specs], device=device),
+        torch.as_tensor(action_delay, device=device, dtype=torch.long),
+        torch.full((n,), clearance_gain, dtype=body, device=device),
+        torch.full((n,), clearance_margin, dtype=body, device=device),
+        torch.full((n,), failure_penalty, dtype=body, device=device),
     )
 
 
@@ -373,7 +400,9 @@ def response_features(velocity, command):
 
 
 def advance(world, plant, command, tracks, age, *, swept_wheel=False):
-    basis = response_features(plant.velocity, command)
+    delayed1 = torch.where((world.action_delay == 1)[:, None], plant.command, command)
+    executed = torch.where((world.action_delay >= 2)[:, None], plant.prior_command, delayed1)
+    basis = response_features(plant.velocity, executed)
     velocity = (world.response @ basis[..., None]).squeeze(-1)
     body_velocity = torch.stack((velocity[:, 0], velocity[:, 2]), -1)
     xy = plant.pose[:, :2] + DT * rotate(body_velocity, plant.pose[:, 2])
@@ -435,13 +464,13 @@ def advance(world, plant, command, tracks, age, *, swept_wheel=False):
     prior_tail = body_tail(plant.pose[:, :2], plant.pose[:, 2])
     lateral_cost = (xy[:, 1] - world.goal[:, 1]).abs() - (plant.pose[:, 1] - world.goal[:, 1]).abs()
     delta = 0.55 * ((xy - plant.pose[:, :2])*axis).sum(-1) + 0.45 * (tail - prior_tail) - 0.20 * lateral_cost * (~world.region)
-    risk = F.softplus((0.19 - torch.minimum(gap, boundary)) * 12.0).square() / 144.0
+    risk = F.softplus((world.clearance_margin - torch.minimum(gap, boundary)) * 12.0).square() / 144.0
     next_distance = torch.where(success, 0.0, remaining_distance(world, pose))
     potential = remaining_distance(world, plant.pose) - GAMMA * next_distance
     reward = (
-        REWARD["geodesic"] * potential + world.progress_gain * delta - world.time_cost - REWARD["clearance"] * risk
+        REWARD["geodesic"] * potential + world.progress_gain * delta - world.time_cost - world.clearance_gain * risk
         - REWARD["smooth"] * (command - plant.command).square().sum(-1)
-        + REWARD["success"] * success - REWARD["failure"] * (contact | outside) - world.timeout_penalty * timeout
+        + REWARD["success"] * success - world.failure_penalty * (contact | outside) - world.timeout_penalty * timeout
     )
     if swept_wheel:
         # At a tight restart the measured body can gain angular room by backing

@@ -14,7 +14,7 @@ from torch.nn import functional as F
 from torch.utils._pytree import tree_leaves, tree_map
 
 from channel_competition.flynav_core import FlyNavCore, FlyNavCoreConfig, load_core
-from channel_competition.paper_proxy import REWARD, advance, initial_plant, pack_worlds, sense
+from channel_competition.paper_proxy import REWARD, REWARD_V2, advance, initial_plant, pack_worlds, sense
 from channel_competition.paper_worlds import approach_curriculum, curriculum_batch, egress_batch, validation_suite, VALIDATION_LAYOUT_SEED
 from common.experiment import save_json
 
@@ -24,10 +24,22 @@ RETRAIN = {
     "flynav_core_retrain_undirected_yield": dict(mask_only_yield_ablation=True, undirected_yield_trigger=True),
     "flynav_core_retrain_single_timescale": dict(single_timescale_ablation=True),
 }
-DEFAULT_METHODS = ("flynav_core",)
-METHODS = (*CAPACITY, *RETRAIN)
-SEEDS = (101, 202, 303)
-DEFAULT_OUTPUT = Path("runs/flynav_core")
+V2_METHODS = {
+    "flynav_core_v2": dict(dynamic_v2=True),
+    "flynav_core_v2_retrain_undirected_yield": dict(
+        dynamic_v2=True, mask_only_yield_ablation=True, undirected_yield_trigger=True
+    ),
+    "flynav_core_v2_retrain_no_retreat_turn": dict(
+        dynamic_v2=True, no_yield_retreat_ablation=True, no_yield_steering_ablation=True
+    ),
+    "flynav_core_v2_retrain_single_timescale": dict(
+        dynamic_v2=True, single_timescale_ablation=True
+    ),
+}
+DEFAULT_METHODS = ("flynav_core_v2",)
+METHODS = (*CAPACITY, *RETRAIN, *V2_METHODS)
+SEEDS = (101, 202, 303, 404, 505)
+DEFAULT_OUTPUT = Path("runs/drosonav")
 
 
 @dataclass
@@ -49,6 +61,8 @@ class TrainingSchedule:
 
 
 def new_model(method):
+    if method in V2_METHODS:
+        return FlyNavCore(FlyNavCoreConfig(**V2_METHODS[method]))
     if method in RETRAIN:
         return FlyNavCore(FlyNavCoreConfig(**RETRAIN[method]))
     if method in CAPACITY:
@@ -301,14 +315,34 @@ def checkpoint(folder, model, optimizer, method, seed, config, rows, round_index
     return path
 
 
-def train_one(output, method, seed, config, device, graphs, resume, approach_parent=None):
+def train_one(output, method, seed, config, device, graphs, resume, approach_parent=None, *, profile="v2", action_delay_max=None):
     torch.manual_seed(seed)
     model = new_model(method).to(device)
     optimizer = create_optimizer(model, config, device)
     folder = output / "train" / method / f"seed_{seed}"
     folder.mkdir(parents=True, exist_ok=True)
+    v2_profile = profile == "v2"
+    delay_max = (1 if v2_profile else 0) if action_delay_max is None else int(action_delay_max)
     provenance = {}
     reward_options = dict(route_axis=True)
+    if v2_profile:
+        reward_options.update(
+            action_delay_max=delay_max,
+            time_cost=REWARD_V2["time"],
+            clearance_gain=REWARD_V2["clearance"],
+            clearance_margin=REWARD_V2["clearance_margin"],
+            failure_penalty=REWARD_V2["failure"],
+            velocity_lag_max=REWARD_V2["velocity_lag_max"],
+        )
+        provenance.update(
+            profile="v2",
+            action_delay_max=delay_max,
+            reward=REWARD_V2,
+            curriculum="aligned multi-crosser, balanced stage4, KF velocity-lag DR, uncapped validation",
+        )
+    elif delay_max > 0:
+        reward_options["action_delay_max"] = delay_max
+        provenance["action_delay_max"] = delay_max
     prior_interactions, prior_updates = 0, 0
     if approach_parent is not None:
         parent = torch.load(approach_parent, map_location=device, weights_only=True)
@@ -325,18 +359,20 @@ def train_one(output, method, seed, config, device, graphs, resume, approach_par
         payload = torch.load(rounds[-1], map_location=device, weights_only=True)
         prior = payload["training"]
         if (prior["schedule"] != asdict(config) or prior["reward"] != provenance.get("reward", REWARD)
-                or prior.get("parent") != provenance.get("parent")):
+                or prior.get("parent") != provenance.get("parent")
+                or prior.get("profile", "v1") != profile
+                or prior.get("action_delay_max", 0) != delay_max):
             raise ValueError("The resumed schedule or reward differs from the saved run")
         model.load_state_dict(payload["model"])
         optimizer.load_state_dict(payload["optimizer"])
         begin, rows = payload["round_index"], payload["curves"]
     else:
         begin, rows = 0, []
-    cases, rng = validation_suite(config.validation_pairs)
-    save_json(output / "validation_manifest.json", dict(seed=VALIDATION_LAYOUT_SEED, cases=cases,
+    cases, rng = validation_suite(config.validation_pairs, v2=v2_profile)
+    save_json(output / "validation_manifest.json", dict(seed=VALIDATION_LAYOUT_SEED, cases=cases, profile=profile,
                                                        steps=config.validation_steps, first_episode_only=True))
-    val = pack_worlds(cases, rng, config.validation_steps, device, randomized=False, route_axis=True,
-                      potential_horizon_m=config.potential_horizon_m, timeout_penalty=config.timeout_penalty)
+    val = pack_worlds(cases, rng, config.validation_steps, device, randomized=False,
+                      potential_horizon_m=config.potential_horizon_m, timeout_penalty=config.timeout_penalty, **reward_options)
     sensor, exploration = rollout_noise(config.validation_steps, len(cases), device, VALIDATION_LAYOUT_SEED + 7)
     runners = configure_windows(model, optimizer, graphs)
     _, _, validation = runners
@@ -359,7 +395,7 @@ def train_one(output, method, seed, config, device, graphs, resume, approach_par
         stage, offset = divmod(index - 1, config.rounds)
         fraction = (index - 1) / max(1, 5 * config.rounds - 1)
         layout_index = index if approach_parent is None else 10_000 + index
-        specs, rng = curriculum_batch(seed, stage, layout_index, config.batch)
+        specs, rng = curriculum_batch(seed, stage, layout_index, config.batch, v2=v2_profile)
         if approach_parent is not None and stage > 0:
             approach_curriculum(specs, rng, fraction)
         world = pack_worlds(specs, rng, config.steps, device, randomized=True,
@@ -484,6 +520,10 @@ def main():
     parser.add_argument("--egress-checkpoint", type=Path, help="Adapt a trained DrosoNav policy to synthetic Go2-W short exits")
     parser.add_argument("--partial-wheel-returns", action="store_true",
                         help="Include partial rectangular contours and displaced scan viewpoints during wheel adaptation")
+    parser.add_argument("--profile", choices=("v1", "v2"), default="v2",
+                        help="Training environment profile: v2 (aligned curriculum, clearance shaping, KF velocity-lag & action-delay DR) or v1 (base circuit)")
+    parser.add_argument("--action-delay-max", type=int, default=None,
+                        help="Override max legged action delay ticks (0-2; defaults to 1 for v2 and 0 for v1)")
     parser.add_argument("--eager", action="store_true", help="Use uncaptured PyTorch windows")
     for key, value in asdict(TrainingSchedule()).items():
         parser.add_argument("--" + key.replace("_", "-"), type=type(value), default=value)
@@ -520,7 +560,7 @@ def main():
             parent = (args.approach_parent_dir / "train" / method / f"seed_{seed}" / "selected.pt"
                       if args.approach_parent_dir else None)
             train_one(args.output, method, seed, schedule, device, device.type == "cuda" and not args.eager,
-                      args.resume, parent)
+                      args.resume, parent, profile=args.profile, action_delay_max=args.action_delay_max)
             target = args.output / "trained_models" / f"{method}_s{seed}.pt"
             target.parent.mkdir(exist_ok=True)
             staged = target.with_suffix(".pending")

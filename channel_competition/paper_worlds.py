@@ -11,6 +11,8 @@ FAMILIES = ("static_clutter", "competing_walls", "dynamic_crossing", "returning_
 TRAIN_LAYOUT_BASE = 1_000_000
 VALIDATION_LAYOUT_SEED = 2_000_019
 HELDOUT_LAYOUT_SEED = 4_000_079
+CONFIRMATORY_SEEDS_V1 = (5_000_113, 5_000_227)
+BLIND_CONFIRM_SEEDS_V2 = (6_000_311, 6_000_419, 6_000_523)
 
 
 def wall(name, x, y, hx, hy, yaw=0.0):
@@ -143,7 +145,7 @@ def encounter(rng, pattern, x=2.0, rear_speed=(0.8, 1.3), calibrated_launch=Fals
 
 
 def curriculum_case(rng, family, index, *, short_exit=False, egress_training=False, static_pattern=None,
-                    wide_wheel_domain=False):
+                    wide_wheel_domain=False, v2=False):
     length, span = rng.uniform(6.7, 9.3), rng.uniform(2.3, 3.0)
     start = [0.0, float(rng.uniform(-0.13, 0.13)), float(rng.uniform(-0.16, 0.16))]
     goal_y = 0.0
@@ -215,23 +217,45 @@ def curriculum_case(rng, family, index, *, short_exit=False, egress_training=Fal
         pattern = "symmetric_wall"
     elif family == "dynamic_crossing":
         stalled = index % 7 < 2
-        boxes = [crossing(rng, "crossing", rng.uniform(1.6, 2.9), rng.uniform(0.3, 0.8), stalled=stalled),
-                 wall("wall_1", 0.61 * length, rng.choice((-1, 1)) * 0.63, 0.19, 0.66)]
+        if v2:
+            length = rng.uniform(8.2, 10.4)
+            boxes = [crossing(rng, "crossing_1", rng.uniform(1.6, 2.9), rng.uniform(0.35, 0.80), stalled=stalled),
+                     wall("wall_1", rng.uniform(3.9, 5.2), rng.choice((-1, 1)) * 0.72, 0.19, 0.75)]
+            if not stalled:
+                boxes.append(crossing(rng, "crossing_2", rng.uniform(5.7, 7.5), rng.uniform(0.35, 0.80),
+                                      period_phase=True))
+        else:
+            boxes = [crossing(rng, "crossing", rng.uniform(1.6, 2.9), rng.uniform(0.3, 0.8), stalled=stalled),
+                     wall("wall_1", 0.61 * length, rng.choice((-1, 1)) * 0.63, 0.19, 0.66)]
         pattern = "stalled" if stalled else "cross"
     elif family == "returning_and_rear":
         pattern = ("arc", "rear", "cut_in")[index % 3]
-        boxes = [encounter(rng, pattern, rng.uniform(1.50, 2.58)),
+        mover = (encounter(rng, pattern, rng.uniform(1.50, 2.58), rear_speed=(1.00, 1.32),
+                           calibrated_launch=(pattern == "rear" and (index // 3) % 2 == 0))
+                 if v2 else encounter(rng, pattern, rng.uniform(1.50, 2.58)))
+        boxes = [mover,
                  wall("wall_1", 0.54 * length, rng.choice((-1, 1)) * 0.60, 0.19, 0.67),
                  wall("wall_2", 0.76 * length, rng.choice((-1, 1)) * 0.60, 0.17, 0.61)]
     else:
-        n, m = rng.integers(4, 6), rng.integers(2, 5)
-        boxes = alternating_walls(rng, n, length, rng.uniform(1.36, 1.77), 0.18)
-        for j in range(m):
-            x = length * (j + 0.9) / (m + 1) + rng.uniform(-0.35, 0.35)
-            moving = encounter(rng, "arc", x) if j == m - 1 and index % 2 else crossing(
-                rng, f"crossing_{j + 1}", x, rng.uniform(0.33, 0.73), period_phase=True
-            )
-            boxes.append(moving)
+        if v2:
+            length = rng.uniform(9.8, 15.2)
+            n, m = rng.integers(4, 6), rng.integers(3, 5)
+            boxes = alternating_walls(rng, n, length, rng.uniform(1.15, 1.60), 0.22)
+            for j in range(m):
+                x = length * (j + 1) / (m + 1) + rng.uniform(-0.35, 0.35)
+                moving = encounter(rng, "arc", x) if j == m - 1 else crossing(
+                    rng, f"crossing_{j + 1}", x, rng.uniform(0.35, 0.80), period_phase=True
+                )
+                boxes.append(moving)
+        else:
+            n, m = rng.integers(4, 6), rng.integers(2, 5)
+            boxes = alternating_walls(rng, n, length, rng.uniform(1.36, 1.77), 0.18)
+            for j in range(m):
+                x = length * (j + 0.9) / (m + 1) + rng.uniform(-0.35, 0.35)
+                moving = encounter(rng, "arc", x) if j == m - 1 and index % 2 else crossing(
+                    rng, f"crossing_{j + 1}", x, rng.uniform(0.33, 0.73), period_phase=True
+                )
+                boxes.append(moving)
         pattern = "mixed"
     return dict(
         name=f"{family}_{index}", family=family, pattern=pattern, start=start, goal=[length, goal_y, 0.0],
@@ -239,7 +263,7 @@ def curriculum_case(rng, family, index, *, short_exit=False, egress_training=Fal
     )
 
 
-def curriculum_batch(seed, stage, round_index, count):
+def curriculum_batch(seed, stage, round_index, count, *, v2=False):
     rng = np.random.default_rng(np.random.SeedSequence([TRAIN_LAYOUT_BASE, seed, stage, round_index]))
     if stage == 0:
         cases = []
@@ -264,14 +288,21 @@ def curriculum_batch(seed, stage, round_index, count):
     focus = (FAMILIES[:2], FAMILIES[2:3], FAMILIES[3:4], FAMILIES[4:])[stage - 1]
     choices = FAMILIES[:stage + 1]
     result = []
-    families = [rng.choice(choices if i % 4 == 0 else focus) for i in range(count)]
+    if v2 and stage == 4:
+        # Balanced Stage-4 mixture (40% dense_mixed, 15% each earlier family) prevents forgetting narrow doors & rear.
+        probs = [0.15, 0.15, 0.15, 0.15, 0.40]
+        families = list(rng.choice(FAMILIES, size=count, p=probs))
+    elif v2:
+        families = [rng.choice(choices if rng.random() < 0.35 else focus) for _ in range(count)]
+    else:
+        families = [rng.choice(choices if i % 4 == 0 else focus) for i in range(count)]
     n = families.count("static_clutter")
     a, b = round(0.40*n), round(0.75*n)
     patterns = iter(rng.permutation(["narrow_gaps"]*a + ["staggered"]*(b-a) + ["short_exit"]*(n-b)))
     for i, family in enumerate(families):
         pattern = next(patterns) if family == "static_clutter" else None
         result.append(curriculum_case(rng, family, i + count * round_index, short_exit=pattern == "short_exit",
-                                      egress_training=True, static_pattern=pattern))
+                                      egress_training=True, static_pattern=pattern, v2=v2))
     # Expose later doors as episode starts so sparse early failures cannot
     # starve their policy gradients. Validation and physical runs start as specified.
     for case in result:
@@ -329,14 +360,14 @@ def approach_curriculum(cases, rng, fraction):
                 break
 
 
-def validation_suite(pairs_per_family=4):
+def validation_suite(pairs_per_family=4, *, v2=False):
     rng = np.random.default_rng(VALIDATION_LAYOUT_SEED)
     cases = []
     for family in FAMILIES:
         for i in range(pairs_per_family):
             pattern = "narrow_gaps" if i % 2 == 0 else "staggered"
-            base = curriculum_case(rng, family, i, static_pattern=pattern)
-            if family == "dense_mixed":
+            base = curriculum_case(rng, family, i, static_pattern=pattern, v2=v2)
+            if family == "dense_mixed" and not v2:
                 # The dense test distribution spans 12.1 to 15.5 metres.
                 # Keep encounter offsets and velocities in physical units.
                 length = float(np.interp(base["length"], [6.7, 9.3], [12.1, 15.5]))
@@ -344,15 +375,16 @@ def validation_suite(pairs_per_family=4):
                     obj["center"][0] *= length / base["length"]
                 base["limits"][1] += length - base["length"]
                 base["goal"][0] = base["length"] = length
-            # A moderate-speed validation tier measures acquisition before the
-            # fast held-out conflicts. Preserve each path, stop and initial delay.
-            for obj in base["objects"]:
-                motion = obj.get("motion")
-                if motion is None or obj["name"] == "rear":
-                    continue
-                t = np.array(motion["times"])
-                travel = np.linalg.norm(np.diff(motion["offsets"], axis=0), axis=1)
-                motion["times"] = np.r_[0., np.maximum(np.diff(t), travel/0.55).cumsum()].tolist()
+            if not v2:
+                # A moderate-speed validation tier measures acquisition before the
+                # fast held-out conflicts. Preserve each path, stop and initial delay.
+                for obj in base["objects"]:
+                    motion = obj.get("motion")
+                    if motion is None or obj["name"] == "rear":
+                        continue
+                    t = np.array(motion["times"])
+                    travel = np.linalg.norm(np.diff(motion["offsets"], axis=0), axis=1)
+                    motion["times"] = np.r_[0., np.maximum(np.diff(t), travel/0.55).cumsum()].tolist()
             for sign, side in ((1, "L"), (-1, "R")):
                 cases.append(mirror(base, sign, f"val_{family}_{i + 1:02d}_{side}"))
     return cases, rng
