@@ -11,7 +11,7 @@ def support(box, direction):
 
 
 class FieldRoute:
-    def __init__(self, site):
+    def __init__(self, site, *, bounded=True):
         self.goal = np.array(site["goal_field_xy_m"], dtype=float)
         self.length = np.linalg.norm(self.goal)
         if self.length <= 0:
@@ -24,7 +24,9 @@ class FieldRoute:
             half_size=[(xmax - xmin) / 2, (ymax - ymin) / 2],
         )
         self.lookahead = xmax - xmin
-        self.limits = np.array(site["limits_field_xmin_xmax_ymin_ymax_m"]).reshape(2, 2)
+        self.bounded = bounded
+        limits = site.get("limits_field_xmin_xmax_ymin_ymax_m")
+        self.limits = np.array(limits if limits is not None else [-np.inf, np.inf, -np.inf, np.inf]).reshape(2, 2)
 
     def body_geometry(self, pose):
         xy, yaw = np.asarray(pose[:2]), pose[2]
@@ -35,6 +37,8 @@ class FieldRoute:
         progress, cross = float(xy @ self.along), float(xy @ self.left)
         heading = math.atan2(forward @ self.left, forward @ self.along)
         rear = float(center @ self.along - support(body, self.along))
+        if not self.bounded:
+            return progress, cross, heading, rear, False, None
         extents = np.array([support(body, axis) for axis in np.eye(2)])
         offset = center - xy
         center_limits = self.limits - offset[:, None] + np.stack((extents, -extents), axis=1)
@@ -43,8 +47,8 @@ class FieldRoute:
 
 
 class SingleObstacleRoute(FieldRoute):
-    def __init__(self, site):
-        super().__init__(site)
+    def __init__(self, site, *, bounded=True):
+        super().__init__(site, bounded=bounded)
         self.far_edge = self.aligned_since = None
 
     def update(self, boxes, pose, stamp):
@@ -71,7 +75,8 @@ class SingleObstacleRoute(FieldRoute):
             # when the body is abreast of the original goal marker.
             station = progress + self.lookahead
             target = self.along * station - self.left * self.lookahead * math.sin(heading)
-            target = np.clip(target, self.limits[:, 0], self.limits[:, 1])
+            if self.bounded:
+                target = np.clip(target, self.limits[:, 0], self.limits[:, 1])
         if clear and abs(cross) <= 0.10 and abs(heading) <= math.radians(12):
             if self.aligned_since is None:
                 self.aligned_since = stamp
@@ -93,8 +98,8 @@ class SingleObstacleRoute(FieldRoute):
 class ObstacleRegionRoute(FieldRoute):
     """Pass the specified longitudinal station with the entire body at any lateral offset."""
 
-    def __init__(self, site):
-        super().__init__(site)
+    def __init__(self, site, *, bounded=True):
+        super().__init__(site, bounded=bounded)
         if site.get("region_far_edge_m") is None:
             raise ValueError("Set region_far_edge_m to the obstacle region's far edge in metres")
         self.far_edge = float(site["region_far_edge_m"])
@@ -107,7 +112,9 @@ class ObstacleRegionRoute(FieldRoute):
 
     def update(self, boxes, pose, stamp):
         _, cross, heading, rear, outside, limits = self.body_geometry(pose)
-        target = np.clip(self.goal + cross * self.left, limits[:, 0], limits[:, 1])
+        target = self.goal + cross * self.left
+        if limits is not None:
+            target = np.clip(target, limits[:, 0], limits[:, 1])
         status = "outside_field" if outside else ("passed" if rear > self.far_edge else "approach")
         return target, dict(
             status=status,

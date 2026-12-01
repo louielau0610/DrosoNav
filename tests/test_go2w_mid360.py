@@ -2,6 +2,7 @@
 
 import io
 import json
+from itertools import islice
 from pathlib import Path
 import unittest
 from types import SimpleNamespace as NS
@@ -75,6 +76,34 @@ def scan(t, settings):
 
 
 class Mid360Tests(unittest.TestCase):
+    def test_doorway_merge_preserves_jamb_and_reports_a_separate_obstacle(self):
+        settings = dict(site(), scenario="shifted_doorway", region_far_edge_m=2.3, door_clear_width_m=1.)
+        weight = Path(__file__).resolve().parents[1] / "channel_competition/models/flynav_core/flynav_core_s101.pt"
+        shadow = Go2WShadow(settings, "field-flynav-core", checkpoint=weight)
+        right, left = [dict(center=[2., y], half_size=[.3,.3], yaw=0.) for y in (-.8,.8)]
+        enlarged = dict(center=[2.,.5], half_size=[.35,.85], yaw=0.)
+        middle = dict(center=[1.9,0.], half_size=[.12,.15], yaw=0.)
+        shadow.route.locate([right, left])
+        def update(step, boxes):
+            shadow.update_tracks(boxes, step)
+            return shadow.tracks.tracks
+        tracks = update(0, [right, left])
+        left_id = next(i for i,t in tracks.items() if t["jamb"] == 1)
+        tracks = update(5, [right, enlarged, middle])
+        merge_id = next(i for i,t in tracks.items() if t["covered"])
+        middle_id = next(i for i,t in tracks.items() if np.allclose(t["x"][:2], middle["center"]))
+        np.testing.assert_allclose(tracks[merge_id]["half_size"], enlarged["half_size"])
+        np.testing.assert_allclose(tracks[left_id]["half_size"], left["half_size"])
+        self.assertIn(merge_id, update(10, [right, left, middle]))
+        self.assertNotIn(merge_id, update(15, [right, left, middle]))
+        self.assertIn(middle_id, tracks)
+        self.assertEqual(tracks[left_id]["step"], 15)
+        update(20, [right, enlarged])
+        tracks = update(25, [right, enlarged])
+        confirmed = next(i for i,t in tracks.items() if t["covered"])
+        update(30, [right, left])
+        self.assertIn(confirmed, update(35, [right, left]))
+
     def test_hesai_cloud_timestamps_are_absolute_seconds(self):
         settings = dict(site(), cloud_format="hesai_pointcloud2")
         validate_site(settings)
@@ -98,8 +127,10 @@ class Mid360Tests(unittest.TestCase):
                    route={"status": "returning"})
         with self.assertRaises(ValueError):
             route_command(row, 10.1)
-        self.assertEqual(route_command(row, 10.1, row["profile"]),
+        self.assertEqual(route_command(row, 10.3103, row["profile"]),
                          ("returning", dict(x=-0.12, y=0., z=0.43)))
+        with self.assertRaisesRegex(ValueError, "acquisition time"):
+            route_command(row, 9.9, row["profile"])
         for status in ("passed", "rejoined"):
             row["route"]["status"] = status
             self.assertEqual(route_command(row, 10.1, row["profile"]), (status, None))
@@ -291,6 +322,25 @@ class Mid360Tests(unittest.TestCase):
             atol=1e-6,
         )
 
+    def test_temporary_pose_loss_does_not_emit_a_pilot_command_or_end_the_stream(self):
+        root = Path(__file__).resolve().parents[1]
+        checkpoint = root / "channel_competition/models/flynav_core/flynav_core_s101.pt"
+        with (root / "deployment/first_trial/frames.jsonl").open() as stream:
+            header = next(stream)
+            frames = list(islice((line for line in stream if json.loads(line).get("kind") == "frame"), 4))
+        skipped = json.dumps(dict(kind="drop", recoverable=True, reason="unverified scan")) + "\n"
+        fatal = json.dumps(dict(kind="drop", reason="nonfinite odometry")) + "\n"
+        def run(records):
+            output = io.StringIO()
+            replay(iter([header, *records]), output, "field-flynav-core", 0, checkpoint)
+            return [json.loads(line) for line in output.getvalue().splitlines()][1:]
+        baseline = run(frames)
+        self.assertGreater(len(baseline), 1)
+        actual = run([frames[0], skipped, *frames[1:], fatal])
+        self.assertEqual(actual[-1]["reason"], "nonfinite odometry")
+        commands = lambda rows: [(r["stamp_s"], r["forward_mps"], r["yaw_rate_rps"]) for r in rows]
+        self.assertEqual(commands(actual[:-1]), commands(baseline))
+
     def test_pointcloud2_absolute_ns_padding_and_invalid_time(self):
         settings = dict(site(), cloud_format="livox_pointcloud2")
         dtype = np.dtype(
@@ -355,6 +405,8 @@ class Mid360Tests(unittest.TestCase):
             odometry(message, settings)
         with self.assertRaisesRegex(ValueError, "Stale"):
             field_frame(xyz, times, history, settings, 12.0)
+        delayed = field_frame(xyz, times, history, settings, 10.3103, max_age_s=None)
+        np.testing.assert_allclose(delayed["pose"], frame["pose"])
 
     def test_visible_edge_motion_and_reacquisition(self):
         shadow = Go2WShadow(site(), "field-v37", 0)

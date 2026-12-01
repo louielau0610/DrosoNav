@@ -85,6 +85,20 @@ def _session(path):
     return ort.InferenceSession(path, sess_options=options, providers=["CPUExecutionProvider"])
 
 
+def export_traced_policy(model, path):
+    graph = PolicyGraph(model.eval(), telemetry=False).eval()
+    inputs = (torch.zeros(1, 13), torch.zeros(1, model.p.object_slots, 13), model.initial(1),
+              torch.tensor(model.p.step_s), torch.zeros(1, 1))
+    with torch.inference_mode():
+        traced = torch.jit.trace(graph, inputs, check_trace=False)
+        torch.jit.save(torch.jit.freeze(traced, optimize_numerics=False), str(path))
+
+
+@lru_cache(maxsize=4)
+def _traced_policy(path):
+    return torch.jit.load(path, map_location="cpu").eval()
+
+
 @lru_cache(maxsize=4)
 def _openvino_model(path):
     import openvino as ov
@@ -98,6 +112,9 @@ class PolicyRuntime:
     def __init__(self, path, names, backend="onnxruntime"):
         path = str(Path(path).resolve())
         self.backend = backend
+        if backend == "torchscript":
+            self.traced = _traced_policy(path)
+            return
         if backend == "openvino":
             compiled = _openvino_model(path)
             self.request = compiled.create_infer_request()
@@ -119,6 +136,9 @@ class PolicyRuntime:
         self.keys = ("ego", "objects", *(f"prior_{name}" for name in names), "dt", "intent_noise")
 
     def step(self, ego, objects, state, dt, noise, activities=None):
+        if self.backend == "torchscript":
+            command, *updated = self.traced(ego, objects, state, torch.as_tensor(dt, dtype=ego.dtype), noise)
+            return command, tuple(updated), {}
         values = (ego.numpy(), objects.numpy(), *(t.numpy() for t in state), np.float32(dt), noise.numpy())
         feed = {k: np.asarray(v) for k, v in zip(self.keys, values) if k in self.inputs}
         recorded = self.activities if activities is None else [k for k in activities if k in self.activities]

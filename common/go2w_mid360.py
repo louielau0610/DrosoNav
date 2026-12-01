@@ -22,7 +22,7 @@ def validate_inputs(site):
         raise ValueError("Endpoint matching is limited to one millisecond")
 
 
-def validate_site(site):
+def validate_site(site, *, require_field_limits=True):
     validate_inputs(site)
     if not site.get("body_frame"):
         raise ValueError("Set body_frame to the calibrated chassis reference")
@@ -53,11 +53,12 @@ def validate_site(site):
             raise ValueError("Mount quaternion must be unit xyzw")
     vector(site["field_in_world_xy_yaw"], 3, "field_in_world_xy_yaw")
     vector(site["goal_field_xy_m"], 2, "goal_field_xy_m")
-    for name, size in [
-        ("limits_field_xmin_xmax_ymin_ymax_m", 4),
-        ("self_body_xmin_xmax_ymin_ymax_m", 4),
-        ("obstacle_z_world_min_max_m", 2),
-    ]:
+    if "ground_slope_world_xy" in site:
+        vector(site["ground_slope_world_xy"], 2, "ground_slope_world_xy")
+    intervals = [("self_body_xmin_xmax_ymin_ymax_m", 4), ("obstacle_z_world_min_max_m", 2)]
+    if require_field_limits:
+        intervals.append(("limits_field_xmin_xmax_ymin_ymax_m", 4))
+    for name, size in intervals:
         pairs = vector(site[name], size, name).reshape(-1, 2)
         if (pairs[:, 0] >= pairs[:, 1]).any():
             raise ValueError(f"{name} needs ordered minima and maxima")
@@ -204,6 +205,10 @@ def decode_cloud(msg, site):
     return xyz, times
 
 
+class OdometryGap(ValueError):
+    """The available poses cannot interpolate this scan."""
+
+
 def interpolate_poses(history, times, max_gap_s, endpoint_tolerance_s=0.0):
     stamps = np.array([o[0] for o in history])
     if (
@@ -218,7 +223,7 @@ def interpolate_poses(history, times, max_gap_s, endpoint_tolerance_s=0.0):
     i = np.searchsorted(stamps, times, side="right").clip(1, len(stamps) - 1)
     gap = stamps[i] - stamps[i - 1]
     if np.any(gap > max_gap_s):
-        raise ValueError("Odometry gap across scan")
+        raise OdometryGap("Odometry gap across scan")
     f = ((times - stamps[i - 1]) / gap)[:, None]
     positions = np.array([o[1] for o in history])
     quats = np.array([o[2] for o in history])
@@ -228,11 +233,22 @@ def interpolate_poses(history, times, max_gap_s, endpoint_tolerance_s=0.0):
     return positions[i - 1] * (1 - f) + positions[i] * f, q / np.linalg.norm(q, axis=1, keepdims=True)
 
 
-def boxes_from_xy(xy, cell_m=0.10, min_cells=3):
-    """Eight-connected occupied cells, PCA oriented visible extents in field metres."""
+def boxes_from_xy(xy, cell_m=0.10, min_cells=3, *, fit_faces=False):
+    """Group connected occupied cells and measure each visible rectangle in field metres."""
     if not len(xy):
         return []
-    cells = np.unique(np.floor(xy / cell_m).astype(int), axis=0)
+    grid = np.floor(xy / cell_m).astype(int)
+    if fit_faces:
+        cells, inverse = np.unique(grid, axis=0, return_inverse=True)
+        inverse = inverse.ravel()
+        counts = np.bincount(inverse)
+        means = np.column_stack([np.bincount(inverse, weights=v) / counts for v in xy.T])
+        members = np.split(np.argsort(inverse), np.cumsum(counts)[:-1])
+        cell_ids = {tuple(cell): i for i, cell in enumerate(cells)}
+        angles = np.deg2rad(np.arange(0, 90, 2))
+        cosines, sines = np.cos(angles), np.sin(angles)
+    else:
+        cells = np.unique(grid, axis=0)
     remaining = set(map(tuple, cells.tolist()))
     neighbors = [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b]
     boxes = []
@@ -249,45 +265,91 @@ def boxes_from_xy(xy, cell_m=0.10, min_cells=3):
                     group.append(neighbor)
         if len(group) < min_cells:
             continue
-        points = (np.array(group) + 0.5) * cell_m
-        axis = np.linalg.eigh(np.cov(points.T))[1][:, -1]
+        if fit_faces:
+            # L-shaped returns show adjacent box faces. PCA follows the diagonal of that L.
+            ids = [cell_ids[key] for key in group]
+            samples = means[ids]
+            x, y = samples[:, :1], samples[:, 1:]
+            u = x*cosines + y*sines
+            v = -x*sines + y*cosines
+            edge_u = np.minimum(u - u.min(axis=0), u.max(axis=0) - u)
+            edge_v = np.minimum(v - v.min(axis=0), v.max(axis=0) - v)
+            best = int(np.argmin(np.minimum(edge_u, edge_v).mean(axis=0)))
+            axis = np.array([cosines[best], sines[best]])
+            points = xy[np.concatenate([members[i] for i in ids])]
+        else:
+            points = (np.array(group) + 0.5) * cell_m
+            axis = np.linalg.eigh(np.cov(points.T))[1][:, -1]
         basis = np.column_stack((axis, [-axis[1], axis[0]]))
         projected = points @ basis
         lo, hi = projected.min(axis=0), projected.max(axis=0)
         center = basis @ ((lo + hi) / 2)
-        half = (hi - lo + cell_m * np.abs(basis).sum(axis=0)) / 2
+        half = np.maximum((hi-lo)/2, cell_m/2) if fit_faces else (hi-lo + cell_m*np.abs(basis).sum(axis=0))/2
         boxes.append(
             dict(center=center.tolist(), half_size=half.tolist(), yaw=float(np.arctan2(axis[1], axis[0])))
         )
     return boxes
 
 
-def field_frame(xyz, times, history, site, now_s, max_age_s=0.30):
+def obstacle_height_mask(world, site):
+    z = world[:, 2]
+    if "ground_slope_world_xy" in site:
+        a, b = site["ground_slope_world_xy"]
+        z = z - a*world[:, 0] - b*world[:, 1]
+    lo, hi = site["obstacle_z_world_min_max_m"]
+    return (z >= lo) & (z <= hi)
+
+
+def field_frame(xyz, times, history, site, now_s, max_age_s=0.30, *, cloud_height_mask=None):
     """Use only odometry received by now. Deskew raw scans, then measure visible boxes."""
-    end = float(times.max())
-    if not 0 <= now_s - times.min() <= max_age_s or not 0 <= now_s - history[-1][0] <= max_age_s:
-        raise ValueError("Stale or future cloud/odometry; check common ROS clock")
+    t_min, end = float(times.min()), float(times.max())
+    n_points = len(times)
+    odom_stamp = history[-1][0]
+    if not (np.isfinite(now_s) and t_min <= end <= now_s and odom_stamp <= now_s):
+        raise ValueError("Invalid cloud/odometry time; check common ROS clock")
+    if max_age_s is not None and now_s - min(t_min, odom_stamp) > max_age_s:
+        raise ValueError("Stale cloud/odometry")
     max_odom_gap_s = site.get("max_odom_gap_s", 0.12)
-    positions, quats = interpolate_poses(
-        history, times, max_odom_gap_s, site.get("odom_endpoint_tolerance_s", 0.0)
-    )
+    endpoint_tolerance_s = site.get("odom_endpoint_tolerance_s", 0.0)
+    xmin, xmax, ymin, ymax = site["self_body_xmin_xmax_ymin_ymax_m"]
     if site["cloud_format"] == "registered":
+        positions, quats = interpolate_poses(
+            history, times, max_odom_gap_s, endpoint_tolerance_s
+        )
         world = xyz
         inverse = quats * np.array([-1.0, -1.0, -1.0, 1.0])
         body = rotate(inverse, world - positions)
+        own = (body[:, 0] >= xmin) & (body[:, 0] <= xmax) & (body[:, 1] >= ymin) & (body[:, 1] <= ymax)
+        useful = ~own & obstacle_height_mask(world, site)
+        useful &= np.linalg.norm(body[:, :2], axis=1) <= 5.0  # training sensor range
+        useful_world = world[useful, :2]
     else:
         extrinsic = np.asarray(site["body_from_cloud_xyz_xyzw"])
-        body = rotate(extrinsic[3:], xyz) + extrinsic[:3]
-        world = rotate(quats, body) + positions
-    xmin, xmax, ymin, ymax = site["self_body_xmin_xmax_ymin_ymax_m"]
-    own = (body[:, 0] >= xmin) & (body[:, 0] <= xmax) & (body[:, 1] >= ymin) & (body[:, 1] <= ymax)
-    zmin, zmax = site["obstacle_z_world_min_max_m"]
-    useful = ~own & (world[:, 2] >= zmin) & (world[:, 2] <= zmax)
-    useful &= np.linalg.norm(body[:, :2], axis=1) <= 5.0  # training sensor range
+        body_all = xyz + extrinsic[:3] if np.allclose(extrinsic[3:], (0.0, 0.0, 0.0, 1.0), atol=1e-9) else rotate(extrinsic[3:], xyz) + extrinsic[:3]
+        own = (body_all[:, 0] >= xmin) & (body_all[:, 0] <= xmax) & (body_all[:, 1] >= ymin) & (body_all[:, 1] <= ymax)
+        in_range = ~own & (np.hypot(body_all[:, 0], body_all[:, 1]) <= 5.0)  # training sensor range
+        if cloud_height_mask is not None:
+            in_range &= cloud_height_mask
+        sub_times = times[in_range]
+        if len(sub_times):
+            # Include scan endpoints so bracketing and odometry-gap checks see the full sweep.
+            positions, quats = interpolate_poses(
+                history,
+                np.concatenate((sub_times, np.array([t_min, end]))),
+                max_odom_gap_s,
+                endpoint_tolerance_s,
+            )
+            world = rotate(quats[:-2], body_all[in_range]) + positions[:-2]
+            useful_world = world[:, :2] if cloud_height_mask is not None else world[obstacle_height_mask(world, site), :2]
+        else:
+            interpolate_poses(
+                history, np.array([t_min, end]), max_odom_gap_s, endpoint_tolerance_s
+            )
+            useful_world = np.empty((0, 2))
     x0, y0, angle = site["field_in_world_xy_yaw"]
     c, s = np.cos(angle), np.sin(angle)
     basis = np.array([[c, -s], [s, c]])
-    xy = (world[useful, :2] - [x0, y0]) @ basis
+    xy = (useful_world - [x0, y0]) @ basis
     # The latest available ego sample can be newer than the measured boxes.
     stamp, pos, q, twist, variance = history[-1]
     body_yaw = yaw_angle(q)
@@ -306,12 +368,13 @@ def field_frame(xyz, times, history, site, now_s, max_age_s=0.30):
     return dict(
         stamp_s=now_s,
         odom_s=stamp,
-        cloud_start_s=float(times.min()),
+        cloud_start_s=t_min,
         cloud_s=end,
         pose=[*((pos[:2] - [x0, y0]) @ basis), yaw],
         twist=twist.tolist(),
         yaw_variance=variance,
-        points=len(times),
+        points=n_points,
         retained_points=len(xy),
-        boxes=boxes_from_xy(xy),
+        boxes=boxes_from_xy(xy, fit_faces=site.get("scenario") == "shifted_doorway"
+                            or ("ground_slope_world_xy" in site and "trial_id" not in site)),
     )

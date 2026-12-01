@@ -23,6 +23,7 @@ from common.go2w_mid360 import (
 class Collector:
     def __init__(self, site, output, clock):
         self.site, self.output, self.clock = site, output, clock
+        self.max_age_s = None if site["cloud_format"] == "hesai_pointcloud2" else 0.30
         self.history, self.pending = deque(maxlen=512), deque()
         self.lock = Lock()
         self.last_cloud = None
@@ -63,15 +64,15 @@ class Collector:
                 xyz, times, end, arrival_s, decode_s = self.pending[0]
                 if (
                     end > self.history[-1][0] + self.site.get("odom_endpoint_tolerance_s", 0.0)
-                    and now - end <= 0.30
+                    and (self.max_age_s is None or now - end <= self.max_age_s)
                 ):
                     break
                 self.pending.popleft()
                 try:
                     started = perf_counter()
-                    frame = field_frame(xyz, times, self.history, self.site, now)
+                    frame = field_frame(xyz, times, self.history, self.site, now, max_age_s=self.max_age_s)
                     ready = self.clock()
-                    if ready - frame["cloud_start_s"] > 0.30:
+                    if self.max_age_s is not None and ready - frame["cloud_start_s"] > self.max_age_s:
                         raise ValueError("Cloud processing exceeded freshness budget")
                 except ValueError as error:
                     self.write(dict(kind="drop", stamp_s=now, reason=str(error)))
@@ -92,15 +93,17 @@ class Collector:
 
 
 def site_report(site):
+    require_field_limits = not site.get("trial_id")
     required = [
         "body_frame",
         "field_in_world_xy_yaw",
         "goal_field_xy_m",
-        "limits_field_xmin_xmax_ymin_ymax_m",
         "obstacle_z_world_min_max_m",
         "self_body_xmin_xmax_ymin_ymax_m",
         "box_measurement_std_m",
     ]
+    if require_field_limits:
+        required.append("limits_field_xmin_xmax_ymin_ymax_m")
     if site.get("cloud_format") != "registered":
         required.append("body_from_cloud_xyz_xyzw")
     if (
@@ -114,7 +117,7 @@ def site_report(site):
         validate_inputs(site)
         if missing:
             raise ValueError("Fill the missing site measurements")
-        validate_site(site)
+        validate_site(site, require_field_limits=require_field_limits)
     except (KeyError, TypeError, ValueError) as error:
         return dict(site_valid=False, missing=missing, error=str(error))
     mount = (

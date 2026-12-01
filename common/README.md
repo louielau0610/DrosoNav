@@ -16,7 +16,7 @@ MuJoCo 以 1 kHz 积分，12 路腿关节 PD 以 200 Hz 更新，冻结机身策
 
 ### 四障碍区域配置
 
-场地配置中的 `goal_field_xy_m` 给出起点前方的路线方向及参考点纵向位置。`region_far_edge_m` 是障碍区远端沿该方向距起点的米数，应位于参考点之前。区域参考点跟随车体横向位置。当纵向余量不足一个车身转动半径时，程序前移参考点，并按当前航向下的车体尺寸限制它在场内的位置。整身越过远端时记录 `passed`，车体越界时记录 `outside_field`。[路线与车体投影](../channel_competition/go2w_route.py#L91)
+实机主线 `field-flynav-core` 的 `shifted_doorway` 场景由两个箱子的可见内缘确定门线。前视目标沿入门和出门路线生成，车身截面从门内通过且车尾清出箱区才记 `passed`。旧场界坐标只用于历史数据解释。冻结的 v37 区域回放使用原来的场界和区域终点。[箱门路线](../channel_competition/go2w_doorway.py) · [历史区域路线](../channel_competition/go2w_route.py)
 
 在开发机回放含这些场地字段的感知文件，使用 `python -m channel_competition.go2w_shadow --input FRAMES.jsonl --output NEW_PROPOSALS.jsonl --profile field-v37-region`。现场流也可送入 `bash run_v37.sh infer NEW_PROPOSALS.jsonl field-v37-region`。四障碍记录的首次锁定框给出 4.65 米，后期宽框给出 5.15 米。现场配置应填写实测障碍区远端及场地边界，两种估计均只用于重建。区域模式的整车通过判定允许保留横向偏移。[感知与推理入口](../channel_competition/go2w_shadow.py) · [区域读出](../channel_competition/region_readout.py)
 
@@ -32,6 +32,10 @@ python dist/go2w-v37/install.py go2-wired
 机载目录中，`bash run_v37.sh verify` 可再次验收。已加载现场 ROS 环境时，`bash run_v37.sh shadow SITE.json NEW_PROPOSALS.jsonl [PROFILE]` 记录实时网络提议。实车运动由操作员另行启动 `drive`。执行端默认使用单障碍配置。区域试验需在推理端和执行端显式选用相同的 `field-v37-region`，整车通过后执行端发出停车请求。[机载命令](go2w_v37.sh) · [实车指令与停车](go2w_route_drive.py)
 
 ## PandarXT-16 与 FlyNavCore 现场接入
+
+路线 C 的静止入口沿用 XT-16 预检的采样、KISS-ICP 和场地对齐。15 W 复测在策略预热后以深度 1 订阅，记录回调间扫描间隔及对齐前丢弃，对齐后第一帧起分流保存 capture 和 proposals。时延验收包含首拍、超时和断流。[构包](../workstation/go2w_pilot/build_bundle.py#L21) · [传感器入口](../workstation/go2w_pilot/xt16_odometry.py#L21) · [收帧与静态对齐](../workstation/go2w_pilot/xt16_static_capture.py#L59) · [全窗口统计](../workstation/go2w_pilot/summarize_soak.py#L21) · [操作手册](../workstation/go2w_pilot/README.md)
+
+Phase 2 实测几何从第三个采集参数载入。每回合记录传感器原点对齐和场地来源。执行器要求独立的授权启动记录、测量场地和匹配的实时权重标头，记录实际发布时间、四轮及底盘反馈、接管来源和终止原因。[场地数据](../workstation/go2w_pilot/xt16_static_capture.py#L12) · [机载日志字段](go2w_route_drive.py#L45) · [操作手册](../workstation/go2w_pilot/README.md)
 
 2026 年 11 月 25 日，新 Go2-W 的禾赛 PandarXT-16 管理地址为 `192.168.123.20`，点云目的地址为 Orin 的 `192.168.123.18:2368`。电脑接收测试已验证 568 字节的 16 线点云数据包，结束后回读确认目的地址为 Orin。[禾赛 XT-16 手册](https://www.hesaitech.com/wp-content/uploads/2025/08/PandarXT-16_User_Manual_X02-en-250810.pdf)
 

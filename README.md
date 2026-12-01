@@ -1,5 +1,13 @@
 # MaleCNS · FlyNavCore 神经避障
 
+RSS 2027 路线 C 的 Go2-W 影子部署使用 v2.2 的 912 参数 s101 终模。15 W 四核档的独立预热、绑核采集和逐拍离线重放见[现场手册](workstation/go2w_pilot/README.md)。
+
+Phase 2 按实测场地开独立会话，每个正式启动在[连续台账](workstation/go2w_pilot/trial_ledger.py#L21)中登记，并在该回合得到现场授权后单独启动执行器。
+
+Go2-W 箱门模式用起点扫描识别两个门箱。行驶中，尺寸突然增大并覆盖门箱的检测另行跟踪，交给同一网络判断。D08 的逐指令回放及其局限见[箱门感知记录](workstation/go2w_pilot/README.md#箱门检测框异常)。
+
+D08 的离线候选可用留存原始扫描复算感知，比较前向转弯与穿门参考点。当前结果为 240 拍中仍有 81 拍倒车。[全段倒车回放](workstation/go2w_pilot/README.md#d08-全段倒车回放)
+
 FlyNavCore 是本仓库唯一维护的导航主线。策略用 64 列视网膜与机身方向场、延迟到达的对象观测和自身运动状态，每拍直接给出纵向速度与偏航角速度。五个可微模块直接组合在 `nn.Module` 中，MRO 深度为 2（FlyNavCore → nn.Module → object）。主模型有 **905 个部署参数、6 个显式递归张量**。足式 Go2 在 MuJoCo 中评价整车清场，轮足 Go2-W 使用现场记录驱动的离线运动学闭环。[回路实现](channel_competition/flynav_core.py) · [定稿权重](channel_competition/models/flynav_core/)
 
 工作站接手从[恢复断点与训练 Handoff](WORKSTATION_HANDOFF.md)开始。私有发布包保留 P1 的两个最终权重、s303 断点及 342 个已完成回合。

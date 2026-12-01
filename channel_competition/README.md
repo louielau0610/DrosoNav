@@ -1,5 +1,11 @@
 # FlyNavCore 神经回路、训练与评测
 
+路线 C 的实机权重固定为 v2.2 的 `flynav_core_v2_s101.pt`（912 参数、81 个动态标量）。同一适配器负责实时提议与离线重放。实时记录到达提议端的时间，离线读出三个让行量，按原始帧时间配对。旧 MID-360 灵敏度复用已有的 25 个工况与每工况 11 个重建回合，历史 905 参数基线取自相同布局及扰动种子。[提议与时间字段](go2w_shadow.py#L241) · [离线活动读出](go2w_shadow.py#L168) · [灵敏度入口](eval_go2w_sensitivity.py#L47) · [五种子汇总](../workstation/go2w_pilot/summarize_seeds.py#L9)
+
+15 W 静止复测使用八拍独立预热，正式会话重新创建跟踪、路线、显式状态和意图随机数流。TorchScript 图只输出动作及下一拍状态，离线让行活动从相同权重用 eager 重算。[预热](go2w_shadow.py#L226) · [图导出](policy_runtime.py#L88) · [逐拍数值核对](../workstation/go2w_pilot/check_backend.py#L11)
+
+箱门适配器在路线首次定位时保存两箱的中心和边长。每一扫描按中心是否落入检测框、长短边是否与起点观测一致关联门箱。异常扩大的检测框可作为独立障碍参与当拍策略输入。[门箱定位](go2w_doorway.py#L56) · [框分类](go2w_doorway.py#L101) · [轨迹关联和恢复](go2w_shadow.py#L99)
+
 [FlyNavCore](flynav_core.py#L585) 是维护入口。每拍从延迟对象检测、自运动和目标方向计算两个有符号指令。主策略由五个模块组成，部署含 905 个参数。显式递归状态为 `fast`、`adaptation`、`sustained`、`intent`、`track_keys` 和 `track_mem`。
 
 | 模块 | 作用 |
