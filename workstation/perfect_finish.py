@@ -10,7 +10,7 @@ import numpy as np
 
 from workstation.perfect_common import CLASSICAL, FROZEN, ROOT, SEEDS, launch, read, write
 from workstation.perfect_render import render_supplement
-from workstation.perfect_tier2 import GROUP, NEURAL, MODERN, TRAINED, check_endpoint
+from workstation.perfect_tier2 import BC_ONLY, GROUP, NEURAL, MODERN, TRAINED, check_endpoint
 
 ARCHIVE="DrosoNav-v2.2-RSS-Perfect-Supplement.tar.gz"
 
@@ -38,6 +38,42 @@ def strict_file(path):
         else:
             for line in f:
                 json.loads(line,parse_float=number,parse_constant=reject)
+
+
+def validate_startpoints():
+    import torch
+    from channel_competition.train_e2e import BC_PPO, RANDINIT, new_model
+    def weights(path):
+        return torch.load(path,map_location="cpu",weights_only=True)
+    def same(a,b):
+        return a.keys()==b.keys() and all(torch.equal(a[k],b[k]) for k in a)
+    records=[]
+    for seed in SEEDS:
+        for method in (RANDINIT+"_round0",*BC_ONLY):
+            path=ROOT/"trained_models"/f"{method}_s{seed}.pt"
+            payload=weights(path)
+            t=payload["training"]
+            if (t["method"],t["seed"],payload["round_index"],t["optimizer_steps"],t["comparison_group"])!=(method,seed,0,0,GROUP):
+                raise ValueError(path)
+            if method in BC_ONLY:
+                base=method.removesuffix("_bc_only")
+                folder=ROOT/"bc"/method/f"seed_{seed}"
+                best=min(read(folder/"curve.json"),key=lambda r:r["validation_action_mse"])
+                if best["epoch"]!=t["validation_best_epoch"] or not same(payload["model"],weights(folder/"best.pt")):
+                    raise ValueError(f"BC selection mismatch: {path}")
+                if (t["demonstrations"],t["planar_validation_transitions"])!=(245760,81920):
+                    raise ValueError(t)
+                trained=base+"_bc_ppo"
+            else:
+                torch.manual_seed(seed)
+                if not same(payload["model"],new_model(RANDINIT).state_dict()):
+                    raise ValueError(f"Initial random seed mismatch: {path}")
+                trained=RANDINIT
+            initial=weights(ROOT/"train"/trained/f"seed_{seed}"/"round_000.pt")
+            if not same(initial["model"],payload["model"]):
+                raise ValueError(f"PPO starting weights mismatch: {trained}/{seed}")
+            records.append(str(path))
+    return records
 
 
 def validate():
@@ -76,7 +112,7 @@ def validate():
         for f in ROOT.rglob(pattern):
             strict_file(f)
             n+=1
-    return dict(strict_json_files=n,benchmark_episodes=counts,verified_round_200_endpoints=len(TRAINED)*len(SEEDS))
+    return dict(strict_json_files=n,verified_initial_policies=validate_startpoints(),benchmark_episodes=counts,verified_round_200_endpoints=len(TRAINED)*len(SEEDS))
 
 
 def primary():
