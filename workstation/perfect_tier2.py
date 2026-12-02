@@ -52,7 +52,15 @@ def check_endpoint(method, seed):
     if (selected["round_index"],t["method"],t["seed"],t["environment_steps"],t["optimizer_steps"],
         t["profile"],t["action_delay_max"],t["comparison_group"])!=(200,method,seed,3276800,12800,"v2",1,GROUP):
         raise ValueError(p)
+    reference=torch.load(MODELS/f"flynav_core_v2_s{seed}.pt",map_location="cpu",weights_only=True)["training"]
+    if any(t[k]!=reference[k] for k in ("schedule","reward","curriculum","action_delay_max")):
+        raise ValueError(f"Training protocol differs from frozen DrosoNav: {p}")
     folder=ROOT/"train"/method/f"seed_{seed}"
+    import json
+    with (folder/"ppo.jsonl").open() as stream:
+        logged=[json.loads(line)["round"] for line in stream]
+    if logged!=list(range(1,201)):
+        raise ValueError(f"Absent or duplicated PPO rounds in {folder}")
     final=torch.load(folder/"round_200.pt",map_location="cpu",weights_only=True)
     if selected["model"].keys()!=final["model"].keys() or not all(torch.equal(v,final["model"][k]) and
          torch.isfinite(v).all() for k,v in selected["model"].items()):
