@@ -1,5 +1,6 @@
 """Fixed endpoints, blind-independent calibration and matched CPU evaluation."""
 from itertools import product
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -143,7 +144,7 @@ def calibrate():
                                                   log[method][j]["mean_min_clearance_m"]))
         selected[method]=params[best]
     write(ROOT/"planners/calibration.json",log)
-    write(locked,dict(layout_seeds=CAL,grid=grid(),selected=selected,
+    write(locked,dict(locked_at_utc=datetime.now(timezone.utc).isoformat(),layout_seeds=CAL,grid=grid(),selected=selected,
                       cone_form="Outside cover discs h=p.q+(sqrt(q.q+0.01^2)-0.01)*sqrt(p.p-R^2); row enforces h_dot+gain*h. Inside use squared-distance recovery.",
                       qp_metric="Each nonconstant barrier row is normalized in forward-cover-disc velocity coordinates before shared-slack penalization. Command and acceleration bounds are hard.",
                       orca_fallback="For an infeasible half-plane intersection, minimize maximum normalized violation over v, angular velocity and nonnegative slack under hard actuator bounds. Break ties by distance to the preferred command."))

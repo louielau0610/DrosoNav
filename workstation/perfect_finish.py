@@ -107,6 +107,20 @@ def validate():
             if (r["preset"],r["case"])!=(m,c) or not all(Path(r[k]).is_file() for k in ("neural_trace","source")):
                 raise ValueError(path)
         counts[str(folder.relative_to(ROOT))]=len(rows)
+    planner_lock=ROOT/"planners/locked.json"
+    settings=read(planner_lock)
+    calibration=read(ROOT/"planners/calibration.json")
+    for method,grid in settings["grid"].items():
+        results=calibration[method]
+        if [r["parameters"] for r in results]!=grid or any(r["n"]!=200 for r in results):
+            raise ValueError(f"Incomplete development calibration: {method}")
+        winner=max(results,key=lambda r:(r["passed"],-r["failure_flags"]["collision"],r["mean_min_clearance_m"]))
+        if winner["parameters"]!=settings["selected"][method]:
+            raise ValueError(f"Calibration choice mismatch: {method}")
+        for manifest in (ROOT/"t2"/method).glob("layout_*/manifest.json"):
+            plan=read(manifest)
+            if plan["planner_tuning"][method]!=winner["parameters"] or manifest.stat().st_mtime_ns<planner_lock.stat().st_mtime_ns:
+                raise ValueError(f"Unverified planner lock: {manifest}")
     t2=read(ROOT/"t2_supplementary_blind300.json")
     if t2["comparison_group"]!=GROUP or set(t2["blind300"])!=set((*NEURAL,*MODERN)):
         raise ValueError("Incomplete Tier 2 cohort")
