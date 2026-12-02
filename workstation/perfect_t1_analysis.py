@@ -51,12 +51,16 @@ def mechanism(full, lesions):
         available = sorted(k for k,c in cases.items() if c["spec"]["pattern"]==pattern)
         eligible = [k for k in available if paired_rows[0][k]["safe_completed"] and paired_rows[1][k]["collision"]]
         old = prior.get(pattern, {}).get("case")
-        case = old if old in eligible else (eligible or available)[0]
+        passed=[k for k in available if paired_rows[0][k]["safe_completed"]]
+        clamp_failed=[k for k in passed if not paired_rows[1][k]["safe_completed"]]
+        candidates=eligible or clamp_failed or passed or available
+        case = old if old in candidates else candidates[0]
         motion=next(b["motion"] for b in cases[case]["spec"]["objects"] if b["name"]==pattern)
         times=motion["times"]
         encounter=[times[int(np.argmax(abs(np.asarray(motion["offsets"])[:,1])))] if pattern=="arc" else times[1],times[-1]]
         records[pattern] = dict(case=case, encounter=encounter, eligible_cases=eligible, historical_case=old,
-              selection="prior eligible, then lexical first eligible, otherwise first reference-only",
+              selection="Prefer full pass and clamp collision, then full pass and any clamp failure, then full pass, then reference-only. In each category prefer the historical case or the lexical first.",
+              full_pass_cases=passed,full_pass_and_clamp_failure_cases=clamp_failed,
               reference_only=case not in eligible, methods={})
         for i,name in enumerate(names):
             preset = resolve_controller(name, MODELS, runtime, True, telemetry=activities, backend="openvino")
