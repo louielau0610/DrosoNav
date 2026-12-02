@@ -214,12 +214,12 @@ def equivalence(cases, engine):
     return dict(cases=results, max_abs={key:max(r[key] for r in results) for key in ("gap","score","action")})
 
 
-def neural_counts():
+def neural_counts(names=("flynav_core","gru_matched","gru_large"), models=None):
     from torch.utils.flop_counter import FlopCounterMode
     from torch.utils._python_dispatch import TorchDispatchMode
     results = {}
-    for name in ("flynav_core","gru_matched","gru_large"):
-        model, _ = (load_core if name == "flynav_core" else load_gru)(MODELS/f"{name}_s101.pt")
+    for name in names:
+        model, _ = (load_core if name.startswith("flynav_core") else load_gru)((models or MODELS)/f"{name}_s101.pt")
         state = model.initial(1)
         inputs = (torch.zeros(1,13),torch.zeros(1,8,13),state,torch.tensor(.1),torch.zeros(1,1))
         counts = Counter()
@@ -489,7 +489,7 @@ def shared_windows(case, preset):
             ticks.append((pose.copy(),twist.copy(),variance,deepcopy(tracks),step))
         return original(nav,pose,twist,variance,tracks,step)
     with patch.object(BioNavigator,"command",capture):
-        _run_one((folder,case,"flynav_core",DEFAULT_CHECKPOINT,preset))
+        _run_one((folder,case,preset.get("controller_label","flynav_core"),DEFAULT_CHECKPOINT,preset))
     windows = [ticks[start:start+5] for start in (max(0,min(len(ticks)-5,int(len(ticks)*p)-2))
                                                    for p in (1/6,.5,5/6))]
     with path.with_suffix(".pending").open("wb") as stream:

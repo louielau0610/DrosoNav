@@ -16,9 +16,11 @@ GRU_UNITS = {
     "gru_m2_large": 64,
     "gru_m2_maxpool_large": 64,
     "cfc_m2_matched": 8,
+    "track_attn_gru_m2": 48,
 }
 M2_GRU = "body_aware_gru_m2"
 M2_GRU_V2 = "body_aware_gru_m2_v2"
+TRACK_ATTN = "body_aware_track_attention_m2"
 M2_CFC = "body_aware_cfc_m2"
 
 
@@ -30,17 +32,23 @@ class BodyAwareGRUNetwork(nn.Module):
         super().__init__()
         self.p = parameters or BioParameters(units=GRU_UNITS["gru_matched"])
         self.architecture = architecture or type(self).architecture
-        v2_frontend = self.architecture == M2_GRU_V2
+        v2_frontend = self.architecture in (M2_GRU_V2, TRACK_ATTN)
         self.sensory = SensoryFrontend(columns(), swept=swept, padding_floor=v2_frontend)
         self.directional = (
             DirectionalCompetition(columns(), spatial_only=True, motion_corridor=v2_frontend)
-            if self.architecture in (M2_GRU, M2_GRU_V2, M2_CFC) else None
+            if self.architecture in (M2_GRU, M2_GRU_V2, M2_CFC, TRACK_ATTN) else None
         )
         # Every column contributes to a learned shared projection before sector pooling.
         self.column_encoder = nn.Linear(22 if self.directional is not None else 18, 3)
-        self.track_encoder = nn.Linear(15, 3)
+        if self.architecture == TRACK_ATTN:
+            self.track_encoder = nn.Sequential(nn.Linear(15, 24), nn.Tanh(), nn.Linear(24, 16))
+            self.track_score = nn.Linear(16, 1, bias=False)
+            track_width = 3 * 16
+        else:
+            self.track_encoder = nn.Linear(15, 3)
+            track_width = self.p.object_slots * 3
         sector_width = 8 * 6 if v2_frontend else 8 * 3
-        inputs = 13 + 2 + 2 + len(self.sensory.receptive_offsets) + sector_width + self.p.object_slots * 3
+        inputs = 13 + 2 + 2 + len(self.sensory.receptive_offsets) + sector_width + track_width
         n = self.p.units
         self.encode = nn.Linear(inputs + (2 if self.directional is not None else 0), n)
         if self.architecture == M2_CFC:
@@ -61,6 +69,16 @@ class BodyAwareGRUNetwork(nn.Module):
         return (self.motor.weight.new_zeros((batch, self.p.units), device=device),)
 
     def policy(self, ego, objects, state, dt=None, with_value=True, *, body_extent=None, intent_noise=None):
+        if self.architecture == TRACK_ATTN:
+            # Shared ray casting chooses the first surface at a tied distance.
+            # Canonicalize by measured features so ties and sum order are slot-independent.
+            objects = torch.where(objects[..., 7:8] > 0, objects, torch.zeros_like(objects))
+            fields = objects[..., :12]
+            left, right = fields.unsqueeze(2), fields.unsqueeze(1)
+            first = (left != right).float().argmax(-1, keepdim=True)
+            greater = (left > right).gather(-1, first).squeeze(-1)
+            order = greater.long().sum(-1).argsort(-1)
+            objects = objects.gather(1, order.unsqueeze(-1).expand_as(objects))
         senses = self.sensory(ego, objects, body_extent)
         columns = torch.cat((
             senses["retinal"], senses["body"], senses["flow"], senses["forecast"][:, None],
@@ -72,7 +90,7 @@ class BodyAwareGRUNetwork(nn.Module):
             columns = torch.cat((columns, spatial), 1)
             bearing = (resultant,)
         projected = self.column_encoder(columns.transpose(1, 2)).tanh().reshape(-1, 8, 8, 3)
-        if self.architecture == M2_GRU_V2:
+        if self.architecture in (M2_GRU_V2, TRACK_ATTN):
             # Concatenate mean and max across each 45-degree sector so narrow doorway peaks are preserved.
             sectors = torch.cat((projected.mean(2), projected.amax(2)), -1)
         else:
@@ -81,7 +99,17 @@ class BodyAwareGRUNetwork(nn.Module):
             objects[..., :12], senses["frontal_context"][..., None], senses["moving"][..., None],
             senses["approach"][..., None],
         ), -1)
-        tracks = self.track_encoder(per_track).tanh() * objects[..., 7:8]
+        tracks = self.track_encoder(per_track).tanh()
+        valid = objects[..., 7:8] > 0
+        if self.architecture == TRACK_ATTN:
+            # Tanh-bounded features keep exp(score) finite. All three readouts are zero on the empty set.
+            score = self.track_score(tracks).clamp(-20., 20.).exp() * valid
+            attention = (score * tracks).sum(1) / score.sum(1).clamp_min(1e-12)
+            average = (tracks * valid).sum(1) / valid.sum(1).clamp_min(1)
+            peak = torch.where(valid, tracks, -2.).amax(1)
+            tracks = torch.cat((average, torch.where(valid.any(1), peak, 0.), attention), -1)
+        else:
+            tracks = tracks * objects[..., 7:8]
         extent = senses["extent"].expand(ego.shape[0], -1)
         encoded = self.encode(torch.cat((
             ego, extent, senses["brake"], senses["posture"].clamp(-1.0, 2.0), sectors.flatten(1), tracks.flatten(1), *bearing,
@@ -114,7 +142,7 @@ class BodyAwareGRUNetwork(nn.Module):
 
 def load_gru(checkpoint):
     payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
-    if payload["architecture"] not in (BodyAwareGRUNetwork.architecture, M2_GRU, M2_GRU_V2, M2_CFC):
+    if payload["architecture"] not in (BodyAwareGRUNetwork.architecture, M2_GRU, M2_GRU_V2, M2_CFC, TRACK_ATTN):
         raise ValueError("Expected a body-aware GRU checkpoint")
     model = BodyAwareGRUNetwork(BioParameters(**payload["parameters"]), legacy="critic.4.weight" not in payload["model"],
                                 swept=len(payload["model"]["sensory.receptive_offsets"]) == 9,

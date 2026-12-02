@@ -25,7 +25,9 @@ class PolicyGraph(nn.Module):
         super().__init__()
         self.model = model
         self.activity = ()
-        if telemetry:
+        if isinstance(telemetry, tuple):
+            self.activity = telemetry
+        elif telemetry:
             self.activity = CORE_ACTIVITY if "intent" in model.recurrent_state_names else ("motor_logits",)
 
     def forward(self, ego, objects, state, dt, intent_noise):
