@@ -78,6 +78,18 @@ def validate_startpoints():
 
 def validate():
     counts={}
+    preflight=(ROOT/"logs/pytest_baseline.log").stat().st_mtime_ns
+    frozen_count=0
+    for path in FROZEN.rglob("*"):
+        if path.is_file():
+            frozen_count+=1
+            if path.stat().st_mtime_ns>=preflight:
+                raise ValueError(f"Protected archive file modified since preflight: {path}")
+    for method in ("flynav_core","flynav_core_v2"):
+        directory=Path("channel_competition/models/flynav_core")
+        for path in directory.glob(method+"_s*.pt"):
+            if path.stat().st_mtime_ns>=preflight:
+                raise ValueError(f"Protected reference modified since preflight: {path}")
     for file in ROOT.rglob("manifest.json"):
         manifest=read(file)
         if "controllers" not in manifest:
@@ -112,7 +124,7 @@ def validate():
         for f in ROOT.rglob(pattern):
             strict_file(f)
             n+=1
-    return dict(strict_json_files=n,verified_initial_policies=validate_startpoints(),benchmark_episodes=counts,verified_round_200_endpoints=len(TRAINED)*len(SEEDS))
+    return dict(strict_json_files=n,frozen_archive_files_checked_by_mtime=frozen_count,verified_initial_policies=validate_startpoints(),benchmark_episodes=counts,verified_round_200_endpoints=len(TRAINED)*len(SEEDS))
 
 
 def primary():

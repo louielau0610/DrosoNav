@@ -105,7 +105,7 @@ def summarize_phase1():
     for m in SUPPLEMENT_LESIONS:
         rows=load_suite(ROOT/"t1/lesions",HELD,seeded(m))
         records.extend(rows)
-        entry=dict(**detailed(rows),paired=paired(rows,ref))
+        entry=dict(**detailed(rows),absolute=pass_ci(rows),paired=paired(rows,ref))
         matched=compare(ordered_runs(rows,seeded(m),order),control,draws)
         entry["rss_behavior_audit_paired"]=matched
         entry["paired"].update(diff_pp=matched["delta_pp"],ci95_pp=matched["ci95_pp"],p_empirical=matched["two_sided_p"],
@@ -115,6 +115,6 @@ def summarize_phase1():
             for k, group in buckets(rows,field).items():
                 entry[field][k]["paired"]=paired(group,reference_groups[k])
         results[m]=entry
-    write(ROOT/"t1_frozen_lesions_v2.json",dict(layout_seed=HELD,reference=detailed(ref),lesions=results,
+    write(ROOT/"t1_frozen_lesions_v2.json",dict(layout_seed=HELD,reference=dict(**detailed(ref),absolute=pass_ci(ref)),lesions=results,
           bootstrap_seed=101, bootstrap_draws=10000))
     mechanism(ref,records)
