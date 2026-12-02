@@ -169,7 +169,7 @@ def report():
             [(m,d["n"],f"{d['mean_ms']:.3f}",f"{d['p95_ms']:.3f}",f"{d['paired_12_mirror_wilcoxon']['p']:.4g}") for m,d in counts["shared"].items()])
     section(lines,"Pilot24 闭环完整决策",["方法","拍数","中位 / P95 / P99 / 最大值 (ms)"],[
         (m,d["complete_decision"]["n"]," / ".join(f"{d['complete_decision'][k]:.3f}" for k in ("median_ms","p95_ms","p99_ms","max_ms"))) for m,d in counts["pilot24"].items()])
-    lines.extend(["","Go2-W 为历史 MID-360 重建上的运动学闭环。MuJoCo 的 240 和 300 ms 是附加指令延迟。Pilot24 的完整决策时延与上述附加延迟分别测量。",
+    lines.extend(["","经典 MPPI 闭环通过率来自冻结的 NumPy 控制器。OpenVINO FP32 与 TorchScript FP64 的延迟来自共享输入回放。","Go2-W 为历史 MID-360 重建上的运动学闭环。MuJoCo 的 240 和 300 ms 是附加指令延迟。Pilot24 的完整决策时延与上述附加延迟分别测量。",
                   "",(ROOT/"logs/pytest_final.log").read_text().strip().splitlines()[-1],"",
                   "所有统计与轨迹清单见同目录 JSON。render_rss_supplement.py 提供 render_supplement(root, fig_dir, table_dir)，随附的 render_rss.patch 将其接入论文制图入口。"])
     (ROOT/"PERFECT_SUMMARY.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
@@ -199,10 +199,10 @@ def archive():
     def include(p):
         if p in (path,pending) or not p.is_file():
             return False
-        if p.suffix in (".lock",".pending",".pkl"):
+        if p.suffix in (".lock",".pending"):
             return False
         if p.suffix==".pt":
-            return p.parent==ROOT/"trained_models"
+            return p.parent==ROOT/"trained_models" or (p.parent.parent==ROOT/"bc" and p.name.startswith("stage_"))
         return True
     files=[f for f in sorted(ROOT.rglob("*")) if include(f)]
     with tarfile.open(pending,"w:gz",compresslevel=2) as bundle:

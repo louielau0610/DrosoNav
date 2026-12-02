@@ -141,7 +141,7 @@ def measure():
     timings=shared(cases,folder,read(ROOT/"planners/locked.json")["selected"])
     write(folder/"measurement.json",dict(workers=1,native_threads=1,logical_cpu=next(iter(affinity)),counts=counts,
           scope="Native scalar convention (matrix MAC=2 FLOPs, named elementwise transcendentals=one operation). Resident actor tensor storage excludes runtime, activation workspace and critic.",
-          shared_reference="flynav_core_v2_s101",windows_per_case=3,ticks_per_window=5,shared=timings,
+          shared_reference="flynav_core_v2_s101",precision=dict(openvino="FP32",torchscript="FP64",numpy="FP64"),windows_per_case=3,ticks_per_window=5,shared=timings,
           pilot24=pilot(cases,folder)))
 
 
