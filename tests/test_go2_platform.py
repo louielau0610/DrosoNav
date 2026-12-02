@@ -5,7 +5,7 @@ import unittest
 import mujoco
 import numpy as np
 
-from common.go2.base import Go2Base, require_go2_record
+from drosonav.platform.go2.base import Go2Base
 
 
 class Go2PlatformTests(unittest.TestCase):
@@ -24,11 +24,6 @@ class Go2PlatformTests(unittest.TestCase):
         np.testing.assert_array_equal(base.target_v, np.zeros(12))
         base.set_friction(0.8)
         np.testing.assert_allclose(base.model.geom_friction[list(base.foot_geoms), 0], 0.8)
-
-    def test_archived_record_cannot_use_legged_replay(self):
-        require_go2_record({"platform": "Go2"})
-        with self.assertRaisesRegex(ValueError, "archived runtime"):
-            require_go2_record({"platform": "Go2-W"})
 
     def test_reset_preserves_settled_body_and_matches_declared_task_pose(self):
         base = Go2Base()

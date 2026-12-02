@@ -1,0 +1,115 @@
+{
+  "model": "DrosoNav",
+  "deployment_parameters": 912,
+  "training_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "suites": {
+    "blind300": {
+      "passed": 1362,
+      "total": 1500,
+      "collisions": 127,
+      "timeouts": 9,
+      "boundary": 2,
+      "fallen": 0,
+      "mean_clearance_mm": 165.1504767516821,
+      "by_pattern": {
+        "arc": "118/120",
+        "continuous_crossing": "121/180",
+        "cut_in": "66/90",
+        "interleaved": "254/300",
+        "rear": "89/90",
+        "shifted_apertures": "149/150",
+        "staggered": "145/150",
+        "stalled_after_crossing": "120/120",
+        "symmetric_wall": "300/300"
+      },
+      "layout_seeds": [
+        6000311,
+        6000419,
+        6000523
+      ],
+      "layout_ci95_pct": [
+        87.79999999999995,
+        93.66666666666663
+      ]
+    },
+    "confirmatory200": {
+      "passed": 951,
+      "total": 1000,
+      "collisions": 48,
+      "timeouts": 1,
+      "boundary": 0,
+      "fallen": 0,
+      "mean_clearance_mm": 205.444626397202,
+      "by_pattern": {
+        "arc": "80/80",
+        "continuous_crossing": "103/120",
+        "cut_in": "54/60",
+        "interleaved": "176/200",
+        "rear": "59/60",
+        "shifted_apertures": "100/100",
+        "staggered": "99/100",
+        "stalled_after_crossing": "80/80",
+        "symmetric_wall": "200/200"
+      },
+      "layout_seeds": [
+        5000113,
+        5000227
+      ],
+      "layout_ci95_pct": [
+        92.80000000000001,
+        97.1
+      ]
+    },
+    "heldout100": {
+      "passed": 461,
+      "total": 500,
+      "collisions": 38,
+      "timeouts": 1,
+      "boundary": 0,
+      "fallen": 0,
+      "mean_clearance_mm": 199.6843641577908,
+      "by_pattern": {
+        "arc": "39/40",
+        "continuous_crossing": "49/60",
+        "cut_in": "17/30",
+        "interleaved": "88/100",
+        "rear": "29/30",
+        "shifted_apertures": "50/50",
+        "staggered": "49/50",
+        "stalled_after_crossing": "40/40",
+        "symmetric_wall": "100/100"
+      },
+      "layout_seeds": [
+        4000079
+      ],
+      "layout_ci95_pct": [
+        86.8,
+        96.4
+      ]
+    }
+  },
+  "command_delay_heldout100": {
+    "0ms": {
+      "passed": 461,
+      "total": 500
+    },
+    "100ms": {
+      "passed": 423,
+      "total": 500
+    },
+    "200ms": {
+      "passed": 405,
+      "total": 500
+    }
+  },
+  "single_core_pilot24": {
+    "median_ms": 1.0199195239692926,
+    "p95_ms": 1.4701435167808083
+  }
+}

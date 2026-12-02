@@ -1,37 +1,63 @@
 # DrosoNav
 
-**DrosoNav** 是本仓库唯一维护的动态足式导航策略（PyTorch 核心类保留 `FlyNavCore`，兼容全部已有权重）。策略从延迟到达的局部障碍物轨迹、目标方位和机身运动状态中，每拍以 **~1 ms 单核 CPU** 延迟直接输出前进速度和偏航角速度，挂接在冻结的 50 Hz 四足步态控制器之上。[策略实现](channel_competition/flynav_core.py)
+DrosoNav 是面向动态障碍环境的四足机器人局部导航策略。它以 10 Hz 读取目标方位、机身运动估计和最多八条局部障碍物轨迹，输出前进速度和偏航角速度。五个可微模块完成局部感知、通行方向选择、目标比较、双侧转向和动态让行。策略含 **912 个部署参数**，跨控制周期保存六个张量，共 81 个状态标量。[策略实现](drosonav/policy.py)
 
-五个显式因子分解的可微模块分别负责局部感知（M1）、孔径竞争与运动否决（M2）、双侧目标比较（M3）、镜像双侧转向回路（M4）与源定向承诺-后撤让行（M5）。完整策略仅含 **912 个部署参数**，以 **6 个显式递归张量（81 个状态标量）** 保存跨拍状态。[定稿五种子权重](channel_competition/models/flynav_core/) · [锁定 blind300 证据](channel_competition/evidence/flynav_core/v2_2_blind300/)
+## 安装与推理
 
-## 训练与锁定盲测评估
-
-项目使用 Python 3.12。训练采用五组独立种子（`101 / 202 / 303 / 404 / 505`），每个种子在带动作延迟与卡尔曼速度估计滞后域随机化的五阶段课程中运行 **200 轮（3,276,800 次环境转移、12,800 次优化器更新）**，并严格在固定第 200 轮终点评测。在 CUDA 工作站可执行以下命令复现：
+以下命令在仓库根目录执行，使用 Python 3.12。
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[paper,paper-cpu]' pytest
-python -m channel_competition.train_e2e --models flynav_core_v2 \
-  --seeds 101 202 303 404 505 --rounds 40 --profile v2 \
-  --device cuda --output runs/drosonav/training
+python -m pip install -e '.[paper,paper-cpu]'
 ```
 
-在 12-DOF Unitree Go2 3D MuJoCo 锁定未见盲测集 **`blind300`**（3 个全新布局种子、150 个独立基础布局 × 2 镜像 × 5 种子 = **1,500 场/方法**）中，**DrosoNav** 取得以下核心实测（2026-11-30 统一进度）：
+五份定稿权重随包安装。下面的单步示例给出正前方目标、静止机身和空障碍物列表。连续运行时，将返回的状态传给下一拍。[观测编码](drosonav/observations.py) · [定稿权重](drosonav/checkpoints)
 
-- **锁定盲测安全通过率**：**1,362/1,500（90.8% ± 1.0%）**，150 布局分层簇自助法 95% CI 为 **`[87.8%, 93.7%]`**，跨 3,000 场评测保持 **0 撞墙、0 摔倒**；
-- **对比等预算现代神经基线（共享相同 M1+M2 前端）**：全面领先 `CfC+M2 (1.2k)`（77.4%）、`GRU+M2 (1.2k)`（77.3%）、`GRU+M2 large (30k)`（74.1%）与 `GRU+M2+MaxPool (32k)`（74.1%）**+13.4 至 +16.7 pp**，锁定 7 项 Holm 校正全员 **`p = 0.0007`**；
-- **对比 905 参数基础电路（3 种子，900 场）**：通过率提升 **+7.8 pp**（83.0% → 90.8%，`p = 1e-4`），全回合平均净空翻倍（**81.7 → 165.2 mm**，`p = 1.13e-18`；安全回合 196.6 mm，共通过配对 `+79.5 mm`）；
-- **3D 闭环动作延迟扫频（`heldout100`，500 场/方法）**：`0 ms`: **92.2%**、`100 ms`: **84.6%**、`200 ms`: **81.0%**，全档第一；
-- **空闲单核 CPU Pilot24 延迟**：中位 **1.02 ms** / P95 **1.47 ms**（仅占 100 ms 控制拍 ~1%）。
+```python
+import torch
+from drosonav import load_policy
 
-[锁定 blind300 审计报告](channel_competition/evidence/flynav_core/v2_2_blind300/AUDIT_REPORT.md) · [完整汇总表](channel_competition/evidence/flynav_core/v2_2_blind300/V2_REPORT.md) · [机器可读终审 JSON](channel_competition/evidence/flynav_core/v2_2_blind300/v2_summary.json)
+policy = load_policy(seed=101)
+ego = torch.tensor([[1.6, 0., 0., 1., 0., 0., 0., 0., 0.08, 0.9, 0.9, 0.1, 0.9]])
+tracks = torch.zeros(1, 8, 13)
+state = policy.initial(batch=1)
+with torch.inference_mode():
+    command, state, _ = policy.step(ego, tracks, state)
+print(command[0].tolist())  # 前进速度 (m/s)、偏航角速度 (rad/s)
+```
 
-## 现场感知证据与协作入口
+## 训练与评估
 
-旧机 MID-360 实机记录已验证因果离线回放（209 主决策 + 9 区域决策逐拍零误差）及 25 工况运动学灵敏度扫描；新机 PandarXT-16 端到端静态延迟为 **216–217 ms（P95）**，真机动态闭环 Pilot（窄门 / 斜向横穿 / 后方追随）正在推进。[训练、对照实验与论文进度（Issue #2）](https://github.com/louielau0610/DrosoNav/issues/2)
+训练使用循环 PPO。默认运行五个独立种子，每个种子在五个阶段各训练 40 轮，共 3,276,800 次环境转移。评估使用固定的第 200 轮权重，在 MuJoCo 中连接冻结的 12 自由度 Go2 步态控制器。评估默认使用论文实验的 OpenVINO CPU 后端。
 
-导出、仿真评测和离线回放命令见[模块说明](channel_competition/README.md)。完整工作站多基线队列、终审归档与论文源码分别位于：
-- [工作站完整分支 `feat/drosonav-v2`](https://github.com/louielau0610/DrosoNav/tree/feat/drosonav-v2)
-- [锁定 `blind300` 终审 Release](https://github.com/louielau0610/DrosoNav/releases/tag/drosonav-v2_2-blind300-final-2026-11-29) · [Gate 1 放行审计 Release](https://github.com/louielau0610/DrosoNav/releases/tag/drosonav-v2_2-gate1-pass-2026-11-28)
-- [RSS 2027 论文仓库 `DrosoNav-paper`](https://github.com/louielau0610/DrosoNav-paper)
+```bash
+# 用随包权重运行单种子、24 场景评估
+python -m drosonav.evaluate --suite pilot24 --seeds 101 --output runs/pilot24
+
+# 用五份定稿权重运行全部 1,500 场盲测
+python -m drosonav.evaluate --suite blind300 --output runs/blind300
+
+# 从头训练；用 --models 指定新权重来评估训练结果
+python -m drosonav.train --device cuda --output runs/training
+python -m drosonav.evaluate --suite blind300 --models runs/training/trained_models --output runs/retrained
+
+# 导出含电机命令和下一拍状态的 ONNX 模型
+python -m drosonav.runtime --checkpoint drosonav/checkpoints/flynav_core_v2_s101.pt --motor-only --output runs/drosonav.onnx
+```
+
+评估目录包含场景清单、逐场记录与 `benchmark_summary.json`。中断后可用相同参数加 `--resume` 继续。控制指令延迟实验使用 `--suite heldout100 --delay-ms 100` 或 `200`，每个条件使用独立输出目录。[评估入口](drosonav/evaluate.py)
+
+## 论文结果
+
+在 MuJoCo 盲测中，DrosoNav **安全通过 1,362 / 1,500 场（90.8%）**。150 个基础布局各测试两个镜像方向和五个训练种子，按基础布局分层重采样的 95% 置信区间为 **87.8%–93.7%**。未通过的场次包括 127 次碰撞、9 次超时和 2 次越界。安全通过要求机身尾缘越过障碍区，且在此之前无碰撞、越界、倾斜超限或摔倒。[逐场数据](results/blind300.csv) · [结果汇总](results/summary.json)
+
+| MuJoCo 评估集 | 布局 × 镜像 × 训练种子 | 安全通过 |
+| --- | ---: | ---: |
+| heldout100 | 50 × 2 × 5 | 461 / 500（92.2%） |
+| confirmatory200 | 100 × 2 × 5 | 951 / 1,000（95.1%） |
+| blind300 | 150 × 2 × 5 | 1,362 / 1,500（90.8%） |
+
+## 仿真资源
+
+Go2 机身模型、网格和预训练步态控制器随仓库提供。资源清单记录上游来源，并指向相应的许可文件。[资源来源](drosonav/platform/go2/sources.json) · [随附许可](drosonav/platform/go2/vendor)

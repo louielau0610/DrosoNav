@@ -5,9 +5,9 @@ import unittest
 import numpy as np
 import torch
 
-from common.go2.completion import obstacle_region_cleared
-from common.go2.world import DynamicCourse
-from channel_competition.evaluation import episode_metrics
+from drosonav.platform.go2.completion import obstacle_region_cleared
+from drosonav.platform.go2.world import DynamicCourse
+from drosonav.metrics import episode_metrics
 
 
 class ObstacleCompletionTests(unittest.TestCase):

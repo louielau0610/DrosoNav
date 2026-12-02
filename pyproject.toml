@@ -5,20 +5,18 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "DrosoNav"
 version = "0.5.0"
-description = "DrosoNav recurrent neural navigation for legged Go2 simulation and offline Go2-W evaluation"
+description = "DrosoNav recurrent neural navigation for training and evaluation in legged Go2 simulation"
 requires-python = ">=3.12,<3.13"
 dependencies = ["numpy==2.4.6", "mujoco==3.17.0", "torch==2.11.0", "PyYAML>=6,<7"]
 
 [project.optional-dependencies]
-video = ["imageio==2.38.1", "imageio-ffmpeg==0.6.0", "opencv-python-headless==5.0.0.93", "Pillow==12.2.0"]
-paper = ["scipy>=1.15", "matplotlib>=3.8", "onnx>=1.16", "onnxruntime>=1.18"]
+paper = ["scipy>=1.15", "onnx>=1.16", "onnxruntime>=1.18"]
 paper-cpu = ["openvino==2026.4.1"]
 
 [tool.setuptools.packages.find]
-include = ["common", "common.go2", "channel_competition"]
+include = ["drosonav*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-"common" = ["go2w_site.example.json", "go2w_orin_mid360.json"]
-"common.go2" = ["sources.json", "vendor/*", "vendor/model/*", "vendor/model/assets/*", "vendor/policy/*", "vendor/reference/*"]
-"channel_competition" = ["models/flynav_core/flynav_core_*.pt", "data/crossing.json", "data/four_walls.json", "data/go2_body_response.json", "evidence/flynav_core/*.json"]
+"drosonav.platform.go2" = ["sources.json", "vendor/*", "vendor/model/*", "vendor/model/assets/*", "vendor/policy/*", "vendor/reference/*"]
+"drosonav" = ["checkpoints/*.pt", "data/*.json"]

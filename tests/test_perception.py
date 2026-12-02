@@ -2,10 +2,10 @@
 
 import unittest
 import numpy as np
-from common.go2.heading import HeadingEstimator, HeadingParameters
-from common.go2.landmark_sensing import LandmarkBearings
-from common.go2.dynamic_sensing import ObstacleDetections, ObstacleTracks
-from common.go2.motion_heading import MotionHeading, CourseParameters
+from drosonav.platform.go2.heading import HeadingEstimator, HeadingParameters
+from drosonav.platform.go2.landmark_sensing import LandmarkBearings
+from drosonav.platform.go2.dynamic_sensing import ObstacleDetections, ObstacleTracks
+from drosonav.platform.go2.motion_heading import MotionHeading, CourseParameters
 
 
 class PerceptionTests(unittest.TestCase):
