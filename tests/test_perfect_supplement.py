@@ -40,7 +40,11 @@ def test_track_set_action_and_state_permutation():
     model = new_model("track_attn_gru_m2").eval()
     assert 15000 <= model.budget()["deployment_parameters"] <= 32000
     ego,obj = observed_inputs()
-    for valid in (obj, torch.zeros_like(obj)):
+    overlapping = obj.clone()
+    overlapping[..., :2] = 0
+    overlapping[..., 8:10] = .5
+    overlapping[..., 12] = 1
+    for valid in (obj, overlapping, torch.zeros_like(obj)):
         state = tuple(torch.randn_like(a) for a in model.initial(1))
         ref = model.step(ego,valid,state)
         for _ in range(16):
@@ -59,6 +63,8 @@ def test_track_causal_navigator_and_export(tmp_path):
     torch.save(dict(architecture=model.architecture,parameters=asdict(model.p),model=model.state_dict()),ckpt)
     path=tmp_path/"actor.onnx"
     export_policy(model,path,telemetry=False)
+    import onnx
+    onnx.checker.check_model(str(path))
     runtime=PolicyRuntime(path,model.recurrent_state_names,"openvino")
     assert runtime.inputs.issubset({"objects","ego","prior_gru_hidden","dt","intent_noise"})
     pose=np.zeros(3)
@@ -71,7 +77,11 @@ def test_track_causal_navigator_and_export(tmp_path):
     states=[model.initial(1),model.initial(1)]
     for _ in range(4):
         expected,states[0],_=model.step(ego,obj,states[0])
-        actual,states[1],_=runtime.step(ego,obj[:,torch.randperm(8)],states[1],.1,torch.zeros(1,1),())
+        fixed=states[1]
+        original,prior_next,_=runtime.step(ego,obj,fixed,.1,torch.zeros(1,1),())
+        actual,states[1],_=runtime.step(ego,obj[:,torch.randperm(8)],fixed,.1,torch.zeros(1,1),())
+        for a,b in zip((original,*prior_next),(actual,*states[1])):
+            assert (a-b).abs().max().item()<1e-6
         torch.testing.assert_close(expected,actual,rtol=1e-4,atol=1e-5)
 
 
