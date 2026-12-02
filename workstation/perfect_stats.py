@@ -34,7 +34,10 @@ def clearance(rows):
 
 def description(rows):
     safe = [r for r in rows if r["safe_completed"]]
-    return dict(**describe(rows), clearance_all=clearance(rows), clearance_safe=clearance(safe))
+    params={r["params"] for r in rows}
+    if len(params)!=1:
+        raise ValueError(f"Inconsistent deployment parameter counts in one method: {params}")
+    return dict(**describe(rows), deployment_parameters=params.pop(), clearance_all=clearance(rows), clearance_safe=clearance(safe))
 
 
 def buckets(rows, field):

@@ -157,7 +157,7 @@ def report():
               f"{d['paired']['diff_pp']:+.2f} {interval(d['paired']['ci95_pp'])}",f"{d['paired']['p_empirical']:.4g}",
               f"{d['paired']['clearance_wilcoxon']['p']:.4g}",f"{d['all']['failure_flags']['collision']} / {d['all']['failure_flags']['timeout']}")
              for m,d in t["blind300"].items()])
-    lines.extend(["","BC-only 的预算为每种子 245,760 个平面专家训练转移，另有 81,920 个独立平面验证转移。BC+PPO 在此基础上另加完整的 200 轮 PPO。规划器候选及开发集锁参见 planners/calibration.json 和 planners/locked.json。"])
+    lines.extend(["",f"轨迹集合基线使用与 GRU+M2+MaxPool 相同的 M1/M2 空间与孔径前端，部署参数共 {t['blind300']['track_attn_gru_m2']['all']['deployment_parameters']:,}。", "BC-only 的预算为每种子 245,760 个平面专家训练转移，另有 81,920 个独立平面验证转移。BC+PPO 在此基础上另加完整的 200 轮 PPO。规划器候选及开发集锁参见 planners/calibration.json 和 planners/locked.json。"])
     endpoints=read(ROOT/"t2_endpoints.json")
     section(lines,"平面训练验证通过率",["方法 / 种子","第 0 轮","最高","第 200 轮","末 5 个验证点范围"],[
         (f"{e['method']} / {e['seed']}",*[f"{100*e[k]:.1f}%" for k in ("first_validation","peak_validation","final_validation")],
