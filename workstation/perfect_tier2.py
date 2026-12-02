@@ -85,7 +85,8 @@ def suite(folder, layout, names, delay=0, tuning=None):
     path=ROOT/folder
     if not (path/"benchmark_summary.json").is_file():
         benchmark(folder,layout,names,delay,OUT,tuning=tuning)
-    if read(path/"manifest.json").get("planner_tuning",{})!=(tuning or {}):
+    plan=read(path/"manifest.json")
+    if plan.get("comparison_group")!=GROUP or plan.get("planner_tuning",{})!=(tuning or {}):
         raise ValueError(f"Planner tuning mismatch in {path}")
     return load_suite(path,layout,names,delay)
 

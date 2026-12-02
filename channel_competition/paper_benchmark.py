@@ -559,6 +559,8 @@ def _run_one(args):
         source=row["source"], neural_trace=row["controller"]["trace"], contact_events=row["contact_events"],
         actual_initial_pose=row["actual_initial_pose"],
     )
+    if "comparison_group" in preset:
+        result["comparison_group"] = preset["comparison_group"]
     staged = ep_dir / "paper_episode.pending"
     for field in ("infeasible_decisions", "slack_active", "hard_satisfied"):
         if field in row["controller_budget"]:
@@ -607,7 +609,7 @@ def physical_validation_suite():
 
 
 def compatible_extension(previous, requested):
-    keys = ("planner_tuning", "suite", "cases", "models", "bio_checkpoint", "protocol_round", "layout_seed")
+    keys = ("comparison_group", "planner_tuning", "suite", "cases", "models", "bio_checkpoint", "protocol_round", "layout_seed")
     return (all(previous.get(k) == requested.get(k) for k in keys)
             and previous.get("onnx_backend", "onnxruntime") == requested.get("onnx_backend", "onnxruntime")
             and previous.get("command_delay_steps", 0) == requested.get("command_delay_steps", 0)
@@ -632,6 +634,7 @@ def main():
                         help="Override layout seed for heldout100 suite (e.g. blind confirmation seeds)")
     parser.add_argument("--command-delay-steps", type=int, default=0,
                         help="Extra 50 Hz command delay steps for closed-loop delay stress testing (5=100ms, 10=200ms)")
+    parser.add_argument("--comparison-group", choices=("supplementary_controlled_comparisons",))
     parser.add_argument("--planner-tuning", type=json.loads, default={},
                         help="JSON mapping of geometric controller names to calibration settings")
     parser.add_argument("--families", nargs="+", default=None)
@@ -667,6 +670,8 @@ def main():
                 bio_checkpoint=str(args.checkpoint.resolve()))
     if args.command_delay_steps > 0:
         plan["command_delay_steps"] = args.command_delay_steps
+    if args.comparison_group:
+        plan["comparison_group"] = args.comparison_group
     if args.planner_tuning:
         plan["planner_tuning"] = args.planner_tuning
     if args.backend != "onnxruntime":
@@ -709,6 +714,8 @@ def main():
                     raise FileNotFoundError(previous)
                 if p not in presets:
                     presets[p] = resolve_controller(p, args.models, runtime, args.resume, backend=args.backend)
+                    if args.comparison_group:
+                        presets[p] = dict(presets[p], comparison_group=args.comparison_group)
                     if p in args.planner_tuning:
                         presets[p] = dict(presets[p], planner_tuning=args.planner_tuning[p])
                     if args.command_delay_steps > 0:
@@ -733,7 +740,7 @@ def main():
         dict(suite=args.suite, layout_seed=plan.get("layout_seed"), protocol_round=plan.get("protocol_round"),
              workers=args.workers, backend=args.backend,
              wall_seconds=time.perf_counter() - t0, controllers=list(preset_names),
-             summary=summary, episodes=rows),
+             summary=summary, episodes=rows, **({"comparison_group": args.comparison_group} if args.comparison_group else {})),
     )
     staged.replace(summary_path)
     print("\n=== BENCHMARK SUMMARY ===")

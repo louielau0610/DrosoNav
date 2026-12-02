@@ -47,6 +47,8 @@ def benchmark(folder, seed, names, delay=0, models=MODELS, tuning=None):
     args = ["--suite","heldout100","--layout-seed",seed,"--workers",6,"--resume",
             "--command-delay-steps",delay,"--backend","openvino","--output",ROOT / folder,
             "--models",models,"--controllers",*names]
+    if models == ROOT / "trained_models":
+        args.extend(["--comparison-group", "supplementary_controlled_comparisons"])
     if tuning:
         args.extend(["--planner-tuning",json.dumps(tuning)])
     launch("channel_competition.paper_benchmark", args, str(folder).replace("/", "_"))
