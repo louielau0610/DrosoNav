@@ -92,13 +92,17 @@ def mechanism(full, lesions):
     write(ROOT/"t1_mechanism_cases_v2.json", dict(selected=records, historical_selection_available=history.exists()))
 
 
-def summarize_phase1():
-    summarize_delay()
+def summarize_classical():
     classical = {}
     for m in CLASSICAL:
         rows = [r for s in BLIND for r in load_suite(ROOT/"t1"/f"classical_{s}",s,[m])]
         classical[m]=dict(**detailed(rows),absolute_pass=pass_ci(rows))
     write(ROOT/"t1_classical_blind300.json",dict(layout_seeds=BLIND,methods=classical))
+
+
+def summarize_phase1():
+    summarize_delay()
+    summarize_classical()
     ref=load_suite(FROZEN/"eval_dev"/f"layout_{HELD}", HELD, seeded(FULL))
     results={}
     records=[]
