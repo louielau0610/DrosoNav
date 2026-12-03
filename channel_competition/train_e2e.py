@@ -402,6 +402,11 @@ def train_one(output, method, seed, config, device, graphs, resume, approach_par
         model.load_state_dict(payload["model"])
         optimizer.load_state_dict(payload["optimizer"])
         begin, rows = payload["round_index"], payload["curves"]
+        if method in (*BC_PPO, RANDINIT, "track_attn_gru_m2"):
+            # Recover a curve write interrupted immediately after its checkpoint was committed.
+            staged_curve = folder / "learning_curve.pending"
+            save_json(staged_curve, rows)
+            staged_curve.replace(folder / "learning_curve.json")
         log = folder / "ppo.jsonl"
         if method in (*BC_PPO, RANDINIT, "track_attn_gru_m2") and log.exists():
             kept = []

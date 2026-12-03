@@ -134,11 +134,14 @@ def pretrain(base, seed):
                           validation_action_mse=val_metrics[0],validation_value_huber=val_metrics[1]))
         if val_metrics[0]<best:
             best,best_epoch=val_metrics[0],epoch
-            save_pt(folder/"best.pt",model.state_dict())
+            save_pt(folder/f"best_epoch_{epoch:02d}.pt",model.state_dict())
         save_pt(latest,dict(model=model.state_dict(),optimizer=opt.state_dict(),curve=curve,best=best,best_epoch=best_epoch))
         write(folder/"curve.json",curve)
         print(name,seed,curve[-1],flush=True)
-    model.load_state_dict(torch.load(folder/"best.pt",weights_only=True))
+    best_state=torch.load(folder/f"best_epoch_{best_epoch:02d}.pt",weights_only=True)
+    model.load_state_dict(best_state)
+    save_pt(folder/"best.pt",best_state)
+    write(folder/"curve.json",curve)
     save_initial(name,seed,model,dict(expert=f"flynav_core_v2_s{seed}", demonstrations=245760,
                  planar_validation_transitions=81920,validation_best_epoch=best_epoch,
                  bc_epochs=len(curve),bc_updates=len(curve)*120, sequence_steps=32,log_std=-1.5,

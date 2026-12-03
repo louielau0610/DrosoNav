@@ -4,12 +4,13 @@ import json
 import math
 from pathlib import Path
 import shutil
+import subprocess
+import sys
 import tarfile
 
 import numpy as np
 
 from workstation.perfect_common import CLASSICAL, FROZEN, ROOT, SEEDS, launch, read, write
-from workstation.perfect_render import render_supplement
 from workstation.perfect_tier2 import BC_ONLY, GROUP, NEURAL, MODERN, TRAINED, check_endpoint
 
 ARCHIVE="DrosoNav-v2.2-RSS-Perfect-Supplement.tar.gz"
@@ -136,9 +137,10 @@ def validate():
     n=0
     for pattern in ("*.json","*.jsonl"):
         for f in ROOT.rglob(pattern):
-            strict_file(f)
-            n+=1
-    return dict(strict_json_files=n,frozen_archive_files_checked_by_mtime=frozen_count,verified_initial_policies=validate_startpoints(),benchmark_episodes=counts,verified_round_200_endpoints=len(TRAINED)*len(SEEDS))
+            if f!=ROOT/"final_validation.json":
+                strict_file(f)
+                n+=1
+    return dict(strict_json_files=n+1,frozen_archive_files_checked_by_mtime=frozen_count,verified_initial_policies=validate_startpoints(),benchmark_episodes=counts,verified_round_200_endpoints=len(TRAINED)*len(SEEDS))
 
 
 def primary():
@@ -172,9 +174,17 @@ def report():
     section(lines,"912p 冻结病灶",["方法","通过 /500","Δ pp [95% CI]","双侧经验 p","配对净空 p"],
             [(m,d["all"]["passed"],f"{d['paired']['diff_pp']:+.2f} {interval(d['paired']['ci95_pp'])}",
               f"{d['paired']['p_empirical']:.4g}",f"{d['paired']['clearance_wilcoxon']['p']:.4g}") for m,d in les.items()])
+    section(lines,"三项行为子模式的通过率差值",["冻结病灶","偏置孔径 (pp)","折返弧线 (pp)","后方追随 (pp)"],[
+        (m,*[f"{d['pattern'][k]['paired']['diff_pp']:+.1f}" for k in ("shifted_apertures","arc","rear")])
+        for m,d in les.items()])
+    for m in ("v2_no_pfl3","v2_no_mutual_inhib","v2_no_self_excit"):
+        d=les[m]["paired"]
+        lines.extend(["",f"`{m}` 的总通过率差值为 {d['diff_pp']:+.1f} pp，95% 区间为 {interval(d['ci95_pp'])} pp。"])
     cases=read(ROOT/"t1_mechanism_cases_v2.json")["selected"]
-    lines.extend(["",*(f"- {p} 使用 {c['case']}。满足完整网络通过且 global clamp 碰撞的候选数为 {len(c['eligible_cases'])}。"
-                        for p,c in cases.items())])
+    for pattern,case in cases.items():
+        desc="复现原图对照" if case["historical_contrast_reproduced"] else "使用预定顺序选取的替代布局"
+        outcomes="、".join(f"{m} {'通过' if result['safe_completed'] else '碰撞' if result['collision'] else '未通过'}" for m,result in case["methods"].items())
+        lines.extend(["",f"- {pattern} 使用 {case['case']}，{desc}。{outcomes}。"])
     rr=t["randinit_round0"]
     section(lines,"随机初始化的 heldout100 起点",["种子","安全通过 /100"],[(k,d["passed"]) for k,d in rr["preset"].items()])
     lines.extend(["",f"五种子起点合计 {rr['all']['passed']}/500。固定初始化分布和种子后直接测量。"])
@@ -184,7 +194,16 @@ def report():
               f"{d['paired']['clearance_wilcoxon']['p']:.4g}",f"{d['all']['failure_flags']['collision']} / {d['all']['failure_flags']['timeout']}")
              for m,d in t["blind300"].items()])
     lines.extend(["",f"轨迹集合基线使用与 GRU+M2+MaxPool 相同的 M1/M2 空间与孔径前端，部署参数共 {t['blind300']['track_attn_gru_m2']['all']['deployment_parameters']:,}。", "BC-only 的预算为每种子 245,760 个平面专家训练转移，另有 81,920 个独立平面验证转移。BC+PPO 在此基础上另加完整的 200 轮 PPO。规划器候选及开发集锁参见 planners/calibration.json 和 planners/locked.json。"])
+    starts=t["bc_only_startpoints"]
+    section(lines,"行为克隆与后续 PPO",["架构","五种子 BC 验证动作 MSE 范围","heldout100，BC → BC+PPO","blind300，BC → BC+PPO"],[
+        (m.removesuffix("_bc_only"),"–".join(f"{func(v['planar_validation_action_mse'] for v in st['by_seed'].values()):.4f}" for func in (min,max)),
+         f"{st['heldout100']['passed']} → {t['heldout100'][m.removesuffix('_only')+'_ppo']['all']['passed']} / 500",
+         f"{st['blind300']['passed']} → {t['blind300'][m.removesuffix('_only')+'_ppo']['all']['passed']} / 1,500")
+        for m,st in starts.items()])
     endpoints=read(ROOT/"t2_endpoints.json")
+    collapsed=[e for e in endpoints if e["peak_validation"]==0]
+    for e in collapsed:
+        lines.extend(["",f"`{e['method']}` 种子 {e['seed']} 在所有平面验证点的安全通过数均为零。其第 200 轮权重已纳入 3D 评测。"])
     section(lines,"平面训练验证通过率",["方法 / 种子","第 0 轮","最高","第 200 轮","末 5 个验证点范围"],[
         (f"{e['method']} / {e['seed']}",*[f"{100*e[k]:.1f}%" for k in ("first_validation","peak_validation","final_validation")],
          interval([100*f([r["pass_rate"] for r in read(ROOT/"train"/e["method"]/f"seed_{e['seed']}"/"learning_curve.json")[-5:]]) for f in (min,max)])+"%") for e in endpoints])
@@ -195,28 +214,61 @@ def report():
             [(m,d["n"],f"{d['mean_ms']:.3f}",f"{d['p95_ms']:.3f}",f"{d['paired_12_mirror_wilcoxon']['p']:.4g}") for m,d in counts["shared"].items()])
     section(lines,"Pilot24 闭环完整决策",["方法","拍数","中位 / P95 / P99 / 最大值 (ms)"],[
         (m,d["complete_decision"]["n"]," / ".join(f"{d['complete_decision'][k]:.3f}" for k in ("median_ms","p95_ms","p99_ms","max_ms"))) for m,d in counts["pilot24"].items()])
+    native=counts["pilot24"]["flynav_core_v2"]["complete_decision"]
+    attention=counts["pilot24"]["track_attn_gru_m2"]["complete_decision"]
+    lines.extend(["",f"912p 的闭环 P99 为 {native['p99_ms']:.3f} ms，最大值为 {native['max_ms']:.3f} ms。"
+                  f"置换不变 GRU 的中位数为 {attention['median_ms']:.3f} ms，912p 为 {native['median_ms']:.3f} ms。最大时延的成因未作归因实验。",
+                  "", "共享输入来自 Pilot24 的 24 个镜像场景，每场 3 段连续 5 拍，共 72 段、360 拍。"])
     lines.extend(["","经典 MPPI 闭环通过率来自冻结的 NumPy 控制器。OpenVINO FP32 与 TorchScript FP64 的延迟来自共享输入回放。","Go2-W 为历史 MID-360 重建上的运动学闭环。MuJoCo 的 240 和 300 ms 是附加指令延迟。Pilot24 的完整决策时延与上述附加延迟分别测量。",
                   "",(ROOT/"logs/pytest_final.log").read_text().strip().splitlines()[-1],"",
-                  "所有统计与轨迹清单见同目录 JSON。render_rss_supplement.py 提供 render_supplement(root, fig_dir, table_dir)，随附的 render_rss.patch 将其接入论文制图入口。"])
+                  "解压后运行包内 paper/scripts/render_rss.py 即可重绘全部四图两表。要接入现有论文，将本目录置于论文的 runs/ 下并应用 render_rss.patch，然后运行论文的 scripts/render_rss.py。paper/figure_inputs 含图 1、图 2 使用的冻结统计摘录，图 3、图 4 使用本轮实测。"])
     (ROOT/"PERFECT_SUMMARY.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
 
 
 def render():
     primary()
     shutil.copyfile(Path(__file__).with_name("perfect_render.py"),ROOT/"render_rss_supplement.py")
-    render_supplement(ROOT,ROOT/"paper/figures",ROOT/"paper/tables")
+    # Include the exact frozen statistics consumed by the existing overview and forest plot.
+    primary_data=read(ROOT/"paper_primary.json")
+    inputs=ROOT/"paper/figure_inputs"
+    source=FROZEN/"v2_summary.json"
+    contrasts=read(source)["blind300"]["inference"]["contrasts_vs_ref"]
+    write(inputs/"v2_summary.json",dict(source=str(source),blind300=dict(inference=dict(contrasts_vs_ref=contrasts))))
+    write(inputs/"confirmation_audit.json",dict(source=primary_data["source"],locked_holm=primary_data["locked_holm"]))
+    methods={}
+    for name,d in primary_data["outcomes"].items():
+        methods[name]=dict(mean_pct=100*d["all"]["passed"]/d["all"]["n"],
+                           by_pattern={key:dict(rate_pct=100*row["passed"]/row["n"]) for key,row in d["pattern"].items()})
+    write(inputs/"derived_metrics.json",dict(source=primary_data["source"],blind300_methods=methods))
     original=Path(__file__).resolve().parents[3]/"DrosoNav-paper/scripts/render_rss.py"
     script=original.read_text(encoding="utf-8-sig").splitlines(keepends=True)
     start=script.index('    setup_style()\n',script.index('if __name__ == "__main__":\n'))
-    replacement=['    import sys\n','    supplement = REPO / "runs/drosonav_v2_2_perfect"\n',
+    replacement=['    import sys\n','    name = "drosonav_v2_2_perfect"\n',
+                 '    candidates = (PAPER / "runs" / name, PAPER / name, PAPER.parent, REPO / "runs" / name)\n',
+                 '    supplement = next(p for p in candidates if (p / "paper_primary.json").is_file())\n',
+                 '    EVID_V2 = supplement / "paper" / "figure_inputs"\n',
                  '    sys.path.insert(0, str(supplement))\n','    from render_rss_supplement import render_supplement\n',
                  '    setup_style()\n','    render_fig1_overview()\n','    render_fig2_blind300()\n',
                  '    render_supplement(supplement, FIG_OUT, TAB_OUT)\n']
-    patch=difflib.unified_diff(script,script[:start]+replacement,fromfile="a/scripts/render_rss.py",tofile="b/scripts/render_rss.py")
-    (ROOT/"render_rss.patch").write_text("".join(patch))
-    for path in (ROOT/"paper/figures").glob("*.pdf"):
+    patched=script[:start]+replacement
+    patch=difflib.unified_diff(script,patched,fromfile="a/scripts/render_rss.py",tofile="b/scripts/render_rss.py")
+    patchfile=ROOT/"render_rss.patch"
+    patchfile.write_text("".join(patch))
+    with patchfile.open("rb") as body:
+        subprocess.run(["patch","--dry-run","-p1"],cwd=original.parents[1],stdin=body,check=True)
+    entry=ROOT/"paper/scripts/render_rss.py"
+    entry.parent.mkdir(parents=True,exist_ok=True)
+    entry.write_text("".join(patched),encoding="utf-8")
+    subprocess.run([sys.executable,str(entry)],check=True)
+    expected=["fig_rss_overview","print/fig_rss_overview","fig_rss_blind300_contrasts",
+              "fig_rss_mechanisms_combined","fig_rss_delay_transfer"]
+    for name in expected:
+        path=ROOT/"paper/figures"/(name+".pdf")
         if path.read_bytes()[:4]!=b"%PDF":
             raise ValueError(path)
+    for name in ("table1_rss","table_compute"):
+        if not (ROOT/"paper/tables"/(name+".tex")).is_file():
+            raise ValueError(name)
 
 
 def archive():
@@ -243,9 +295,9 @@ def archive():
 
 def main():
     launch("pytest",["-q","-p","no:cacheprovider"],"pytest_final")
-    write(ROOT/"final_validation.json",validate())
     render()
     report()
+    write(ROOT/"final_validation.json",validate())
     for name in ("paper_primary.json", "final_validation.json"):
         strict_file(ROOT/name)
     # Preserve the exact changed sources alongside the output and the paper hook.

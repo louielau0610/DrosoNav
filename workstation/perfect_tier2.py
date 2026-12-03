@@ -9,7 +9,7 @@ import torch
 from channel_competition.train_e2e import BC_BASES, BC_PPO, RANDINIT, new_model
 from workstation.perfect_bc import OUT, save_initial
 from workstation.perfect_common import BLIND, HELD, MODELS, ROOT, SEEDS, FROZEN, benchmark, launch, read, seeded, write
-from workstation.perfect_stats import detailed, load_suite, paired, pass_ci
+from workstation.perfect_stats import buckets, detailed, load_suite, paired, pass_ci
 
 BC_ONLY = tuple(k+"_bc_only" for k in BC_BASES)
 TRAINED = (RANDINIT,*BC_PPO,"track_attn_gru_m2")
@@ -100,6 +100,25 @@ def suite(folder, layout, names, delay=0, tuning=None):
     return load_suite(path,layout,names,delay)
 
 
+def bc_startpoints():
+    groups={}
+    for method in BC_ONLY:
+        endpoints=seeded(method)
+        held=load_suite(ROOT/f"bc_only/layout_{HELD}",HELD,endpoints)
+        blind=[r for layout in BLIND for r in load_suite(ROOT/f"bc_only/layout_{layout}",layout,endpoints)]
+        by_seed={}
+        for seed,name in zip(SEEDS,endpoints):
+            curve=read(ROOT/"bc"/method/f"seed_{seed}"/"curve.json")
+            best=min(curve,key=lambda row:row["validation_action_mse"])
+            by_seed[str(seed)]=dict(epochs=len(curve),selected_epoch=best["epoch"],
+                planar_validation_action_mse=best["validation_action_mse"],
+                heldout_pass=sum(r["safe_completed"] for r in held if r["preset"]==name),
+                blind_pass=sum(r["safe_completed"] for r in blind if r["preset"]==name))
+        groups[method]=dict(heldout100=pass_ci(held),blind300=pass_ci(blind),by_seed=by_seed)
+    write(ROOT/"t2_bc_only_startpoints.json",dict(comparison_group=GROUP,methods=groups,
+          source="Existing one-time BC-only evaluations, reused in Phase 3."))
+
+
 def phase2():
     protocol()
     launch("pytest",["-q","-p","no:cacheprovider","tests/test_perfect_supplement.py"],"pytest_supplement_before_training")
@@ -118,6 +137,7 @@ def phase2():
     names=[n for m in BC_ONLY for n in seeded(m)]
     for layout in (HELD,*BLIND):
         suite(f"bc_only/layout_{layout}",layout,names)
+    bc_startpoints()
     for method in (*BC_PPO,"track_attn_gru_m2"):
         train_method(method)
     write(ROOT/"t2_endpoints.json",[check_endpoint(m,s) for m in TRAINED for s in SEEDS])
@@ -184,10 +204,14 @@ def phase3():
     for m in (*NEURAL,*MODERN):
         rows=[r for s in BLIND for r in allrows[s][m]]
         blind[m]=dict(**detailed(rows),absolute=pass_ci(rows),paired=paired(rows,reference))
+        for field in ("family","pattern"):
+            controls=buckets(reference,field)
+            for key,group in buckets(rows,field).items():
+                blind[m][field][key]["paired"]=paired(group,controls[key])
         held[m]=dict(**detailed(allrows[HELD][m]),absolute=pass_ci(allrows[HELD][m]))
     write(ROOT/"t2_supplementary_blind300.json",dict(comparison_group=GROUP,reference=detailed(reference),blind300=blind,
           heldout100=held,heldout100_added_delay_steps=delay,randinit_round0=read(ROOT/"t2_randinit_round0.json"),
-          bc_only_startpoints=list(BC_ONLY),planner_parameters=tuned,bootstrap_draws=10000,bootstrap_seed=101))
+          bc_only_startpoints=read(ROOT/"t2_bc_only_startpoints.json")["methods"],planner_parameters=tuned,bootstrap_draws=10000,bootstrap_seed=101))
 
 
 if __name__ == "__main__":

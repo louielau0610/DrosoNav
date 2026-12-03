@@ -22,6 +22,9 @@ def load_suite(folder, layout_seed, presets, delay=0):
         raise ValueError(f"Unexpected protocol in {folder}")
     payload = read(folder / "benchmark_summary.json")
     runs = ordered_runs(payload["episodes"], presets, cases)
+    if "comparison_group" in plan and any(row.get("comparison_group")!=plan["comparison_group"]
+                                         for run in runs for row in run):
+        raise ValueError(f"Episode comparison group differs from manifest in {folder}")
     return [dict(row, layout_seed=layout_seed) for run in runs for row in run]
 
 

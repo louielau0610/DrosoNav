@@ -60,10 +60,10 @@ def render_supplement(root, fig_dir, table_dir):
     for y,row in enumerate(data):
         for x,v in enumerate(row):
             ax.text(x,y,f"{v:+.1f}",ha="center",va="center",fontsize=6,color="white" if abs(v)>.55*vmax else "black")
-    ax.set_title("A   Paired passage difference (pp)",loc="left",fontsize=9)
+    ax.set_title("A   Paired passage difference (pp)\nRetrained: blind300   |   Frozen: heldout100",loc="left",fontsize=8)
     for col,(pattern,case) in enumerate(cases.items()):
         a=fig.add_subplot(grid[0,col]); b=fig.add_subplot(grid[1,col],sharex=a)
-        a.set_title(f"{pattern} · {case['case']}",fontsize=7)
+        a.set_title(f"{'B   ' if col==0 else ''}{pattern} · {case['case']}",fontsize=7)
         a.set_ylabel("Forward speed (m/s)"); b.set_ylabel("Withdrawal"); b.set_xlabel("Time (s)")
         for name,paths in case["methods"].items():
             method=name.removesuffix("_s101")
@@ -81,8 +81,8 @@ def render_supplement(root, fig_dir, table_dir):
     delay=load(root/"t1_delay_extended.json")["added_command_delay_ms"]
     extra=t2["heldout100_added_delay_steps"]
     sens=load(root/"t1_go2w_sensitivity_v2.json")["conditions"]
-    fig,axs=plt.subplots(1,3,figsize=(12,3.7),layout="constrained")
-    for ax,series,title,unit in ((axs[0],delay,"A   Frozen policies and planners",1),(axs[1],extra,"B   Supplementary controls",20)):
+    fig,axs=plt.subplots(3,1,figsize=(3.48,5.7),layout="constrained",height_ratios=(1.25,1.25,1))
+    for ax,series,title,unit in ((axs[0],delay,"A   Added command delay · frozen policies and planners",1),(axs[1],extra,"Added command delay · supplementary controls",20)):
         for name in next(iter(series.values())):
             x=sorted(int(k) for k,v in series.items() if name in v)
             v=[series[str(k)][name] for k in x]
@@ -90,15 +90,20 @@ def render_supplement(root, fig_dir, table_dir):
             ci=np.array([r["ci95_pct"] for r in v]).T
             ax.errorbar(np.array(x)*unit,y,yerr=np.maximum(0,[y-ci[0],ci[1]-y]),label=LABEL.get(name,name),
                         fmt="-o",markersize=2,capsize=2,lw=1)
-        ax.axvline(217,ls="--",lw=.8,color="gray");ax.set_ylim(-2,102);ax.set_title(title,fontsize=8)
-        ax.set_xlabel("Added command delay (ms)");ax.set_ylabel("Safe passage (%)");ax.legend(fontsize=5.6,ncol=2)
+        ax.axvline(217,ls="--",lw=.8,color="gray");ax.set_ylim(-2,102);ax.set_title(title,fontsize=6.5,loc="left")
+        ax.set_xticks([0,100,200,240,300]);ax.tick_params(labelsize=6)
+        ax.text(217,2,"217",ha="right",fontsize=5,color="gray")
+        ax.set_xlabel("Added command delay (ms)",fontsize=6);ax.set_ylabel("Safe passage (%)",fontsize=6)
+        ax.legend(fontsize=4.8,ncol=2,loc="lower left",handlelength=1.4,frameon=False)
     ax=axs[2]
     values=np.array([[v[f"{FULL}_s{s}"]["passed"] for s in (101,202,303,404,505)] for v in sens.values()])
     im=ax.imshow(values.T,cmap="viridis",vmin=0,vmax=11,aspect="auto")
-    ax.set_yticks(range(5),[101,202,303,404,505]);ax.set_ylabel("Training seed")
-    ax.set_xticks(range(len(sens)),[k.replace("half_","").replace("both_halves","both").replace("delay_","lag ") for k in sens],
-                  rotation=90,fontsize=5.4);ax.set_title("C   Go2-W kinematic passage (of 11)",fontsize=8)
-    fig.colorbar(im,ax=ax,shrink=.8)
+    ax.set_yticks(range(5),[101,202,303,404,505],fontsize=5.7);ax.set_ylabel("Training seed",fontsize=6)
+    short=[k.replace("nominal","nom").replace("half_length_","L").replace("half_width_","W").replace("both_halves_","LW").replace("delay_","lag ").replace("cm","").replace("_","") for k in sens]
+    ax.set_xticks(range(len(sens)),short,rotation=90,fontsize=5.5)
+    ax.set_xlabel("Center and half-size offsets (cm), actuator lag (×)",fontsize=6)
+    ax.set_title("B   912p Go2-W kinematic passage (of 11)",fontsize=6.5,loc="left")
+    fig.colorbar(im,ax=ax,shrink=.85,ticks=(0,5,11)).ax.tick_params(labelsize=5.5)
     fig.savefig(fig_dir/"fig_rss_delay_transfer.pdf",bbox_inches="tight");plt.close(fig)
 
     def table(filename,caption,label,head,lines):
