@@ -1,0 +1,41 @@
+{
+  "source_figure": "/home/nhy/MaleCNS/paper_rss/figures/fig_mechanism_symmetry_and_yield.pdf",
+  "source_summary": "runs/paper_v3/heldout100/benchmark_summary.json",
+  "selected": {
+    "arc": {
+      "case": "returning_and_rear_02_L",
+      "planner_contact_time_from_figure_s": 3.751141346775706,
+      "archived_first_contact_s": 3.751000000001031,
+      "all_candidate_contact_times_s": {
+        "returning_and_rear_01_L": 3.652000000000998,
+        "returning_and_rear_01_R": 3.5510000000009643,
+        "returning_and_rear_02_L": 3.751000000001031,
+        "returning_and_rear_02_R": 3.9050000000010825,
+        "returning_and_rear_03_L": 4.129000000001157,
+        "returning_and_rear_03_R": 4.37900000000124
+      },
+      "contact_marker_center_pdf_points": 513.541162,
+      "axis_tick_centers_pdf_points": {
+        "2": 439.540713,
+        "3": 481.799123
+      }
+    },
+    "rear": {
+      "case": "returning_and_rear_08_L",
+      "planner_contact_time_from_figure_s": 0.999098230160295,
+      "archived_first_contact_s": 0.9990000000001119,
+      "all_candidate_contact_times_s": {
+        "returning_and_rear_08_L": 0.9990000000001119,
+        "returning_and_rear_08_R": 1.0070000000001147,
+        "returning_and_rear_09_L": 0.9040000000000802,
+        "returning_and_rear_10_L": 1.3630000000002336
+      },
+      "contact_marker_center_pdf_points": 745.3525135,
+      "axis_tick_centers_pdf_points": {
+        "0.5": 705.072146,
+        "1.0": 745.425292
+      }
+    }
+  },
+  "matching": "MPPI blue contact marker against the first archived planner collision in each subplot, unique within one millisecond."
+}

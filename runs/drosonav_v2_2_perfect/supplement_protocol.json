@@ -1,0 +1,96 @@
+{
+  "comparison_group": "supplementary_controlled_comparisons",
+  "trained": [
+    "flynav_core_v2_randinit",
+    "gru_m2_matched_bc_ppo",
+    "gru_m2_maxpool_large_bc_ppo",
+    "track_attn_gru_m2"
+  ],
+  "bc_only": [
+    "gru_m2_matched_bc_only",
+    "gru_m2_maxpool_large_bc_only"
+  ],
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "profile": "v2",
+  "round": 200,
+  "environment_steps": 3276800,
+  "optimizer_steps": 12800,
+  "action_delay_max": 1,
+  "train_selection": "fixed endpoint",
+  "bc_selection": "minimum validation action MSE on held-out planar training worlds, patience 3, maximum 20 epochs",
+  "bc_train_transitions": 245760,
+  "bc_val_transitions": 81920,
+  "bc_window": 32,
+  "randinit": "raw/scalar parameters N(0,0.35^2), Xavier uniform linear weights, unchanged critic and log_std",
+  "round0": "all five fixed training seeds, no outcome gate",
+  "blind_seeds": [
+    6000311,
+    6000419,
+    6000523
+  ],
+  "heldout": 4000079,
+  "delay_steps": [
+    0,
+    5,
+    10,
+    12,
+    15
+  ],
+  "planner_calibration_seeds": [
+    5000113,
+    5000227
+  ],
+  "planner_grid": {
+    "c3bf_qp_cal": [
+      {
+        "margin": 0.02,
+        "barrier_gain": 0.5,
+        "slack_penalty": 25.0
+      },
+      {
+        "margin": 0.02,
+        "barrier_gain": 0.5,
+        "slack_penalty": 100.0
+      },
+      {
+        "margin": 0.02,
+        "barrier_gain": 1.5,
+        "slack_penalty": 25.0
+      },
+      {
+        "margin": 0.02,
+        "barrier_gain": 1.5,
+        "slack_penalty": 100.0
+      }
+    ],
+    "orca_3dlp": [
+      {
+        "margin": 0.02,
+        "horizon": 1.5
+      },
+      {
+        "margin": 0.02,
+        "horizon": 3.0
+      },
+      {
+        "margin": 0.06,
+        "horizon": 1.5
+      },
+      {
+        "margin": 0.06,
+        "horizon": 3.0
+      }
+    ]
+  },
+  "planner_selection": "Maximize passes, then minimize collisions, then maximize mean all-episode minimum clearance, then first grid entry",
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 101,
+  "paired_clearance": "two-sided Wilcoxon on base-layout averages",
+  "bc_only_assessment": "One heldout and one blind evaluation per initial endpoint, before PPO. Phase 3 reuses these rows."
+}

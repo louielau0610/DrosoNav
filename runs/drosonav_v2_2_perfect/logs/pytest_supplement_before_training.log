@@ -1,0 +1,20 @@
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+tests/test_perfect_supplement.py::test_track_causal_navigator_and_export
+  /home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/channel_competition/policy_runtime.py:70: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+    torch.onnx.export(
+
+tests/test_perfect_supplement.py::test_track_causal_navigator_and_export
+  /home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/.venv/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/utils.py:218: DeprecationWarning: The feature will be removed. Please remove usage of this function
+    setup_onnx_logging(verbose) as log_ctx,
+
+tests/test_perfect_supplement.py::test_track_causal_navigator_and_export
+  /home/nhy/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=971647) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/test_perfect_supplement.py::test_track_causal_navigator_and_export
+  /home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/.venv/lib/python3.12/site-packages/torch/jit/_trace.py:1006: DeprecationWarning: `torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 4 warnings in 2.61s

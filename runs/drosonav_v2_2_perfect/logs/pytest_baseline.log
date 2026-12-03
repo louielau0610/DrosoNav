@@ -1,0 +1,20 @@
+Error while loading plugin "pytest11".
+/opt/ros/humble/lib/python3.10/site-packages/launch_testing/__init__.py:15: in <module>
+    from . import tools
+/opt/ros/humble/lib/python3.10/site-packages/launch_testing/tools/__init__.py:18: in <module>
+    from .process import launch_process
+/opt/ros/humble/lib/python3.10/site-packages/launch_testing/tools/process.py:17: in <module>
+    import launch
+/opt/ros/humble/lib/python3.10/site-packages/launch/__init__.py:17: in <module>
+    from . import actions
+/opt/ros/humble/lib/python3.10/site-packages/launch/actions/__init__.py:17: in <module>
+    from .declare_launch_argument import DeclareLaunchArgument
+/opt/ros/humble/lib/python3.10/site-packages/launch/actions/declare_launch_argument.py:25: in <module>
+    from ..frontend import Entity
+/opt/ros/humble/lib/python3.10/site-packages/launch/frontend/__init__.py:20: in <module>
+    from .parser import InvalidFrontendLaunchFileError, Parser
+/opt/ros/humble/lib/python3.10/site-packages/launch/frontend/parser.py:38: in <module>
+    from .parse_substitution import parse_if_substitutions
+/opt/ros/humble/lib/python3.10/site-packages/launch/frontend/parse_substitution.py:23: in <module>
+    from lark import Lark
+E   ModuleNotFoundError: No module named 'lark'

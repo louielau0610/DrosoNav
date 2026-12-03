@@ -1,0 +1,2074 @@
+{
+  "layout_seeds": [
+    6000311,
+    6000419,
+    6000523
+  ],
+  "methods": {
+    "astar_dynamic_mppi": {
+      "all": {
+        "n": 300,
+        "passed": 242,
+        "pass_rate": 0.8066666666666666,
+        "failure_flags": {
+          "collision": 57,
+          "timeout": 1,
+          "boundary": 0,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "collision": 57,
+          "timeout": 1
+        },
+        "mean_min_clearance_m": 0.116680700548793,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 300,
+          "mean_m": 0.116680700548793,
+          "median_m": 0.14203938157053853,
+          "p05_m": -0.17597279925205486
+        },
+        "clearance_safe": {
+          "n": 242,
+          "mean_m": 0.1804325426330902,
+          "median_m": 0.16823332770727895,
+          "p05_m": -0.07427828534079706
+        }
+      },
+      "family": {
+        "static_clutter": {
+          "n": 60,
+          "passed": 59,
+          "pass_rate": 0.9833333333333333,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 1,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 1
+          },
+          "mean_min_clearance_m": 0.1715250477807613,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.1715250477807613,
+            "median_m": 0.16784426438717218,
+            "p05_m": 0.08492814528197873
+          },
+          "clearance_safe": {
+            "n": 59,
+            "mean_m": 0.16986295699476245,
+            "median_m": 0.16698976455271614,
+            "p05_m": 0.08482740515808981
+          }
+        },
+        "competing_walls": {
+          "n": 60,
+          "passed": 60,
+          "pass_rate": 1.0,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {},
+          "mean_min_clearance_m": 0.31220871815268836,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.31220871815268836,
+            "median_m": 0.3047221076393426,
+            "p05_m": 0.18309683942477956
+          },
+          "clearance_safe": {
+            "n": 60,
+            "mean_m": 0.31220871815268836,
+            "median_m": 0.3047221076393426,
+            "p05_m": 0.18309683942477956
+          }
+        },
+        "dynamic_crossing": {
+          "n": 60,
+          "passed": 54,
+          "pass_rate": 0.9,
+          "failure_flags": {
+            "collision": 6,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 6
+          },
+          "mean_min_clearance_m": 0.13246069437953617,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.13246069437953617,
+            "median_m": 0.14335979358001305,
+            "p05_m": -0.12875925908149435
+          },
+          "clearance_safe": {
+            "n": 54,
+            "mean_m": 0.16303271854388388,
+            "median_m": 0.1530177821722468,
+            "p05_m": -0.018904509287140662
+          }
+        },
+        "returning_and_rear": {
+          "n": 60,
+          "passed": 21,
+          "pass_rate": 0.35,
+          "failure_flags": {
+            "collision": 39,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 39
+          },
+          "mean_min_clearance_m": -0.08298920080223678,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": -0.08298920080223678,
+            "median_m": -0.11402988697032926,
+            "p05_m": -0.2244341487094092
+          },
+          "clearance_safe": {
+            "n": 21,
+            "mean_m": 0.040605921102218556,
+            "median_m": 0.08844828426192944,
+            "p05_m": -0.10547595618281727
+          }
+        },
+        "dense_mixed": {
+          "n": 60,
+          "passed": 48,
+          "pass_rate": 0.8,
+          "failure_flags": {
+            "collision": 12,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 12
+          },
+          "mean_min_clearance_m": 0.05019824323321601,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.05019824323321601,
+            "median_m": 0.09113005121147019,
+            "p05_m": -0.2257828832285612
+          },
+          "clearance_safe": {
+            "n": 48,
+            "mean_m": 0.10945305460081727,
+            "median_m": 0.11714039094961148,
+            "p05_m": -0.08163222577504807
+          }
+        }
+      },
+      "pattern": {
+        "shifted_apertures": {
+          "n": 30,
+          "passed": 30,
+          "pass_rate": 1.0,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {},
+          "mean_min_clearance_m": 0.13372230216052555,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 30,
+            "mean_m": 0.13372230216052555,
+            "median_m": 0.1274880686208425,
+            "p05_m": 0.07695128622273166
+          },
+          "clearance_safe": {
+            "n": 30,
+            "mean_m": 0.13372230216052555,
+            "median_m": 0.1274880686208425,
+            "p05_m": 0.07695128622273166
+          }
+        },
+        "staggered": {
+          "n": 30,
+          "passed": 29,
+          "pass_rate": 0.9666666666666667,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 1,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 1
+          },
+          "mean_min_clearance_m": 0.20932779340099705,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 30,
+            "mean_m": 0.20932779340099705,
+            "median_m": 0.20300725554031,
+            "p05_m": 0.1290743877138815
+          },
+          "clearance_safe": {
+            "n": 29,
+            "mean_m": 0.20724984130604202,
+            "median_m": 0.2008840924492361,
+            "p05_m": 0.12799774574321793
+          }
+        },
+        "symmetric_wall": {
+          "n": 60,
+          "passed": 60,
+          "pass_rate": 1.0,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {},
+          "mean_min_clearance_m": 0.31220871815268836,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.31220871815268836,
+            "median_m": 0.3047221076393426,
+            "p05_m": 0.18309683942477956
+          },
+          "clearance_safe": {
+            "n": 60,
+            "mean_m": 0.31220871815268836,
+            "median_m": 0.3047221076393426,
+            "p05_m": 0.18309683942477956
+          }
+        },
+        "continuous_crossing": {
+          "n": 36,
+          "passed": 31,
+          "pass_rate": 0.8611111111111112,
+          "failure_flags": {
+            "collision": 5,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 5
+          },
+          "mean_min_clearance_m": 0.10804932832798378,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 36,
+            "mean_m": 0.10804932832798378,
+            "median_m": 0.14219363285293896,
+            "p05_m": -0.1296934525289678
+          },
+          "clearance_safe": {
+            "n": 31,
+            "mean_m": 0.1454869626934475,
+            "median_m": 0.14924862309469497,
+            "p05_m": 0.044557241776094776
+          }
+        },
+        "stalled_after_crossing": {
+          "n": 24,
+          "passed": 23,
+          "pass_rate": 0.9583333333333334,
+          "failure_flags": {
+            "collision": 1,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 1
+          },
+          "mean_min_clearance_m": 0.16907774345686474,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 24,
+            "mean_m": 0.16907774345686474,
+            "median_m": 0.16551157181396758,
+            "p05_m": -0.07866094024877938
+          },
+          "clearance_safe": {
+            "n": 23,
+            "mean_m": 0.18668134599447198,
+            "median_m": 0.16648295335252145,
+            "p05_m": -0.06592283672769957
+          }
+        },
+        "arc": {
+          "n": 24,
+          "passed": 11,
+          "pass_rate": 0.4583333333333333,
+          "failure_flags": {
+            "collision": 13,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 13
+          },
+          "mean_min_clearance_m": -0.06228532012941168,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 24,
+            "mean_m": -0.06228532012941168,
+            "median_m": -0.12739847546761718,
+            "p05_m": -0.22658344071613237
+          },
+          "clearance_safe": {
+            "n": 11,
+            "mean_m": 0.07389988512632797,
+            "median_m": 0.11564960844762016,
+            "p05_m": -0.11403935293778607
+          }
+        },
+        "cut_in": {
+          "n": 18,
+          "passed": 6,
+          "pass_rate": 0.3333333333333333,
+          "failure_flags": {
+            "collision": 12,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 12
+          },
+          "mean_min_clearance_m": -0.08423423537133148,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 18,
+            "mean_m": -0.08423423537133148,
+            "median_m": -0.13183060626875526,
+            "p05_m": -0.19123045966025726
+          },
+          "clearance_safe": {
+            "n": 6,
+            "mean_m": 0.04719504671981661,
+            "median_m": 0.06712166184871753,
+            "p05_m": -0.08240983483162316
+          }
+        },
+        "rear": {
+          "n": 18,
+          "passed": 4,
+          "pass_rate": 0.2222222222222222,
+          "failure_flags": {
+            "collision": 14,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 14
+          },
+          "mean_min_clearance_m": -0.10934934046357549,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 18,
+            "mean_m": -0.10934934046357549,
+            "median_m": -0.11003417420141626,
+            "p05_m": -0.16592168894193676
+          },
+          "clearance_safe": {
+            "n": 4,
+            "mean_m": -0.06083616839047942,
+            "median_m": -0.08375651669617412,
+            "p05_m": -0.08785094299554645
+          }
+        },
+        "interleaved": {
+          "n": 60,
+          "passed": 48,
+          "pass_rate": 0.8,
+          "failure_flags": {
+            "collision": 12,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 12
+          },
+          "mean_min_clearance_m": 0.05019824323321601,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.05019824323321601,
+            "median_m": 0.09113005121147019,
+            "p05_m": -0.2257828832285612
+          },
+          "clearance_safe": {
+            "n": 48,
+            "mean_m": 0.10945305460081727,
+            "median_m": 0.11714039094961148,
+            "p05_m": -0.08163222577504807
+          }
+        }
+      },
+      "preset": {
+        "astar_dynamic_mppi": {
+          "n": 300,
+          "passed": 242,
+          "pass_rate": 0.8066666666666666,
+          "failure_flags": {
+            "collision": 57,
+            "timeout": 1,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 57,
+            "timeout": 1
+          },
+          "mean_min_clearance_m": 0.116680700548793,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 300,
+            "mean_m": 0.116680700548793,
+            "median_m": 0.14203938157053853,
+            "p05_m": -0.17597279925205486
+          },
+          "clearance_safe": {
+            "n": 242,
+            "mean_m": 0.1804325426330902,
+            "median_m": 0.16823332770727895,
+            "p05_m": -0.07427828534079706
+          }
+        }
+      },
+      "absolute_pass": {
+        "n": 300,
+        "passed": 242,
+        "pass_rate": 0.8066666666666666,
+        "failure_flags": {
+          "collision": 57,
+          "timeout": 1,
+          "boundary": 0,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "collision": 57,
+          "timeout": 1
+        },
+        "mean_min_clearance_m": 0.116680700548793,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 300,
+          "mean_m": 0.116680700548793,
+          "median_m": 0.14203938157053853,
+          "p05_m": -0.17597279925205486
+        },
+        "clearance_safe": {
+          "n": 242,
+          "mean_m": 0.1804325426330902,
+          "median_m": 0.16823332770727895,
+          "p05_m": -0.07427828534079706
+        },
+        "n_base_layouts": 150,
+        "ci95_pct": [
+          76.0,
+          85.0
+        ]
+      }
+    },
+    "astar_dynamic_mppi_64": {
+      "all": {
+        "n": 300,
+        "passed": 246,
+        "pass_rate": 0.82,
+        "failure_flags": {
+          "collision": 51,
+          "timeout": 3,
+          "boundary": 0,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 3,
+          "collision": 51
+        },
+        "mean_min_clearance_m": 0.1179002899208641,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 300,
+          "mean_m": 0.1179002899208641,
+          "median_m": 0.14733838326576665,
+          "p05_m": -0.16889700165725355
+        },
+        "clearance_safe": {
+          "n": 246,
+          "mean_m": 0.17353371018692262,
+          "median_m": 0.18088037372735533,
+          "p05_m": -0.07087693630238875
+        }
+      },
+      "family": {
+        "static_clutter": {
+          "n": 60,
+          "passed": 57,
+          "pass_rate": 0.95,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 3,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 3
+          },
+          "mean_min_clearance_m": 0.15387320029294516,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.15387320029294516,
+            "median_m": 0.15523218717422083,
+            "p05_m": 0.03520976394146883
+          },
+          "clearance_safe": {
+            "n": 57,
+            "mean_m": 0.15220912097591574,
+            "median_m": 0.15507110999217977,
+            "p05_m": 0.03316141591598651
+          }
+        },
+        "competing_walls": {
+          "n": 60,
+          "passed": 60,
+          "pass_rate": 1.0,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {},
+          "mean_min_clearance_m": 0.29671003081168135,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.29671003081168135,
+            "median_m": 0.29022668354598236,
+            "p05_m": 0.1808597011964504
+          },
+          "clearance_safe": {
+            "n": 60,
+            "mean_m": 0.29671003081168135,
+            "median_m": 0.29022668354598236,
+            "p05_m": 0.1808597011964504
+          }
+        },
+        "dynamic_crossing": {
+          "n": 60,
+          "passed": 55,
+          "pass_rate": 0.9166666666666666,
+          "failure_flags": {
+            "collision": 5,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 5
+          },
+          "mean_min_clearance_m": 0.14644598437190398,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.14644598437190398,
+            "median_m": 0.16656485130681215,
+            "p05_m": -0.1302924109664543
+          },
+          "clearance_safe": {
+            "n": 55,
+            "mean_m": 0.17522463350836254,
+            "median_m": 0.17622337047866682,
+            "p05_m": -0.09018353109172074
+          }
+        },
+        "returning_and_rear": {
+          "n": 60,
+          "passed": 24,
+          "pass_rate": 0.4,
+          "failure_flags": {
+            "collision": 36,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 36
+          },
+          "mean_min_clearance_m": -0.07391264174846902,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": -0.07391264174846902,
+            "median_m": -0.12310838066006993,
+            "p05_m": -0.21641317552173514
+          },
+          "clearance_safe": {
+            "n": 24,
+            "mean_m": 0.044204401435306934,
+            "median_m": -0.03429827628695868,
+            "p05_m": -0.15120113215802214
+          }
+        },
+        "dense_mixed": {
+          "n": 60,
+          "passed": 50,
+          "pass_rate": 0.8333333333333334,
+          "failure_flags": {
+            "collision": 10,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 10
+          },
+          "mean_min_clearance_m": 0.06638487587625902,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.06638487587625902,
+            "median_m": 0.07836683422897424,
+            "p05_m": -0.1721298768624339
+          },
+          "clearance_safe": {
+            "n": 50,
+            "mean_m": 0.11025020968495143,
+            "median_m": 0.10603326803219756,
+            "p05_m": -0.06369024452000056
+          }
+        }
+      },
+      "pattern": {
+        "shifted_apertures": {
+          "n": 30,
+          "passed": 30,
+          "pass_rate": 1.0,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {},
+          "mean_min_clearance_m": 0.10232045186071326,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 30,
+            "mean_m": 0.10232045186071326,
+            "median_m": 0.09301851934451028,
+            "p05_m": 0.018067655133843886
+          },
+          "clearance_safe": {
+            "n": 30,
+            "mean_m": 0.10232045186071326,
+            "median_m": 0.09301851934451028,
+            "p05_m": 0.018067655133843886
+          }
+        },
+        "staggered": {
+          "n": 30,
+          "passed": 27,
+          "pass_rate": 0.9,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 3,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 3
+          },
+          "mean_min_clearance_m": 0.20542594872517708,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 30,
+            "mean_m": 0.20542594872517708,
+            "median_m": 0.19214007876873715,
+            "p05_m": 0.14019696604610019
+          },
+          "clearance_safe": {
+            "n": 27,
+            "mean_m": 0.207640975548363,
+            "median_m": 0.19520715758172447,
+            "p05_m": 0.1395295483906871
+          }
+        },
+        "symmetric_wall": {
+          "n": 60,
+          "passed": 60,
+          "pass_rate": 1.0,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {},
+          "mean_min_clearance_m": 0.29671003081168135,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.29671003081168135,
+            "median_m": 0.29022668354598236,
+            "p05_m": 0.1808597011964504
+          },
+          "clearance_safe": {
+            "n": 60,
+            "mean_m": 0.29671003081168135,
+            "median_m": 0.29022668354598236,
+            "p05_m": 0.1808597011964504
+          }
+        },
+        "continuous_crossing": {
+          "n": 36,
+          "passed": 33,
+          "pass_rate": 0.9166666666666666,
+          "failure_flags": {
+            "collision": 3,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 3
+          },
+          "mean_min_clearance_m": 0.13715718090878287,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 36,
+            "mean_m": 0.13715718090878287,
+            "median_m": 0.15647870974343372,
+            "p05_m": -0.14028835723936772
+          },
+          "clearance_safe": {
+            "n": 33,
+            "mean_m": 0.16653644294833903,
+            "median_m": 0.16602638993465502,
+            "p05_m": -0.045943634802757774
+          }
+        },
+        "stalled_after_crossing": {
+          "n": 24,
+          "passed": 22,
+          "pass_rate": 0.9166666666666666,
+          "failure_flags": {
+            "collision": 2,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 2
+          },
+          "mean_min_clearance_m": 0.1603791895665857,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 24,
+            "mean_m": 0.1603791895665857,
+            "median_m": 0.21046899040632455,
+            "p05_m": -0.12814426139550616
+          },
+          "clearance_safe": {
+            "n": 22,
+            "mean_m": 0.18825691934839783,
+            "median_m": 0.23966748049736908,
+            "p05_m": -0.10941642597816084
+          }
+        },
+        "arc": {
+          "n": 24,
+          "passed": 10,
+          "pass_rate": 0.4166666666666667,
+          "failure_flags": {
+            "collision": 14,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 14
+          },
+          "mean_min_clearance_m": -0.043856647881775734,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 24,
+            "mean_m": -0.043856647881775734,
+            "median_m": -0.13233364513757057,
+            "p05_m": -0.1934023556061298
+          },
+          "clearance_safe": {
+            "n": 10,
+            "mean_m": 0.11330540977309633,
+            "median_m": 0.05952373008434618,
+            "p05_m": -0.06886964240433584
+          }
+        },
+        "cut_in": {
+          "n": 18,
+          "passed": 8,
+          "pass_rate": 0.4444444444444444,
+          "failure_flags": {
+            "collision": 10,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 10
+          },
+          "mean_min_clearance_m": -0.0648548863266217,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 18,
+            "mean_m": -0.0648548863266217,
+            "median_m": -0.12408818061631033,
+            "p05_m": -0.2167296275934567
+          },
+          "clearance_safe": {
+            "n": 8,
+            "mean_m": 0.0655924472501515,
+            "median_m": 0.058157546740402924,
+            "p05_m": -0.08097798557600484
+          }
+        },
+        "rear": {
+          "n": 18,
+          "passed": 6,
+          "pass_rate": 0.3333333333333333,
+          "failure_flags": {
+            "collision": 12,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 12
+          },
+          "mean_min_clearance_m": -0.12304505565924068,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 18,
+            "mean_m": -0.12304505565924068,
+            "median_m": -0.11446573554221734,
+            "p05_m": -0.17842847100767534
+          },
+          "clearance_safe": {
+            "n": 6,
+            "mean_m": -0.09948134021413484,
+            "median_m": -0.07818138366454169,
+            "p05_m": -0.1665921249025907
+          }
+        },
+        "interleaved": {
+          "n": 60,
+          "passed": 50,
+          "pass_rate": 0.8333333333333334,
+          "failure_flags": {
+            "collision": 10,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 10
+          },
+          "mean_min_clearance_m": 0.06638487587625902,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.06638487587625902,
+            "median_m": 0.07836683422897424,
+            "p05_m": -0.1721298768624339
+          },
+          "clearance_safe": {
+            "n": 50,
+            "mean_m": 0.11025020968495143,
+            "median_m": 0.10603326803219756,
+            "p05_m": -0.06369024452000056
+          }
+        }
+      },
+      "preset": {
+        "astar_dynamic_mppi_64": {
+          "n": 300,
+          "passed": 246,
+          "pass_rate": 0.82,
+          "failure_flags": {
+            "collision": 51,
+            "timeout": 3,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 3,
+            "collision": 51
+          },
+          "mean_min_clearance_m": 0.1179002899208641,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 300,
+            "mean_m": 0.1179002899208641,
+            "median_m": 0.14733838326576665,
+            "p05_m": -0.16889700165725355
+          },
+          "clearance_safe": {
+            "n": 246,
+            "mean_m": 0.17353371018692262,
+            "median_m": 0.18088037372735533,
+            "p05_m": -0.07087693630238875
+          }
+        }
+      },
+      "absolute_pass": {
+        "n": 300,
+        "passed": 246,
+        "pass_rate": 0.82,
+        "failure_flags": {
+          "collision": 51,
+          "timeout": 3,
+          "boundary": 0,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 3,
+          "collision": 51
+        },
+        "mean_min_clearance_m": 0.1179002899208641,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 300,
+          "mean_m": 0.1179002899208641,
+          "median_m": 0.14733838326576665,
+          "p05_m": -0.16889700165725355
+        },
+        "clearance_safe": {
+          "n": 246,
+          "mean_m": 0.17353371018692262,
+          "median_m": 0.18088037372735533,
+          "p05_m": -0.07087693630238875
+        },
+        "n_base_layouts": 150,
+        "ci95_pct": [
+          78.0,
+          86.0
+        ]
+      }
+    },
+    "astar_dwa": {
+      "all": {
+        "n": 300,
+        "passed": 80,
+        "pass_rate": 0.26666666666666666,
+        "failure_flags": {
+          "collision": 125,
+          "timeout": 92,
+          "boundary": 3,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 92,
+          "collision": 125,
+          "boundary": 3
+        },
+        "mean_min_clearance_m": -0.11730544601767987,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 300,
+          "mean_m": -0.11730544601767987,
+          "median_m": -0.14850284779350517,
+          "p05_m": -0.2347881352460622
+        },
+        "clearance_safe": {
+          "n": 80,
+          "mean_m": 0.005265920617334998,
+          "median_m": 0.009618851156518393,
+          "p05_m": -0.12077156964016299
+        }
+      },
+      "family": {
+        "static_clutter": {
+          "n": 60,
+          "passed": 11,
+          "pass_rate": 0.18333333333333332,
+          "failure_flags": {
+            "collision": 1,
+            "timeout": 47,
+            "boundary": 1,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 47,
+            "collision": 1,
+            "boundary": 1
+          },
+          "mean_min_clearance_m": -0.11945279859253452,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": -0.11945279859253452,
+            "median_m": -0.1452435885761737,
+            "p05_m": -0.23268879774725
+          },
+          "clearance_safe": {
+            "n": 11,
+            "mean_m": 0.01618197090145786,
+            "median_m": 0.015558749902044255,
+            "p05_m": -0.015781151315064648
+          }
+        },
+        "competing_walls": {
+          "n": 60,
+          "passed": 30,
+          "pass_rate": 0.5,
+          "failure_flags": {
+            "collision": 1,
+            "timeout": 28,
+            "boundary": 1,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 28,
+            "collision": 1,
+            "boundary": 1
+          },
+          "mean_min_clearance_m": -0.08211206058533811,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": -0.08211206058533811,
+            "median_m": -0.08839420711686223,
+            "p05_m": -0.2569585336172646
+          },
+          "clearance_safe": {
+            "n": 30,
+            "mean_m": 0.011337047282105803,
+            "median_m": 0.014682612731858502,
+            "p05_m": -0.096138339539997
+          }
+        },
+        "dynamic_crossing": {
+          "n": 60,
+          "passed": 17,
+          "pass_rate": 0.2833333333333333,
+          "failure_flags": {
+            "collision": 42,
+            "timeout": 1,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 42,
+            "timeout": 1
+          },
+          "mean_min_clearance_m": -0.11974564951011271,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": -0.11974564951011271,
+            "median_m": -0.15725711756010857,
+            "p05_m": -0.21628603114314227
+          },
+          "clearance_safe": {
+            "n": 17,
+            "mean_m": 0.007042431004574664,
+            "median_m": -0.0008159850007811442,
+            "p05_m": -0.12296101675076788
+          }
+        },
+        "returning_and_rear": {
+          "n": 60,
+          "passed": 15,
+          "pass_rate": 0.25,
+          "failure_flags": {
+            "collision": 41,
+            "timeout": 4,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 4,
+            "collision": 41
+          },
+          "mean_min_clearance_m": -0.10448625623488048,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": -0.10448625623488048,
+            "median_m": -0.12514802624732346,
+            "p05_m": -0.20163002125706328
+          },
+          "clearance_safe": {
+            "n": 15,
+            "mean_m": 0.0060734212622176745,
+            "median_m": -0.0016994050984354692,
+            "p05_m": -0.1319086838921038
+          }
+        },
+        "dense_mixed": {
+          "n": 60,
+          "passed": 7,
+          "pass_rate": 0.11666666666666667,
+          "failure_flags": {
+            "collision": 40,
+            "timeout": 12,
+            "boundary": 1,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 12,
+            "collision": 40,
+            "boundary": 1
+          },
+          "mean_min_clearance_m": -0.16073046516553344,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": -0.16073046516553344,
+            "median_m": -0.16971368448818347,
+            "p05_m": -0.2399755450191569
+          },
+          "clearance_safe": {
+            "n": 7,
+            "mean_m": -0.043951727857635056,
+            "median_m": -0.06216362013411836,
+            "p05_m": -0.1251549563521213
+          }
+        }
+      },
+      "pattern": {
+        "shifted_apertures": {
+          "n": 30,
+          "passed": 2,
+          "pass_rate": 0.06666666666666667,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 28,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 28
+          },
+          "mean_min_clearance_m": -0.14196241111172628,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 30,
+            "mean_m": -0.14196241111172628,
+            "median_m": -0.1577576177928804,
+            "p05_m": -0.23409543264032515
+          },
+          "clearance_safe": {
+            "n": 2,
+            "mean_m": 0.008161449193804848,
+            "median_m": 0.008161449193804848,
+            "p05_m": -0.00048684992949448163
+          }
+        },
+        "staggered": {
+          "n": 30,
+          "passed": 9,
+          "pass_rate": 0.3,
+          "failure_flags": {
+            "collision": 1,
+            "timeout": 19,
+            "boundary": 1,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 19,
+            "collision": 1,
+            "boundary": 1
+          },
+          "mean_min_clearance_m": -0.09694318607334275,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 30,
+            "mean_m": -0.09694318607334275,
+            "median_m": -0.1067930562736095,
+            "p05_m": -0.22582383657391467
+          },
+          "clearance_safe": {
+            "n": 9,
+            "mean_m": 0.017964309058714087,
+            "median_m": 0.015558749902044255,
+            "p05_m": -0.01838440438128317
+          }
+        },
+        "symmetric_wall": {
+          "n": 60,
+          "passed": 30,
+          "pass_rate": 0.5,
+          "failure_flags": {
+            "collision": 1,
+            "timeout": 28,
+            "boundary": 1,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 28,
+            "collision": 1,
+            "boundary": 1
+          },
+          "mean_min_clearance_m": -0.08211206058533811,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": -0.08211206058533811,
+            "median_m": -0.08839420711686223,
+            "p05_m": -0.2569585336172646
+          },
+          "clearance_safe": {
+            "n": 30,
+            "mean_m": 0.011337047282105803,
+            "median_m": 0.014682612731858502,
+            "p05_m": -0.096138339539997
+          }
+        },
+        "continuous_crossing": {
+          "n": 36,
+          "passed": 8,
+          "pass_rate": 0.2222222222222222,
+          "failure_flags": {
+            "collision": 28,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 28
+          },
+          "mean_min_clearance_m": -0.13645764184928946,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 36,
+            "mean_m": -0.13645764184928946,
+            "median_m": -0.16274848843854434,
+            "p05_m": -0.22223378327790824
+          },
+          "clearance_safe": {
+            "n": 8,
+            "mean_m": -0.007811708760325251,
+            "median_m": -0.03540051558947177,
+            "p05_m": -0.11945749759750562
+          }
+        },
+        "stalled_after_crossing": {
+          "n": 24,
+          "passed": 9,
+          "pass_rate": 0.375,
+          "failure_flags": {
+            "collision": 14,
+            "timeout": 1,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 14,
+            "timeout": 1
+          },
+          "mean_min_clearance_m": -0.0946776610013476,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 24,
+            "mean_m": -0.0946776610013476,
+            "median_m": -0.14349013627257695,
+            "p05_m": -0.19537626319476692
+          },
+          "clearance_safe": {
+            "n": 9,
+            "mean_m": 0.020246110795596815,
+            "median_m": 0.023786598169692558,
+            "p05_m": -0.115518093383808
+          }
+        },
+        "arc": {
+          "n": 24,
+          "passed": 13,
+          "pass_rate": 0.5416666666666666,
+          "failure_flags": {
+            "collision": 7,
+            "timeout": 4,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 4,
+            "collision": 7
+          },
+          "mean_min_clearance_m": -0.06128143981870259,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 24,
+            "mean_m": -0.06128143981870259,
+            "median_m": -0.04577459465346233,
+            "p05_m": -0.2115342438697366
+          },
+          "clearance_safe": {
+            "n": 13,
+            "mean_m": 0.024505252122462625,
+            "median_m": 0.007705983793349247,
+            "p05_m": -0.08208682858988012
+          }
+        },
+        "cut_in": {
+          "n": 18,
+          "passed": 2,
+          "pass_rate": 0.1111111111111111,
+          "failure_flags": {
+            "collision": 16,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 16
+          },
+          "mean_min_clearance_m": -0.1553580425858173,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 18,
+            "mean_m": -0.1553580425858173,
+            "median_m": -0.16005910180367464,
+            "p05_m": -0.19732494587358268
+          },
+          "clearance_safe": {
+            "n": 2,
+            "mean_m": -0.11373347932937447,
+            "median_m": -0.11373347932937447,
+            "p05_m": -0.18414470827223123
+          }
+        },
+        "rear": {
+          "n": 18,
+          "passed": 0,
+          "pass_rate": 0.0,
+          "failure_flags": {
+            "collision": 18,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 18
+          },
+          "mean_min_clearance_m": -0.11122089177218086,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 18,
+            "mean_m": -0.11122089177218086,
+            "median_m": -0.11363768986409051,
+            "p05_m": -0.13352117241855568
+          },
+          "clearance_safe": {
+            "n": 0,
+            "mean_m": null,
+            "median_m": null,
+            "p05_m": null
+          }
+        },
+        "interleaved": {
+          "n": 60,
+          "passed": 7,
+          "pass_rate": 0.11666666666666667,
+          "failure_flags": {
+            "collision": 40,
+            "timeout": 12,
+            "boundary": 1,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 12,
+            "collision": 40,
+            "boundary": 1
+          },
+          "mean_min_clearance_m": -0.16073046516553344,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": -0.16073046516553344,
+            "median_m": -0.16971368448818347,
+            "p05_m": -0.2399755450191569
+          },
+          "clearance_safe": {
+            "n": 7,
+            "mean_m": -0.043951727857635056,
+            "median_m": -0.06216362013411836,
+            "p05_m": -0.1251549563521213
+          }
+        }
+      },
+      "preset": {
+        "astar_dwa": {
+          "n": 300,
+          "passed": 80,
+          "pass_rate": 0.26666666666666666,
+          "failure_flags": {
+            "collision": 125,
+            "timeout": 92,
+            "boundary": 3,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 92,
+            "collision": 125,
+            "boundary": 3
+          },
+          "mean_min_clearance_m": -0.11730544601767987,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 300,
+            "mean_m": -0.11730544601767987,
+            "median_m": -0.14850284779350517,
+            "p05_m": -0.2347881352460622
+          },
+          "clearance_safe": {
+            "n": 80,
+            "mean_m": 0.005265920617334998,
+            "median_m": 0.009618851156518393,
+            "p05_m": -0.12077156964016299
+          }
+        }
+      },
+      "absolute_pass": {
+        "n": 300,
+        "passed": 80,
+        "pass_rate": 0.26666666666666666,
+        "failure_flags": {
+          "collision": 125,
+          "timeout": 92,
+          "boundary": 3,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 92,
+          "collision": 125,
+          "boundary": 3
+        },
+        "mean_min_clearance_m": -0.11730544601767987,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 300,
+          "mean_m": -0.11730544601767987,
+          "median_m": -0.14850284779350517,
+          "p05_m": -0.2347881352460622
+        },
+        "clearance_safe": {
+          "n": 80,
+          "mean_m": 0.005265920617334998,
+          "median_m": 0.009618851156518393,
+          "p05_m": -0.12077156964016299
+        },
+        "n_base_layouts": 150,
+        "ci95_pct": [
+          21.333333333333332,
+          32.333333333333336
+        ]
+      }
+    },
+    "apf": {
+      "all": {
+        "n": 300,
+        "passed": 43,
+        "pass_rate": 0.14333333333333334,
+        "failure_flags": {
+          "collision": 48,
+          "timeout": 189,
+          "boundary": 14,
+          "tilt": 0,
+          "fallen": 6
+        },
+        "exclusive_failures": {
+          "timeout": 189,
+          "fallen": 6,
+          "collision": 48,
+          "boundary": 14
+        },
+        "mean_min_clearance_m": 0.16602521913835147,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 300,
+          "mean_m": 0.16602521913835147,
+          "median_m": 0.27492139430866597,
+          "p05_m": -0.16828757119895743
+        },
+        "clearance_safe": {
+          "n": 43,
+          "mean_m": 0.19249554704495897,
+          "median_m": 0.21252240428922659,
+          "p05_m": -0.09143306710944885
+        }
+      },
+      "family": {
+        "static_clutter": {
+          "n": 60,
+          "passed": 0,
+          "pass_rate": 0.0,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 60,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 60
+          },
+          "mean_min_clearance_m": 0.31903328581224927,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.31903328581224927,
+            "median_m": 0.3144554775808864,
+            "p05_m": 0.26814659388247186
+          },
+          "clearance_safe": {
+            "n": 0,
+            "mean_m": null,
+            "median_m": null,
+            "p05_m": null
+          }
+        },
+        "competing_walls": {
+          "n": 60,
+          "passed": 0,
+          "pass_rate": 0.0,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 59,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 1
+          },
+          "exclusive_failures": {
+            "timeout": 59,
+            "fallen": 1
+          },
+          "mean_min_clearance_m": 0.3039852821540369,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.3039852821540369,
+            "median_m": 0.3053584011880095,
+            "p05_m": 0.26675330971766886
+          },
+          "clearance_safe": {
+            "n": 0,
+            "mean_m": null,
+            "median_m": null,
+            "p05_m": null
+          }
+        },
+        "dynamic_crossing": {
+          "n": 60,
+          "passed": 29,
+          "pass_rate": 0.48333333333333334,
+          "failure_flags": {
+            "collision": 5,
+            "timeout": 15,
+            "boundary": 9,
+            "tilt": 0,
+            "fallen": 2
+          },
+          "exclusive_failures": {
+            "fallen": 2,
+            "timeout": 15,
+            "collision": 5,
+            "boundary": 9
+          },
+          "mean_min_clearance_m": 0.0801012428083436,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.0801012428083436,
+            "median_m": 0.055498818058847474,
+            "p05_m": -0.13311318021126245
+          },
+          "clearance_safe": {
+            "n": 29,
+            "mean_m": 0.1560839019792221,
+            "median_m": 0.18917759564573594,
+            "p05_m": -0.09044857603609036
+          }
+        },
+        "returning_and_rear": {
+          "n": 60,
+          "passed": 11,
+          "pass_rate": 0.18333333333333332,
+          "failure_flags": {
+            "collision": 31,
+            "timeout": 18,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 18,
+            "collision": 31
+          },
+          "mean_min_clearance_m": 0.024798286702994977,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.024798286702994977,
+            "median_m": -0.10134945835841444,
+            "p05_m": -0.18692355619825624
+          },
+          "clearance_safe": {
+            "n": 11,
+            "mean_m": 0.3035529623401983,
+            "median_m": 0.3342154399205207,
+            "p05_m": 0.09046952570571618
+          }
+        },
+        "dense_mixed": {
+          "n": 60,
+          "passed": 3,
+          "pass_rate": 0.05,
+          "failure_flags": {
+            "collision": 12,
+            "timeout": 37,
+            "boundary": 5,
+            "tilt": 0,
+            "fallen": 3
+          },
+          "exclusive_failures": {
+            "timeout": 37,
+            "boundary": 5,
+            "collision": 12,
+            "fallen": 3
+          },
+          "mean_min_clearance_m": 0.10220799821413258,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.10220799821413258,
+            "median_m": 0.1252940117412192,
+            "p05_m": -0.17272197908350986
+          },
+          "clearance_safe": {
+            "n": 3,
+            "mean_m": 0.13726425993120447,
+            "median_m": 0.13445434543650991,
+            "p05_m": -0.03809341764131588
+          }
+        }
+      },
+      "pattern": {
+        "shifted_apertures": {
+          "n": 30,
+          "passed": 0,
+          "pass_rate": 0.0,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 30,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 30
+          },
+          "mean_min_clearance_m": 0.3241772359310124,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 30,
+            "mean_m": 0.3241772359310124,
+            "median_m": 0.32317396260447595,
+            "p05_m": 0.2721210089887547
+          },
+          "clearance_safe": {
+            "n": 0,
+            "mean_m": null,
+            "median_m": null,
+            "p05_m": null
+          }
+        },
+        "staggered": {
+          "n": 30,
+          "passed": 0,
+          "pass_rate": 0.0,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 30,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 30
+          },
+          "mean_min_clearance_m": 0.3138893356934861,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 30,
+            "mean_m": 0.3138893356934861,
+            "median_m": 0.31030628147761374,
+            "p05_m": 0.2716814972978716
+          },
+          "clearance_safe": {
+            "n": 0,
+            "mean_m": null,
+            "median_m": null,
+            "p05_m": null
+          }
+        },
+        "symmetric_wall": {
+          "n": 60,
+          "passed": 0,
+          "pass_rate": 0.0,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 59,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 1
+          },
+          "exclusive_failures": {
+            "timeout": 59,
+            "fallen": 1
+          },
+          "mean_min_clearance_m": 0.3039852821540369,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.3039852821540369,
+            "median_m": 0.3053584011880095,
+            "p05_m": 0.26675330971766886
+          },
+          "clearance_safe": {
+            "n": 0,
+            "mean_m": null,
+            "median_m": null,
+            "p05_m": null
+          }
+        },
+        "continuous_crossing": {
+          "n": 36,
+          "passed": 13,
+          "pass_rate": 0.3611111111111111,
+          "failure_flags": {
+            "collision": 5,
+            "timeout": 7,
+            "boundary": 9,
+            "tilt": 0,
+            "fallen": 2
+          },
+          "exclusive_failures": {
+            "fallen": 2,
+            "timeout": 7,
+            "collision": 5,
+            "boundary": 9
+          },
+          "mean_min_clearance_m": 0.021784864937863652,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 36,
+            "mean_m": 0.021784864937863652,
+            "median_m": -0.0013691395269795903,
+            "p05_m": -0.13400469369722245
+          },
+          "clearance_safe": {
+            "n": 13,
+            "mean_m": 0.1151175990274828,
+            "median_m": 0.1100709763971415,
+            "p05_m": -0.09564287746157017
+          }
+        },
+        "stalled_after_crossing": {
+          "n": 24,
+          "passed": 16,
+          "pass_rate": 0.6666666666666666,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 8,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 8
+          },
+          "mean_min_clearance_m": 0.16757580961406351,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 24,
+            "mean_m": 0.16757580961406351,
+            "median_m": 0.18919169898257515,
+            "p05_m": -0.026172998436261505
+          },
+          "clearance_safe": {
+            "n": 16,
+            "mean_m": 0.1893690231275103,
+            "median_m": 0.19010072657760946,
+            "p05_m": 0.03397902517182557
+          }
+        },
+        "arc": {
+          "n": 24,
+          "passed": 10,
+          "pass_rate": 0.4166666666666667,
+          "failure_flags": {
+            "collision": 0,
+            "timeout": 14,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "timeout": 14
+          },
+          "mean_min_clearance_m": 0.2650512153334772,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 24,
+            "mean_m": 0.2650512153334772,
+            "median_m": 0.2916577702821098,
+            "p05_m": 0.08941584379948672
+          },
+          "clearance_safe": {
+            "n": 10,
+            "mean_m": 0.3445582512718578,
+            "median_m": 0.346691803600658,
+            "p05_m": 0.288150139788358
+          }
+        },
+        "cut_in": {
+          "n": 18,
+          "passed": 0,
+          "pass_rate": 0.0,
+          "failure_flags": {
+            "collision": 18,
+            "timeout": 0,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 18
+          },
+          "mean_min_clearance_m": -0.16985821887291333,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 18,
+            "mean_m": -0.16985821887291333,
+            "median_m": -0.17728544161375423,
+            "p05_m": -0.1906675228710104
+          },
+          "clearance_safe": {
+            "n": 0,
+            "mean_m": null,
+            "median_m": null,
+            "p05_m": null
+          }
+        },
+        "rear": {
+          "n": 18,
+          "passed": 1,
+          "pass_rate": 0.05555555555555555,
+          "failure_flags": {
+            "collision": 13,
+            "timeout": 4,
+            "boundary": 0,
+            "tilt": 0,
+            "fallen": 0
+          },
+          "exclusive_failures": {
+            "collision": 13,
+            "timeout": 4
+          },
+          "mean_min_clearance_m": -0.10088244589507303,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 18,
+            "mean_m": -0.10088244589507303,
+            "median_m": -0.10541516044305904,
+            "p05_m": -0.12580711690316207
+          },
+          "clearance_safe": {
+            "n": 1,
+            "mean_m": -0.10649992697639693,
+            "median_m": -0.10649992697639693,
+            "p05_m": -0.10649992697639693
+          }
+        },
+        "interleaved": {
+          "n": 60,
+          "passed": 3,
+          "pass_rate": 0.05,
+          "failure_flags": {
+            "collision": 12,
+            "timeout": 37,
+            "boundary": 5,
+            "tilt": 0,
+            "fallen": 3
+          },
+          "exclusive_failures": {
+            "timeout": 37,
+            "boundary": 5,
+            "collision": 12,
+            "fallen": 3
+          },
+          "mean_min_clearance_m": 0.10220799821413258,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 60,
+            "mean_m": 0.10220799821413258,
+            "median_m": 0.1252940117412192,
+            "p05_m": -0.17272197908350986
+          },
+          "clearance_safe": {
+            "n": 3,
+            "mean_m": 0.13726425993120447,
+            "median_m": 0.13445434543650991,
+            "p05_m": -0.03809341764131588
+          }
+        }
+      },
+      "preset": {
+        "apf": {
+          "n": 300,
+          "passed": 43,
+          "pass_rate": 0.14333333333333334,
+          "failure_flags": {
+            "collision": 48,
+            "timeout": 189,
+            "boundary": 14,
+            "tilt": 0,
+            "fallen": 6
+          },
+          "exclusive_failures": {
+            "timeout": 189,
+            "fallen": 6,
+            "collision": 48,
+            "boundary": 14
+          },
+          "mean_min_clearance_m": 0.16602521913835147,
+          "deployment_parameters": 0,
+          "clearance_all": {
+            "n": 300,
+            "mean_m": 0.16602521913835147,
+            "median_m": 0.27492139430866597,
+            "p05_m": -0.16828757119895743
+          },
+          "clearance_safe": {
+            "n": 43,
+            "mean_m": 0.19249554704495897,
+            "median_m": 0.21252240428922659,
+            "p05_m": -0.09143306710944885
+          }
+        }
+      },
+      "absolute_pass": {
+        "n": 300,
+        "passed": 43,
+        "pass_rate": 0.14333333333333334,
+        "failure_flags": {
+          "collision": 48,
+          "timeout": 189,
+          "boundary": 14,
+          "tilt": 0,
+          "fallen": 6
+        },
+        "exclusive_failures": {
+          "timeout": 189,
+          "fallen": 6,
+          "collision": 48,
+          "boundary": 14
+        },
+        "mean_min_clearance_m": 0.16602521913835147,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 300,
+          "mean_m": 0.16602521913835147,
+          "median_m": 0.27492139430866597,
+          "p05_m": -0.16828757119895743
+        },
+        "clearance_safe": {
+          "n": 43,
+          "mean_m": 0.19249554704495897,
+          "median_m": 0.21252240428922659,
+          "p05_m": -0.09143306710944885
+        },
+        "n_base_layouts": 150,
+        "ci95_pct": [
+          10.333333333333334,
+          18.666666666666668
+        ]
+      }
+    }
+  }
+}
