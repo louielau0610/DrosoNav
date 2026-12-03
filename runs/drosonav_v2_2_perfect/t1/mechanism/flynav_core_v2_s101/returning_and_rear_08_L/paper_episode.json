@@ -1,0 +1,33 @@
+{
+  "preset": "flynav_core_v2_s101",
+  "family": "returning_and_rear",
+  "pattern": "rear",
+  "case": "returning_and_rear_08_L",
+  "layout_pair": "returning_and_rear_08",
+  "physics_seed": 4100386,
+  "intent_seed": 4200386,
+  "safe_completed": true,
+  "collision": false,
+  "boundary": false,
+  "tilt": false,
+  "fallen": false,
+  "timeout": false,
+  "elapsed_s": 11.88,
+  "completion_time_s": 11.879999999999999,
+  "min_clearance_m": -0.040193112518200735,
+  "mean_ms": 1.570829503363421,
+  "p95_ms": 1.876732497476041,
+  "state_neural_mean_ms": 0.47230537952477664,
+  "state_neural_p95_ms": 1.7052980139851561,
+  "decisions": 119,
+  "decisions_over_100_ms": 0,
+  "params": 912,
+  "source": "/home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/runs/drosonav_v2_2_perfect/t1/mechanism/flynav_core_v2_s101/returning_and_rear_08_L/flynav_core_v2_s101_returning_and_rear_08_L_s4100386.npz",
+  "neural_trace": "/home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/runs/drosonav_v2_2_perfect/t1/mechanism/flynav_core_v2_s101/returning_and_rear_08_L/flynav_core_v2_s101_returning_and_rear_08_L_s4100386_neural.json",
+  "contact_events": [],
+  "actual_initial_pose": [
+    0.0,
+    -0.026072053606624648,
+    0.08767481127208337
+  ]
+}
