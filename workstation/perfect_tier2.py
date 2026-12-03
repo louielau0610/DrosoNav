@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from channel_competition.train_e2e import BC_BASES, BC_PPO, RANDINIT, new_model
+from channel_competition.train_e2e import BC_BASES, BC_PPO, BC_PPO_FT, RANDINIT, new_model
 from workstation.perfect_bc import OUT, save_initial
 from workstation.perfect_common import BLIND, HELD, MODELS, ROOT, SEEDS, FROZEN, benchmark, launch, read, seeded, write
 from workstation.perfect_stats import buckets, detailed, load_suite, paired, pass_ci
@@ -46,7 +46,7 @@ def protocol():
          bc_only_assessment="One heldout and one blind evaluation per initial endpoint, before PPO. Phase 3 reuses these rows."))
 
 
-def check_endpoint(method, seed):
+def check_endpoint(method, seed, *, training_root=ROOT):
     p=OUT/f"{method}_s{seed}.pt"
     selected=torch.load(p,map_location="cpu",weights_only=True)
     t=selected["training"]
@@ -54,9 +54,12 @@ def check_endpoint(method, seed):
         t["profile"],t["action_delay_max"],t["comparison_group"])!=(200,method,seed,3276800,12800,"v2",1,GROUP):
         raise ValueError(p)
     reference=torch.load(MODELS/f"flynav_core_v2_s{seed}.pt",map_location="cpu",weights_only=True)["training"]
-    if any(t[k]!=reference[k] for k in ("schedule","reward","curriculum","action_delay_max")):
+    schedule = dict(reference["schedule"])
+    if method in BC_PPO_FT:
+        schedule["actor_lr_factor"] = 0.3
+    if t["schedule"] != schedule or any(t[k]!=reference[k] for k in ("reward","curriculum","action_delay_max")):
         raise ValueError(f"Training protocol differs from frozen DrosoNav: {p}")
-    folder=ROOT/"train"/method/f"seed_{seed}"
+    folder=training_root/"train"/method/f"seed_{seed}"
     import json
     with (folder/"ppo.jsonl").open() as stream:
         logged=[json.loads(line)["round"] for line in stream]

@@ -1,0 +1,41 @@
+{
+  "group": "supplementary_controlled_comparisons",
+  "methods": [
+    "gru_m2_maxpool_large_bc_ppo_ft",
+    "gru_m2_matched_bc_ppo_ft"
+  ],
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "profile": "v2",
+  "round": 200,
+  "steps": 3276800,
+  "updates": 12800,
+  "learned_log_std_start": -1.5,
+  "actor_lr_base": 0.0003,
+  "critic_lr_base": 0.001,
+  "actor_warmup": "Rounds 1..5 multiply actor base by round/5 and current KL scale",
+  "decay": "Critic uses original 200-round cosine throughout. Actor resumes the original cosine on round 6, ending at 0.12.",
+  "kl_feedback": "After each round above 0.04 multiply the scale by 0.8, with floor 0.12 and ceiling 1. No low-KL increases.",
+  "blind": [
+    6000311,
+    6000419,
+    6000523
+  ],
+  "heldout": 4000079,
+  "workers": 6,
+  "delay_steps": [
+    0,
+    5,
+    10,
+    12,
+    15
+  ],
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 101,
+  "selection": "Fixed round 200 for all ten runs; all weights locked before 3D evaluation."
+}

@@ -114,3 +114,33 @@ def test_calibrated_cone_row_and_slack_units():
     a,rhs=normalized_rows(n,b,np.array([1.,arm]))
     a2,rhs2=normalized_rows(10*n,10*b,np.array([1.,arm]))
     np.testing.assert_allclose((a@cmd-rhs),(a2@cmd-rhs2))
+
+
+def test_bc_ppo_ft_actor_schedule_and_fixed_budget():
+    from channel_competition.train_e2e import (
+        BC_PPO_FT, TrainingSchedule, adjust_actor_rate, anneal, create_optimizer,
+        method_schedule, optimizer_steps,
+    )
+    for method, base in BC_PPO_FT.items():
+        original = TrainingSchedule(rounds=40)
+        cfg = method_schedule(method, original)
+        assert asdict(cfg) == (asdict(original) | {"actor_lr_factor": .3})
+        assert method_schedule(base + "_bc_ppo", original).actor_lr_factor == 3.
+        rounds = 5 * cfg.rounds
+        assert (rounds, rounds * cfg.batch * cfg.steps, rounds * optimizer_steps(cfg)) == (200, 3276800, 12800)
+        opt = create_optimizer(new_model(method), cfg, torch.device("cpu"), method=method)
+        actor, critic = opt.param_groups
+        for index in range(1, 201):
+            fraction = (index - 1) / 199
+            anneal(opt, cfg, fraction, round_index=index)
+            cosine = .12 + .88 * (1 + np.cos(np.pi * fraction)) / 2
+            np.testing.assert_allclose(critic["lr"], 1e-3 * cosine)
+            np.testing.assert_allclose(actor["lr"], 3e-4 * (index / 5 if index <= 5 else cosine))
+            adjust_actor_rate(opt, .001)
+            assert actor["kl_scale"] == 1.
+        adjust_actor_rate(opt, .05)
+        adjust_actor_rate(opt, .001)
+        assert actor["kl_scale"] == .8
+        for _ in range(20):
+            adjust_actor_rate(opt, .05)
+        assert actor["kl_scale"] == .12

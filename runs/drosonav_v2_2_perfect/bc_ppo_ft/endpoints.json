@@ -1,0 +1,2562 @@
+[
+  {
+    "method": "gru_m2_maxpool_large_bc_ppo_ft",
+    "seed": 101,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_ppo_ft_s101.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.6,
+    "final_validation": 0.725,
+    "peak_validation": 0.775,
+    "startpoint": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_only_s101.pt",
+    "checkpoint": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_maxpool_large_bc_ppo_ft/seed_101/round_200.pt",
+    "selected": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_maxpool_large_bc_ppo_ft/seed_101/selected.pt",
+    "tensor_equality_and_finiteness": true,
+    "initial_tensor_equality": true,
+    "verified_logged_rounds": 200,
+    "verified_lr_rounds": 200,
+    "last_kl_scale": 1.0,
+    "peak_applied_actor_lr": 0.0003,
+    "validation_curve": [
+      {
+        "round": 0,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 15,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 8,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 12,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 16,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 9,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 24,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 11,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 32,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 11,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 40,
+        "n": 40,
+        "passed": 20,
+        "pass_rate": 0.5,
+        "contacts": 15,
+        "timeouts": 4,
+        "boundary": 1
+      },
+      {
+        "round": 48,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 11,
+        "timeouts": 2,
+        "boundary": 1
+      },
+      {
+        "round": 56,
+        "n": 40,
+        "passed": 23,
+        "pass_rate": 0.575,
+        "contacts": 14,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 64,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 12,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 72,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 13,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 80,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 11,
+        "timeouts": 2,
+        "boundary": 1
+      },
+      {
+        "round": 88,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 9,
+        "timeouts": 4,
+        "boundary": 1
+      },
+      {
+        "round": 96,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 7,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 104,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 10,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 112,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 10,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 120,
+        "n": 40,
+        "passed": 30,
+        "pass_rate": 0.75,
+        "contacts": 7,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 128,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 6,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 136,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 9,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 144,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 8,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 152,
+        "n": 40,
+        "passed": 30,
+        "pass_rate": 0.75,
+        "contacts": 7,
+        "timeouts": 3,
+        "boundary": 1
+      },
+      {
+        "round": 160,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 2
+      },
+      {
+        "round": 168,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 8,
+        "timeouts": 5,
+        "boundary": 1
+      },
+      {
+        "round": 176,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 1
+      },
+      {
+        "round": 184,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 6,
+        "timeouts": 5,
+        "boundary": 1
+      },
+      {
+        "round": 192,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 5,
+        "timeouts": 5,
+        "boundary": 1
+      },
+      {
+        "round": 200,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 1
+      }
+    ]
+  },
+  {
+    "method": "gru_m2_maxpool_large_bc_ppo_ft",
+    "seed": 202,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_ppo_ft_s202.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.675,
+    "final_validation": 0.775,
+    "peak_validation": 0.8,
+    "startpoint": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_only_s202.pt",
+    "checkpoint": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_maxpool_large_bc_ppo_ft/seed_202/round_200.pt",
+    "selected": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_maxpool_large_bc_ppo_ft/seed_202/selected.pt",
+    "tensor_equality_and_finiteness": true,
+    "initial_tensor_equality": true,
+    "verified_logged_rounds": 200,
+    "verified_lr_rounds": 200,
+    "last_kl_scale": 1.0,
+    "peak_applied_actor_lr": 0.0003,
+    "validation_curve": [
+      {
+        "round": 0,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 13,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 8,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 14,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 16,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 14,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 24,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 14,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 32,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 14,
+        "timeouts": 1,
+        "boundary": 1
+      },
+      {
+        "round": 40,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 16,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 48,
+        "n": 40,
+        "passed": 21,
+        "pass_rate": 0.525,
+        "contacts": 17,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 56,
+        "n": 40,
+        "passed": 21,
+        "pass_rate": 0.525,
+        "contacts": 13,
+        "timeouts": 4,
+        "boundary": 2
+      },
+      {
+        "round": 64,
+        "n": 40,
+        "passed": 23,
+        "pass_rate": 0.575,
+        "contacts": 13,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 72,
+        "n": 40,
+        "passed": 21,
+        "pass_rate": 0.525,
+        "contacts": 16,
+        "timeouts": 2,
+        "boundary": 1
+      },
+      {
+        "round": 80,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 13,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 88,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 12,
+        "timeouts": 3,
+        "boundary": 1
+      },
+      {
+        "round": 96,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 11,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 104,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 11,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 112,
+        "n": 40,
+        "passed": 30,
+        "pass_rate": 0.75,
+        "contacts": 8,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 120,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 9,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 128,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 9,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 136,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 1
+      },
+      {
+        "round": 144,
+        "n": 40,
+        "passed": 32,
+        "pass_rate": 0.8,
+        "contacts": 5,
+        "timeouts": 2,
+        "boundary": 1
+      },
+      {
+        "round": 152,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 5,
+        "timeouts": 2,
+        "boundary": 2
+      },
+      {
+        "round": 160,
+        "n": 40,
+        "passed": 30,
+        "pass_rate": 0.75,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 2
+      },
+      {
+        "round": 168,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 6,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 176,
+        "n": 40,
+        "passed": 30,
+        "pass_rate": 0.75,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 2
+      },
+      {
+        "round": 184,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 1
+      },
+      {
+        "round": 192,
+        "n": 40,
+        "passed": 32,
+        "pass_rate": 0.8,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 200,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 1
+      }
+    ]
+  },
+  {
+    "method": "gru_m2_maxpool_large_bc_ppo_ft",
+    "seed": 303,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_ppo_ft_s303.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.65,
+    "final_validation": 0.85,
+    "peak_validation": 0.85,
+    "startpoint": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_only_s303.pt",
+    "checkpoint": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_maxpool_large_bc_ppo_ft/seed_303/round_200.pt",
+    "selected": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_maxpool_large_bc_ppo_ft/seed_303/selected.pt",
+    "tensor_equality_and_finiteness": true,
+    "initial_tensor_equality": true,
+    "verified_logged_rounds": 200,
+    "verified_lr_rounds": 200,
+    "last_kl_scale": 1.0,
+    "peak_applied_actor_lr": 0.0003,
+    "validation_curve": [
+      {
+        "round": 0,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 12,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 8,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 9,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 16,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 11,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 24,
+        "n": 40,
+        "passed": 30,
+        "pass_rate": 0.75,
+        "contacts": 10,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 32,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 18,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 40,
+        "n": 40,
+        "passed": 21,
+        "pass_rate": 0.525,
+        "contacts": 19,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 48,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 14,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 56,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 12,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 64,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 11,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 72,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 11,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 80,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 12,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 88,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 11,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 96,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 12,
+        "timeouts": 0,
+        "boundary": 1
+      },
+      {
+        "round": 104,
+        "n": 40,
+        "passed": 30,
+        "pass_rate": 0.75,
+        "contacts": 10,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 112,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 8,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 120,
+        "n": 40,
+        "passed": 33,
+        "pass_rate": 0.825,
+        "contacts": 5,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 128,
+        "n": 40,
+        "passed": 32,
+        "pass_rate": 0.8,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 136,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 9,
+        "timeouts": 2,
+        "boundary": 1
+      },
+      {
+        "round": 144,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 9,
+        "timeouts": 2,
+        "boundary": 1
+      },
+      {
+        "round": 152,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 7,
+        "timeouts": 2,
+        "boundary": 4
+      },
+      {
+        "round": 160,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 1
+      },
+      {
+        "round": 168,
+        "n": 40,
+        "passed": 32,
+        "pass_rate": 0.8,
+        "contacts": 5,
+        "timeouts": 2,
+        "boundary": 1
+      },
+      {
+        "round": 176,
+        "n": 40,
+        "passed": 32,
+        "pass_rate": 0.8,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 184,
+        "n": 40,
+        "passed": 34,
+        "pass_rate": 0.85,
+        "contacts": 3,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 192,
+        "n": 40,
+        "passed": 32,
+        "pass_rate": 0.8,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 200,
+        "n": 40,
+        "passed": 34,
+        "pass_rate": 0.85,
+        "contacts": 4,
+        "timeouts": 2,
+        "boundary": 0
+      }
+    ]
+  },
+  {
+    "method": "gru_m2_maxpool_large_bc_ppo_ft",
+    "seed": 404,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_ppo_ft_s404.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.625,
+    "final_validation": 0.725,
+    "peak_validation": 0.725,
+    "startpoint": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_only_s404.pt",
+    "checkpoint": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_maxpool_large_bc_ppo_ft/seed_404/round_200.pt",
+    "selected": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_maxpool_large_bc_ppo_ft/seed_404/selected.pt",
+    "tensor_equality_and_finiteness": true,
+    "initial_tensor_equality": true,
+    "verified_logged_rounds": 200,
+    "verified_lr_rounds": 200,
+    "last_kl_scale": 1.0,
+    "peak_applied_actor_lr": 0.0003,
+    "validation_curve": [
+      {
+        "round": 0,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 12,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 8,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 10,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 16,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 12,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 24,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 13,
+        "timeouts": 0,
+        "boundary": 1
+      },
+      {
+        "round": 32,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 13,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 40,
+        "n": 40,
+        "passed": 23,
+        "pass_rate": 0.575,
+        "contacts": 17,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 48,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 16,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 56,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 14,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 64,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 13,
+        "timeouts": 0,
+        "boundary": 1
+      },
+      {
+        "round": 72,
+        "n": 40,
+        "passed": 23,
+        "pass_rate": 0.575,
+        "contacts": 15,
+        "timeouts": 1,
+        "boundary": 1
+      },
+      {
+        "round": 80,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 14,
+        "timeouts": 0,
+        "boundary": 2
+      },
+      {
+        "round": 88,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 11,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 96,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 12,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 104,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 9,
+        "timeouts": 1,
+        "boundary": 1
+      },
+      {
+        "round": 112,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 10,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 120,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 8,
+        "timeouts": 1,
+        "boundary": 2
+      },
+      {
+        "round": 128,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 7,
+        "timeouts": 2,
+        "boundary": 2
+      },
+      {
+        "round": 136,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 3
+      },
+      {
+        "round": 144,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 8,
+        "timeouts": 2,
+        "boundary": 2
+      },
+      {
+        "round": 152,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 9,
+        "timeouts": 3,
+        "boundary": 3
+      },
+      {
+        "round": 160,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 8,
+        "timeouts": 3,
+        "boundary": 3
+      },
+      {
+        "round": 168,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 8,
+        "timeouts": 3,
+        "boundary": 3
+      },
+      {
+        "round": 176,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 3
+      },
+      {
+        "round": 184,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 9,
+        "timeouts": 2,
+        "boundary": 1
+      },
+      {
+        "round": 192,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 8,
+        "timeouts": 2,
+        "boundary": 3
+      },
+      {
+        "round": 200,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 3
+      }
+    ]
+  },
+  {
+    "method": "gru_m2_maxpool_large_bc_ppo_ft",
+    "seed": 505,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_ppo_ft_s505.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.625,
+    "final_validation": 0.775,
+    "peak_validation": 0.775,
+    "startpoint": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_only_s505.pt",
+    "checkpoint": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_maxpool_large_bc_ppo_ft/seed_505/round_200.pt",
+    "selected": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_maxpool_large_bc_ppo_ft/seed_505/selected.pt",
+    "tensor_equality_and_finiteness": true,
+    "initial_tensor_equality": true,
+    "verified_logged_rounds": 200,
+    "verified_lr_rounds": 200,
+    "last_kl_scale": 1.0,
+    "peak_applied_actor_lr": 0.0003,
+    "validation_curve": [
+      {
+        "round": 0,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 13,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 8,
+        "n": 40,
+        "passed": 23,
+        "pass_rate": 0.575,
+        "contacts": 13,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 16,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 11,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 24,
+        "n": 40,
+        "passed": 23,
+        "pass_rate": 0.575,
+        "contacts": 13,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 32,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 11,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 40,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 11,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 48,
+        "n": 40,
+        "passed": 23,
+        "pass_rate": 0.575,
+        "contacts": 12,
+        "timeouts": 5,
+        "boundary": 0
+      },
+      {
+        "round": 56,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 12,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 64,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 12,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 72,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 11,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 80,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 11,
+        "timeouts": 6,
+        "boundary": 1
+      },
+      {
+        "round": 88,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 11,
+        "timeouts": 5,
+        "boundary": 0
+      },
+      {
+        "round": 96,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 9,
+        "timeouts": 5,
+        "boundary": 0
+      },
+      {
+        "round": 104,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 10,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 112,
+        "n": 40,
+        "passed": 30,
+        "pass_rate": 0.75,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 120,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 7,
+        "timeouts": 2,
+        "boundary": 2
+      },
+      {
+        "round": 128,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 1
+      },
+      {
+        "round": 136,
+        "n": 40,
+        "passed": 30,
+        "pass_rate": 0.75,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 2
+      },
+      {
+        "round": 144,
+        "n": 40,
+        "passed": 30,
+        "pass_rate": 0.75,
+        "contacts": 6,
+        "timeouts": 2,
+        "boundary": 2
+      },
+      {
+        "round": 152,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 7,
+        "timeouts": 1,
+        "boundary": 1
+      },
+      {
+        "round": 160,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 3
+      },
+      {
+        "round": 168,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 1
+      },
+      {
+        "round": 176,
+        "n": 40,
+        "passed": 30,
+        "pass_rate": 0.75,
+        "contacts": 5,
+        "timeouts": 3,
+        "boundary": 2
+      },
+      {
+        "round": 184,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 7,
+        "timeouts": 3,
+        "boundary": 2
+      },
+      {
+        "round": 192,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 4,
+        "timeouts": 4,
+        "boundary": 1
+      },
+      {
+        "round": 200,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 5,
+        "timeouts": 3,
+        "boundary": 1
+      }
+    ]
+  },
+  {
+    "method": "gru_m2_matched_bc_ppo_ft",
+    "seed": 101,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_ppo_ft_s101.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.55,
+    "final_validation": 0.725,
+    "peak_validation": 0.725,
+    "startpoint": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_only_s101.pt",
+    "checkpoint": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_matched_bc_ppo_ft/seed_101/round_200.pt",
+    "selected": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_matched_bc_ppo_ft/seed_101/selected.pt",
+    "tensor_equality_and_finiteness": true,
+    "initial_tensor_equality": true,
+    "verified_logged_rounds": 200,
+    "verified_lr_rounds": 200,
+    "last_kl_scale": 1.0,
+    "peak_applied_actor_lr": 0.0003,
+    "validation_curve": [
+      {
+        "round": 0,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 18,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 8,
+        "n": 40,
+        "passed": 23,
+        "pass_rate": 0.575,
+        "contacts": 16,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 16,
+        "n": 40,
+        "passed": 23,
+        "pass_rate": 0.575,
+        "contacts": 14,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 24,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 12,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 32,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 13,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 40,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 10,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 48,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 10,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 56,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 11,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 64,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 11,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 72,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 14,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 80,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 14,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 88,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 11,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 96,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 9,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 104,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 8,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 112,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 7,
+        "timeouts": 5,
+        "boundary": 0
+      },
+      {
+        "round": 120,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 6,
+        "timeouts": 7,
+        "boundary": 0
+      },
+      {
+        "round": 128,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 5,
+        "timeouts": 7,
+        "boundary": 1
+      },
+      {
+        "round": 136,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 7,
+        "timeouts": 6,
+        "boundary": 3
+      },
+      {
+        "round": 144,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 4,
+        "timeouts": 5,
+        "boundary": 3
+      },
+      {
+        "round": 152,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 5,
+        "timeouts": 5,
+        "boundary": 2
+      },
+      {
+        "round": 160,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 5,
+        "timeouts": 6,
+        "boundary": 3
+      },
+      {
+        "round": 168,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 2,
+        "timeouts": 5,
+        "boundary": 4
+      },
+      {
+        "round": 176,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 5,
+        "timeouts": 4,
+        "boundary": 2
+      },
+      {
+        "round": 184,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 6,
+        "timeouts": 5,
+        "boundary": 2
+      },
+      {
+        "round": 192,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 2
+      },
+      {
+        "round": 200,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 5,
+        "timeouts": 5,
+        "boundary": 1
+      }
+    ]
+  },
+  {
+    "method": "gru_m2_matched_bc_ppo_ft",
+    "seed": 202,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_ppo_ft_s202.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.425,
+    "final_validation": 0.775,
+    "peak_validation": 0.775,
+    "startpoint": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_only_s202.pt",
+    "checkpoint": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_matched_bc_ppo_ft/seed_202/round_200.pt",
+    "selected": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_matched_bc_ppo_ft/seed_202/selected.pt",
+    "tensor_equality_and_finiteness": true,
+    "initial_tensor_equality": true,
+    "verified_logged_rounds": 200,
+    "verified_lr_rounds": 200,
+    "last_kl_scale": 1.0,
+    "peak_applied_actor_lr": 0.0003,
+    "validation_curve": [
+      {
+        "round": 0,
+        "n": 40,
+        "passed": 17,
+        "pass_rate": 0.425,
+        "contacts": 22,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 8,
+        "n": 40,
+        "passed": 20,
+        "pass_rate": 0.5,
+        "contacts": 20,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 16,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 18,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 24,
+        "n": 40,
+        "passed": 20,
+        "pass_rate": 0.5,
+        "contacts": 19,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 32,
+        "n": 40,
+        "passed": 21,
+        "pass_rate": 0.525,
+        "contacts": 16,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 40,
+        "n": 40,
+        "passed": 19,
+        "pass_rate": 0.475,
+        "contacts": 16,
+        "timeouts": 5,
+        "boundary": 0
+      },
+      {
+        "round": 48,
+        "n": 40,
+        "passed": 20,
+        "pass_rate": 0.5,
+        "contacts": 15,
+        "timeouts": 5,
+        "boundary": 0
+      },
+      {
+        "round": 56,
+        "n": 40,
+        "passed": 19,
+        "pass_rate": 0.475,
+        "contacts": 16,
+        "timeouts": 5,
+        "boundary": 0
+      },
+      {
+        "round": 64,
+        "n": 40,
+        "passed": 16,
+        "pass_rate": 0.4,
+        "contacts": 18,
+        "timeouts": 6,
+        "boundary": 0
+      },
+      {
+        "round": 72,
+        "n": 40,
+        "passed": 16,
+        "pass_rate": 0.4,
+        "contacts": 19,
+        "timeouts": 5,
+        "boundary": 0
+      },
+      {
+        "round": 80,
+        "n": 40,
+        "passed": 16,
+        "pass_rate": 0.4,
+        "contacts": 19,
+        "timeouts": 5,
+        "boundary": 0
+      },
+      {
+        "round": 88,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 14,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 96,
+        "n": 40,
+        "passed": 19,
+        "pass_rate": 0.475,
+        "contacts": 12,
+        "timeouts": 9,
+        "boundary": 0
+      },
+      {
+        "round": 104,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 11,
+        "timeouts": 6,
+        "boundary": 1
+      },
+      {
+        "round": 112,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 9,
+        "timeouts": 5,
+        "boundary": 1
+      },
+      {
+        "round": 120,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 8,
+        "timeouts": 5,
+        "boundary": 2
+      },
+      {
+        "round": 128,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 3
+      },
+      {
+        "round": 136,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 8,
+        "timeouts": 4,
+        "boundary": 3
+      },
+      {
+        "round": 144,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 8,
+        "timeouts": 4,
+        "boundary": 3
+      },
+      {
+        "round": 152,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 2
+      },
+      {
+        "round": 160,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 7,
+        "timeouts": 4,
+        "boundary": 3
+      },
+      {
+        "round": 168,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 7,
+        "timeouts": 4,
+        "boundary": 3
+      },
+      {
+        "round": 176,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 2
+      },
+      {
+        "round": 184,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 7,
+        "timeouts": 5,
+        "boundary": 1
+      },
+      {
+        "round": 192,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 7,
+        "timeouts": 5,
+        "boundary": 1
+      },
+      {
+        "round": 200,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 4,
+        "timeouts": 5,
+        "boundary": 0
+      }
+    ]
+  },
+  {
+    "method": "gru_m2_matched_bc_ppo_ft",
+    "seed": 303,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_ppo_ft_s303.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.475,
+    "final_validation": 0.7,
+    "peak_validation": 0.775,
+    "startpoint": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_only_s303.pt",
+    "checkpoint": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_matched_bc_ppo_ft/seed_303/round_200.pt",
+    "selected": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_matched_bc_ppo_ft/seed_303/selected.pt",
+    "tensor_equality_and_finiteness": true,
+    "initial_tensor_equality": true,
+    "verified_logged_rounds": 200,
+    "verified_lr_rounds": 200,
+    "last_kl_scale": 1.0,
+    "peak_applied_actor_lr": 0.0003,
+    "validation_curve": [
+      {
+        "round": 0,
+        "n": 40,
+        "passed": 19,
+        "pass_rate": 0.475,
+        "contacts": 20,
+        "timeouts": 0,
+        "boundary": 1
+      },
+      {
+        "round": 8,
+        "n": 40,
+        "passed": 20,
+        "pass_rate": 0.5,
+        "contacts": 18,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 16,
+        "n": 40,
+        "passed": 19,
+        "pass_rate": 0.475,
+        "contacts": 19,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 24,
+        "n": 40,
+        "passed": 20,
+        "pass_rate": 0.5,
+        "contacts": 19,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 32,
+        "n": 40,
+        "passed": 19,
+        "pass_rate": 0.475,
+        "contacts": 17,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 40,
+        "n": 40,
+        "passed": 17,
+        "pass_rate": 0.425,
+        "contacts": 20,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 48,
+        "n": 40,
+        "passed": 20,
+        "pass_rate": 0.5,
+        "contacts": 16,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 56,
+        "n": 40,
+        "passed": 16,
+        "pass_rate": 0.4,
+        "contacts": 17,
+        "timeouts": 7,
+        "boundary": 0
+      },
+      {
+        "round": 64,
+        "n": 40,
+        "passed": 20,
+        "pass_rate": 0.5,
+        "contacts": 16,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 72,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 14,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 80,
+        "n": 40,
+        "passed": 20,
+        "pass_rate": 0.5,
+        "contacts": 17,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 88,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 15,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 96,
+        "n": 40,
+        "passed": 20,
+        "pass_rate": 0.5,
+        "contacts": 12,
+        "timeouts": 7,
+        "boundary": 1
+      },
+      {
+        "round": 104,
+        "n": 40,
+        "passed": 20,
+        "pass_rate": 0.5,
+        "contacts": 12,
+        "timeouts": 8,
+        "boundary": 0
+      },
+      {
+        "round": 112,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 12,
+        "timeouts": 5,
+        "boundary": 1
+      },
+      {
+        "round": 120,
+        "n": 40,
+        "passed": 23,
+        "pass_rate": 0.575,
+        "contacts": 10,
+        "timeouts": 5,
+        "boundary": 2
+      },
+      {
+        "round": 128,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 8,
+        "timeouts": 4,
+        "boundary": 1
+      },
+      {
+        "round": 136,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 4,
+        "timeouts": 4,
+        "boundary": 1
+      },
+      {
+        "round": 144,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 1
+      },
+      {
+        "round": 152,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 2
+      },
+      {
+        "round": 160,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 3
+      },
+      {
+        "round": 168,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 5,
+        "timeouts": 4,
+        "boundary": 2
+      },
+      {
+        "round": 176,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 2
+      },
+      {
+        "round": 184,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 6,
+        "timeouts": 4,
+        "boundary": 1
+      },
+      {
+        "round": 192,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 6,
+        "timeouts": 5,
+        "boundary": 1
+      },
+      {
+        "round": 200,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 6,
+        "timeouts": 5,
+        "boundary": 1
+      }
+    ]
+  },
+  {
+    "method": "gru_m2_matched_bc_ppo_ft",
+    "seed": 404,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_ppo_ft_s404.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.575,
+    "final_validation": 0.625,
+    "peak_validation": 0.7,
+    "startpoint": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_only_s404.pt",
+    "checkpoint": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_matched_bc_ppo_ft/seed_404/round_200.pt",
+    "selected": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_matched_bc_ppo_ft/seed_404/selected.pt",
+    "tensor_equality_and_finiteness": true,
+    "initial_tensor_equality": true,
+    "verified_logged_rounds": 200,
+    "verified_lr_rounds": 200,
+    "last_kl_scale": 1.0,
+    "peak_applied_actor_lr": 0.0003,
+    "validation_curve": [
+      {
+        "round": 0,
+        "n": 40,
+        "passed": 23,
+        "pass_rate": 0.575,
+        "contacts": 17,
+        "timeouts": 0,
+        "boundary": 0
+      },
+      {
+        "round": 8,
+        "n": 40,
+        "passed": 21,
+        "pass_rate": 0.525,
+        "contacts": 18,
+        "timeouts": 0,
+        "boundary": 1
+      },
+      {
+        "round": 16,
+        "n": 40,
+        "passed": 18,
+        "pass_rate": 0.45,
+        "contacts": 21,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 24,
+        "n": 40,
+        "passed": 19,
+        "pass_rate": 0.475,
+        "contacts": 16,
+        "timeouts": 5,
+        "boundary": 0
+      },
+      {
+        "round": 32,
+        "n": 40,
+        "passed": 17,
+        "pass_rate": 0.425,
+        "contacts": 16,
+        "timeouts": 7,
+        "boundary": 0
+      },
+      {
+        "round": 40,
+        "n": 40,
+        "passed": 21,
+        "pass_rate": 0.525,
+        "contacts": 18,
+        "timeouts": 1,
+        "boundary": 0
+      },
+      {
+        "round": 48,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 16,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 56,
+        "n": 40,
+        "passed": 23,
+        "pass_rate": 0.575,
+        "contacts": 15,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 64,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 13,
+        "timeouts": 2,
+        "boundary": 1
+      },
+      {
+        "round": 72,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 15,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 80,
+        "n": 40,
+        "passed": 23,
+        "pass_rate": 0.575,
+        "contacts": 13,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 88,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 15,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 96,
+        "n": 40,
+        "passed": 19,
+        "pass_rate": 0.475,
+        "contacts": 14,
+        "timeouts": 6,
+        "boundary": 1
+      },
+      {
+        "round": 104,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 9,
+        "timeouts": 4,
+        "boundary": 1
+      },
+      {
+        "round": 112,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 8,
+        "timeouts": 6,
+        "boundary": 1
+      },
+      {
+        "round": 120,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 7,
+        "timeouts": 6,
+        "boundary": 2
+      },
+      {
+        "round": 128,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 5,
+        "timeouts": 6,
+        "boundary": 1
+      },
+      {
+        "round": 136,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 5,
+        "timeouts": 6,
+        "boundary": 3
+      },
+      {
+        "round": 144,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 5,
+        "timeouts": 6,
+        "boundary": 3
+      },
+      {
+        "round": 152,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 4,
+        "timeouts": 6,
+        "boundary": 4
+      },
+      {
+        "round": 160,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 8,
+        "timeouts": 4,
+        "boundary": 2
+      },
+      {
+        "round": 168,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 8,
+        "timeouts": 4,
+        "boundary": 2
+      },
+      {
+        "round": 176,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 5,
+        "timeouts": 6,
+        "boundary": 4
+      },
+      {
+        "round": 184,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 6,
+        "timeouts": 6,
+        "boundary": 3
+      },
+      {
+        "round": 192,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 7,
+        "timeouts": 5,
+        "boundary": 3
+      },
+      {
+        "round": 200,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 7,
+        "timeouts": 5,
+        "boundary": 3
+      }
+    ]
+  },
+  {
+    "method": "gru_m2_matched_bc_ppo_ft",
+    "seed": 505,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_ppo_ft_s505.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.55,
+    "final_validation": 0.725,
+    "peak_validation": 0.775,
+    "startpoint": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_only_s505.pt",
+    "checkpoint": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_matched_bc_ppo_ft/seed_505/round_200.pt",
+    "selected": "runs/drosonav_v2_2_perfect/bc_ppo_ft/train/gru_m2_matched_bc_ppo_ft/seed_505/selected.pt",
+    "tensor_equality_and_finiteness": true,
+    "initial_tensor_equality": true,
+    "verified_logged_rounds": 200,
+    "verified_lr_rounds": 200,
+    "last_kl_scale": 1.0,
+    "peak_applied_actor_lr": 0.0003,
+    "validation_curve": [
+      {
+        "round": 0,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 15,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 8,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 13,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 16,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 16,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 24,
+        "n": 40,
+        "passed": 23,
+        "pass_rate": 0.575,
+        "contacts": 13,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 32,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 14,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 40,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 16,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 48,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 15,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 56,
+        "n": 40,
+        "passed": 22,
+        "pass_rate": 0.55,
+        "contacts": 16,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 64,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 13,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 72,
+        "n": 40,
+        "passed": 24,
+        "pass_rate": 0.6,
+        "contacts": 13,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 80,
+        "n": 40,
+        "passed": 25,
+        "pass_rate": 0.625,
+        "contacts": 12,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 88,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 12,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 96,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 12,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 104,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 8,
+        "timeouts": 3,
+        "boundary": 0
+      },
+      {
+        "round": 112,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 7,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 120,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 7,
+        "timeouts": 2,
+        "boundary": 0
+      },
+      {
+        "round": 128,
+        "n": 40,
+        "passed": 30,
+        "pass_rate": 0.75,
+        "contacts": 7,
+        "timeouts": 2,
+        "boundary": 1
+      },
+      {
+        "round": 136,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 8,
+        "timeouts": 3,
+        "boundary": 1
+      },
+      {
+        "round": 144,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 8,
+        "timeouts": 4,
+        "boundary": 1
+      },
+      {
+        "round": 152,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 8,
+        "timeouts": 3,
+        "boundary": 1
+      },
+      {
+        "round": 160,
+        "n": 40,
+        "passed": 31,
+        "pass_rate": 0.775,
+        "contacts": 5,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 168,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 7,
+        "timeouts": 5,
+        "boundary": 1
+      },
+      {
+        "round": 176,
+        "n": 40,
+        "passed": 27,
+        "pass_rate": 0.675,
+        "contacts": 8,
+        "timeouts": 4,
+        "boundary": 1
+      },
+      {
+        "round": 184,
+        "n": 40,
+        "passed": 28,
+        "pass_rate": 0.7,
+        "contacts": 8,
+        "timeouts": 4,
+        "boundary": 0
+      },
+      {
+        "round": 192,
+        "n": 40,
+        "passed": 26,
+        "pass_rate": 0.65,
+        "contacts": 8,
+        "timeouts": 4,
+        "boundary": 2
+      },
+      {
+        "round": 200,
+        "n": 40,
+        "passed": 29,
+        "pass_rate": 0.725,
+        "contacts": 6,
+        "timeouts": 5,
+        "boundary": 0
+      }
+    ]
+  }
+]

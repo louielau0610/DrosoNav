@@ -419,6 +419,7 @@ SUPPLEMENT_TRAINED = (
     "flynav_core_v2_randinit", "flynav_core_v2_randinit_round0", "track_attn_gru_m2",
     "gru_m2_matched_bc_only", "gru_m2_maxpool_large_bc_only",
     "gru_m2_matched_bc_ppo", "gru_m2_maxpool_large_bc_ppo",
+    "gru_m2_matched_bc_ppo_ft", "gru_m2_maxpool_large_bc_ppo_ft",
 )
 V2_TRAINED = (
     "flynav_core_v2",

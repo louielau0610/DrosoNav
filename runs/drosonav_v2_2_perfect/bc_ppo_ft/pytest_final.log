@@ -1,0 +1,64 @@
+
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/test_perfect_supplement.py _______________
+import file mismatch:
+imported module 'test_perfect_supplement' has this __file__ attribute:
+  /home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/runs/drosonav_v2_2_perfect/source/tests/test_perfect_supplement.py
+which is not the same as the test file we want to collect:
+  /home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/tests/test_perfect_supplement.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+=========================== short test summary info ============================
+ERROR tests/test_perfect_supplement.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 33.43s
+............................................................ [ 65%]
+...............................                                        [100%]
+=============================== warnings summary ===============================
+tests/test_circuit_v38.py::CircuitV38Tests::test_negative_stop_room_does_not_veto_positive_lateness
+  /home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/tests/test_circuit_v38.py:26: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    self.assertLess(float(v37_conf[0, 0]), 0.05)
+
+tests/test_flynav_core.py::FlyNavCoreTest::test_cpu_runtime_matches_recurrent_policy
+tests/test_flynav_core.py::FlyNavCoreTest::test_no_intent_erases_prior_and_noise_in_eager_and_onnx
+tests/test_flynav_core_v2.py::FlyNavCoreV2Test::test_v2_onnx_export_matches_eager
+tests/test_flynav_core_v2.py::FlyNavCoreV2Test::test_v2_onnx_export_matches_eager
+tests/test_perfect_supplement.py::test_track_causal_navigator_and_export
+  /home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/channel_competition/policy_runtime.py:70: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+    torch.onnx.export(
+
+tests/test_flynav_core.py::FlyNavCoreTest::test_cpu_runtime_matches_recurrent_policy
+tests/test_flynav_core.py::FlyNavCoreTest::test_no_intent_erases_prior_and_noise_in_eager_and_onnx
+tests/test_flynav_core_v2.py::FlyNavCoreV2Test::test_v2_onnx_export_matches_eager
+tests/test_flynav_core_v2.py::FlyNavCoreV2Test::test_v2_onnx_export_matches_eager
+tests/test_perfect_supplement.py::test_track_causal_navigator_and_export
+  /home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/.venv/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/utils.py:218: DeprecationWarning: The feature will be removed. Please remove usage of this function
+    setup_onnx_logging(verbose) as log_ctx,
+
+tests/test_flynav_core.py::FlyNavCoreTest::test_cpu_runtime_matches_recurrent_policy
+  /home/nhy/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=2288445) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/test_go2_platform.py::Go2PlatformTests::test_packaged_policy_matches_twelve_leg_joints
+tests/test_go2_platform.py::Go2PlatformTests::test_reset_preserves_settled_body_and_matches_declared_task_pose
+  /home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+    warnings.warn(
+
+tests/test_go2w_mid360.py::Mid360Tests::test_deskew_field_alignment_and_frozen_replay
+tests/test_rss_local_audit.py::test_compiled_mppi_matches_frozen_cost_gaps_and_command
+tests/test_rss_local_audit.py::test_compiled_mppi_matches_frozen_cost_gaps_and_command
+  /home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/.venv/lib/python3.12/site-packages/torch/jit/_trace.py:1006: DeprecationWarning: `torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_rss_local_audit.py::test_compiled_mppi_matches_frozen_cost_gaps_and_command
+tests/test_rss_local_audit.py::test_compiled_mppi_matches_frozen_cost_gaps_and_command
+  /home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/.venv/lib/python3.12/site-packages/torch/jit/_trace.py:1145: DeprecationWarning: `torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_rss_local_audit.py::test_compiled_mppi_matches_frozen_cost_gaps_and_command
+tests/test_rss_local_audit.py::test_compiled_mppi_matches_frozen_cost_gaps_and_command
+  /home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/.venv/lib/python3.12/site-packages/torch/jit/_freeze.py:107: DeprecationWarning: `torch.jit.freeze` is deprecated. Please use `torch.compile` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+91 passed, 21 warnings, 14 subtests passed in 10.17s
