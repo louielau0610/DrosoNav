@@ -1,0 +1,16 @@
+\begin{table*}[t]\centering
+\caption{Pilot24 shared inputs, single-core decision times}\label{tab:compute}
+\begin{tabular}{lrrrr}
+\toprule
+Controller & Ticks & Mean (ms) & P95 (ms) & Paired $p$ \\
+\midrule
+DrosoNav & 360 & 0.674 & 1.056 & -- \\
+numpy\_64 & 360 & 15.310 & 18.877 & 0.0004883 \\
+numpy\_384 & 360 & 66.045 & 73.003 & 0.0004883 \\
+openvino\_64 & 360 & 4.034 & 7.438 & 0.0004883 \\
+openvino\_384 & 360 & 15.768 & 18.966 & 0.0004883 \\
+torchscript\_64 & 360 & 5.908 & 9.417 & 0.0004883 \\
+torchscript\_384 & 360 & 38.753 & 43.792 & 0.0004883 \\
+C3BF-QP & 360 & 2.408 & 5.613 & 0.0004883 \\
+ORCA 3D-LP & 360 & 1.285 & 4.238 & 0.0004883 \\
+\bottomrule\end{tabular}\end{table*}

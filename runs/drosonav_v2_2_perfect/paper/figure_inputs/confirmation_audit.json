@@ -1,0 +1,12 @@
+{
+  "source": "runs/drosonav_v2_2/final_audit/confirmation_audit.json",
+  "locked_holm": {
+    "gru_m2_maxpool_large": 0.0006999300069993001,
+    "gru_m2_large": 0.0006999300069993001,
+    "gru_m2_matched": 0.0006999300069993001,
+    "cfc_m2_matched": 0.0006999300069993001,
+    "flynav_core_v2_retrain_no_retreat_turn": 0.012598740125987402,
+    "flynav_core_v2_retrain_undirected_yield": 0.19818018198180182,
+    "flynav_core_v2_retrain_single_timescale": 0.39816018398160186
+  }
+}
