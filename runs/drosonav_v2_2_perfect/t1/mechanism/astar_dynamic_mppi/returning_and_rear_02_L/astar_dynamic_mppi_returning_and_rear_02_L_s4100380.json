@@ -1,0 +1,495 @@
+{
+  "method": "astar_dynamic_mppi",
+  "navigator": "astar_dynamic_mppi",
+  "controller_kind": "classical",
+  "task": "returning_and_rear_02_L",
+  "spec": {
+    "family": "returning_and_rear",
+    "pattern": "arc",
+    "start": [
+      0.0,
+      0.03710209968975793,
+      0.005383077096601657
+    ],
+    "goal": [
+      10.295448026865405,
+      0.0,
+      0.0
+    ],
+    "length": 10.295448026865405,
+    "limits": [
+      -2.1,
+      11.795448026865405,
+      -2.994853755066695,
+      2.994853755066695
+    ],
+    "occlusion": true,
+    "objects": [
+      {
+        "name": "arc",
+        "center": [
+          1.7298715382511896,
+          -1.482556698111703
+        ],
+        "half_size": [
+          0.19732205108639556,
+          0.20568930246674552
+        ],
+        "yaw": 0.0,
+        "motion": {
+          "times": [
+            0.0,
+            0.2,
+            2.2977655315487633,
+            3.1135632382621714,
+            4.4160942322487085,
+            5.214419680175942
+          ],
+          "offsets": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.1352242605838998,
+              1.7719936612421892
+            ],
+            [
+              0.2458622919707269,
+              2.1609678795636453
+            ],
+            [
+              -0.09096904802916896,
+              0.6915097214603665
+            ],
+            [
+              -0.28274163576633593,
+              -0.16
+            ]
+          ],
+          "repeat": false
+        }
+      },
+      {
+        "name": "wall_1",
+        "center": [
+          4.898921973739956,
+          0.5419024848617247
+        ],
+        "half_size": [
+          0.17,
+          0.72
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "wall_2",
+        "center": [
+          6.572383501788728,
+          0.6172322126533922
+        ],
+        "half_size": [
+          0.16,
+          0.65
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "name": "returning_and_rear_02_L",
+    "mirror": 1
+  },
+  "seed": 4100380,
+  "family": "returning_and_rear",
+  "pattern": "arc",
+  "object_names": [
+    "arc",
+    "wall_1",
+    "wall_2"
+  ],
+  "initial_pose_prior": [
+    0.0,
+    0.03710209968975793,
+    0.005383077096601657
+  ],
+  "platform": "Go2",
+  "body_budget": {
+    "platform": "Go2",
+    "locomotion": "legged",
+    "policy_origin": "rl_sar go2/robot_lab",
+    "policy_parameters": 189324,
+    "policy_observations": 45,
+    "policy_actions": 12,
+    "joint_order": [
+      "FR_hip_joint",
+      "FR_thigh_joint",
+      "FR_calf_joint",
+      "FL_hip_joint",
+      "FL_thigh_joint",
+      "FL_calf_joint",
+      "RR_hip_joint",
+      "RR_thigh_joint",
+      "RR_calf_joint",
+      "RL_hip_joint",
+      "RL_thigh_joint",
+      "RL_calf_joint"
+    ],
+    "qpos_addresses": [
+      10,
+      11,
+      12,
+      7,
+      8,
+      9,
+      16,
+      17,
+      18,
+      13,
+      14,
+      15
+    ],
+    "velocity_addresses": [
+      9,
+      10,
+      11,
+      6,
+      7,
+      8,
+      15,
+      16,
+      17,
+      12,
+      13,
+      14
+    ],
+    "actuator_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "model_mass_kg": 96.38047809853646,
+    "actuator_limits_nm": [
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -45.43,
+        45.43
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -45.43,
+        45.43
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -45.43,
+        45.43
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -23.7,
+        23.7
+      ],
+      [
+        -45.43,
+        45.43
+      ]
+    ],
+    "policy_hz": 50,
+    "pd_hz": 200,
+    "physics_hz": 1000.0,
+    "foot_colliders": 4,
+    "body_linear_velocity_policy_input": false,
+    "initialization": "1.5 s fixed standing PD, 2 s zero-command pretrained policy",
+    "new_training_updates": 0,
+    "hardware_runs": 0,
+    "mujoco_version": "3.17.0",
+    "torch_version": "2.11.0+cu128",
+    "numpy_version": "2.4.6"
+  },
+  "source": "/home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/runs/drosonav_v2_2_perfect/t1/mechanism/astar_dynamic_mppi/returning_and_rear_02_L/astar_dynamic_mppi_returning_and_rear_02_L_s4100380.npz",
+  "completed": false,
+  "safe_completed": false,
+  "success_mode": "obstacle_clearance",
+  "obstacle_task": true,
+  "obstacle_passage_s": null,
+  "completion_time_s": null,
+  "collision_before_completion": true,
+  "reported_complete": false,
+  "collision": true,
+  "collision_contact_seconds": 0.005,
+  "safety_violation": true,
+  "safety_violation_fraction": 0.0,
+  "fallen": false,
+  "clearance_margin_warning": true,
+  "legacy_buffered_safe_completed": false,
+  "legacy_buffered_safety_violation": true,
+  "footprint_boundary_violation": false,
+  "min_footprint_boundary_gap_m": 1.6270513012553665,
+  "tilt_violation": false,
+  "collision_free_completed": false,
+  "physical_event_free_completed": false,
+  "safety_metric_scope": "Success: tail clears initial obstacle-region exit and all current obstacles before any actual contact, map crossing or excessive tilt. Goal distance and stopping do not count. Empty scenes are not obstacle tasks. Whole-record contact/margin fields remain diagnostic; post-passage events in historical records do not retroactively change the prefix result.",
+  "elapsed_s": 3.7600000000000002,
+  "arrival_s": null,
+  "penalized_time_s": 42.0,
+  "path_length_m": 2.143733682910737,
+  "path_efficiency": null,
+  "min_clearance_m": -0.12800561946236083,
+  "final_position_error_m": 8.436253375608015,
+  "final_heading_error_rad": 0.03533264036868733,
+  "final_translation_speed_mps": 0.801299250902745,
+  "heading_rmse_rad": 0.008560923594034667,
+  "speed_rmse_mps": 0.18260238540627918,
+  "max_tilt_rad": 0.1084866744314052,
+  "control_samples": 186,
+  "state_neural_mean_ms": 15.0851500320739,
+  "state_neural_p95_ms": 75.47439995687455,
+  "physically_arrived": false,
+  "first_true_arrival_s": null,
+  "first_observed_arrival_s": null,
+  "confirmation_delay_s": null,
+  "arrival_criterion": {
+    "mode": "goal_marker_overlap",
+    "parameters": {
+      "position_limit_m": 0.08,
+      "velocity_filter_s": 0.12
+    }
+  },
+  "decision_switches": 15,
+  "simulated_seconds": 7.260000000000759,
+  "stop_on_contact": true,
+  "align_start_after_warmup": true,
+  "align_first_detection_to_localization": false,
+  "actual_initial_pose": [
+    0.0,
+    0.03710209968975793,
+    0.005383077096601702
+  ],
+  "wall_seconds": 3.910987009992823,
+  "executed_task_seconds": 3.7600000000000002,
+  "initialization_seconds": 3.4999999999997256,
+  "recording_interval_s": null,
+  "estimator_budget": {
+    "backend": "ordinary",
+    "active_means": 6,
+    "covariance_scalars": 36,
+    "learned_mapping_scalars": 2,
+    "memory_banks": 2,
+    "allocated_numeric_array_bytes": 368,
+    "parameters": {
+      "bearing_std": 0.015,
+      "position_std": 0.004,
+      "gyro_std": 0.008,
+      "heading_walk": 2e-05,
+      "bias_walk": 1e-07,
+      "mapping_walk": 0.0,
+      "inverse_depth_std": 0.03,
+      "initial_heading_std": 0.08,
+      "expression_gate": 0.12,
+      "confirmation_seconds": 0.4,
+      "maximum_contexts": 1,
+      "geometry": false,
+      "estimate_bias": true,
+      "selective": true,
+      "learn": true,
+      "readout": true
+    },
+    "scope": "Causal heading perception only; no navigation command authority. Python overhead excluded."
+  },
+  "controller_budget": {
+    "architecture": "Online A* + Dynamic MPPI",
+    "parameters": {
+      "step_s": 0.1,
+      "forward_limit_mps": 0.9,
+      "reverse_limit_mps": 0.25,
+      "turn_limit_rps": 1.1,
+      "object_slots": 8,
+      "margin_m": 0.04,
+      "cruise_mps": 0.75,
+      "linear_acceleration": 1.5,
+      "angular_acceleration": 3.0,
+      "apf_range_m": 1.2,
+      "apf_repulsion": 0.16,
+      "dwa_horizon_steps": 24,
+      "dwa_speed_samples": 11,
+      "dwa_turn_samples": 31,
+      "mppi_horizon_steps": 40,
+      "mppi_samples": 384,
+      "mppi_iterations": 2,
+      "mppi_temperature": 0.8,
+      "mppi_forward_std": 0.35,
+      "mppi_turn_std": 0.75,
+      "mppi_knot_steps": 4,
+      "mppi_predict_motion": true,
+      "mppi_goal_weight": 1.0,
+      "mppi_obstacle_weight": 1.0,
+      "route_guidance": true,
+      "route_resolution_m": 0.15,
+      "route_replan_s": 0.5
+    },
+    "controller_updates": 38,
+    "route_updates": 8,
+    "trainable_parameters": 0,
+    "new_optimizer_steps": 0,
+    "calibration": "/home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/channel_competition/models/response.json",
+    "reference": "https://arxiv.org/abs/1707.02342",
+    "authority": "Independent hand-designed baseline; no neural policy or scene-truth input",
+    "obstacle_model": "Causal position/velocity/size tracks; age compensated to now, then constant velocity at each matching future robot time; measured yaw held fixed",
+    "implementation": "Project adaptation; not the original authors software or a full navigation stack"
+  },
+  "controller_mean_ms": 73.250337981766,
+  "controller_p95_ms": 89.50433464488015,
+  "controller_decisions": 38,
+  "controller_decisions_over_100_ms": 0,
+  "controller": {
+    "trace": "/home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/runs/drosonav_v2_2_perfect/t1/mechanism/astar_dynamic_mppi/returning_and_rear_02_L/astar_dynamic_mppi_returning_and_rear_02_L_s4100380_neural.json",
+    "updates": 38,
+    "commands_equal_controller": true,
+    "completion_observer": "Obstacle-region traversal ends the environment; goal-marker entry is diagnostic. Neither feeds motor commands."
+  },
+  "heading_cue": "object_axis",
+  "use_course_heading": false,
+  "landmark_observations_used": false,
+  "track_budget": {
+    "model": "constant acceleration",
+    "tracks": 2,
+    "means": 12,
+    "covariance_scalars": 72,
+    "updates": 74,
+    "maximum_age_s": 1.2,
+    "expired_tracks": 0
+  },
+  "motion_budget": {
+    "parameters": {
+      "window_s": 0.8,
+      "maximum_window_s": 1.6,
+      "minimum_distance_m": 0.2,
+      "minimum_command_mps": 0.15,
+      "maximum_turn_rps": 0.22,
+      "maximum_command_turn_rps": 0.25,
+      "slip_std_rad": 0.04,
+      "position_std_m": 0.004,
+      "innovation_gate_rad": 0.25,
+      "turn_gate": "instantaneous"
+    },
+    "accepted": 0,
+    "rejected": 0,
+    "maximum_window_samples": 81,
+    "stored_numeric_values": 0,
+    "scope": "Timestamp, XY, gyro and two previous command components; Python overhead excluded."
+  },
+  "anonymous_detection_association": true,
+  "video_frames": 0,
+  "gradient_updates": 0,
+  "contact_events": [
+    {
+      "physics_time_s": 3.7560000000010323,
+      "geometry_time_s": 3.7550000000010324,
+      "geom_ids": [
+        19,
+        59
+      ],
+      "bodies": [
+        "FL_calf",
+        "arc_body"
+      ],
+      "pair": [
+        "",
+        "arc"
+      ]
+    },
+    {
+      "physics_time_s": 3.758000000001033,
+      "geometry_time_s": 3.757000000001033,
+      "geom_ids": [
+        16,
+        59
+      ],
+      "bodies": [
+        "FL_thigh",
+        "arc_body"
+      ],
+      "pair": [
+        "",
+        "arc"
+      ]
+    }
+  ],
+  "contact_pair_seconds": [
+    {
+      "pair": [
+        "",
+        "arc"
+      ],
+      "seconds": 0.005
+    },
+    {
+      "pair": [
+        "",
+        "arc"
+      ],
+      "seconds": 0.003
+    }
+  ],
+  "gyro_interface": {
+    "tilt_compensated": false,
+    "absolute_imu_yaw_supplied": false,
+    "hardware_validated": false
+  },
+  "orientation_interface": {
+    "source": "Existing delayed egocentric box orientation detections",
+    "world_orientation_supplied": false,
+    "added_orientation_noise_rad": 0.0,
+    "assumption": "Detected object axes remain approximately fixed while translating; no privileged static/dynamic labels."
+  },
+  "true_object_passages": {
+    "arc": {
+      "first_tail_clear_s": null,
+      "reentries": 0
+    },
+    "wall_1": {
+      "first_tail_clear_s": null,
+      "reentries": 0
+    },
+    "wall_2": {
+      "first_tail_clear_s": null,
+      "reentries": 0
+    }
+  }
+}

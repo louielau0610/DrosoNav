@@ -1,0 +1,50 @@
+{
+  "preset": "astar_dynamic_mppi",
+  "family": "returning_and_rear",
+  "pattern": "rear",
+  "case": "returning_and_rear_08_L",
+  "layout_pair": "returning_and_rear_08",
+  "physics_seed": 4100386,
+  "intent_seed": 4200386,
+  "safe_completed": false,
+  "collision": true,
+  "boundary": false,
+  "tilt": false,
+  "fallen": false,
+  "timeout": false,
+  "elapsed_s": 1.0,
+  "completion_time_s": null,
+  "min_clearance_m": -0.11273866722959408,
+  "mean_ms": 87.35559941269457,
+  "p95_ms": 92.48580590356141,
+  "state_neural_mean_ms": 18.330893488988902,
+  "state_neural_p95_ms": 90.69970862474293,
+  "decisions": 10,
+  "decisions_over_100_ms": 0,
+  "params": 0,
+  "source": "/home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/runs/drosonav_v2_2_perfect/t1/mechanism/astar_dynamic_mppi/returning_and_rear_08_L/astar_dynamic_mppi_returning_and_rear_08_L_s4100386.npz",
+  "neural_trace": "/home/nhy/MaleCNS/malecns_fusion_nav/malecns_fusion_nav/runs/drosonav_v2_2_perfect/t1/mechanism/astar_dynamic_mppi/returning_and_rear_08_L/astar_dynamic_mppi_returning_and_rear_08_L_s4100386_neural.json",
+  "contact_events": [
+    {
+      "physics_time_s": 1.000000000000112,
+      "geometry_time_s": 0.9990000000001119,
+      "geom_ids": [
+        52,
+        59
+      ],
+      "bodies": [
+        "RR_thigh",
+        "rear_body"
+      ],
+      "pair": [
+        "",
+        "rear"
+      ]
+    }
+  ],
+  "actual_initial_pose": [
+    0.0,
+    -0.026072053606624648,
+    0.08767481127208337
+  ]
+}

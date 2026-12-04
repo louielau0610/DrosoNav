@@ -1,0 +1,342 @@
+{
+  "selected": {
+    "arc": {
+      "case": "returning_and_rear_02_L",
+      "encounter": [
+        3.1135632382621714,
+        5.214419680175942
+      ],
+      "eligible_cases": [],
+      "historical_case": "returning_and_rear_02_L",
+      "selection": "Prefer historical full pass with MPPI collision on the returning arc or clamp rear collision. Otherwise use the lexical first full pass and clamp collision, full pass and any clamp failure, full pass, or reference layout in that order.",
+      "historical_contrast_reproduced": true,
+      "historical_replay": {
+        "flynav_core_v2_s101": {
+          "safe_completed": true,
+          "collision": false,
+          "min_clearance_m": 0.2879473479455502,
+          "contact_events": []
+        },
+        "v2_global_clamp_s101": {
+          "safe_completed": true,
+          "collision": false,
+          "min_clearance_m": 0.4499369523184789,
+          "contact_events": []
+        },
+        "astar_dynamic_mppi": {
+          "safe_completed": false,
+          "collision": true,
+          "min_clearance_m": -0.12800561946236083,
+          "contact_events": [
+            {
+              "physics_time_s": 3.7560000000010323,
+              "geometry_time_s": 3.7550000000010324,
+              "geom_ids": [
+                19,
+                59
+              ],
+              "bodies": [
+                "FL_calf",
+                "arc_body"
+              ],
+              "pair": [
+                "",
+                "arc"
+              ]
+            },
+            {
+              "physics_time_s": 3.758000000001033,
+              "geometry_time_s": 3.757000000001033,
+              "geom_ids": [
+                16,
+                59
+              ],
+              "bodies": [
+                "FL_thigh",
+                "arc_body"
+              ],
+              "pair": [
+                "",
+                "arc"
+              ]
+            }
+          ]
+        }
+      },
+      "full_pass_cases": [
+        "returning_and_rear_01_L",
+        "returning_and_rear_01_R",
+        "returning_and_rear_02_L",
+        "returning_and_rear_02_R",
+        "returning_and_rear_03_L",
+        "returning_and_rear_03_R",
+        "returning_and_rear_04_L",
+        "returning_and_rear_04_R"
+      ],
+      "full_pass_and_clamp_failure_cases": [],
+      "reference_only": false,
+      "methods": {
+        "flynav_core_v2_s101": {
+          "trajectory": "t1/mechanism/flynav_core_v2_s101/returning_and_rear_02_L/flynav_core_v2_s101_returning_and_rear_02_L_s4100380.npz",
+          "neural_trace": "t1/mechanism/flynav_core_v2_s101/returning_and_rear_02_L/flynav_core_v2_s101_returning_and_rear_02_L_s4100380_neural.json",
+          "decisions": 133,
+          "safe_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "min_clearance_m": 0.2879473479455502,
+          "controller_signals": "native neural activity",
+          "selection_episode_passed": true,
+          "selection_episode_collision": false,
+          "telemetry_outcome_reproduced": true
+        },
+        "v2_global_clamp_s101": {
+          "trajectory": "t1/mechanism/v2_global_clamp_s101/returning_and_rear_02_L/v2_global_clamp_s101_returning_and_rear_02_L_s4100380.npz",
+          "neural_trace": "t1/mechanism/v2_global_clamp_s101/returning_and_rear_02_L/v2_global_clamp_s101_returning_and_rear_02_L_s4100380_neural.json",
+          "decisions": 135,
+          "safe_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "min_clearance_m": 0.4499369523184789,
+          "controller_signals": "native neural activity",
+          "selection_episode_passed": true,
+          "selection_episode_collision": false,
+          "telemetry_outcome_reproduced": true
+        },
+        "astar_dynamic_mppi": {
+          "trajectory": "t1/mechanism/astar_dynamic_mppi/returning_and_rear_02_L/astar_dynamic_mppi_returning_and_rear_02_L_s4100380.npz",
+          "neural_trace": "t1/mechanism/astar_dynamic_mppi/returning_and_rear_02_L/astar_dynamic_mppi_returning_and_rear_02_L_s4100380_neural.json",
+          "decisions": 38,
+          "safe_completed": false,
+          "collision": true,
+          "contact_events": [
+            {
+              "physics_time_s": 3.7560000000010323,
+              "geometry_time_s": 3.7550000000010324,
+              "geom_ids": [
+                19,
+                59
+              ],
+              "bodies": [
+                "FL_calf",
+                "arc_body"
+              ],
+              "pair": [
+                "",
+                "arc"
+              ]
+            },
+            {
+              "physics_time_s": 3.758000000001033,
+              "geometry_time_s": 3.757000000001033,
+              "geom_ids": [
+                16,
+                59
+              ],
+              "bodies": [
+                "FL_thigh",
+                "arc_body"
+              ],
+              "pair": [
+                "",
+                "arc"
+              ]
+            }
+          ],
+          "min_clearance_m": -0.12800561946236083,
+          "controller_signals": "planner decision trace"
+        }
+      }
+    },
+    "rear": {
+      "case": "returning_and_rear_08_L",
+      "encounter": [
+        0.33250288098493475,
+        1.3232067105729823
+      ],
+      "eligible_cases": [
+        "returning_and_rear_08_L",
+        "returning_and_rear_09_R",
+        "returning_and_rear_10_L",
+        "returning_and_rear_10_R"
+      ],
+      "historical_case": "returning_and_rear_08_L",
+      "selection": "Prefer historical full pass with MPPI collision on the returning arc or clamp rear collision. Otherwise use the lexical first full pass and clamp collision, full pass and any clamp failure, full pass, or reference layout in that order.",
+      "historical_contrast_reproduced": true,
+      "historical_replay": {
+        "flynav_core_v2_s101": {
+          "safe_completed": true,
+          "collision": false,
+          "min_clearance_m": -0.040193112518200735,
+          "contact_events": []
+        },
+        "v2_global_clamp_s101": {
+          "safe_completed": false,
+          "collision": true,
+          "min_clearance_m": -0.1281394640398295,
+          "contact_events": [
+            {
+              "physics_time_s": 0.9870000000001076,
+              "geometry_time_s": 0.9860000000001076,
+              "geom_ids": [
+                40,
+                59
+              ],
+              "bodies": [
+                "RL_thigh",
+                "rear_body"
+              ],
+              "pair": [
+                "",
+                "rear"
+              ]
+            },
+            {
+              "physics_time_s": 0.9910000000001089,
+              "geometry_time_s": 0.9900000000001089,
+              "geom_ids": [
+                43,
+                59
+              ],
+              "bodies": [
+                "RL_calf",
+                "rear_body"
+              ],
+              "pair": [
+                "",
+                "rear"
+              ]
+            }
+          ]
+        },
+        "astar_dynamic_mppi": {
+          "safe_completed": false,
+          "collision": true,
+          "min_clearance_m": -0.11273866722959408,
+          "contact_events": [
+            {
+              "physics_time_s": 1.000000000000112,
+              "geometry_time_s": 0.9990000000001119,
+              "geom_ids": [
+                52,
+                59
+              ],
+              "bodies": [
+                "RR_thigh",
+                "rear_body"
+              ],
+              "pair": [
+                "",
+                "rear"
+              ]
+            }
+          ]
+        }
+      },
+      "full_pass_cases": [
+        "returning_and_rear_08_L",
+        "returning_and_rear_08_R",
+        "returning_and_rear_09_L",
+        "returning_and_rear_09_R",
+        "returning_and_rear_10_L",
+        "returning_and_rear_10_R"
+      ],
+      "full_pass_and_clamp_failure_cases": [
+        "returning_and_rear_08_L",
+        "returning_and_rear_09_R",
+        "returning_and_rear_10_L",
+        "returning_and_rear_10_R"
+      ],
+      "reference_only": false,
+      "methods": {
+        "flynav_core_v2_s101": {
+          "trajectory": "t1/mechanism/flynav_core_v2_s101/returning_and_rear_08_L/flynav_core_v2_s101_returning_and_rear_08_L_s4100386.npz",
+          "neural_trace": "t1/mechanism/flynav_core_v2_s101/returning_and_rear_08_L/flynav_core_v2_s101_returning_and_rear_08_L_s4100386_neural.json",
+          "decisions": 119,
+          "safe_completed": true,
+          "collision": false,
+          "contact_events": [],
+          "min_clearance_m": -0.040193112518200735,
+          "controller_signals": "native neural activity",
+          "selection_episode_passed": true,
+          "selection_episode_collision": false,
+          "telemetry_outcome_reproduced": true
+        },
+        "v2_global_clamp_s101": {
+          "trajectory": "t1/mechanism/v2_global_clamp_s101/returning_and_rear_08_L/v2_global_clamp_s101_returning_and_rear_08_L_s4100386.npz",
+          "neural_trace": "t1/mechanism/v2_global_clamp_s101/returning_and_rear_08_L/v2_global_clamp_s101_returning_and_rear_08_L_s4100386_neural.json",
+          "decisions": 10,
+          "safe_completed": false,
+          "collision": true,
+          "contact_events": [
+            {
+              "physics_time_s": 0.9870000000001076,
+              "geometry_time_s": 0.9860000000001076,
+              "geom_ids": [
+                40,
+                59
+              ],
+              "bodies": [
+                "RL_thigh",
+                "rear_body"
+              ],
+              "pair": [
+                "",
+                "rear"
+              ]
+            },
+            {
+              "physics_time_s": 0.9910000000001089,
+              "geometry_time_s": 0.9900000000001089,
+              "geom_ids": [
+                43,
+                59
+              ],
+              "bodies": [
+                "RL_calf",
+                "rear_body"
+              ],
+              "pair": [
+                "",
+                "rear"
+              ]
+            }
+          ],
+          "min_clearance_m": -0.1281394640398295,
+          "controller_signals": "native neural activity",
+          "selection_episode_passed": false,
+          "selection_episode_collision": true,
+          "telemetry_outcome_reproduced": true
+        },
+        "astar_dynamic_mppi": {
+          "trajectory": "t1/mechanism/astar_dynamic_mppi/returning_and_rear_08_L/astar_dynamic_mppi_returning_and_rear_08_L_s4100386.npz",
+          "neural_trace": "t1/mechanism/astar_dynamic_mppi/returning_and_rear_08_L/astar_dynamic_mppi_returning_and_rear_08_L_s4100386_neural.json",
+          "decisions": 10,
+          "safe_completed": false,
+          "collision": true,
+          "contact_events": [
+            {
+              "physics_time_s": 1.000000000000112,
+              "geometry_time_s": 0.9990000000001119,
+              "geom_ids": [
+                52,
+                59
+              ],
+              "bodies": [
+                "RR_thigh",
+                "rear_body"
+              ],
+              "pair": [
+                "",
+                "rear"
+              ]
+            }
+          ],
+          "min_clearance_m": -0.11273866722959408,
+          "controller_signals": "planner decision trace"
+        }
+      }
+    }
+  },
+  "historical_selection_available": true,
+  "historical_selection_source": "runs/drosonav_v2_2_perfect/t1_historical_mechanism_cases.json"
+}

@@ -1,0 +1,1413 @@
+{
+  "layout_seed": 4000079,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 101,
+  "added_command_delay_ms": {
+    "0": {
+      "flynav_core_v2": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_0ms",
+        "n": 500,
+        "passed": 461,
+        "pass_rate": 0.922,
+        "failure_flags": {
+          "collision": 38,
+          "timeout": 1,
+          "boundary": 0,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 1,
+          "collision": 38
+        },
+        "mean_min_clearance_m": 0.19968436415779078,
+        "deployment_parameters": 912,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.19968436415779078,
+          "median_m": 0.18679782227127395,
+          "p05_m": -0.14461211970185553
+        },
+        "clearance_safe": {
+          "n": 461,
+          "mean_m": 0.22928074890017877,
+          "median_m": 0.20065036143617493,
+          "p05_m": -0.0332983109775391
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          86.8,
+          96.4
+        ]
+      },
+      "gru_m2_matched": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_0",
+        "n": 500,
+        "passed": 370,
+        "pass_rate": 0.74,
+        "failure_flags": {
+          "collision": 52,
+          "timeout": 69,
+          "boundary": 9,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 69,
+          "collision": 52,
+          "boundary": 9
+        },
+        "mean_min_clearance_m": 0.3066283662166888,
+        "deployment_parameters": 1219,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.3066283662166888,
+          "median_m": 0.2646063189187077,
+          "p05_m": -0.1454707280850746
+        },
+        "clearance_safe": {
+          "n": 370,
+          "mean_m": 0.3030420683429416,
+          "median_m": 0.266309535858707,
+          "p05_m": -0.034778761561483615
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          65.6,
+          82.2
+        ]
+      },
+      "cfc_m2_matched": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_0ms",
+        "n": 500,
+        "passed": 384,
+        "pass_rate": 0.768,
+        "failure_flags": {
+          "collision": 52,
+          "timeout": 58,
+          "boundary": 6,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 58,
+          "boundary": 6,
+          "collision": 52
+        },
+        "mean_min_clearance_m": 0.2789835708288466,
+        "deployment_parameters": 1211,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.2789835708288466,
+          "median_m": 0.23807285731184907,
+          "p05_m": -0.15438411826050405
+        },
+        "clearance_safe": {
+          "n": 384,
+          "mean_m": 0.2727355489973554,
+          "median_m": 0.2451879418413368,
+          "p05_m": -0.06574249973607996
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          69.2,
+          84.4
+        ]
+      },
+      "gru_m2_large": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_0ms",
+        "n": 500,
+        "passed": 375,
+        "pass_rate": 0.75,
+        "failure_flags": {
+          "collision": 45,
+          "timeout": 71,
+          "boundary": 9,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 71,
+          "collision": 45,
+          "boundary": 9
+        },
+        "mean_min_clearance_m": 0.2764734212325396,
+        "deployment_parameters": 30171,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.2764734212325396,
+          "median_m": 0.2567521678411327,
+          "p05_m": -0.1417638089615509
+        },
+        "clearance_safe": {
+          "n": 375,
+          "mean_m": 0.2700615607667422,
+          "median_m": 0.2576416027612663,
+          "p05_m": -0.06464505186428633
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          68.2,
+          81.8
+        ]
+      },
+      "gru_m2_maxpool_large": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_0ms",
+        "n": 500,
+        "passed": 375,
+        "pass_rate": 0.75,
+        "failure_flags": {
+          "collision": 59,
+          "timeout": 63,
+          "boundary": 3,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 63,
+          "collision": 59,
+          "boundary": 3
+        },
+        "mean_min_clearance_m": 0.2805246652579884,
+        "deployment_parameters": 31708,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.2805246652579884,
+          "median_m": 0.25659373115196715,
+          "p05_m": -0.13606445755532828
+        },
+        "clearance_safe": {
+          "n": 375,
+          "mean_m": 0.2875822018566653,
+          "median_m": 0.26373984019721997,
+          "p05_m": -0.06537234755314147
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          67.2,
+          82.60499999999992
+        ]
+      },
+      "flynav_core": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_0ms",
+        "n": 300,
+        "passed": 275,
+        "pass_rate": 0.9166666666666666,
+        "failure_flags": {
+          "collision": 24,
+          "timeout": 1,
+          "boundary": 0,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "collision": 24,
+          "timeout": 1
+        },
+        "mean_min_clearance_m": 0.12405348182474431,
+        "deployment_parameters": 905,
+        "clearance_all": {
+          "n": 300,
+          "mean_m": 0.12405348182474431,
+          "median_m": 0.12736311922935356,
+          "p05_m": -0.16395036780040104
+        },
+        "clearance_safe": {
+          "n": 275,
+          "mean_m": 0.14979119511927722,
+          "median_m": 0.1426359689569207,
+          "p05_m": -0.10044495941619214
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          86.33333333333331,
+          96.33333333333331
+        ]
+      },
+      "astar_dynamic_mppi": {
+        "source": "runs/paper_v3/heldout100",
+        "n": 100,
+        "passed": 81,
+        "pass_rate": 0.81,
+        "failure_flags": {
+          "collision": 19,
+          "timeout": 0,
+          "boundary": 0,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "collision": 19
+        },
+        "mean_min_clearance_m": 0.1418511727672042,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 100,
+          "mean_m": 0.1418511727672042,
+          "median_m": 0.18340776873539552,
+          "p05_m": -0.1725619382773911
+        },
+        "clearance_safe": {
+          "n": 81,
+          "mean_m": 0.209873402714806,
+          "median_m": 0.1999711251212001,
+          "p05_m": 0.03696034399284421
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          74.0,
+          88.0
+        ]
+      },
+      "astar_dynamic_mppi_64": {
+        "source": "runs/paper_v3/heldout100",
+        "n": 100,
+        "passed": 82,
+        "pass_rate": 0.82,
+        "failure_flags": {
+          "collision": 18,
+          "timeout": 0,
+          "boundary": 0,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "collision": 18
+        },
+        "mean_min_clearance_m": 0.1329678291246993,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 100,
+          "mean_m": 0.1329678291246993,
+          "median_m": 0.15013416871111995,
+          "p05_m": -0.17128121228848808
+        },
+        "clearance_safe": {
+          "n": 82,
+          "mean_m": 0.19764626657874645,
+          "median_m": 0.2038682936983248,
+          "p05_m": -0.007231818406467288
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          76.0,
+          88.0
+        ]
+      }
+    },
+    "100": {
+      "flynav_core_v2": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_100ms",
+        "n": 500,
+        "passed": 423,
+        "pass_rate": 0.846,
+        "failure_flags": {
+          "collision": 76,
+          "timeout": 0,
+          "boundary": 1,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "collision": 76,
+          "boundary": 1
+        },
+        "mean_min_clearance_m": 0.17681563543387344,
+        "deployment_parameters": 912,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.17681563543387344,
+          "median_m": 0.17012666941390142,
+          "p05_m": -0.15330295569096078
+        },
+        "clearance_safe": {
+          "n": 423,
+          "mean_m": 0.23308473486509887,
+          "median_m": 0.19712610376003448,
+          "p05_m": -0.01890466239785467
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          77.4,
+          91.6
+        ]
+      },
+      "gru_m2_matched": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_5",
+        "n": 500,
+        "passed": 363,
+        "pass_rate": 0.726,
+        "failure_flags": {
+          "collision": 59,
+          "timeout": 71,
+          "boundary": 7,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 71,
+          "collision": 59,
+          "boundary": 7
+        },
+        "mean_min_clearance_m": 0.2870648418712152,
+        "deployment_parameters": 1219,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.2870648418712152,
+          "median_m": 0.2547791643407389,
+          "p05_m": -0.14629959521569363
+        },
+        "clearance_safe": {
+          "n": 363,
+          "mean_m": 0.29977815449173545,
+          "median_m": 0.2665732756121213,
+          "p05_m": -0.04000371897030561
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          63.8,
+          81.2
+        ]
+      },
+      "cfc_m2_matched": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_100ms",
+        "n": 500,
+        "passed": 376,
+        "pass_rate": 0.752,
+        "failure_flags": {
+          "collision": 58,
+          "timeout": 57,
+          "boundary": 9,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 57,
+          "boundary": 9,
+          "collision": 58
+        },
+        "mean_min_clearance_m": 0.2761420045012243,
+        "deployment_parameters": 1211,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.2761420045012243,
+          "median_m": 0.23426345245809424,
+          "p05_m": -0.1474280071788816
+        },
+        "clearance_safe": {
+          "n": 376,
+          "mean_m": 0.2783927949203077,
+          "median_m": 0.2525490175375203,
+          "p05_m": -0.021078916787812645
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          66.6,
+          83.6
+        ]
+      },
+      "gru_m2_large": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_100ms",
+        "n": 500,
+        "passed": 359,
+        "pass_rate": 0.718,
+        "failure_flags": {
+          "collision": 60,
+          "timeout": 73,
+          "boundary": 8,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 73,
+          "collision": 60,
+          "boundary": 8
+        },
+        "mean_min_clearance_m": 0.2707490757895977,
+        "deployment_parameters": 30171,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.2707490757895977,
+          "median_m": 0.25160225106430545,
+          "p05_m": -0.157992286749564
+        },
+        "clearance_safe": {
+          "n": 359,
+          "mean_m": 0.2781345160363405,
+          "median_m": 0.2666585880335061,
+          "p05_m": -0.06870289787508242
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          64.0,
+          79.4
+        ]
+      },
+      "gru_m2_maxpool_large": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_100ms",
+        "n": 500,
+        "passed": 346,
+        "pass_rate": 0.692,
+        "failure_flags": {
+          "collision": 82,
+          "timeout": 63,
+          "boundary": 10,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 62,
+          "collision": 82,
+          "boundary": 9,
+          "timeout+boundary": 1
+        },
+        "mean_min_clearance_m": 0.24693208897764232,
+        "deployment_parameters": 31708,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.24693208897764232,
+          "median_m": 0.23138809661388754,
+          "p05_m": -0.15632949833310142
+        },
+        "clearance_safe": {
+          "n": 346,
+          "mean_m": 0.2998966832581001,
+          "median_m": 0.25950087854245235,
+          "p05_m": -0.026399675597506445
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          60.0,
+          78.4
+        ]
+      },
+      "flynav_core": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_100ms",
+        "n": 300,
+        "passed": 250,
+        "pass_rate": 0.8333333333333334,
+        "failure_flags": {
+          "collision": 49,
+          "timeout": 1,
+          "boundary": 0,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "collision": 49,
+          "timeout": 1
+        },
+        "mean_min_clearance_m": 0.109934887785643,
+        "deployment_parameters": 905,
+        "clearance_all": {
+          "n": 300,
+          "mean_m": 0.109934887785643,
+          "median_m": 0.10724584510071011,
+          "p05_m": -0.1553232024361784
+        },
+        "clearance_safe": {
+          "n": 250,
+          "mean_m": 0.15887748286957887,
+          "median_m": 0.1407168054456734,
+          "p05_m": -0.11270116163171351
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          76.66666666666666,
+          90.0
+        ]
+      },
+      "astar_dynamic_mppi": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_5",
+        "n": 100,
+        "passed": 80,
+        "pass_rate": 0.8,
+        "failure_flags": {
+          "collision": 17,
+          "timeout": 3,
+          "boundary": 0,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 3,
+          "collision": 17
+        },
+        "mean_min_clearance_m": 0.1377047687634481,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 100,
+          "mean_m": 0.1377047687634481,
+          "median_m": 0.15223983888386608,
+          "p05_m": -0.17807056310063177
+        },
+        "clearance_safe": {
+          "n": 80,
+          "mean_m": 0.2013757968994801,
+          "median_m": 0.17065336310414633,
+          "p05_m": -0.004364780003828666
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          73.0,
+          87.0
+        ]
+      },
+      "astar_dynamic_mppi_64": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_5",
+        "n": 100,
+        "passed": 77,
+        "pass_rate": 0.77,
+        "failure_flags": {
+          "collision": 21,
+          "timeout": 2,
+          "boundary": 0,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 2,
+          "collision": 21
+        },
+        "mean_min_clearance_m": 0.13130225450599903,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 100,
+          "mean_m": 0.13130225450599903,
+          "median_m": 0.15096764696468548,
+          "p05_m": -0.16747227250430693
+        },
+        "clearance_safe": {
+          "n": 77,
+          "mean_m": 0.20742302031462537,
+          "median_m": 0.21622510237253117,
+          "p05_m": -0.03223667475751559
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          72.0,
+          83.0
+        ]
+      }
+    },
+    "200": {
+      "flynav_core_v2": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_200ms",
+        "n": 500,
+        "passed": 405,
+        "pass_rate": 0.81,
+        "failure_flags": {
+          "collision": 88,
+          "timeout": 4,
+          "boundary": 3,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 4,
+          "collision": 88,
+          "boundary": 3
+        },
+        "mean_min_clearance_m": 0.15177209727882893,
+        "deployment_parameters": 912,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.15177209727882893,
+          "median_m": 0.13191429890201195,
+          "p05_m": -0.15500463835252282
+        },
+        "clearance_safe": {
+          "n": 405,
+          "mean_m": 0.21884170247648752,
+          "median_m": 0.1799420921841317,
+          "p05_m": -0.03500545761365766
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          73.8,
+          88.4
+        ]
+      },
+      "gru_m2_matched": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_10",
+        "n": 500,
+        "passed": 352,
+        "pass_rate": 0.704,
+        "failure_flags": {
+          "collision": 67,
+          "timeout": 70,
+          "boundary": 11,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 70,
+          "collision": 67,
+          "boundary": 11
+        },
+        "mean_min_clearance_m": 0.27367936890232114,
+        "deployment_parameters": 1219,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.27367936890232114,
+          "median_m": 0.24668912796975792,
+          "p05_m": -0.15236871674341643
+        },
+        "clearance_safe": {
+          "n": 352,
+          "mean_m": 0.29120027184358993,
+          "median_m": 0.25587321664645224,
+          "p05_m": -0.05229633001056857
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          61.6,
+          79.0
+        ]
+      },
+      "cfc_m2_matched": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_200ms",
+        "n": 500,
+        "passed": 357,
+        "pass_rate": 0.714,
+        "failure_flags": {
+          "collision": 72,
+          "timeout": 59,
+          "boundary": 12,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 59,
+          "collision": 72,
+          "boundary": 12
+        },
+        "mean_min_clearance_m": 0.2502442632021637,
+        "deployment_parameters": 1211,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.2502442632021637,
+          "median_m": 0.210094828310965,
+          "p05_m": -0.16025459572098655
+        },
+        "clearance_safe": {
+          "n": 357,
+          "mean_m": 0.2691305539072346,
+          "median_m": 0.2290538186380035,
+          "p05_m": -0.06232316595014693
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          62.8,
+          79.8
+        ]
+      },
+      "gru_m2_large": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_200ms",
+        "n": 500,
+        "passed": 341,
+        "pass_rate": 0.682,
+        "failure_flags": {
+          "collision": 71,
+          "timeout": 74,
+          "boundary": 14,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 74,
+          "collision": 71,
+          "boundary": 14
+        },
+        "mean_min_clearance_m": 0.24710312607633428,
+        "deployment_parameters": 30171,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.24710312607633428,
+          "median_m": 0.21710514697918878,
+          "p05_m": -0.16300980874960586
+        },
+        "clearance_safe": {
+          "n": 341,
+          "mean_m": 0.27770922797504766,
+          "median_m": 0.23897224330677952,
+          "p05_m": -0.032614360145460486
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          60.2,
+          76.0
+        ]
+      },
+      "gru_m2_maxpool_large": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_200ms",
+        "n": 500,
+        "passed": 348,
+        "pass_rate": 0.696,
+        "failure_flags": {
+          "collision": 77,
+          "timeout": 57,
+          "boundary": 18,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 57,
+          "collision": 77,
+          "boundary": 18
+        },
+        "mean_min_clearance_m": 0.23577144210628567,
+        "deployment_parameters": 31708,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.23577144210628567,
+          "median_m": 0.20392204715353193,
+          "p05_m": -0.16114651073022374
+        },
+        "clearance_safe": {
+          "n": 348,
+          "mean_m": 0.28203064873448136,
+          "median_m": 0.23401613742272828,
+          "p05_m": -0.03243573343705418
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          60.6,
+          78.6
+        ]
+      },
+      "flynav_core": {
+        "source": "runs/drosonav_v2_2/eval_delay/delay_200ms",
+        "n": 300,
+        "passed": 233,
+        "pass_rate": 0.7766666666666666,
+        "failure_flags": {
+          "collision": 64,
+          "timeout": 2,
+          "boundary": 1,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "collision": 64,
+          "boundary": 1,
+          "timeout": 2
+        },
+        "mean_min_clearance_m": 0.07627833501675253,
+        "deployment_parameters": 905,
+        "clearance_all": {
+          "n": 300,
+          "mean_m": 0.07627833501675253,
+          "median_m": 0.07125110423422383,
+          "p05_m": -0.18859157394652007
+        },
+        "clearance_safe": {
+          "n": 233,
+          "mean_m": 0.14290060019413156,
+          "median_m": 0.12586486466001912,
+          "p05_m": -0.106799114454044
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          70.0,
+          85.33333333333334
+        ]
+      },
+      "astar_dynamic_mppi": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_10",
+        "n": 100,
+        "passed": 79,
+        "pass_rate": 0.79,
+        "failure_flags": {
+          "collision": 21,
+          "timeout": 0,
+          "boundary": 0,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "collision": 21
+        },
+        "mean_min_clearance_m": 0.11256100659160173,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 100,
+          "mean_m": 0.11256100659160173,
+          "median_m": 0.1347649620532716,
+          "p05_m": -0.17043866041285954
+        },
+        "clearance_safe": {
+          "n": 79,
+          "mean_m": 0.18323245111012654,
+          "median_m": 0.18291695443494735,
+          "p05_m": -0.06242671373398827
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          74.0,
+          84.0
+        ]
+      },
+      "astar_dynamic_mppi_64": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_10",
+        "n": 100,
+        "passed": 77,
+        "pass_rate": 0.77,
+        "failure_flags": {
+          "collision": 18,
+          "timeout": 4,
+          "boundary": 1,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 4,
+          "collision": 18,
+          "boundary": 1
+        },
+        "mean_min_clearance_m": 0.10838484325756767,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 100,
+          "mean_m": 0.10838484325756767,
+          "median_m": 0.11201639011732539,
+          "p05_m": -0.164238162966197
+        },
+        "clearance_safe": {
+          "n": 77,
+          "mean_m": 0.1730950733800601,
+          "median_m": 0.16826555091605178,
+          "p05_m": -0.08321395391320882
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          69.0,
+          85.0
+        ]
+      }
+    },
+    "240": {
+      "flynav_core_v2": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_12",
+        "n": 500,
+        "passed": 409,
+        "pass_rate": 0.818,
+        "failure_flags": {
+          "collision": 83,
+          "timeout": 2,
+          "boundary": 5,
+          "tilt": 0,
+          "fallen": 1
+        },
+        "exclusive_failures": {
+          "collision": 83,
+          "boundary": 5,
+          "fallen": 1,
+          "timeout": 2
+        },
+        "mean_min_clearance_m": 0.14240819362344703,
+        "deployment_parameters": 912,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.14240819362344703,
+          "median_m": 0.11866634185239089,
+          "p05_m": -0.14998493281762537
+        },
+        "clearance_safe": {
+          "n": 409,
+          "mean_m": 0.20203569298874052,
+          "median_m": 0.16276118444145826,
+          "p05_m": -0.05497605875859045
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          74.8,
+          88.8
+        ]
+      },
+      "gru_m2_matched": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_12",
+        "n": 500,
+        "passed": 351,
+        "pass_rate": 0.702,
+        "failure_flags": {
+          "collision": 62,
+          "timeout": 72,
+          "boundary": 15,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 72,
+          "collision": 62,
+          "boundary": 15
+        },
+        "mean_min_clearance_m": 0.2678610306321711,
+        "deployment_parameters": 1219,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.2678610306321711,
+          "median_m": 0.22663667830332146,
+          "p05_m": -0.15564661708705113
+        },
+        "clearance_safe": {
+          "n": 351,
+          "mean_m": 0.287145125649744,
+          "median_m": 0.24422873579053134,
+          "p05_m": -0.047467996607670135
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          61.6,
+          78.6
+        ]
+      },
+      "cfc_m2_matched": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_12",
+        "n": 500,
+        "passed": 352,
+        "pass_rate": 0.704,
+        "failure_flags": {
+          "collision": 73,
+          "timeout": 56,
+          "boundary": 19,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 56,
+          "boundary": 19,
+          "collision": 73
+        },
+        "mean_min_clearance_m": 0.23910486139531617,
+        "deployment_parameters": 1211,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.23910486139531617,
+          "median_m": 0.19163164017060108,
+          "p05_m": -0.1477578261001061
+        },
+        "clearance_safe": {
+          "n": 352,
+          "mean_m": 0.2563105518506806,
+          "median_m": 0.21617102867845547,
+          "p05_m": -0.03632144077765831
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          62.0,
+          79.0
+        ]
+      },
+      "gru_m2_large": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_12",
+        "n": 500,
+        "passed": 345,
+        "pass_rate": 0.69,
+        "failure_flags": {
+          "collision": 70,
+          "timeout": 65,
+          "boundary": 20,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 65,
+          "boundary": 20,
+          "collision": 70
+        },
+        "mean_min_clearance_m": 0.23296505607722298,
+        "deployment_parameters": 30171,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.23296505607722298,
+          "median_m": 0.19382550686058092,
+          "p05_m": -0.15789323890438045
+        },
+        "clearance_safe": {
+          "n": 345,
+          "mean_m": 0.26203216080937397,
+          "median_m": 0.219264526746751,
+          "p05_m": -0.041283256800676696
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          61.2,
+          76.8
+        ]
+      },
+      "gru_m2_maxpool_large": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_12",
+        "n": 500,
+        "passed": 351,
+        "pass_rate": 0.702,
+        "failure_flags": {
+          "collision": 68,
+          "timeout": 60,
+          "boundary": 21,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 60,
+          "boundary": 21,
+          "collision": 68
+        },
+        "mean_min_clearance_m": 0.22533684914906213,
+        "deployment_parameters": 31708,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.22533684914906213,
+          "median_m": 0.19907853028926698,
+          "p05_m": -0.15307304509439024
+        },
+        "clearance_safe": {
+          "n": 351,
+          "mean_m": 0.2687879720058838,
+          "median_m": 0.23324669014874044,
+          "p05_m": -0.054532456722414996
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          61.2,
+          79.4
+        ]
+      },
+      "flynav_core": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_12",
+        "n": 300,
+        "passed": 233,
+        "pass_rate": 0.7766666666666666,
+        "failure_flags": {
+          "collision": 61,
+          "timeout": 3,
+          "boundary": 3,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 3,
+          "collision": 61,
+          "boundary": 3
+        },
+        "mean_min_clearance_m": 0.07010969744766143,
+        "deployment_parameters": 905,
+        "clearance_all": {
+          "n": 300,
+          "mean_m": 0.07010969744766143,
+          "median_m": 0.06509337869144508,
+          "p05_m": -0.1769722634295325
+        },
+        "clearance_safe": {
+          "n": 233,
+          "mean_m": 0.13205219949319186,
+          "median_m": 0.11040312802631268,
+          "p05_m": -0.09922558269327518
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          69.33333333333333,
+          86.0
+        ]
+      },
+      "astar_dynamic_mppi": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_12",
+        "n": 100,
+        "passed": 74,
+        "pass_rate": 0.74,
+        "failure_flags": {
+          "collision": 21,
+          "timeout": 3,
+          "boundary": 2,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 3,
+          "collision": 21,
+          "boundary": 2
+        },
+        "mean_min_clearance_m": 0.08817931505347822,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 100,
+          "mean_m": 0.08817931505347822,
+          "median_m": 0.09351056488227721,
+          "p05_m": -0.1796882445826696
+        },
+        "clearance_safe": {
+          "n": 74,
+          "mean_m": 0.1673108058552061,
+          "median_m": 0.15581114582275177,
+          "p05_m": -0.08579503230736177
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          67.0,
+          81.0
+        ]
+      },
+      "astar_dynamic_mppi_64": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_12",
+        "n": 100,
+        "passed": 78,
+        "pass_rate": 0.78,
+        "failure_flags": {
+          "collision": 17,
+          "timeout": 2,
+          "boundary": 3,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 2,
+          "boundary": 3,
+          "collision": 17
+        },
+        "mean_min_clearance_m": 0.0976446380996425,
+        "deployment_parameters": 0,
+        "clearance_all": {
+          "n": 100,
+          "mean_m": 0.0976446380996425,
+          "median_m": 0.07089841948701242,
+          "p05_m": -0.17303691706942895
+        },
+        "clearance_safe": {
+          "n": 78,
+          "mean_m": 0.15641927145268925,
+          "median_m": 0.16968668502154208,
+          "p05_m": -0.08305671895021803
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          70.0,
+          86.0
+        ]
+      }
+    },
+    "300": {
+      "flynav_core_v2": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_15",
+        "n": 500,
+        "passed": 396,
+        "pass_rate": 0.792,
+        "failure_flags": {
+          "collision": 87,
+          "timeout": 4,
+          "boundary": 12,
+          "tilt": 0,
+          "fallen": 1
+        },
+        "exclusive_failures": {
+          "collision": 87,
+          "boundary": 12,
+          "timeout": 4,
+          "fallen": 1
+        },
+        "mean_min_clearance_m": 0.12654860461688042,
+        "deployment_parameters": 912,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.12654860461688042,
+          "median_m": 0.08602536267904301,
+          "p05_m": -0.16519983233153976
+        },
+        "clearance_safe": {
+          "n": 396,
+          "mean_m": 0.19354930974450002,
+          "median_m": 0.14988375928148856,
+          "p05_m": -0.05849371019791917
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          72.0,
+          86.6
+        ]
+      },
+      "gru_m2_matched": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_15",
+        "n": 500,
+        "passed": 345,
+        "pass_rate": 0.69,
+        "failure_flags": {
+          "collision": 62,
+          "timeout": 68,
+          "boundary": 25,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 68,
+          "collision": 62,
+          "boundary": 25
+        },
+        "mean_min_clearance_m": 0.2464607680247453,
+        "deployment_parameters": 1219,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.2464607680247453,
+          "median_m": 0.20678539630124546,
+          "p05_m": -0.15441265894748793
+        },
+        "clearance_safe": {
+          "n": 345,
+          "mean_m": 0.2724979303965514,
+          "median_m": 0.22416109221331632,
+          "p05_m": -0.05284938376553321
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          60.6,
+          77.4
+        ]
+      },
+      "cfc_m2_matched": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_15",
+        "n": 500,
+        "passed": 341,
+        "pass_rate": 0.682,
+        "failure_flags": {
+          "collision": 70,
+          "timeout": 58,
+          "boundary": 31,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 58,
+          "boundary": 31,
+          "collision": 70
+        },
+        "mean_min_clearance_m": 0.21449041207441433,
+        "deployment_parameters": 1211,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.21449041207441433,
+          "median_m": 0.16152711273033657,
+          "p05_m": -0.1507791407345466
+        },
+        "clearance_safe": {
+          "n": 341,
+          "mean_m": 0.23995248793918697,
+          "median_m": 0.19159298815875214,
+          "p05_m": -0.05194835561820538
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          59.8,
+          76.8
+        ]
+      },
+      "gru_m2_large": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_15",
+        "n": 500,
+        "passed": 328,
+        "pass_rate": 0.656,
+        "failure_flags": {
+          "collision": 68,
+          "timeout": 70,
+          "boundary": 34,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 70,
+          "collision": 68,
+          "boundary": 34
+        },
+        "mean_min_clearance_m": 0.21335141876686795,
+        "deployment_parameters": 30171,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.21335141876686795,
+          "median_m": 0.1756496408599943,
+          "p05_m": -0.1541178495882086
+        },
+        "clearance_safe": {
+          "n": 328,
+          "mean_m": 0.2486449059611156,
+          "median_m": 0.21660233162889297,
+          "p05_m": -0.03723878208526409
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          57.8,
+          73.4
+        ]
+      },
+      "gru_m2_maxpool_large": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_15",
+        "n": 500,
+        "passed": 335,
+        "pass_rate": 0.67,
+        "failure_flags": {
+          "collision": 73,
+          "timeout": 62,
+          "boundary": 30,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 62,
+          "boundary": 30,
+          "collision": 73
+        },
+        "mean_min_clearance_m": 0.20886750321626954,
+        "deployment_parameters": 31708,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.20886750321626954,
+          "median_m": 0.16358483900385268,
+          "p05_m": -0.1686525584883303
+        },
+        "clearance_safe": {
+          "n": 335,
+          "mean_m": 0.2568721334433758,
+          "median_m": 0.2077506089719221,
+          "p05_m": -0.040472067350662416
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          58.19500000000001,
+          76.0
+        ]
+      },
+      "flynav_core": {
+        "source": "runs/drosonav_v2_2_perfect/t1/delay_15",
+        "n": 300,
+        "passed": 230,
+        "pass_rate": 0.7666666666666667,
+        "failure_flags": {
+          "collision": 62,
+          "timeout": 0,
+          "boundary": 8,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "collision": 62,
+          "boundary": 8
+        },
+        "mean_min_clearance_m": 0.054221229571077195,
+        "deployment_parameters": 905,
+        "clearance_all": {
+          "n": 300,
+          "mean_m": 0.054221229571077195,
+          "median_m": 0.030022431305874016,
+          "p05_m": -0.17106043661810405
+        },
+        "clearance_safe": {
+          "n": 230,
+          "mean_m": 0.11384587174696525,
+          "median_m": 0.07861900777056763,
+          "p05_m": -0.11540880437347457
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          68.66666666666666,
+          85.0
+        ]
+      }
+    }
+  }
+}

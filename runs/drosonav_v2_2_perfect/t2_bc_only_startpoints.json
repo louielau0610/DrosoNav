@@ -1,0 +1,226 @@
+{
+  "comparison_group": "supplementary_controlled_comparisons",
+  "methods": {
+    "gru_m2_matched_bc_only": {
+      "heldout100": {
+        "n": 500,
+        "passed": 384,
+        "pass_rate": 0.768,
+        "failure_flags": {
+          "collision": 97,
+          "timeout": 18,
+          "boundary": 1,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 18,
+          "collision": 97,
+          "boundary": 1
+        },
+        "mean_min_clearance_m": 0.12254115541895004,
+        "deployment_parameters": 1219,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.12254115541895004,
+          "median_m": 0.12164447380486715,
+          "p05_m": -0.17566986882609562
+        },
+        "clearance_safe": {
+          "n": 384,
+          "mean_m": 0.19536765312943039,
+          "median_m": 0.17271436036986934,
+          "p05_m": -0.09233727463977658
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          68.2,
+          85.0
+        ]
+      },
+      "blind300": {
+        "n": 1500,
+        "passed": 1106,
+        "pass_rate": 0.7373333333333333,
+        "failure_flags": {
+          "collision": 334,
+          "timeout": 60,
+          "boundary": 0,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 60,
+          "collision": 334
+        },
+        "mean_min_clearance_m": 0.07951531708111563,
+        "deployment_parameters": 1219,
+        "clearance_all": {
+          "n": 1500,
+          "mean_m": 0.07951531708111563,
+          "median_m": 0.07895877662358672,
+          "p05_m": -0.18398989643982241
+        },
+        "clearance_safe": {
+          "n": 1106,
+          "mean_m": 0.15282775612237864,
+          "median_m": 0.15014071195058312,
+          "p05_m": -0.10344058852021784
+        },
+        "n_base_layouts": 150,
+        "ci95_pct": [
+          68.66666666666667,
+          78.53333333333333
+        ]
+      },
+      "by_seed": {
+        "101": {
+          "epochs": 20,
+          "selected_epoch": 20,
+          "planar_validation_action_mse": 0.02638292871415615,
+          "heldout_pass": 81,
+          "blind_pass": 229
+        },
+        "202": {
+          "epochs": 20,
+          "selected_epoch": 20,
+          "planar_validation_action_mse": 0.023663433268666267,
+          "heldout_pass": 78,
+          "blind_pass": 218
+        },
+        "303": {
+          "epochs": 20,
+          "selected_epoch": 20,
+          "planar_validation_action_mse": 0.02944496087729931,
+          "heldout_pass": 72,
+          "blind_pass": 213
+        },
+        "404": {
+          "epochs": 20,
+          "selected_epoch": 20,
+          "planar_validation_action_mse": 0.025503763929009438,
+          "heldout_pass": 77,
+          "blind_pass": 225
+        },
+        "505": {
+          "epochs": 20,
+          "selected_epoch": 20,
+          "planar_validation_action_mse": 0.02829389087855816,
+          "heldout_pass": 76,
+          "blind_pass": 221
+        }
+      }
+    },
+    "gru_m2_maxpool_large_bc_only": {
+      "heldout100": {
+        "n": 500,
+        "passed": 430,
+        "pass_rate": 0.86,
+        "failure_flags": {
+          "collision": 51,
+          "timeout": 19,
+          "boundary": 0,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 19,
+          "collision": 51
+        },
+        "mean_min_clearance_m": 0.19895033353786157,
+        "deployment_parameters": 31708,
+        "clearance_all": {
+          "n": 500,
+          "mean_m": 0.19895033353786157,
+          "median_m": 0.17928191454363168,
+          "p05_m": -0.1538371087773009
+        },
+        "clearance_safe": {
+          "n": 430,
+          "mean_m": 0.248195393335326,
+          "median_m": 0.21403055675848992,
+          "p05_m": -0.05297506989232219
+        },
+        "n_base_layouts": 50,
+        "ci95_pct": [
+          78.8,
+          92.2
+        ]
+      },
+      "blind300": {
+        "n": 1500,
+        "passed": 1259,
+        "pass_rate": 0.8393333333333334,
+        "failure_flags": {
+          "collision": 173,
+          "timeout": 67,
+          "boundary": 1,
+          "tilt": 0,
+          "fallen": 0
+        },
+        "exclusive_failures": {
+          "timeout": 67,
+          "collision": 173,
+          "boundary": 1
+        },
+        "mean_min_clearance_m": 0.13269341304528662,
+        "deployment_parameters": 31708,
+        "clearance_all": {
+          "n": 1500,
+          "mean_m": 0.13269341304528662,
+          "median_m": 0.13233232392050076,
+          "p05_m": -0.1685218147005482
+        },
+        "clearance_safe": {
+          "n": 1259,
+          "mean_m": 0.1749310433237654,
+          "median_m": 0.16536520396769522,
+          "p05_m": -0.08313411058262941
+        },
+        "n_base_layouts": 150,
+        "ci95_pct": [
+          80.26666666666667,
+          87.33333333333333
+        ]
+      },
+      "by_seed": {
+        "101": {
+          "epochs": 20,
+          "selected_epoch": 20,
+          "planar_validation_action_mse": 0.015910934656858444,
+          "heldout_pass": 89,
+          "blind_pass": 257
+        },
+        "202": {
+          "epochs": 20,
+          "selected_epoch": 20,
+          "planar_validation_action_mse": 0.012876241467893124,
+          "heldout_pass": 89,
+          "blind_pass": 265
+        },
+        "303": {
+          "epochs": 20,
+          "selected_epoch": 20,
+          "planar_validation_action_mse": 0.016727890819311142,
+          "heldout_pass": 83,
+          "blind_pass": 234
+        },
+        "404": {
+          "epochs": 20,
+          "selected_epoch": 20,
+          "planar_validation_action_mse": 0.01491290982812643,
+          "heldout_pass": 86,
+          "blind_pass": 245
+        },
+        "505": {
+          "epochs": 20,
+          "selected_epoch": 20,
+          "planar_validation_action_mse": 0.017360979691147804,
+          "heldout_pass": 83,
+          "blind_pass": 258
+        }
+      }
+    }
+  },
+  "source": "Existing one-time BC-only evaluations, reused in Phase 3."
+}

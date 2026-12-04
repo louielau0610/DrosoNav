@@ -1,7 +1,7 @@
 """Identical sensing, curriculum and optimizer budgets for FlyNavCore and GRU."""
 
 import argparse
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import json
 import math
 from pathlib import Path
@@ -15,7 +15,7 @@ from torch.utils._pytree import tree_leaves, tree_map
 
 from channel_competition.bio_navigation import BioParameters
 from channel_competition.flynav_core import FlyNavCore, FlyNavCoreConfig, load_core
-from channel_competition.gru_navigation import BodyAwareGRUNetwork, GRU_UNITS, M2_CFC, M2_GRU, M2_GRU_V2, load_gru
+from channel_competition.gru_navigation import BodyAwareGRUNetwork, GRU_UNITS, M2_CFC, M2_GRU, M2_GRU_V2, TRACK_ATTN, load_gru
 from channel_competition.paper_proxy import REWARD, REWARD_V2, advance, initial_plant, pack_worlds, sense
 from channel_competition.paper_worlds import approach_curriculum, curriculum_batch, egress_batch, validation_suite, VALIDATION_LAYOUT_SEED
 from common.experiment import save_json
@@ -39,7 +39,13 @@ V2_METHODS = {
     ),
 }
 DEFAULT_METHODS = (*CAPACITY, "gru_matched", "gru_large")
-METHODS = (*CAPACITY, *GRU_UNITS, *RETRAIN, *V2_METHODS)
+BC_BASES = ("gru_m2_matched", "gru_m2_maxpool_large")
+BC_PPO = {f"{m}_bc_ppo": m for m in BC_BASES}
+BC_PPO_FT = {f"{m}_bc_ppo_ft": m for m in BC_BASES}
+BC_START = BC_PPO | BC_PPO_FT
+FT_WARMUP = 5
+RANDINIT = "flynav_core_v2_randinit"
+METHODS = (*CAPACITY, *GRU_UNITS, *RETRAIN, *V2_METHODS, RANDINIT, *BC_START)
 SEEDS = (101, 202, 303)
 DEFAULT_OUTPUT = Path("runs/flynav_core")
 
@@ -62,7 +68,25 @@ class TrainingSchedule:
     timeout_penalty: float = 12.0
 
 
+def method_schedule(method, schedule):
+    if method in BC_PPO_FT:
+        return replace(schedule, learning_rate=1e-3, actor_lr_factor=0.3)
+    return schedule
+
+
 def new_model(method):
+    method = BC_START.get(method, method)
+    if method == RANDINIT:
+        model = FlyNavCore(FlyNavCoreConfig(dynamic_v2=True))
+        with torch.no_grad():
+            for name, value in model.named_parameters():
+                if name.startswith("critic.") or name == "log_std":
+                    continue
+                if name.endswith(".weight"):
+                    torch.nn.init.xavier_uniform_(value)
+                else:
+                    value.normal_(0., .35)
+        return model
     if method in V2_METHODS:
         return FlyNavCore(FlyNavCoreConfig(**V2_METHODS[method]))
     if method in RETRAIN:
@@ -70,7 +94,7 @@ def new_model(method):
     if method in CAPACITY:
         return FlyNavCore(FlyNavCoreConfig(units=CAPACITY[method]))
     architecture = (
-        M2_CFC if method == "cfc_m2_matched"
+        TRACK_ATTN if method == "track_attn_gru_m2" else M2_CFC if method == "cfc_m2_matched"
         else M2_GRU_V2 if method == "gru_m2_maxpool_large"
         else M2_GRU if method.startswith("gru_m2_")
         else None
@@ -285,24 +309,37 @@ def optimizer_steps(config):
     return config.epochs * (config.steps // config.window) * (config.batch // config.minibatch_lanes)
 
 
-def anneal(optimizer, config, fraction):
+def anneal(optimizer, config, fraction, *, round_index=None):
     rate = config.learning_rate * (0.12 + 0.88 * (1.0 + math.cos(math.pi * fraction)) / 2)
     for group in optimizer.param_groups:
-        group["lr"] = rate * group["lr_factor"] * group.get("kl_scale", 1.0)
+        group_rate = rate
+        warmup = group.get("bc_warmup_rounds", 0)
+        if warmup and round_index is None:
+            raise ValueError("BC fine-tuning requires the 1-based training round")
+        if warmup and round_index <= warmup:
+            group_rate = config.learning_rate * round_index / warmup
+        group["lr"] = group_rate * group["lr_factor"] * group.get("kl_scale", 1.0)
 
 
 def adjust_actor_rate(optimizer, kl):
-    # Same bounded feedback law for every architecture. Adam saves kl_scale
-    # with its parameter groups, including when a run resumes.
+    # Adam saves the feedback scale and the chosen schedule in its groups
+    # so feedback survives a resumed run.
     actor = optimizer.param_groups[0]
-    factor = 1.25 if kl < 0.005 else 0.8 if kl > 0.04 else 1.0
-    actor["kl_scale"] = min(4.0, max(0.12, factor * actor.get("kl_scale", 1.0)))
+    ft = "bc_warmup_rounds" in actor
+    factor = 1.0
+    if kl > 0.04:
+        factor = .8
+    elif not ft and kl < .005:
+        factor = 1.25
+    actor["kl_scale"] = min(1.0 if ft else 4.0, max(0.12, factor * actor.get("kl_scale", 1.0)))
 
 
-def create_optimizer(model, config, device):
+def create_optimizer(model, config, device, *, method=None):
     actor = [p for n, p in model.named_parameters() if not n.startswith("critic.")]
     groups = [dict(params=actor, lr_factor=config.actor_lr_factor),
               dict(params=model.critic.parameters(), lr_factor=1.0)]
+    if method in BC_PPO_FT:
+        groups[0]["bc_warmup_rounds"] = FT_WARMUP
     return torch.optim.Adam(groups, lr=config.learning_rate, fused=device.type == "cuda")
 
 
@@ -323,10 +360,11 @@ def checkpoint(folder, model, optimizer, method, seed, config, rows, round_index
     return path
 
 
-def train_one(output, method, seed, config, device, graphs, resume, approach_parent=None, *, profile="v1", action_delay_max=None):
+def train_one(output, method, seed, config, device, graphs, resume, approach_parent=None, *, profile="v1", action_delay_max=None, initial_policy=None):
     torch.manual_seed(seed)
     model = new_model(method).to(device)
-    optimizer = create_optimizer(model, config, device)
+    config = method_schedule(method, config)
+    optimizer = create_optimizer(model, config, device, method=method)
     folder = output / "train" / method / f"seed_{seed}"
     folder.mkdir(parents=True, exist_ok=True)
     v2_profile = profile == "v2"
@@ -351,6 +389,22 @@ def train_one(output, method, seed, config, device, graphs, resume, approach_par
     elif delay_max > 0:
         reward_options["action_delay_max"] = delay_max
         provenance["action_delay_max"] = delay_max
+    if method in (*BC_START, RANDINIT):
+        if profile != "v2" or initial_policy is None or approach_parent is not None:
+            raise ValueError("Supplement training requires the matching initial policy and profile v2")
+        initial = torch.load(initial_policy, map_location=device, weights_only=True)
+        expected = BC_START[method] + "_bc_only" if method in BC_START else RANDINIT + "_round0"
+        if (initial["training"]["method"], initial["training"]["seed"], initial["round_index"],
+            initial["architecture"]) != (expected, seed, 0, model.architecture):
+            raise ValueError(f"Wrong initial policy for {method}/{seed}")
+        model.load_state_dict(initial["model"])
+        provenance.update(initialization=expected, initial_checkpoint=str(initial_policy))
+        if method in BC_PPO_FT:
+            provenance["actor_feedback"] = dict(warmup_rounds=FT_WARMUP, kl_high=.04,
+                                                cooling_factor=.8, kl_scale_min=.12, kl_scale_max=1.,
+                                                low_kl_recovery=False)
+    if method in (*BC_START, RANDINIT, "track_attn_gru_m2"):
+        provenance["comparison_group"] = "supplementary_controlled_comparisons"
     prior_interactions, prior_updates = 0, 0
     if approach_parent is not None:
         parent = torch.load(approach_parent, map_location=device, weights_only=True)
@@ -368,12 +422,32 @@ def train_one(output, method, seed, config, device, graphs, resume, approach_par
         prior = payload["training"]
         if (prior["schedule"] != asdict(config) or prior["reward"] != provenance.get("reward", REWARD)
                 or prior.get("parent") != provenance.get("parent")
+                or prior.get("initial_checkpoint") != provenance.get("initial_checkpoint")
+                or prior.get("actor_feedback") != provenance.get("actor_feedback")
                 or prior.get("profile", "v1") != profile
                 or prior.get("action_delay_max", 0) != delay_max):
             raise ValueError("The resumed schedule or reward differs from the saved run")
         model.load_state_dict(payload["model"])
         optimizer.load_state_dict(payload["optimizer"])
         begin, rows = payload["round_index"], payload["curves"]
+        if method in (*BC_START, RANDINIT, "track_attn_gru_m2"):
+            # Recover a curve write interrupted immediately after its checkpoint was committed.
+            staged_curve = folder / "learning_curve.pending"
+            save_json(staged_curve, rows)
+            staged_curve.replace(folder / "learning_curve.json")
+        log = folder / "ppo.jsonl"
+        if method in (*BC_START, RANDINIT, "track_attn_gru_m2") and log.exists():
+            kept = []
+            for line in log.read_text().splitlines():
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError:
+                    break
+                if record["round"] <= begin:
+                    kept.append(line)
+            staged = log.with_suffix(".pending")
+            staged.write_text("".join(line + "\n" for line in kept))
+            staged.replace(log)
     else:
         begin, rows = 0, []
     cases, rng = validation_suite(config.validation_pairs, v2=v2_profile)
@@ -409,10 +483,13 @@ def train_one(output, method, seed, config, device, graphs, resume, approach_par
         world = pack_worlds(specs, rng, config.steps, device, randomized=True,
                             potential_horizon_m=config.potential_horizon_m, timeout_penalty=config.timeout_penalty, **reward_options)
         noise, explore = rollout_noise(config.steps, config.batch, device, 700_000 + seed * 100 + layout_index)
-        anneal(optimizer, config, fraction)
+        anneal(optimizer, config, fraction, round_index=index)
         explore[..., 0] *= 1.35 - 0.35 * fraction
         loss = train_round(model, world, noise, explore, config, runners, rng)
         loss["actor_lr"] = optimizer.param_groups[0]["lr"]
+        if method in BC_PPO_FT:
+            loss["critic_lr"] = optimizer.param_groups[1]["lr"]
+            loss["kl_scale_used"] = optimizer.param_groups[0].get("kl_scale", 1.)
         adjust_actor_rate(optimizer, loss["approx_kl"])
         if not math.isfinite(loss["loss"]):
             raise FloatingPointError(f"Nonfinite training loss in {method}, seed {seed}, round {index}")
@@ -524,6 +601,7 @@ def main():
     parser.add_argument("--models", nargs="+", choices=METHODS, default=DEFAULT_METHODS)
     parser.add_argument("--seeds", nargs="+", type=int, default=SEEDS)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--initial-policy", type=Path, help="Seed-matched supplement starting weights")
     parser.add_argument("--approach-parent-dir", type=Path,
                         help="Continue seed-matched scratch policies on progressive legal approaches and full routes")
     parser.add_argument("--validation-route-axis", action="store_true",
@@ -574,13 +652,13 @@ def main():
             parent = (args.approach_parent_dir / "train" / method / f"seed_{seed}" / "selected.pt"
                       if args.approach_parent_dir else None)
             train_one(args.output, method, seed, schedule, device, device.type == "cuda" and not args.eager,
-                      args.resume, parent, profile=args.profile, action_delay_max=args.action_delay_max)
+                      args.resume, parent, profile=args.profile, action_delay_max=args.action_delay_max, initial_policy=args.initial_policy)
             target = args.output / "trained_models" / f"{method}_s{seed}.pt"
             target.parent.mkdir(exist_ok=True)
             staged = target.with_suffix(".pending")
             shutil.copyfile(args.output / "train" / method / f"seed_{seed}" / "selected.pt", staged)
             staged.replace(target)
-            save_curves(args.output, schedule)
+            save_curves(args.output, method_schedule(method, schedule))
             if device.type == "cuda":
                 torch.cuda.empty_cache()
 

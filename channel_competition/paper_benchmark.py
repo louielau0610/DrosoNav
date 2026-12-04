@@ -346,6 +346,8 @@ def benchmark_suite():
 
 
 CONTROLLER_PRESETS = {
+    "orca_3dlp": dict(controller="orca_3dlp"),
+    "c3bf_qp_cal": dict(controller="c3bf_qp_cal"),
     "orca": dict(controller="orca"),
     "c3bf_qp": dict(controller="c3bf_qp"),
     "v37": dict(controller="bio_direct", controller_label="v37"),
@@ -413,6 +415,12 @@ TRAIN_SEEDS = (101, 202, 303)
 TRAINED = ("flynav_core", "gru_matched", "gru_large")
 P1_TRAINED = ("flynav_core_retrain_undirected_yield", "gru_m2_matched", "flynav_core_retrain_single_timescale",
               "cfc_m2_matched")
+SUPPLEMENT_TRAINED = (
+    "flynav_core_v2_randinit", "flynav_core_v2_randinit_round0", "track_attn_gru_m2",
+    "gru_m2_matched_bc_only", "gru_m2_maxpool_large_bc_only",
+    "gru_m2_matched_bc_ppo", "gru_m2_maxpool_large_bc_ppo",
+    "gru_m2_matched_bc_ppo_ft", "gru_m2_maxpool_large_bc_ppo_ft",
+)
 V2_TRAINED = (
     "flynav_core_v2",
     "flynav_core_v2_retrain_undirected_yield",
@@ -440,10 +448,23 @@ V2_ABLATIONS = {
     "core_v2_no_retreat_turn": dict(no_yield_retreat_ablation=True, no_yield_steering_ablation=True),
     "core_v2_single_timescale": dict(single_timescale_ablation=True),
 }
+SUPPLEMENT_LESIONS = {
+    "v2_no_aperture_corridor": dict(m2_no_aperture_corridor_ablation=True),
+    "v2_undirected_yield": dict(mask_only_yield_ablation=True, undirected_yield_trigger=True),
+    "v2_global_clamp": dict(global_clamp_ablation=True),
+    "v2_no_intent_no_mutual_inhib": dict(no_intent_ablation=True, no_mutual_inhibition_ablation=True),
+    "v2_no_pfl3": dict(no_pfl3_ablation=True),
+    "v2_no_mutual_inhib": dict(no_mutual_inhibition_ablation=True),
+    "v2_no_self_excit": dict(no_self_excitation_ablation=True),
+}
 SEEDED_ABLATIONS = {
     f"{name}_s{seed}": (seed, flags)
     for name, flags in (CORE_ABLATIONS | P0_ABLATIONS | BIO_ABLATIONS | V2_ABLATIONS).items() for seed in TRAIN_SEEDS
 }
+SEEDED_ABLATIONS.update({
+    f"{method}_s{seed}": (seed, flags) for method, flags in SUPPLEMENT_LESIONS.items()
+    for seed in (*TRAIN_SEEDS, 404, 505)
+})
 CAPACITIES = ("flynav_core_u4", "flynav_core_u16")
 FORMAL_BASELINES = ("v38_full", "v37", "astar_dynamic_mppi", "astar_dynamic_mppi_64", "astar_dwa", "apf")
 FORMAL_METHODS = (
@@ -465,7 +486,7 @@ def resolve_controller(name, models, runtime_dir, reuse_graphs, *, telemetry=Tru
     seed, options = SEEDED_ABLATIONS.get(name, (101, (CORE_ABLATIONS | P0_ABLATIONS | BIO_ABLATIONS | V2_ABLATIONS).get(name)))
     base_name = name.rsplit("_s", 1)[0] if name in SEEDED_ABLATIONS else name
     if options is not None:
-        selected = f"flynav_core_v2_s{seed}" if base_name in V2_ABLATIONS else f"flynav_core_s{seed}"
+        selected = f"flynav_core_v2_s{seed}" if base_name in V2_ABLATIONS or base_name in SUPPLEMENT_LESIONS else f"flynav_core_s{seed}"
     else:
         selected = name
     path = models / f"{selected}.pt"
@@ -473,7 +494,9 @@ def resolve_controller(name, models, runtime_dir, reuse_graphs, *, telemetry=Tru
     controller = "flynav_core" if selected.startswith("flynav_core") else "gru"
     if not reuse_graphs or not graph.is_file():
         model, _ = load_core(path, options) if controller == "flynav_core" else load_gru(path)
-        export_policy(model, graph, telemetry=telemetry)
+        pending = graph.with_suffix(".pending.onnx")
+        export_policy(model, pending, telemetry=telemetry)
+        pending.replace(graph)
     return dict(
         controller=controller, controller_label=name, controller_checkpoint=str(path.resolve()),
         controller_runtime=str(graph.resolve()), controller_backend=backend, core_config=options,
@@ -504,6 +527,8 @@ def _run_one(args):
     trace_mask_probe = pattern in ("arc", "rear") and preset_name in ("core_mask_only_yield", "core_undirected_yield")
     plan["trace_activity"] = CORE_ACTIVITY if trace_mask_probe or (keep_mechanism and preset_name in (
         "flynav_core_s101", "core_global_clamp")) else ()
+    if "supplement_trace" in preset:
+        plan["trace_activity"] = preset["supplement_trace"]
     ep_dir = Path(folder) / preset_name / case["spec"]["name"]
     ep_dir.mkdir(parents=True, exist_ok=True)
     row = navigate((ep_dir, case["spec"], case["seed"], plan, False))
@@ -535,6 +560,8 @@ def _run_one(args):
         source=row["source"], neural_trace=row["controller"]["trace"], contact_events=row["contact_events"],
         actual_initial_pose=row["actual_initial_pose"],
     )
+    if "comparison_group" in preset:
+        result["comparison_group"] = preset["comparison_group"]
     staged = ep_dir / "paper_episode.pending"
     for field in ("infeasible_decisions", "slack_active", "hard_satisfied"):
         if field in row["controller_budget"]:
@@ -583,7 +610,7 @@ def physical_validation_suite():
 
 
 def compatible_extension(previous, requested):
-    keys = ("planner_tuning", "suite", "cases", "models", "bio_checkpoint", "protocol_round", "layout_seed")
+    keys = ("comparison_group", "planner_tuning", "suite", "cases", "models", "bio_checkpoint", "protocol_round", "layout_seed")
     return (all(previous.get(k) == requested.get(k) for k in keys)
             and previous.get("onnx_backend", "onnxruntime") == requested.get("onnx_backend", "onnxruntime")
             and previous.get("command_delay_steps", 0) == requested.get("command_delay_steps", 0)
@@ -600,7 +627,7 @@ def main():
         nargs="+",
         choices=(*CONTROLLER_PRESETS, *P0_INITIAL, *P0_ABLATIONS, *BIO_ABLATIONS, *V2_ABLATIONS, *SEEDED_ABLATIONS,
                  *(m for m in FORMAL_METHODS if m not in CONTROLLER_PRESETS),
-                 *(f"{m}_s{s}" for m in (*P1_TRAINED, "gru_m2_large", *V2_TRAINED) for s in (*TRAIN_SEEDS, 404, 505)),
+                 *(f"{m}_s{s}" for m in (*P1_TRAINED, "gru_m2_large", *V2_TRAINED, *SUPPLEMENT_TRAINED) for s in (*TRAIN_SEEDS, 404, 505)),
                  "flynav_core_egress_s101", "flynav_core_contours_s101", "flynav_core_coupled_s101",
                  "flynav_core_domain_s101"),
     )
@@ -608,6 +635,7 @@ def main():
                         help="Override layout seed for heldout100 suite (e.g. blind confirmation seeds)")
     parser.add_argument("--command-delay-steps", type=int, default=0,
                         help="Extra 50 Hz command delay steps for closed-loop delay stress testing (5=100ms, 10=200ms)")
+    parser.add_argument("--comparison-group", choices=("supplementary_controlled_comparisons",))
     parser.add_argument("--planner-tuning", type=json.loads, default={},
                         help="JSON mapping of geometric controller names to calibration settings")
     parser.add_argument("--families", nargs="+", default=None)
@@ -643,6 +671,8 @@ def main():
                 bio_checkpoint=str(args.checkpoint.resolve()))
     if args.command_delay_steps > 0:
         plan["command_delay_steps"] = args.command_delay_steps
+    if args.comparison_group:
+        plan["comparison_group"] = args.comparison_group
     if args.planner_tuning:
         plan["planner_tuning"] = args.planner_tuning
     if args.backend != "onnxruntime":
@@ -685,6 +715,8 @@ def main():
                     raise FileNotFoundError(previous)
                 if p not in presets:
                     presets[p] = resolve_controller(p, args.models, runtime, args.resume, backend=args.backend)
+                    if args.comparison_group:
+                        presets[p] = dict(presets[p], comparison_group=args.comparison_group)
                     if p in args.planner_tuning:
                         presets[p] = dict(presets[p], planner_tuning=args.planner_tuning[p])
                     if args.command_delay_steps > 0:
@@ -709,7 +741,7 @@ def main():
         dict(suite=args.suite, layout_seed=plan.get("layout_seed"), protocol_round=plan.get("protocol_round"),
              workers=args.workers, backend=args.backend,
              wall_seconds=time.perf_counter() - t0, controllers=list(preset_names),
-             summary=summary, episodes=rows),
+             summary=summary, episodes=rows, **({"comparison_group": args.comparison_group} if args.comparison_group else {})),
     )
     staged.replace(summary_path)
     print("\n=== BENCHMARK SUMMARY ===")

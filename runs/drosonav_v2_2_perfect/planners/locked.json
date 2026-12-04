@@ -1,0 +1,63 @@
+{
+  "locked_at_utc": "2026-12-03T08:15:25.177012+00:00",
+  "layout_seeds": [
+    5000113,
+    5000227
+  ],
+  "grid": {
+    "c3bf_qp_cal": [
+      {
+        "margin": 0.02,
+        "barrier_gain": 0.5,
+        "slack_penalty": 25.0
+      },
+      {
+        "margin": 0.02,
+        "barrier_gain": 0.5,
+        "slack_penalty": 100.0
+      },
+      {
+        "margin": 0.02,
+        "barrier_gain": 1.5,
+        "slack_penalty": 25.0
+      },
+      {
+        "margin": 0.02,
+        "barrier_gain": 1.5,
+        "slack_penalty": 100.0
+      }
+    ],
+    "orca_3dlp": [
+      {
+        "margin": 0.02,
+        "horizon": 1.5
+      },
+      {
+        "margin": 0.02,
+        "horizon": 3.0
+      },
+      {
+        "margin": 0.06,
+        "horizon": 1.5
+      },
+      {
+        "margin": 0.06,
+        "horizon": 3.0
+      }
+    ]
+  },
+  "selected": {
+    "c3bf_qp_cal": {
+      "margin": 0.02,
+      "barrier_gain": 0.5,
+      "slack_penalty": 25.0
+    },
+    "orca_3dlp": {
+      "margin": 0.02,
+      "horizon": 1.5
+    }
+  },
+  "cone_form": "Outside cover discs h=p.q+(sqrt(q.q+0.01^2)-0.01)*sqrt(p.p-R^2); row enforces h_dot+gain*h. Inside use squared-distance recovery.",
+  "qp_metric": "Each nonconstant barrier row is normalized in forward-cover-disc velocity coordinates before shared-slack penalization. Command and acceleration bounds are hard.",
+  "orca_fallback": "For an infeasible half-plane intersection, minimize maximum normalized violation over v, angular velocity and nonnegative slack under hard actuator bounds. Break ties by distance to the preferred command."
+}

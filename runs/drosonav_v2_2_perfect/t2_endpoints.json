@@ -1,0 +1,222 @@
+[
+  {
+    "method": "flynav_core_v2_randinit",
+    "seed": 101,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/flynav_core_v2_randinit_s101.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.025,
+    "final_validation": 0.55,
+    "peak_validation": 0.575
+  },
+  {
+    "method": "flynav_core_v2_randinit",
+    "seed": 202,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/flynav_core_v2_randinit_s202.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.0,
+    "final_validation": 0.85,
+    "peak_validation": 0.85
+  },
+  {
+    "method": "flynav_core_v2_randinit",
+    "seed": 303,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/flynav_core_v2_randinit_s303.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.0,
+    "final_validation": 0.0,
+    "peak_validation": 0.0
+  },
+  {
+    "method": "flynav_core_v2_randinit",
+    "seed": 404,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/flynav_core_v2_randinit_s404.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.0,
+    "final_validation": 0.15,
+    "peak_validation": 0.15
+  },
+  {
+    "method": "flynav_core_v2_randinit",
+    "seed": 505,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/flynav_core_v2_randinit_s505.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.0,
+    "final_validation": 0.525,
+    "peak_validation": 0.525
+  },
+  {
+    "method": "gru_m2_matched_bc_ppo",
+    "seed": 101,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_ppo_s101.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.55,
+    "final_validation": 0.65,
+    "peak_validation": 0.7
+  },
+  {
+    "method": "gru_m2_matched_bc_ppo",
+    "seed": 202,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_ppo_s202.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.425,
+    "final_validation": 0.7,
+    "peak_validation": 0.725
+  },
+  {
+    "method": "gru_m2_matched_bc_ppo",
+    "seed": 303,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_ppo_s303.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.475,
+    "final_validation": 0.725,
+    "peak_validation": 0.825
+  },
+  {
+    "method": "gru_m2_matched_bc_ppo",
+    "seed": 404,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_ppo_s404.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.575,
+    "final_validation": 0.675,
+    "peak_validation": 0.75
+  },
+  {
+    "method": "gru_m2_matched_bc_ppo",
+    "seed": 505,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_matched_bc_ppo_s505.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.55,
+    "final_validation": 0.7,
+    "peak_validation": 0.775
+  },
+  {
+    "method": "gru_m2_maxpool_large_bc_ppo",
+    "seed": 101,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_ppo_s101.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.6,
+    "final_validation": 0.675,
+    "peak_validation": 0.7
+  },
+  {
+    "method": "gru_m2_maxpool_large_bc_ppo",
+    "seed": 202,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_ppo_s202.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.675,
+    "final_validation": 0.675,
+    "peak_validation": 0.7
+  },
+  {
+    "method": "gru_m2_maxpool_large_bc_ppo",
+    "seed": 303,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_ppo_s303.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.65,
+    "final_validation": 0.725,
+    "peak_validation": 0.725
+  },
+  {
+    "method": "gru_m2_maxpool_large_bc_ppo",
+    "seed": 404,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_ppo_s404.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.625,
+    "final_validation": 0.1,
+    "peak_validation": 0.625
+  },
+  {
+    "method": "gru_m2_maxpool_large_bc_ppo",
+    "seed": 505,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/gru_m2_maxpool_large_bc_ppo_s505.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.625,
+    "final_validation": 0.0,
+    "peak_validation": 0.625
+  },
+  {
+    "method": "track_attn_gru_m2",
+    "seed": 101,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/track_attn_gru_m2_s101.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.0,
+    "final_validation": 0.675,
+    "peak_validation": 0.7
+  },
+  {
+    "method": "track_attn_gru_m2",
+    "seed": 202,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/track_attn_gru_m2_s202.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.0,
+    "final_validation": 0.6,
+    "peak_validation": 0.625
+  },
+  {
+    "method": "track_attn_gru_m2",
+    "seed": 303,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/track_attn_gru_m2_s303.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.0,
+    "final_validation": 0.725,
+    "peak_validation": 0.8
+  },
+  {
+    "method": "track_attn_gru_m2",
+    "seed": 404,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/track_attn_gru_m2_s404.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.0,
+    "final_validation": 0.6,
+    "peak_validation": 0.675
+  },
+  {
+    "method": "track_attn_gru_m2",
+    "seed": 505,
+    "path": "runs/drosonav_v2_2_perfect/trained_models/track_attn_gru_m2_s505.pt",
+    "round": 200,
+    "environment_steps": 3276800,
+    "optimizer_steps": 12800,
+    "first_validation": 0.0,
+    "final_validation": 0.775,
+    "peak_validation": 0.775
+  }
+]

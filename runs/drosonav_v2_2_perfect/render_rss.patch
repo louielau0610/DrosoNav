@@ -1,0 +1,22 @@
+--- a/scripts/render_rss.py
++++ b/scripts/render_rss.py
+@@ -740,11 +740,14 @@
+ 
+ 
+ if __name__ == "__main__":
++    import sys
++    name = "drosonav_v2_2_perfect"
++    candidates = (PAPER / "runs" / name, PAPER / name, PAPER.parent, REPO / "runs" / name)
++    supplement = next(p for p in candidates if (p / "paper_primary.json").is_file())
++    EVID_V2 = supplement / "paper" / "figure_inputs"
++    sys.path.insert(0, str(supplement))
++    from render_rss_supplement import render_supplement
+     setup_style()
+-    build_table1_blind300()
+-    build_table2_compute()
+     render_fig1_overview()
+     render_fig2_blind300()
+-    render_fig3_mechanisms_combined()
+-    render_fig4_delay_transfer()
+-    print("Successfully built all DrosoNav RSS tables and figures in", PAPER)
++    render_supplement(supplement, FIG_OUT, TAB_OUT)

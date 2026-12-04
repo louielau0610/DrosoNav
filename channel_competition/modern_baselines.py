@@ -124,11 +124,75 @@ def cone_planes(position, other_velocity, radius, twist, nominal, arm, dt):
     return normals, bounds
 
 
+def regular_cone_planes(position, velocity, radius, twist, nominal, arm, dt, gain):
+    """Collision cone with a differentiable lower bound on relative speed near rest.
+
+    Compute h = p.q + (sqrt(q.q + eps^2) - eps) * sqrt(p.p - R^2).
+    The control row represents h_dot + gain*h for the measured disc velocity.
+    Inside the cover disc, use the distance barrier until the cone is defined again.
+    """
+    jac = np.array([1., arm])
+    q = velocity - jac * twist
+    radial = np.sum(position * position, axis=1) - radius**2
+    tangent = np.sqrt(np.maximum(radial, 1e-8))
+    eps = .01
+    q2 = np.sum(q*q, axis=1)
+    speed_norm = np.sqrt(q2 + eps**2)
+    speed = q2 / (speed_norm + eps)
+    dot = np.sum(position*q, axis=1)
+    gradient = position + tangent[:, None] * q / speed_norm[:, None]
+    barrier = dot + speed * tangent
+    v, w = twist
+    drift = np.array([-arm*w*w, v*w]) - jac*twist/dt
+    normals = -gradient*jac/dt
+    bounds = gradient @ drift - q2 - speed*dot/tangent - gain*barrier
+    overlap = radial <= 1e-8
+    normals[overlap] = -position[overlap]*jac
+    bounds[overlap] = -(position[overlap]*velocity[overlap]).sum(1) - .5*gain*radial[overlap]
+    return normals,bounds
+
+
+def normalized_rows(normals, bounds, scale):
+    # Distance to a non-degenerate plane in (v, arm*w), in m/s. Constant rows
+    # keep their original residual and can express a conflict at zero control authority.
+    length = np.linalg.norm(normals/scale,axis=1)
+    divisor = np.where(length > 1e-9, length, 1.)
+    return normals/divisor[:,None], bounds/divisor
+
+
+def minimax_velocity(nominal, scale, low, high, normals, bounds):
+    """ORCA infeasible-case 3D linear program in two velocities and maximum violation.
+
+    Actuator bounds remain hard. Among all minimum-violation points use the closest
+    point to the preferred velocity. The third coordinate is slack in velocity units.
+    """
+    from scipy.optimize import linprog, OptimizeWarning
+    import warnings
+
+    scaled, rhs = normalized_rows(normals,bounds,scale)
+    a = scaled / scale
+    limits = list(zip(scale*low,scale*high)) + [(0.,None)]
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", OptimizeWarning)
+        lp = linprog([0.,0.,1.], A_ub=np.column_stack((-a,-np.ones(len(rhs)))), b_ub=-rhs,
+                     bounds=limits,method="highs",options={"threads":1})
+    if not lp.success:
+        raise ArithmeticError(lp.message)
+    relaxation = max(lp.x[2], (rhs-a@lp.x[:2]).max(initial=0.))
+    hard = np.vstack((np.eye(2),-np.eye(2)))
+    target = project_velocity(nominal*scale,np.vstack((hard,a)),
+                              np.r_[scale*low,-scale*high,rhs-relaxation-1e-9])
+    if target is None:
+        target = lp.x[:2]
+    return np.clip(target / scale, low, high)
+
+
 @dataclass(frozen=True)
 class PlannerTuning:
     margin: float = .02
     horizon: float = 2.4
     slack_penalty: float = 10.
+    barrier_gain: float = 1.
 
 
 def soft_velocity(nominal, scale, low, high, normals, bounds, penalty):
@@ -210,7 +274,7 @@ class LocalPlanner:
         twist = ego[4:6] * np.array([.75, 1.1])
         low = np.array([-p.reverse_limit_mps, -p.turn_limit_rps])
         high = np.array([p.forward_limit_mps, p.turn_limit_rps])
-        if self.method == "c3bf_qp":
+        if self.method in ("c3bf_qp", "c3bf_qp_cal"):
             delta = dt * np.array([self.settings.linear_acceleration, self.settings.angular_acceleration])
             low = np.clip(twist - delta, low, high)
             high = np.clip(twist + delta, [-p.reverse_limit_mps, -p.turn_limit_rps], high)
@@ -228,7 +292,7 @@ class LocalPlanner:
         radii += np.hypot(half, FOOTPRINT[1]) + self.tuning.margin
         for arm in (-2 * half, 0., 2 * half):
             position = points - [arm, 0.]
-            if self.method == "orca":
+            if self.method in ("orca", "orca_3dlp"):
                 jac = np.array([1., arm])
                 current = jac * twist
                 normal, correction = orca_planes(position, current - velocities, radii, dt,
@@ -236,20 +300,28 @@ class LocalPlanner:
                 normals.append(normal * jac)
                 bounds.append(normal @ current + correction)
             else:
-                normal, bound = cone_planes(position, velocities, radii, twist, nominal, arm, dt)
+                if self.method == "c3bf_qp_cal":
+                    normal, bound = regular_cone_planes(position, velocities, radii, twist, nominal, arm, dt,
+                                                        self.tuning.barrier_gain)
+                else:
+                    normal, bound = cone_planes(position, velocities, radii, twist, nominal, arm, dt)
                 normals.append(normal)
                 bounds.append(bound)
         # QP metric is planar velocity at the forward cover-disc center.
         scale = np.array([1., 2 * half])
-        if self.method == "c3bf_qp":
-            command, slack = soft_velocity(nominal, scale, low, high, np.vstack(normals[2:]),
-                                           np.concatenate(bounds[2:]), self.tuning.slack_penalty)
+        if self.method in ("c3bf_qp", "c3bf_qp_cal"):
+            rows,rhs = np.vstack(normals[2:]), np.concatenate(bounds[2:])
+            if self.method == "c3bf_qp_cal":
+                rows,rhs = normalized_rows(rows,rhs,scale)
+            command, slack = soft_velocity(nominal, scale, low, high, rows,rhs,self.tuning.slack_penalty)
             self.slack_active += int(slack > 1e-4)
             self.hard_satisfied += int(np.all(command >= low - 1e-8) and np.all(command <= high + 1e-8))
             return command
         solution = project_velocity(nominal * scale, np.vstack(normals) / scale, np.concatenate(bounds))
         if solution is None:
             self.infeasible += 1
+            if self.method == "orca_3dlp":
+                return minimax_velocity(nominal,scale,low,high,np.vstack(normals[2:]),np.concatenate(bounds[2:]))
             return np.clip(np.zeros(2), low, high)
         return solution / scale
 
@@ -268,4 +340,4 @@ class ModernNavigator(BioNavigator):
         return dict(architecture=self.model.method, trainable_parameters=0, controller_updates=self.updates,
                     infeasible_decisions=self.model.infeasible,
                     **(dict(slack_active=self.model.slack_active, hard_satisfied=self.model.hard_satisfied)
-                       if self.model.method == "c3bf_qp" else {}))
+                       if self.model.method in ("c3bf_qp", "c3bf_qp_cal") else {}))

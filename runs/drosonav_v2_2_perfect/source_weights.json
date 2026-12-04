@@ -1,0 +1,346 @@
+{
+  "verified_at": "2026-12-02T17:38:47.038817+08:00",
+  "branch": "feat/drosonav-rss-supplement",
+  "initial_pytest": "85 passed, 19 warnings, 14 subtests passed in 23.54s",
+  "locked_primary_methods": [
+    "flynav_core_v2",
+    "flynav_core_v2_retrain_undirected_yield",
+    "flynav_core_v2_retrain_no_retreat_turn",
+    "flynav_core_v2_retrain_single_timescale",
+    "gru_m2_maxpool_large",
+    "gru_m2_large",
+    "gru_m2_matched",
+    "cfc_m2_matched"
+  ],
+  "preregistered_holm_family": [
+    "flynav_core_v2_retrain_undirected_yield",
+    "flynav_core_v2_retrain_no_retreat_turn",
+    "flynav_core_v2_retrain_single_timescale",
+    "gru_m2_maxpool_large",
+    "gru_m2_large",
+    "gru_m2_matched",
+    "cfc_m2_matched"
+  ],
+  "weights": [
+    {
+      "path": "runs/drosonav_v2_2/trained_models/flynav_core_v2_s101.pt",
+      "method": "flynav_core_v2",
+      "seed": 101,
+      "deployment_parameters": 912,
+      "recurrent_scalars": 81,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/flynav_core_v2_s202.pt",
+      "method": "flynav_core_v2",
+      "seed": 202,
+      "deployment_parameters": 912,
+      "recurrent_scalars": 81,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/flynav_core_v2_s303.pt",
+      "method": "flynav_core_v2",
+      "seed": 303,
+      "deployment_parameters": 912,
+      "recurrent_scalars": 81,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/flynav_core_v2_s404.pt",
+      "method": "flynav_core_v2",
+      "seed": 404,
+      "deployment_parameters": 912,
+      "recurrent_scalars": 81,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/flynav_core_v2_s505.pt",
+      "method": "flynav_core_v2",
+      "seed": 505,
+      "deployment_parameters": 912,
+      "recurrent_scalars": 81,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_matched_s101.pt",
+      "method": "gru_m2_matched",
+      "seed": 101,
+      "deployment_parameters": 1219,
+      "recurrent_scalars": 8,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_matched_s202.pt",
+      "method": "gru_m2_matched",
+      "seed": 202,
+      "deployment_parameters": 1219,
+      "recurrent_scalars": 8,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_matched_s303.pt",
+      "method": "gru_m2_matched",
+      "seed": 303,
+      "deployment_parameters": 1219,
+      "recurrent_scalars": 8,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_matched_s404.pt",
+      "method": "gru_m2_matched",
+      "seed": 404,
+      "deployment_parameters": 1219,
+      "recurrent_scalars": 8,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_matched_s505.pt",
+      "method": "gru_m2_matched",
+      "seed": 505,
+      "deployment_parameters": 1219,
+      "recurrent_scalars": 8,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/cfc_m2_matched_s101.pt",
+      "method": "cfc_m2_matched",
+      "seed": 101,
+      "deployment_parameters": 1211,
+      "recurrent_scalars": 8,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/cfc_m2_matched_s202.pt",
+      "method": "cfc_m2_matched",
+      "seed": 202,
+      "deployment_parameters": 1211,
+      "recurrent_scalars": 8,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/cfc_m2_matched_s303.pt",
+      "method": "cfc_m2_matched",
+      "seed": 303,
+      "deployment_parameters": 1211,
+      "recurrent_scalars": 8,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/cfc_m2_matched_s404.pt",
+      "method": "cfc_m2_matched",
+      "seed": 404,
+      "deployment_parameters": 1211,
+      "recurrent_scalars": 8,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/cfc_m2_matched_s505.pt",
+      "method": "cfc_m2_matched",
+      "seed": 505,
+      "deployment_parameters": 1211,
+      "recurrent_scalars": 8,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_large_s101.pt",
+      "method": "gru_m2_large",
+      "seed": 101,
+      "deployment_parameters": 30171,
+      "recurrent_scalars": 64,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_large_s202.pt",
+      "method": "gru_m2_large",
+      "seed": 202,
+      "deployment_parameters": 30171,
+      "recurrent_scalars": 64,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_large_s303.pt",
+      "method": "gru_m2_large",
+      "seed": 303,
+      "deployment_parameters": 30171,
+      "recurrent_scalars": 64,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_large_s404.pt",
+      "method": "gru_m2_large",
+      "seed": 404,
+      "deployment_parameters": 30171,
+      "recurrent_scalars": 64,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_large_s505.pt",
+      "method": "gru_m2_large",
+      "seed": 505,
+      "deployment_parameters": 30171,
+      "recurrent_scalars": 64,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_maxpool_large_s101.pt",
+      "method": "gru_m2_maxpool_large",
+      "seed": 101,
+      "deployment_parameters": 31708,
+      "recurrent_scalars": 64,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_maxpool_large_s202.pt",
+      "method": "gru_m2_maxpool_large",
+      "seed": 202,
+      "deployment_parameters": 31708,
+      "recurrent_scalars": 64,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_maxpool_large_s303.pt",
+      "method": "gru_m2_maxpool_large",
+      "seed": 303,
+      "deployment_parameters": 31708,
+      "recurrent_scalars": 64,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_maxpool_large_s404.pt",
+      "method": "gru_m2_maxpool_large",
+      "seed": 404,
+      "deployment_parameters": 31708,
+      "recurrent_scalars": 64,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/gru_m2_maxpool_large_s505.pt",
+      "method": "gru_m2_maxpool_large",
+      "seed": 505,
+      "deployment_parameters": 31708,
+      "recurrent_scalars": 64,
+      "round": 200,
+      "profile": "v2",
+      "environment_steps": 3276800,
+      "optimizer_updates": 12800
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/flynav_core_s101.pt",
+      "method": "flynav_core",
+      "seed": 101,
+      "deployment_parameters": 905,
+      "recurrent_scalars": 81,
+      "round": 130,
+      "profile": "v1",
+      "environment_steps": 2129920,
+      "optimizer_updates": 8320
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/flynav_core_s202.pt",
+      "method": "flynav_core",
+      "seed": 202,
+      "deployment_parameters": 905,
+      "recurrent_scalars": 81,
+      "round": 130,
+      "profile": "v1",
+      "environment_steps": 2129920,
+      "optimizer_updates": 8320
+    },
+    {
+      "path": "runs/drosonav_v2_2/trained_models/flynav_core_s303.pt",
+      "method": "flynav_core",
+      "seed": 303,
+      "deployment_parameters": 905,
+      "recurrent_scalars": 81,
+      "round": 130,
+      "profile": "v1",
+      "environment_steps": 2129920,
+      "optimizer_updates": 8320
+    }
+  ],
+  "device": {
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "cuda_available": true,
+    "cuda_runtime": "12.8",
+    "package_releases": {
+      "torch": "2.11.0",
+      "mujoco": "3.17.0",
+      "openvino": "2026.4.1",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1"
+    }
+  }
+}
