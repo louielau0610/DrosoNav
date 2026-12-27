@@ -1,5 +1,43 @@
 # DrosoNav
 
+A **912-parameter recurrent policy** that steers a quadruped around moving obstacles. At 10 Hz it converts the goal direction, estimated body motion and up to eight obstacle tracks into forward speed and yaw rate. A separate, frozen gait controller handles the joints.
+
+[PyTorch policy](drosonav/policy.py) · [PPO training](drosonav/train.py) · [MuJoCo evaluation](drosonav/evaluate.py) · [ONNX export](drosonav/runtime.py) · [中文说明](#中文说明)
+
+## Where the policy works and where it struggles
+
+On **blind300**, the robot cleared the obstacle zone safely in **1,362 of 1,500 simulated trials (90.8%)**. The 95% confidence interval from resampling base layouts was 87.8–93.7%. The evaluation pairs two mirrored cases for each of 150 layouts and repeats them across five independently trained policies.
+
+![Safe passage ranged from 67.2% on continuous crossings to 100% on symmetric walls and stalled obstacles.](results/blind300-patterns.svg)
+
+Continuous crossings accounted for **59 of the 138 unsuccessful trials**. Across all patterns there were 127 collisions, nine timeouts and two boundary violations. The [summary](results/summary.json) reports the pattern breakdown and a separate delay study on heldout100. These are simulation results.
+
+## Verify the recorded outcomes
+
+Run the [audit](tools/verify_results.py) from the repository root with Python 3.12. It uses only the standard library and reads the [trial table](results/blind300.csv) and [summary](results/summary.json). It checks both mirror directions for each seed, terminal outcomes and mean minimum clearance. The [simulation tests](tests/test_results.py) additionally check scenario identities against the generator.
+
+```bash
+python tools/verify_results.py
+python -m unittest discover -s tests -p test_results_audit.py -v
+```
+
+Expected output includes `Safe passages: 1362/1500 (90.8%)` and `Mean minimum clearance: 165.15 mm`. This verifies saved records without rerunning physics or estimating a new confidence interval.
+
+## Run a small evaluation
+
+Use Python 3.12 in a clean virtual environment. Five [checkpoints](drosonav/checkpoints) ship with the package. This command runs one of them on 24 scenarios using the OpenVINO backend.
+
+```bash
+python -m pip install -e '.[paper,paper-cpu]'
+python -m drosonav.evaluate --suite pilot24 --seeds 101 --output runs/pilot24
+```
+
+For the full simulation use `--suite blind300`, omit `--seeds 101` and choose a fresh output directory. The evaluator saves per-trial records and `benchmark_summary.json`. Use `--resume` with the original arguments to continue an interrupted run.
+
+## 中文说明
+
+以下保留完整训练、推理、评估与资源说明。仅核对已发布的 1,500 条记录时，可直接运行 `python tools/verify_results.py`。
+
 DrosoNav 是面向动态障碍环境的四足机器人局部导航策略。它以 10 Hz 读取目标方位、机身运动估计和最多八条局部障碍物轨迹，输出前进速度和偏航角速度。五个可微模块完成局部感知、通行方向选择、目标比较、双侧转向和动态让行。策略含 **912 个部署参数**，跨控制周期保存六个张量，共 81 个状态标量。[策略实现](drosonav/policy.py)
 
 ## 安装与推理

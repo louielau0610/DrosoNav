@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 402" width="920" height="402" role="img" aria-labelledby="title desc">
+  <title id="title">Safe passage by obstacle pattern in blind300</title>
+  <desc id="desc">Simulation across five training seeds. Continuous crossing has the lowest pass rate at 121 out of 180 trials.</desc>
+  <rect width="920" height="402" rx="12" fill="#f5f8fa"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#142e41">
+    <text x="24" y="34" font-size="21" font-weight="bold">Safe passage by obstacle pattern</text>
+    <text x="894" y="33" text-anchor="end" font-size="16">MuJoCo   ·   blind300   ·   5 seeds</text>
+    <g font-size="14" fill="#496172">
+      <text x="24" y="66">Pattern</text><text x="245" y="66">0%</text><text x="703" y="66" text-anchor="end">100%</text>
+      <text x="790" y="66" text-anchor="end">Rate</text><text x="894" y="66" text-anchor="end">Passed / total</text>
+    </g>
+    <g transform="translate(0 94)" font-size="17">
+      <text x="24" y="5">Stalled after crossing</text>
+      <rect x="245" y="-9" width="458" height="15" fill="#dfe7ed" rx="3"/>
+      <rect x="245" y="-9" width="458.00" height="15" fill="#087d76" rx="3"/>
+      <text x="790" y="5" text-anchor="end" font-weight="bold">100.0%</text>
+      <text x="894" y="5" text-anchor="end">120/120</text>
+    </g>
+    <g transform="translate(0 129)" font-size="17">
+      <text x="24" y="5">Symmetric wall</text>
+      <rect x="245" y="-9" width="458" height="15" fill="#dfe7ed" rx="3"/>
+      <rect x="245" y="-9" width="458.00" height="15" fill="#087d76" rx="3"/>
+      <text x="790" y="5" text-anchor="end" font-weight="bold">100.0%</text>
+      <text x="894" y="5" text-anchor="end">300/300</text>
+    </g>
+    <g transform="translate(0 164)" font-size="17">
+      <text x="24" y="5">Shifted apertures</text>
+      <rect x="245" y="-9" width="458" height="15" fill="#dfe7ed" rx="3"/>
+      <rect x="245" y="-9" width="454.95" height="15" fill="#087d76" rx="3"/>
+      <text x="790" y="5" text-anchor="end" font-weight="bold">99.3%</text>
+      <text x="894" y="5" text-anchor="end">149/150</text>
+    </g>
+    <g transform="translate(0 199)" font-size="17">
+      <text x="24" y="5">Rear</text>
+      <rect x="245" y="-9" width="458" height="15" fill="#dfe7ed" rx="3"/>
+      <rect x="245" y="-9" width="452.91" height="15" fill="#087d76" rx="3"/>
+      <text x="790" y="5" text-anchor="end" font-weight="bold">98.9%</text>
+      <text x="894" y="5" text-anchor="end">89/90</text>
+    </g>
+    <g transform="translate(0 234)" font-size="17">
+      <text x="24" y="5">Arc</text>
+      <rect x="245" y="-9" width="458" height="15" fill="#dfe7ed" rx="3"/>
+      <rect x="245" y="-9" width="450.37" height="15" fill="#087d76" rx="3"/>
+      <text x="790" y="5" text-anchor="end" font-weight="bold">98.3%</text>
+      <text x="894" y="5" text-anchor="end">118/120</text>
+    </g>
+    <g transform="translate(0 269)" font-size="17">
+      <text x="24" y="5">Staggered</text>
+      <rect x="245" y="-9" width="458" height="15" fill="#dfe7ed" rx="3"/>
+      <rect x="245" y="-9" width="442.73" height="15" fill="#087d76" rx="3"/>
+      <text x="790" y="5" text-anchor="end" font-weight="bold">96.7%</text>
+      <text x="894" y="5" text-anchor="end">145/150</text>
+    </g>
+    <g transform="translate(0 304)" font-size="17">
+      <text x="24" y="5">Interleaved</text>
+      <rect x="245" y="-9" width="458" height="15" fill="#dfe7ed" rx="3"/>
+      <rect x="245" y="-9" width="387.77" height="15" fill="#087d76" rx="3"/>
+      <text x="790" y="5" text-anchor="end" font-weight="bold">84.7%</text>
+      <text x="894" y="5" text-anchor="end">254/300</text>
+    </g>
+    <g transform="translate(0 339)" font-size="17">
+      <text x="24" y="5">Cut in</text>
+      <rect x="245" y="-9" width="458" height="15" fill="#dfe7ed" rx="3"/>
+      <rect x="245" y="-9" width="335.87" height="15" fill="#087d76" rx="3"/>
+      <text x="790" y="5" text-anchor="end" font-weight="bold">73.3%</text>
+      <text x="894" y="5" text-anchor="end">66/90</text>
+    </g>
+    <g transform="translate(0 374)" font-size="17">
+      <text x="24" y="5">Continuous crossing</text>
+      <rect x="245" y="-9" width="458" height="15" fill="#dfe7ed" rx="3"/>
+      <rect x="245" y="-9" width="307.88" height="15" fill="#b34f28" rx="3"/>
+      <text x="790" y="5" text-anchor="end" font-weight="bold">67.2%</text>
+      <text x="894" y="5" text-anchor="end">121/180</text>
+    </g>
+  </g>
+</svg>
