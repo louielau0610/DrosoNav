@@ -1,0 +1,22 @@
+{
+  "utc_timestamp": "2027-01-01T09:27:59.083085+00:00",
+  "os_platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "in_container": true,
+  "python_version": "3.11.11",
+  "pytorch_version": "2.6.0+cu124",
+  "cuda_version": "12.4",
+  "triton_version": "3.2.0",
+  "tf32_matmul_allowed": false,
+  "tf32_cudnn_allowed": false,
+  "device": "cuda",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "total_memory_mib": 8187.5,
+    "compute_capability": "8.9",
+    "multi_processor_count": 24
+  },
+  "git_commit": "3f790ccb0336a51892bd5d8d76f06bfada1c1976",
+  "git_dirty": false,
+  "git_branch": "feat/cuda-graphs-training-opt",
+  "git_source": "env_injected_container"
+}

@@ -1,0 +1,807 @@
+{
+  "experiment": "drosonav_p1_inference_tail_latency",
+  "policy_budget": {
+    "architecture": "flynav_core_v1",
+    "parameters": {
+      "units": 8,
+      "hidden": 64,
+      "step_s": 0.1,
+      "object_slots": 8,
+      "forward_limit_mps": 0.9,
+      "reverse_limit_mps": 0.25,
+      "turn_limit_rps": 1.1,
+      "multiscale_goal": true,
+      "raw_tracks": true,
+      "activation": "rectified",
+      "circuit_version": 3
+    },
+    "deployment_parameters": 912,
+    "recurrent_tensors": 6,
+    "dynamic_scalars": 81,
+    "directional_columns": 64
+  },
+  "kernel_fusion_b1": {
+    "batch_size": 1,
+    "eager_aten_dispatch_calls": 3984,
+    "eager_unique_aten_ops": 92,
+    "inductor_fused_triton_kernels": 63,
+    "fusion_compression_ratio": 63.24,
+    "triton_error": null
+  },
+  "blocks": [
+    {
+      "batch_size": 1,
+      "active_modes": [
+        "V0_eager",
+        "V1_hand_cuda_graph",
+        "V2_triton_default",
+        "V3_triton_reduce_overhead",
+        "V4_triton_hand_cuda_graph"
+      ],
+      "mode_summaries": {
+        "V0_eager": {
+          "compile_time_s": 0.0,
+          "capture_time_s": 0.0,
+          "closed_loop_per_step": {
+            "n": 100,
+            "mean_us": 40408.27706983691,
+            "median_us": 37699.02449857909,
+            "std_us": 8529.129407419385,
+            "cv_pct": 21.10738201650776,
+            "p95_us": 51721.610152344496,
+            "p99_us": 70543.57851073299,
+            "p99_9_us": 83468.46995204754,
+            "min_us": 30338.168999151094,
+            "max_us": 84904.56900108256,
+            "control_hz_from_mean": 24.747405049507993,
+            "p99_9_warning": "n=100 < 1000; P99.9 estimate is discrete/upper-bounded by sample max."
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 32569.08935546875,
+            "std_us": 4191.427861429939,
+            "cv_pct": 12.869343123731358,
+            "steps_per_sec_batch": 30.70395948396659
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 0.04344307144090249,
+            "ci95_low": 0.03935446867027408,
+            "ci95_high": 0.0480473337550578
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 0.0,
+            "max_abs_state_diff": 0.0
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 1885.6909090909091,
+            "temperature_c_max": 53.0
+          }
+        },
+        "V1_hand_cuda_graph": {
+          "compile_time_s": 0.0,
+          "capture_time_s": 0.235,
+          "closed_loop_per_step": {
+            "n": 1250,
+            "mean_us": 2174.566254368983,
+            "median_us": 1976.8285001191543,
+            "std_us": 884.529747194094,
+            "cv_pct": 40.6761461241735,
+            "p95_us": 3490.8667994386633,
+            "p99_us": 7445.320451479346,
+            "p99_9_us": 9391.761849907189,
+            "min_us": 1668.0770022503566,
+            "max_us": 9898.271997371921,
+            "control_hz_from_mean": 459.86182209480694
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 1414.9012756347656,
+            "std_us": 1.155690842096266,
+            "cv_pct": 0.0816799632594712,
+            "steps_per_sec_batch": 706.7630916873484
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 18.582223921047007,
+            "ci95_low": 16.406506952631247,
+            "ci95_high": 21.06115148494568
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 23.0186302863126,
+            "ci95_low": 20.81280940786299,
+            "ci95_high": 25.42023597849062
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 0.0,
+            "max_abs_state_diff": 0.0
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 1935.1666666666667,
+            "temperature_c_max": 53.0
+          }
+        },
+        "V2_triton_default": {
+          "compile_time_s": 13.2761,
+          "capture_time_s": 0.0,
+          "closed_loop_per_step": {
+            "n": 1250,
+            "mean_us": 2600.569618373993,
+            "median_us": 2415.788500002236,
+            "std_us": 647.9382783172281,
+            "cv_pct": 24.91524448102842,
+            "p95_us": 3900.0845021291752,
+            "p99_us": 5035.685650109372,
+            "p99_9_us": 6872.228867276133,
+            "min_us": 1781.994000339182,
+            "max_us": 7583.500002510846,
+            "control_hz_from_mean": 384.53113999895544
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 2557.656524658203,
+            "std_us": 113.41265823983501,
+            "cv_pct": 4.434241155777988,
+            "steps_per_sec_batch": 390.9829136004244
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 15.53824084705804,
+            "ci95_low": 13.652946037230413,
+            "ci95_high": 17.16741784796263
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 12.73395744951374,
+            "ci95_low": 11.702092622452621,
+            "ci95_high": 13.732681004957879
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 0.5532022232046379,
+            "ci95_low": 0.5320141343891607,
+            "ci95_high": 0.5666424377742199
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 6.705522537231445e-08,
+            "max_abs_state_diff": 2.980232238769531e-07
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 1560.5,
+            "temperature_c_max": 53.0
+          }
+        },
+        "V3_triton_reduce_overhead": {
+          "compile_time_s": 12.7401,
+          "capture_time_s": 0.0,
+          "closed_loop_per_step": {
+            "n": 1250,
+            "mean_us": 681.2491359974956,
+            "median_us": 588.5449991183123,
+            "std_us": 372.28023362667034,
+            "cv_pct": 54.64670910467605,
+            "p95_us": 1245.8014502044534,
+            "p99_us": 1947.8728389731257,
+            "p99_9_us": 5188.334209698948,
+            "min_us": 332.27200037799776,
+            "max_us": 5581.680001341738,
+            "control_hz_from_mean": 1467.8917699261144
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 299.6191291809082,
+            "std_us": 51.75332851777023,
+            "cv_pct": 17.273038827411412,
+            "steps_per_sec_batch": 3337.5706108410927
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 59.314977347707725,
+            "ci95_low": 49.500153900158246,
+            "ci95_high": 73.73980115143989
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 108.70163545466995,
+            "ci95_low": 95.98940140334972,
+            "ci95_high": 128.94622603234038
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 4.722332914800166,
+            "ci95_low": 4.201566354198778,
+            "ci95_high": 5.464919527254628
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 6.705522537231445e-08,
+            "max_abs_state_diff": 2.980232238769531e-07
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 1077.0,
+            "temperature_c_max": 53.0
+          }
+        },
+        "V4_triton_hand_cuda_graph": {
+          "compile_time_s": 12.574,
+          "capture_time_s": 0.19,
+          "closed_loop_per_step": {
+            "n": 1250,
+            "mean_us": 396.6817016422283,
+            "median_us": 375.53800029854756,
+            "std_us": 125.09123651732222,
+            "cv_pct": 31.53441058648665,
+            "p95_us": 640.1985003321897,
+            "p99_us": 842.6453514766763,
+            "p99_9_us": 1099.4878604578837,
+            "min_us": 230.5510024598334,
+            "max_us": 1201.8920024274848,
+            "control_hz_from_mean": 2520.912852445892
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 122.2660140991211,
+            "std_us": 35.658730209216216,
+            "cv_pct": 29.164875024311886,
+            "steps_per_sec_batch": 8178.887709460289
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 101.8657450105465,
+            "ci95_low": 92.6320207285318,
+            "ci95_high": 113.45642661959042
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 266.3789246377573,
+            "ci95_low": 226.33339008754803,
+            "ci95_high": 314.65286313336145
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 11.57231865338887,
+            "ci95_low": 9.117277673455682,
+            "ci95_high": 13.839892060529484
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 6.705522537231445e-08,
+            "max_abs_state_diff": 2.980232238769531e-07
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 1818.0,
+            "temperature_c_max": 53.0
+          }
+        }
+      },
+      "telemetry_summary": {
+        "available": true,
+        "gpu_uuid": "GPU-6a070826-dce9-85e5-7a23-efad093d6dcd",
+        "num_samples": 1062,
+        "duration_s": 109.313,
+        "effective_hz": 9.72,
+        "unsupported_fields": {
+          "power_limit_w": "NVMLError_NotSupported: Not Supported"
+        }
+      }
+    },
+    {
+      "batch_size": 8,
+      "active_modes": [
+        "V0_eager",
+        "V1_hand_cuda_graph",
+        "V2_triton_default",
+        "V3_triton_reduce_overhead",
+        "V4_triton_hand_cuda_graph"
+      ],
+      "mode_summaries": {
+        "V0_eager": {
+          "compile_time_s": 0.0,
+          "capture_time_s": 0.0,
+          "closed_loop_per_step": {
+            "n": 100,
+            "mean_us": 37970.12844002893,
+            "median_us": 37095.36050155293,
+            "std_us": 5845.185708316759,
+            "cv_pct": 15.394168912409151,
+            "p95_us": 47002.43744919135,
+            "p99_us": 53096.89131048799,
+            "p99_9_us": 53700.83872973191,
+            "min_us": 28463.041002396494,
+            "max_us": 53767.94399853679,
+            "control_hz_from_mean": 26.336492424022943,
+            "p99_9_warning": "n=100 < 1000; P99.9 estimate is discrete/upper-bounded by sample max."
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 31888.74267578125,
+            "std_us": 1956.6780726328143,
+            "cv_pct": 6.1359524034130875,
+            "steps_per_sec_batch": 250.87223040862668
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 0.04687592278880375,
+            "ci95_low": 0.04454854111143014,
+            "ci95_high": 0.04896631774453907
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 0.0,
+            "max_abs_state_diff": 0.0
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 2069.7,
+            "temperature_c_max": 53.0
+          }
+        },
+        "V1_hand_cuda_graph": {
+          "compile_time_s": 0.0,
+          "capture_time_s": 0.3203,
+          "closed_loop_per_step": {
+            "n": 1250,
+            "mean_us": 2235.9066023724154,
+            "median_us": 1980.2315000561066,
+            "std_us": 843.0167612412032,
+            "cv_pct": 37.70357672126008,
+            "p95_us": 3770.4092503190623,
+            "p99_us": 4652.669561255607,
+            "p99_9_us": 10744.944432826736,
+            "min_us": 1777.4749976524618,
+            "max_us": 13457.845001539681,
+            "control_hz_from_mean": 447.2458728548621
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 1494.8142395019531,
+            "std_us": 2.590002535591998,
+            "cv_pct": 0.173265845825428,
+            "steps_per_sec_batch": 5351.835558286804
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 16.981983236571963,
+            "ci95_low": 15.30471915400537,
+            "ci95_high": 19.154450640643603
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 21.332913370163,
+            "ci95_low": 20.35244486925904,
+            "ci95_high": 22.419984664914143
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 0.0,
+            "max_abs_state_diff": 0.0
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 2112.0,
+            "temperature_c_max": 53.0
+          }
+        },
+        "V2_triton_default": {
+          "compile_time_s": 14.4202,
+          "capture_time_s": 0.0,
+          "closed_loop_per_step": {
+            "n": 1250,
+            "mean_us": 2392.7369383804034,
+            "median_us": 2274.9889994884143,
+            "std_us": 525.4224881368814,
+            "cv_pct": 21.959057834938157,
+            "p95_us": 3383.2149994850624,
+            "p99_us": 4890.190968762909,
+            "p99_9_us": 5624.192941326325,
+            "min_us": 1640.9980016760528,
+            "max_us": 6644.77299869759,
+            "control_hz_from_mean": 417.9314424246237
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 2413.991912841797,
+            "std_us": 145.59438804912185,
+            "cv_pct": 6.03127074596225,
+            "steps_per_sec_batch": 3314.012759298041
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 15.868910547989518,
+            "ci95_low": 14.070675824685479,
+            "ci95_high": 17.436747008577733
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 13.209962513188877,
+            "ci95_low": 12.065374924656906,
+            "ci95_high": 14.29798218462682
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 0.6192291828112338,
+            "ci95_low": 0.5875751188162293,
+            "ci95_high": 0.6421653203358733
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 6.705522537231445e-08,
+            "max_abs_state_diff": 4.76837158203125e-07
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 1616.4409090909091,
+            "temperature_c_max": 53.0
+          }
+        },
+        "V3_triton_reduce_overhead": {
+          "compile_time_s": 12.2984,
+          "capture_time_s": 0.0,
+          "closed_loop_per_step": {
+            "n": 1250,
+            "mean_us": 651.4034848456504,
+            "median_us": 519.3950000830228,
+            "std_us": 379.3742296097166,
+            "cv_pct": 58.23951489906584,
+            "p95_us": 1277.653050965455,
+            "p99_us": 1987.7139807795172,
+            "p99_9_us": 5002.365262946091,
+            "min_us": 319.78300103219226,
+            "max_us": 5653.703999996651,
+            "control_hz_from_mean": 1535.1468379647206
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 299.9800910949707,
+            "std_us": 76.97242079932053,
+            "cv_pct": 25.65917642012844,
+            "steps_per_sec_batch": 26668.43646456284
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 58.28972261182472,
+            "ci95_low": 37.67055389814628,
+            "ci95_high": 80.64182134935128
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 106.30286349798324,
+            "ci95_low": 89.13228001845988,
+            "ci95_high": 123.27737634267788
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 4.983044821560208,
+            "ci95_low": 4.0360413614597554,
+            "ci95_high": 5.891498914730676
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 6.705522537231445e-08,
+            "max_abs_state_diff": 4.76837158203125e-07
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 1530.75,
+            "temperature_c_max": 52.0
+          }
+        },
+        "V4_triton_hand_cuda_graph": {
+          "compile_time_s": 12.6699,
+          "capture_time_s": 0.2326,
+          "closed_loop_per_step": {
+            "n": 1250,
+            "mean_us": 432.43677042482886,
+            "median_us": 391.50200063886587,
+            "std_us": 169.7737533579062,
+            "cv_pct": 39.25978662524912,
+            "p95_us": 716.2956502725136,
+            "p99_us": 992.6507918498825,
+            "p99_9_us": 1550.7589606822858,
+            "min_us": 222.51700283959508,
+            "max_us": 2195.6159980618395,
+            "control_hz_from_mean": 2312.4768021405607
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 168.42605018615723,
+            "std_us": 84.63903275896521,
+            "cv_pct": 50.252934546298356,
+            "steps_per_sec_batch": 47498.59057525718
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 87.80504119186445,
+            "ci95_low": 64.85425667934011,
+            "ci95_high": 113.89990892389645
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 189.33379153958307,
+            "ci95_low": 138.48938321931175,
+            "ci95_high": 263.6262005423166
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 8.875196193520962,
+            "ci95_low": 6.177050755794623,
+            "ci95_high": 12.890663743744044
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 6.705522537231445e-08,
+            "max_abs_state_diff": 4.76837158203125e-07
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 1776.0,
+            "temperature_c_max": 52.0
+          }
+        }
+      },
+      "telemetry_summary": {
+        "available": true,
+        "gpu_uuid": "GPU-6a070826-dce9-85e5-7a23-efad093d6dcd",
+        "num_samples": 1070,
+        "duration_s": 110.468,
+        "effective_hz": 9.69,
+        "unsupported_fields": {
+          "power_limit_w": "NVMLError_NotSupported: Not Supported"
+        }
+      }
+    },
+    {
+      "batch_size": 64,
+      "active_modes": [
+        "V0_eager",
+        "V1_hand_cuda_graph",
+        "V2_triton_default",
+        "V3_triton_reduce_overhead",
+        "V4_triton_hand_cuda_graph"
+      ],
+      "mode_summaries": {
+        "V0_eager": {
+          "compile_time_s": 0.0,
+          "capture_time_s": 0.0,
+          "closed_loop_per_step": {
+            "n": 100,
+            "mean_us": 37904.69222010871,
+            "median_us": 36754.48699868866,
+            "std_us": 5491.3796792798,
+            "cv_pct": 14.487334832827331,
+            "p95_us": 47405.12700318504,
+            "p99_us": 49434.91576806995,
+            "p99_9_us": 55193.16097826229,
+            "min_us": 28293.46200087457,
+            "max_us": 55832.966001617024,
+            "control_hz_from_mean": 26.381958048705457,
+            "p99_9_warning": "n=100 < 1000; P99.9 estimate is discrete/upper-bounded by sample max."
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 32455.696411132812,
+            "std_us": 1883.1666023968946,
+            "cv_pct": 5.802268355427859,
+            "steps_per_sec_batch": 1971.9188640810369
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 0.05103229287565665,
+            "ci95_low": 0.04905427424740864,
+            "ci95_high": 0.05354726147638281
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 0.0,
+            "max_abs_state_diff": 0.0
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 2418.8181818181815,
+            "temperature_c_max": 54.0
+          }
+        },
+        "V1_hand_cuda_graph": {
+          "compile_time_s": 0.0,
+          "capture_time_s": 0.2925,
+          "closed_loop_per_step": {
+            "n": 1250,
+            "mean_us": 1976.000670398935,
+            "median_us": 1905.0155005970737,
+            "std_us": 171.18706974701203,
+            "cv_pct": 8.663310307098786,
+            "p95_us": 2360.4544508998515,
+            "p99_us": 2554.2091385432286,
+            "p99_9_us": 2740.5441587616224,
+            "min_us": 1794.5620020327624,
+            "max_us": 2831.3440016063396,
+            "control_hz_from_mean": 506.07270279827884
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 1656.2886047363281,
+            "std_us": 2.7617374379741095,
+            "cv_pct": 0.16674252482789753,
+            "steps_per_sec_batch": 38640.608778557915
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 19.182530040567304,
+            "ci95_low": 17.8606903779358,
+            "ci95_high": 20.574909587209113
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 19.59543543215983,
+            "ci95_low": 18.675091357212604,
+            "ci95_high": 20.37251764944846
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 1.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 0.0,
+            "max_abs_state_diff": 0.0
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 2406.583333333333,
+            "temperature_c_max": 54.0
+          }
+        },
+        "V2_triton_default": {
+          "compile_time_s": 14.0185,
+          "capture_time_s": 0.0,
+          "closed_loop_per_step": {
+            "n": 1250,
+            "mean_us": 2618.1557351897936,
+            "median_us": 2490.3895009629196,
+            "std_us": 534.5079805220856,
+            "cv_pct": 20.415438750947274,
+            "p95_us": 3472.7740996459024,
+            "p99_us": 4886.894529954588,
+            "p99_9_us": 7383.766731280032,
+            "min_us": 1958.919998287456,
+            "max_us": 7797.496997227427,
+            "control_hz_from_mean": 381.94824950988203
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 2451.4185791015625,
+            "std_us": 36.93147351085649,
+            "cv_pct": 1.5065347805429363,
+            "steps_per_sec_batch": 26107.332523952646
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 14.477630841681362,
+            "ci95_low": 13.837165915035348,
+            "ci95_high": 15.12013215108757
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 13.239557164092199,
+            "ci95_low": 12.690529563518412,
+            "ci95_high": 13.710004005590205
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 0.6756449587419513,
+            "ci95_low": 0.6678333984767535,
+            "ci95_high": 0.6834146298715094
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 7.450580596923828e-08,
+            "max_abs_state_diff": 5.960464477539062e-07
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 1921.256993006993,
+            "temperature_c_max": 54.0
+          }
+        },
+        "V3_triton_reduce_overhead": {
+          "compile_time_s": 12.9342,
+          "capture_time_s": 0.0,
+          "closed_loop_per_step": {
+            "n": 1250,
+            "mean_us": 709.2327864083927,
+            "median_us": 541.5105006250087,
+            "std_us": 592.622127977525,
+            "cv_pct": 83.5581968761776,
+            "p95_us": 1762.3134999666945,
+            "p99_us": 2643.735871497483,
+            "p99_9_us": 7235.214717155021,
+            "min_us": 355.8589996828232,
+            "max_us": 8562.798000639305,
+            "control_hz_from_mean": 1409.9742978099955
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 283.41574478149414,
+            "std_us": 19.467766642574915,
+            "cv_pct": 6.868978523964516,
+            "steps_per_sec_batch": 225816.67101572733
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 53.44464179675176,
+            "ci95_low": 39.00453404902271,
+            "ci95_high": 71.73699106664144
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 114.51620811029844,
+            "ci95_low": 105.13917214060956,
+            "ci95_high": 125.55559887199482
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 5.844024671294397,
+            "ci95_low": 5.532337162931472,
+            "ci95_high": 6.165429439650366
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 7.450580596923828e-08,
+            "max_abs_state_diff": 5.960464477539062e-07
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 1665.0,
+            "temperature_c_max": 53.0
+          }
+        },
+        "V4_triton_hand_cuda_graph": {
+          "compile_time_s": 12.5272,
+          "capture_time_s": 0.2797,
+          "closed_loop_per_step": {
+            "n": 1250,
+            "mean_us": 461.46333283395506,
+            "median_us": 370.66900040372275,
+            "std_us": 190.02788301786603,
+            "cv_pct": 41.17941112479295,
+            "p95_us": 760.9545997183885,
+            "p99_us": 1030.7428486703427,
+            "p99_9_us": 2193.378944823046,
+            "min_us": 284.65799914556555,
+            "max_us": 2402.8420011745766,
+            "control_hz_from_mean": 2167.019411615576
+          },
+          "pipelined_cuda_event": {
+            "mean_us": 197.10438919067383,
+            "std_us": 53.39500931279937,
+            "cv_pct": 27.089710955724268,
+            "steps_per_sec_batch": 324701.0391944545
+          },
+          "speedup_closed_vs_eager": {
+            "point_estimate": 82.14020383228946,
+            "ci95_low": 61.627492975210586,
+            "ci95_high": 99.59549684060119
+          },
+          "speedup_pipelined_vs_eager": {
+            "point_estimate": 164.66247425741489,
+            "ci95_low": 130.53308416505234,
+            "ci95_high": 194.4170416582509
+          },
+          "speedup_pipelined_vs_aten_graph": {
+            "point_estimate": 8.40310361193467,
+            "ci95_low": 6.760880933960124,
+            "ci95_high": 9.578020421712843
+          },
+          "parity_50step": {
+            "steps_verified": 50,
+            "max_abs_command_diff": 7.450580596923828e-08,
+            "max_abs_state_diff": 5.960464477539062e-07
+          },
+          "telemetry": {
+            "sm_clock_mhz_mean": 2328.0,
+            "temperature_c_max": 54.0
+          }
+        }
+      },
+      "telemetry_summary": {
+        "available": true,
+        "gpu_uuid": "GPU-6a070826-dce9-85e5-7a23-efad093d6dcd",
+        "num_samples": 1055,
+        "duration_s": 108.883,
+        "effective_hz": 9.69,
+        "unsupported_fields": {
+          "power_limit_w": "NVMLError_NotSupported: Not Supported"
+        }
+      }
+    }
+  ]
+}

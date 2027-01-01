@@ -1,0 +1,44 @@
+{
+  "schema_version": "drosonav_cuda_bench_v1",
+  "run_id": "20270101T092759Z_drosonav_cuda_bench",
+  "utc_timestamp": "2027-01-01T09:27:59.083085+00:00",
+  "git_commit": "3f790ccb0336a51892bd5d8d76f06bfada1c1976",
+  "git_dirty": false,
+  "git_branch": "feat/cuda-graphs-training-opt",
+  "git_source": "env_injected_container",
+  "seed": 101,
+  "device": "cuda",
+  "total_duration_s": 745.73,
+  "artifacts": [
+    {
+      "role": "environment",
+      "relative_path": "environment.json",
+      "size_bytes": 705,
+      "sha256": "d2f98a0f8e3905094b9d0cef2d4777cd9d46578fbf7c2009eca279f5bfcde214"
+    },
+    {
+      "role": "p1_raw_json",
+      "relative_path": "p1_inference_tail_latency.json",
+      "size_bytes": 28265,
+      "sha256": "137ac4602b1bacf15ea1c2acefb6b4c45eaf3ddcc004e57598551a3a2fc6f483"
+    },
+    {
+      "role": "p1_summary_csv",
+      "relative_path": "p1_inference_tail_latency.csv",
+      "size_bytes": 2835,
+      "sha256": "c7f9440ef3e1c60b17df9a88a797d26fb519114544522214a6abdabdf43baaf2"
+    },
+    {
+      "role": "p2_raw_json",
+      "relative_path": "p2_ppo_training_decomposition.json",
+      "size_bytes": 28372,
+      "sha256": "7184553b1af061e53f455b6c94125615162f74c1df7a45f9306255cf8c18a952"
+    },
+    {
+      "role": "p2_summary_csv",
+      "relative_path": "p2_ppo_training_decomposition.csv",
+      "size_bytes": 611,
+      "sha256": "c985bc5f86d27fbdb1ad0a673cffd3dfec94dc6940565b201d4c7b7c1dbe967c"
+    }
+  ]
+}
