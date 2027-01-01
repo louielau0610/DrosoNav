@@ -89,7 +89,7 @@ def plot_fig1_inference_ladder(p1: dict[str, Any], out_dir: Path) -> list[Path]:
     ax_l.set_xticks(x)
     ax_l.set_xticklabels([f"B={b}" for b in bs_vals], fontsize=9.2)
     ax_l.set_ylabel("Per-Tick GPU Latency (µs, log scale)")
-    ax_l.set_ylim(100, 3.5e5)
+    ax_l.set_ylim(100, 1.4e6)
     kf = p1.get("kernel_fusion_b1", {})
     ratio_str = (
         f"ATen Ops → Triton Kernels: {kf.get('eager_aten_dispatch_calls')} → {kf.get('inductor_fused_triton_kernels')} "
@@ -98,7 +98,7 @@ def plot_fig1_inference_ladder(p1: dict[str, Any], out_dir: Path) -> list[Path]:
         else ""
     )
     ax_l.set_title(f"Pipelined Execution Latency Across Batch Sizes\n{ratio_str}")
-    ax_l.legend(loc="upper right", fontsize=7.2, framealpha=0.92)
+    ax_l.legend(loc="upper center", ncol=2, fontsize=6.9, framealpha=0.92)
 
     # Right panel: Closed-loop synchronized B=1 P50, P95, P99, P99.9 (µs)
     b1 = blocks[0]
@@ -111,13 +111,13 @@ def plot_fig1_inference_ladder(p1: dict[str, Any], out_dir: Path) -> list[Path]:
     ax_r.barh(y, p50s, height=0.48, color=colors, alpha=0.85, edgecolor="#1F2937", linewidth=0.5, label="Median (P50)")
     ax_r.scatter(p99s, y, color="#111827", marker="D", s=32, zorder=5, label="P99")
     ax_r.scatter(p999s, y, color=PALETTE["red"], marker="x", s=40, zorder=6, label="P99.9")
-    for yi, p50, p99 in zip(y, p50s, p99s, strict=True):
-        ax_r.text(max(p50, p99) * 1.15, yi, f"P50 {p50:.0f}µs | P99 {p99:.0f}µs", va="center", fontsize=7.3, fontweight="bold")
+    for yi, p50, p99, p999 in zip(y, p50s, p99s, p999s, strict=True):
+        ax_r.text(max(p50, p99, p999) * 1.22, yi, f"P50 {p50:.0f}µs | P99 {p99:.0f}µs", va="center", fontsize=7.2, fontweight="bold")
     ax_r.set_xscale("log")
     ax_r.set_yticks(y)
     ax_r.set_yticklabels([lbl.replace("\n", " ") for _, lbl, _ in m_present], fontsize=8.0)
     ax_r.invert_yaxis()
-    ax_r.set_xlim(100, 1.5e6)
+    ax_r.set_xlim(100, 8e6)
     ax_r.set_xlabel("Closed-Loop Synchronized Latency (µs, B=1, log scale)")
     ax_r.set_title("B=1 Real-Time Closed-Loop Tail Latency\n(Strict FP32, TF32=False, 912 Deployed Params)")
     ax_r.legend(loc="lower right", fontsize=7.6)
@@ -186,10 +186,10 @@ def plot_fig2_ppo_breakdown(p2: dict[str, Any], out_dir: Path) -> list[Path]:
         )
     ax_zoom.set_xticks(xg)
     ax_zoom.set_xticklabels([lbl for _, lbl in graphed], fontsize=8.4)
-    ax_zoom.set_ylim(0, max(tot_g) * 1.25)
+    ax_zoom.set_ylim(0, max(tot_g) * 1.44)
     ax_zoom.set_ylabel("Steady-State Round Time (s, linear scale)")
     ax_zoom.set_title("Stage Decomposition (T1 → T2 → T3)\nIn-Graph Adam + Hoisted World + Triton Rollout")
-    ax_zoom.legend(loc="upper right", fontsize=7.6)
+    ax_zoom.legend(loc="upper right", fontsize=7.4, framealpha=0.92)
 
     fig.suptitle(
         "DrosoNav Experiment P2: Recurrent PPO Training Optimization & Stage Breakdown",
@@ -231,9 +231,9 @@ def plot_fig3_parity_and_trajectories(p1: dict[str, Any], p2: dict[str, Any], ou
 
     b1_ms = p1["blocks"][0]["mode_summaries"]
     for mkey, lbl in [
-        ("V1_hand_cuda_graph", "P1 B=1 V1 vs Eager\n(50-step cmd)"),
-        ("V3_triton_reduce_overhead", "P1 B=1 V3 vs Eager\n(50-step cmd)"),
-        ("V4_triton_hand_cuda_graph", "P1 B=1 V4 vs Eager\n(50-step cmd)"),
+        ("V1_hand_cuda_graph", "P1 V1\n(50-step)"),
+        ("V3_triton_reduce_overhead", "P1 V3\n(50-step)"),
+        ("V4_triton_hand_cuda_graph", "P1 V4\n(50-step)"),
     ]:
         if mkey in b1_ms:
             dval = max(float(b1_ms[mkey]["parity_50step"]["max_abs_command_diff"]), 1e-10)
@@ -243,9 +243,9 @@ def plot_fig3_parity_and_trajectories(p1: dict[str, Any], p2: dict[str, Any], ou
 
     par = p2.get("parity", {})
     for pkey, lbl in [
-        ("round1_T2_hardened_cuda_graph_vs_T1", "P2 Round-1 Weights\nT2 vs T1"),
-        ("round5_T2_hardened_cuda_graph_vs_T1", "P2 Round-5 Weights\nT2 vs T1"),
-        ("round5_T3_hybrid_triton_rollout_hardened_graph_vs_T1", "P2 Round-5 Weights\nT3 vs T1"),
+        ("round1_T2_hardened_cuda_graph_vs_T1", "P2 R1\nT2 vs T1"),
+        ("round5_T2_hardened_cuda_graph_vs_T1", "P2 R5\nT2 vs T1"),
+        ("round5_T3_hybrid_triton_rollout_hardened_graph_vs_T1", "P2 R5\nT3 vs T1"),
     ]:
         if pkey in par:
             dval = max(float(par[pkey]["max_abs_param_diff"]), 1e-10)

@@ -480,6 +480,7 @@ class HardenedPPOGraphTrainer:
             out_arrays=out_arrays,
             rollout_bufs=rollout_bufs,
             starts_buf=starts_buf,
+            s_init_mb=s_init_mb,
             s_start_mb=s_start_mb,
             s_ext_mb=s_ext_mb,
             s_exp_mb=s_exp_mb,

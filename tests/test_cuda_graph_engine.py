@@ -156,6 +156,13 @@ class CudaGraphEngineTests(unittest.TestCase):
         self.assertLessEqual(ci["ci95_low"], ci["point_estimate"])
         self.assertGreaterEqual(ci["ci95_high"], ci["point_estimate"])
 
+    def test_cuda_graph_static_dict_retains_initial_reset_tensor(self) -> None:
+        """Prevent regression where s_init_mb is garbage-collected after g_opt capture."""
+        import inspect
+
+        src = inspect.getsource(HardenedPPOGraphTrainer._ensure_captured)
+        self.assertIn("s_init_mb=s_init_mb", src)
+
 
 if __name__ == "__main__":
     unittest.main()
