@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  audit-and-cpu-tests:
+    name: Published Audit & CPU Engine Tests (Python 3.12)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Verify published blind300 trials (stdlib-only)
+        run: |
+          python tools/verify_results.py
+          python -m unittest discover -s tests -p test_results_audit.py -v
+
+      - name: Install CPU PyTorch and core dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy scipy PyYAML
+
+      - name: Verify CUDA benchmark artifact provenance (read-only SHA-256)
+        run: python -m drosonav.bench_cuda --verify results/cuda_graphs_benchmark
+
+      - name: Run CUDA Graph engine CPU parity & provenance unit tests
+        run: python -m unittest discover -s tests -p test_cuda_graph_engine.py -v

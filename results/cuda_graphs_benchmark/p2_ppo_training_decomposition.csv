@@ -1,0 +1,5 @@
+variant,n_steady_rounds,compile_time_s,capture_time_s,pack_worlds_ms_mean,collect_gae_ms_mean,optimize_ms_mean,total_ms_mean,total_ms_std,env_steps_per_sec,speedup_vs_t0_eager,speedup_vs_t1_existing,projected_200_rounds_min
+T0_eager,1,0.0,0.0,173.72,12858.68,178156.47,191188.87,0.0,85.7,1.0,0.055,637.3
+T1_existing_window_graph,4,0.0,4.001,138.77,637.73,9814.9,10591.41,11.24,1546.9,18.051,1.0,35.3
+T2_hardened_cuda_graph,4,0.0,12.577,134.62,627.24,8987.52,9749.38,17.74,1680.5,19.61,1.086,32.5
+T3_hybrid_triton_rollout_hardened_graph,4,17.777,10.293,3.86,248.03,8987.03,9238.92,38.05,1773.4,20.694,1.146,30.8

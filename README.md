@@ -77,6 +77,9 @@ The default recurrent PPO schedule uses five stages of 40 rounds each, or 3,276,
 
 ```bash
 python -m drosonav.train --device cuda --output runs/training
+python -m drosonav.train --device cuda --fast-graphs --output runs/training_fast
 python -m drosonav.evaluate --suite blind300 --models runs/training/trained_models --output runs/retrained
 python -m drosonav.runtime --checkpoint drosonav/checkpoints/flynav_core_v2_s101.pt --motor-only --output runs/drosonav.onnx
 ```
+
+For the separate experimental GPU performance study (CUDA Graph & Linux Triton kernel-fusion inference latency and PPO stage decomposition with SHA-256 provenance, kept independent of the mainline `90.8%` navigation evaluation above), see [docs/cuda_graphs_optimization.md](docs/cuda_graphs_optimization.md).

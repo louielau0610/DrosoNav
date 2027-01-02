@@ -248,9 +248,11 @@ def optimizer_steps(config):
 
 
 def anneal(optimizer, config, fraction):
+    from drosonav.cuda_graph_engine import set_optimizer_lr_safe
+
     rate = config.learning_rate * (0.12 + 0.88 * (1.0 + math.cos(math.pi * fraction)) / 2)
     for group in optimizer.param_groups:
-        group["lr"] = rate * group["lr_factor"] * group.get("kl_scale", 1.0)
+        set_optimizer_lr_safe(group, rate * group["lr_factor"] * group.get("kl_scale", 1.0))
 
 
 def adjust_actor_rate(optimizer, kl):
@@ -283,10 +285,16 @@ def checkpoint(folder, model, optimizer, method, seed, config, rows, round_index
     return path
 
 
-def train_one(output, method, seed, config, device, graphs, resume):
+def train_one(output, method, seed, config, device, graphs, resume, *, fast_graphs=False, triton_rollout=False):
+    from drosonav.cuda_graph_engine import (
+        HardenedPPOGraphTrainer,
+        create_capturable_optimizer,
+        get_optimizer_lr_float,
+    )
+
     torch.manual_seed(seed)
     model = DrosoNav().to(device)
-    optimizer = create_optimizer(model, config, device)
+    optimizer = create_capturable_optimizer(model, config, device) if fast_graphs else create_optimizer(model, config, device)
     folder = output / "train" / method / f"seed_{seed}"
     folder.mkdir(parents=True, exist_ok=True)
     profile, delay_max = "v2", 1
@@ -321,6 +329,13 @@ def train_one(output, method, seed, config, device, graphs, resume):
     sensor, exploration = rollout_noise(config.validation_steps, len(cases), device, VALIDATION_LAYOUT_SEED + 7)
     runners = configure_windows(model, optimizer, graphs)
     _, _, validation = runners
+    fast_trainer = (
+        HardenedPPOGraphTrainer(
+            model, optimizer, config, device, capture=graphs, triton_rollout=triton_rollout
+        )
+        if fast_graphs
+        else None
+    )
 
     def report(index, stage, loss):
         result = validate(model, validation, val, cases, sensor, exploration, config.rollout_window)
@@ -346,8 +361,11 @@ def train_one(output, method, seed, config, device, graphs, resume):
         noise, explore = rollout_noise(config.steps, config.batch, device, 700_000 + seed * 100 + layout_index)
         anneal(optimizer, config, fraction)
         explore[..., 0] *= 1.35 - 0.35 * fraction
-        loss = train_round(model, world, noise, explore, config, runners, rng)
-        loss["actor_lr"] = optimizer.param_groups[0]["lr"]
+        if fast_trainer is not None:
+            loss = fast_trainer.run_round(world, noise, explore, rng)
+        else:
+            loss = train_round(model, world, noise, explore, config, runners, rng)
+        loss["actor_lr"] = get_optimizer_lr_float(optimizer.param_groups[0])
         adjust_actor_rate(optimizer, loss["approx_kl"])
         if not math.isfinite(loss["loss"]):
             raise FloatingPointError(f"Nonfinite training loss in {method}, seed {seed}, round {index}")
@@ -380,6 +398,8 @@ def main():
     parser.add_argument("--seeds", nargs="+", type=int, default=PUBLISHED_SEEDS)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--eager", action="store_true", help="Use uncaptured PyTorch windows")
+    parser.add_argument("--fast-graphs", action="store_true", help="Use hardened hoisted-World + in-graph Adam CUDA Graphs")
+    parser.add_argument("--triton-rollout", action="store_true", help="Enable Triton kernel fusion inside rollout CUDA Graph (requires --fast-graphs on Linux CUDA)")
     for key, value in asdict(TrainingSchedule()).items():
         parser.add_argument("--" + key.replace("_", "-"), type=type(value), default=value)
     args = parser.parse_args()
@@ -391,7 +411,17 @@ def main():
     torch.set_num_threads(1)
     method = METHOD
     for seed in args.seeds:
-        train_one(args.output, method, seed, schedule, device, device.type == "cuda" and not args.eager, args.resume)
+        train_one(
+            args.output,
+            method,
+            seed,
+            schedule,
+            device,
+            device.type == "cuda" and not args.eager,
+            args.resume,
+            fast_graphs=args.fast_graphs,
+            triton_rollout=args.triton_rollout,
+        )
         target = args.output / "trained_models" / f"{method}_s{seed}.pt"
         target.parent.mkdir(exist_ok=True)
         staged = target.with_suffix(".pending")
