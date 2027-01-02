@@ -159,7 +159,7 @@ def plot_fig2_ppo_breakdown(p2: dict[str, Any], out_dir: Path) -> list[Path]:
     ax_all.set_xticks(x)
     ax_all.set_xticklabels([lbl for _, lbl in present], fontsize=8.2)
     ax_all.set_ylabel("Wall-Clock Time per PPO Round (s, log scale)")
-    ax_all.set_title("Total Round Time (64 Envs × 256 Steps × 4 Epochs)\n200-Round Training Acceleration vs. Eager")
+    ax_all.set_title("Observed Round Time (T0: Round 1 n=1; T1–T3: r=2..5 mean)\nRatio vs. T0 Round 1 (not a steady-state T0 comparison)")
 
     # Right panel: Zoomed stacked breakdown of GPU-graphed variants (T1 vs T2 vs T3)
     graphed = [(k, lbl) for k, lbl in present if k != "T0_eager"]
@@ -188,7 +188,7 @@ def plot_fig2_ppo_breakdown(p2: dict[str, Any], out_dir: Path) -> list[Path]:
     ax_zoom.set_xticklabels([lbl for _, lbl in graphed], fontsize=8.4)
     ax_zoom.set_ylim(0, max(tot_g) * 1.44)
     ax_zoom.set_ylabel("Steady-State Round Time (s, linear scale)")
-    ax_zoom.set_title("Stage Decomposition (T1 → T2 → T3)\nIn-Graph Adam + Hoisted World + Triton Rollout")
+    ax_zoom.set_title("Stage Decomposition (T1 → T2 → T3, 4 Steady Rounds)\nHoisted Graph + In-Graph Adam + Triton Rollout + CPU Prefetch")
     ax_zoom.legend(loc="upper right", fontsize=7.4, framealpha=0.92)
 
     fig.suptitle(

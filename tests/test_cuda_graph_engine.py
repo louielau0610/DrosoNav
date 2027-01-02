@@ -16,7 +16,10 @@ from drosonav.bench_cuda import (
     PROVENANCE_FILENAME,
     PROVENANCE_SCHEMA_VERSION,
     paired_ratio_of_means_ci,
+    render_p2_summary_markdown,
+    run_experiment_p2_training,
     summarize_latencies_us,
+    summarize_p2_capture_time,
     verify_provenance_manifest,
     write_json_lf,
 )
@@ -162,6 +165,73 @@ class CudaGraphEngineTests(unittest.TestCase):
 
         src = inspect.getsource(HardenedPPOGraphTrainer._ensure_captured)
         self.assertIn("s_init_mb=s_init_mb", src)
+
+    def test_bench_cuda_removes_hardcoded_t1_capture_subtraction(self) -> None:
+        """Regression test: T1 lazy capture must not subtract a hardcoded 14400 ms constant."""
+        import inspect
+
+        src = inspect.getsource(run_experiment_p2_training)
+        self.assertNotIn("14400", src)
+        self.assertIn("not_measured_separately", src)
+        self.assertIn("round1_total_ms_with_first_capture", src)
+
+    def test_capture_time_reporting_distinguishes_missing_legacy_estimate_and_measured(self) -> None:
+        """New reports must never treat missing or legacy estimated capture times as measured or zero."""
+        # 1. Missing / not_measured_separately T1 (new schema) must never coerce to 0 / 0.0
+        new_t1 = {
+            "capture_time_s": None,
+            "capture_time_measured_separately": False,
+            "capture_time_status": "not_measured_separately",
+            "round1_total_ms_with_first_capture": 18602.24,
+            "rounds": [{"round": 1, "is_warmup_or_capture": True, "total_ms": 18602.24}],
+            "steady_state_summary": {"n_rounds": 4, "total_ms_mean": 10591.4},
+            "speedup_vs_t0_eager": 18.05,
+            "speedup_vs_t1_existing_graph": {"point_estimate": 1.0},
+        }
+        s_new = summarize_p2_capture_time("T1_existing_window_graph", new_t1)
+        self.assertEqual(s_new["status"], "not_measured_separately")
+        self.assertFalse(s_new["is_measured"])
+        self.assertIsNone(s_new["measured_capture_time_s"])
+        self.assertIn("not measured separately", s_new["display"])
+        self.assertNotIn("0.000 s", s_new["display"])
+
+        md_new = render_p2_summary_markdown({"variants": {"T1_existing_window_graph": new_t1}})
+        self.assertIn("not measured separately", md_new)
+        self.assertIn("18602.24", md_new)
+        self.assertNotIn("| 0.0 |", md_new)
+        self.assertNotIn("| 0.000 s |", md_new)
+
+        # 2. Preserved historical archive T1 (4.001 s) must be flagged as legacy estimate, never measured
+        hist_path = (
+            Path(__file__).resolve().parents[1]
+            / "results"
+            / "cuda_graphs_benchmark"
+            / "p2_ppo_training_decomposition.json"
+        )
+        if hist_path.is_file():
+            hist_p2 = json.loads(hist_path.read_text(encoding="utf-8"))
+            t1_hist = hist_p2["variants"]["T1_existing_window_graph"]
+            s_hist = summarize_p2_capture_time("T1_existing_window_graph", t1_hist)
+            self.assertEqual(s_hist["status"], "legacy_estimate_not_measured_separately")
+            self.assertFalse(s_hist["is_measured"])
+            self.assertIsNone(s_hist["measured_capture_time_s"])
+            self.assertAlmostEqual(s_hist["legacy_estimated_capture_time_s"], 4.001, places=3)
+
+            md_hist = render_p2_summary_markdown(hist_p2)
+            self.assertIn("legacy estimate, not measured separately", md_hist)
+            self.assertIn("Ratio vs. T0 Round 1 (n=1)", md_hist)
+
+        # 3. Separately measured T2/T3 pre-capture timing is explicitly preserved as measured
+        new_t2 = {
+            "capture_time_s": 12.577,
+            "capture_time_measured_separately": True,
+            "capture_time_status": "measured_precapture_includes_warmup_excludes_first_replay",
+            "rounds": [{"round": 1, "is_warmup_or_capture": False, "total_ms": 10120.5}],
+        }
+        s_t2 = summarize_p2_capture_time("T2_hardened_cuda_graph", new_t2)
+        self.assertTrue(s_t2["is_measured"])
+        self.assertAlmostEqual(s_t2["measured_capture_time_s"], 12.577, places=3)
+        self.assertIn("measured_precapture_includes_warmup_excludes_first_replay", s_t2["display"])
 
 
 if __name__ == "__main__":

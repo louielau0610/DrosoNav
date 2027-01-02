@@ -376,6 +376,95 @@ def paired_ratio_of_means_ci(
     return {"point_estimate": pt, "ci95_low": float(lo), "ci95_high": float(hi)}
 
 
+def summarize_p2_capture_time(variant_name: str, variant_data: dict[str, Any]) -> dict[str, Any]:
+    """Classify a P2 variant's CUDA Graph capture timing without coercing missing/legacy values to measured."""
+    raw_val = variant_data.get("capture_time_s")
+    status = variant_data.get("capture_time_status")
+    measured_flag = variant_data.get("capture_time_measured_separately")
+    rounds = variant_data.get("rounds") or []
+    r1_total_ms = variant_data.get("round1_total_ms_with_first_capture")
+    if r1_total_ms is None and rounds and isinstance(rounds[0], dict):
+        r1_total_ms = rounds[0].get("total_ms")
+    r1_is_capture = bool(rounds and isinstance(rounds[0], dict) and rounds[0].get("is_warmup_or_capture"))
+
+    if variant_name == "T0_eager" or status == "not_applicable_eager":
+        return {
+            "status": "not_applicable_eager",
+            "is_measured": False,
+            "measured_capture_time_s": None,
+            "legacy_estimated_capture_time_s": None,
+            "round1_total_ms_with_first_capture": None,
+            "display": "N/A (eager)",
+        }
+
+    # Missing or explicitly unmeasured capture time must NEVER be coerced to 0 / 0.0
+    if raw_val is None or raw_val == "" or status == "not_measured_separately":
+        r1_note = f"; Round 1 total {float(r1_total_ms):.2f} ms" if r1_total_ms is not None else ""
+        return {
+            "status": "not_measured_separately",
+            "is_measured": False,
+            "measured_capture_time_s": None,
+            "legacy_estimated_capture_time_s": None,
+            "round1_total_ms_with_first_capture": float(r1_total_ms) if r1_total_ms is not None else None,
+            "display": f"not measured separately (included in Round 1{r1_note})",
+        }
+
+    # Detect legacy historical T1 archive where capture_time_s was derived via hardcoded subtraction
+    is_legacy_t1_estimate = (
+        status == "legacy_estimate_not_measured_separately"
+        or (
+            variant_name == "T1_existing_window_graph"
+            and status is None
+            and measured_flag is not True
+            and r1_is_capture
+        )
+    )
+    if is_legacy_t1_estimate:
+        est_s = float(raw_val)
+        r1_note = f"; Round 1 total {float(r1_total_ms):.2f} ms" if r1_total_ms is not None else ""
+        return {
+            "status": "legacy_estimate_not_measured_separately",
+            "is_measured": False,
+            "measured_capture_time_s": None,
+            "legacy_estimated_capture_time_s": est_s,
+            "round1_total_ms_with_first_capture": float(r1_total_ms) if r1_total_ms is not None else None,
+            "display": f"{est_s:.3f} s (legacy estimate, not measured separately{r1_note})",
+        }
+
+    meas_s = float(raw_val)
+    eff_status = str(status) if status else "measured_precapture"
+    return {
+        "status": eff_status,
+        "is_measured": True,
+        "measured_capture_time_s": meas_s,
+        "legacy_estimated_capture_time_s": None,
+        "round1_total_ms_with_first_capture": float(r1_total_ms) if r1_total_ms is not None else None,
+        "display": f"{meas_s:.3f} s (measured: {eff_status})",
+    }
+
+
+def render_p2_summary_markdown(p2: dict[str, Any]) -> str:
+    """Render a provenance-safe Markdown summary table for Experiment P2 training decomposition."""
+    variants = p2.get("variants", {})
+    lines = [
+        "| Variant | Timed Rounds Scope | Capture Time | Total Round Mean (ms) | Ratio vs. T0 Round 1 (n=1) | Steady Speedup vs. T1 (r=2..5) |",
+        "|---|---|---|---:|---:|---:|",
+    ]
+    for vname, vdata in variants.items():
+        ss = vdata.get("steady_state_summary", {})
+        cap = summarize_p2_capture_time(vname, vdata)
+        n_rounds = ss.get("n_rounds", 0)
+        scope = "Round 1 only (n=1)" if vname == "T0_eager" else f"Steady rounds r=2..{n_rounds + 1} (n={n_rounds})"
+        tot_ms = ss.get("total_ms_mean")
+        tot_s = f"{float(tot_ms):.2f}" if tot_ms is not None else "N/A"
+        r_t0 = vdata.get("speedup_vs_t0_eager")
+        r_t0_s = f"{float(r_t0):.2f}x" if r_t0 is not None else "N/A"
+        sp_t1 = (vdata.get("speedup_vs_t1_existing_graph") or {}).get("point_estimate")
+        sp_t1_s = "N/A (n=1 vs r=2..5)" if vname == "T0_eager" else (f"{float(sp_t1):.2f}x" if sp_t1 is not None else "N/A")
+        lines.append(f"| `{vname}` | {scope} | {cap['display']} | {tot_s} | {r_t0_s} | {sp_t1_s} |")
+    return "\n".join(lines) + "\n"
+
+
 # ---------------------------------------------------------------------------
 # Experiment P1 — Single-Step & Low-Batch Inference Tail Latency
 # ---------------------------------------------------------------------------
@@ -884,6 +973,8 @@ def run_experiment_p2_training(
             "note": "Single timed round (n=1) due to ~240 s eager round cost on 32-step BPTT; exact Round-1 reference.",
             "compile_time_s": 0.0,
             "capture_time_s": 0.0,
+            "capture_time_measured_separately": False,
+            "capture_time_status": "not_applicable_eager",
             "rounds": [
                 {
                     "round": 1,
@@ -938,9 +1029,13 @@ def run_experiment_p2_training(
             else None
         )
 
-        # Pre-capture graphs on dummy round BEFORE timed r=1..num_rounds so Round 1 starts cleanly
+        # Pre-capture graphs on dummy round BEFORE timed r=1..num_rounds so Round 1 starts cleanly.
+        # For T1_existing_window_graph, lazy capture happens inside Round 1 without a separate timer;
+        # record capture_time_s = None (not_measured_separately) rather than subtracting a hardcoded baseline.
         compile_s = 0.0
-        capture_s = 0.0
+        capture_s: float | None = None
+        capture_measured_separately = False
+        capture_status = "not_measured_separately"
         if trainer is not None:
             specs_d, rng_d = curriculum_batch(seed, 0, 1, cfg.batch)
             world_d = pack_worlds(
@@ -951,6 +1046,8 @@ def run_experiment_p2_training(
             trainer._ensure_captured(world_d, noise_d, exp_d)
             compile_s = trainer.triton_compile_s
             capture_s = trainer.graph_capture_s
+            capture_measured_separately = True
+            capture_status = "measured_precapture_includes_warmup_excludes_first_replay"
             del world_d, noise_d, exp_d
 
         round_records: list[dict[str, Any]] = []
@@ -1007,8 +1104,6 @@ def run_experiment_p2_training(
                 tw1 = time.perf_counter()
                 total_ms = pack_ms + tm["gpu_total_ms"]
                 is_first_t1_capture = (vname == "T1_existing_window_graph" and r_idx == 1)
-                if is_first_t1_capture:
-                    capture_s = max(0.0, (tm["gpu_total_ms"] - 14400.0) / 1000.0)
                 round_records.append(
                     {
                         "round": r_idx,
@@ -1046,7 +1141,14 @@ def run_experiment_p2_training(
         variants_out[vname] = {
             "num_rounds_timed": len(round_records),
             "compile_time_s": round(compile_s, 3),
-            "capture_time_s": round(capture_s, 3),
+            "capture_time_s": round(capture_s, 3) if capture_s is not None else None,
+            "capture_time_measured_separately": capture_measured_separately,
+            "capture_time_status": capture_status,
+            "round1_total_ms_with_first_capture": (
+                round_records[0]["total_ms"]
+                if vname == "T1_existing_window_graph" and round_records
+                else None
+            ),
             "rounds": round_records,
             "steady_state_summary": {
                 "n_rounds": len(steady),
@@ -1085,7 +1187,8 @@ def run_experiment_p2_training(
                 "variant": vname,
                 "n_steady_rounds": ss["n_rounds"],
                 "compile_time_s": vinfo["compile_time_s"],
-                "capture_time_s": vinfo["capture_time_s"],
+                "capture_time_s": "" if vinfo["capture_time_s"] is None else vinfo["capture_time_s"],
+                "capture_time_status": vinfo.get("capture_time_status", ""),
                 "pack_worlds_ms_mean": ss["pack_worlds_ms_mean"],
                 "collect_gae_ms_mean": ss["collect_gae_ms_mean"],
                 "optimize_ms_mean": ss["optimize_ms_mean"],
@@ -1108,6 +1211,10 @@ def run_experiment_p2_training(
 
     return {
         "experiment": "drosonav_p2_ppo_training_decomposition",
+        "t0_comparison_scope": (
+            "T0_eager is measured on Round 1 only (n=1); T1-T3 steady summaries average Rounds 2-5 (n=4). "
+            "Ratios against T0 are observed ratios relative to T0 Round 1 and not steady-state T0 comparisons."
+        ),
         "schedule": {
             "batch_envs": cfg.batch,
             "steps_per_round": cfg.steps,

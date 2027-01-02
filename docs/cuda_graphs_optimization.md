@@ -1,8 +1,8 @@
 # CUDA Graphs & Triton Kernel Fusion Study for DrosoNav
 
-This study profiles and optimizes GPU execution of DrosoNav's **912-parameter recurrent navigation policy** (`81`-scalar recurrent state across 6 tensors) under strict IEEE FP32 (`allow_tf32=False`, `cudnn_allow_tf32=False`) inside a reproducible Linux CUDA container (`PyTorch 2.6.0+cu124`, **Triton 3.2.0**, NVIDIA GeForce RTX 4060 Laptop GPU, 8 GiB VRAM).
+> **Scope Separation**: This document covers the **experimental PR #5 GPU performance study** (`results/cuda_graphs_benchmark/`). It is strictly separate from the **mainline navigation quality evaluation** (`results/summary.json`, `results/blind300.csv`, bundled checkpoints `drosonav/checkpoints/*.pt`), which remains completely untouched and independently verified (`1,362 / 1,500` blind safe passages, `90.8%`).
 
-All published simulation tables (`results/summary.json`, `results/blind300.csv`) and bundled checkpoints (`drosonav/checkpoints/*.pt`) remain completely untouched and verified (`1,362 / 1,500` safe passages, `90.8%`).
+This study profiles and optimizes GPU execution of DrosoNav's **912-parameter recurrent navigation policy** (`81`-scalar recurrent state across 6 tensors) under strict IEEE FP32 (`allow_tf32=False`, `cudnn_allow_tf32=False`) inside a reproducible Linux CUDA container (`PyTorch 2.6.0+cu124`, **Triton 3.2.0**, NVIDIA GeForce RTX 4060 Laptop GPU, 8 GiB VRAM).
 
 ---
 
@@ -12,8 +12,8 @@ Profiling DrosoNav's recurrent circuit revealed an extreme **tiny-tensor launch-
 
 1. **Single-step control inference (`B=1`, `912` deployed params)**: One call to `DrosoNav.policy()` dispatches **`3,984` eager `aten::` operators** over tensors as small as `(1, 64)` and `(1, 8, 13)`. Under TorchInductor with native Linux Triton, those **`3,984` eager ops fuse into `63` Triton kernels (`63.24×` dispatch compression)**.
 2. **Recurrent PPO training (`drosonav/train.py`, `64 envs × 256 steps × 4 epochs`, `32`-step BPTT)**:
-   - Uncaptured eager training (`--eager`) requires **`191.19 s/round`** (`637 min` for 200 rounds).
-   - The existing `Window` CUDA Graph wrapper already achieves **`18.05×`** (`10.59 s/round`), but leaves four concrete overheads:
+   - Uncaptured eager training (`--eager`) required **`191.19 s` on Round 1 (`n = 1` timed round only)**.
+   - The existing `Window` CUDA Graph wrapper (`T1`) averaged **`10.59 s/round` across 4 steady rounds (`r = 2..5`)** (`18.05×` observed ratio relative to `T0` Round 1; not a multi-round steady-state comparison against `T0`), while leaving four concrete overheads:
      1. Copying the invariant 21-tensor `World` struct (~7.6 MiB) 64 times/round (`rollout_window=4`) and cloning/concatenating 64 rollout chunks.
      2. Running `zero_grad`, `clip_grad_norm_`, and `Adam.step()` outside the CUDA Graph on all 64 minibatches/round, plus 64 per-minibatch H2D lane index transfers.
      3. Unfused ATen kernels during rollout collection.
@@ -48,29 +48,30 @@ Measured on clean commit `3f790ccb` (`git_dirty=False`, `K=5` randomized blocks,
 
 ## 3. Experiment P2 — Recurrent PPO Training Decomposition & Amdahl's Law
 
-Measured over 5 curriculum rounds (`64 envs × 256 steps × 4 epochs`, `64` Adam updates/round, cosine LR annealing with 0-D GPU tensor learning rates, live `9.9 Hz` NVML telemetry):
+Measured over 5 curriculum rounds (`64 envs × 256 steps × 4 epochs`, `64` Adam updates/round, cosine LR annealing with 0-D GPU tensor learning rates, live `9.9 Hz` NVML telemetry). **Sample-size & comparison boundary**: `T0_eager` was timed for **Round 1 only (`n = 1`)**, whereas `T1`–`T3` steady summaries average **Rounds 2–5 (`n = 4` steady rounds)**; therefore, ratios against `T0` represent observed ratios relative to `T0` Round 1 and must not be cited as steady-state multi-round training speedups. Matched 4-round steady comparisons are measured strictly against `T1` (`T2`: `1.09×`, `T3`: `1.15×`).
 
 ![Experiment P2 PPO Training Decomposition](../results/cuda_graphs_benchmark/figures/fig2_ppo_training_breakdown.png)
 
-| Variant | Steady Rounds | CPU `pack_worlds` (ms) | GPU `collect+gae` (ms) | GPU `optimize` (ms) | Total Round (ms) | Env-Steps/s | Speedup vs. T0 / T1 | Round-1 Max Param Diff vs. T0 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `T0_eager` | 1 (`n=1`) | 173.7 | 12,858.7 | 178,156.5 | 191,188.9 | 85.7 | 1.00× / 0.06× | `0.0` (ref) |
-| `T1_existing_window_graph` | 4 (`r=2..5`) | 138.8 | 637.7 | 9,814.9 | 10,591.4 ± 11.2 | 1,546.9 | 18.05× / 1.00× | `0.0` |
-| `T2_hardened_cuda_graph` | 4 (`r=2..5`) | 134.6 | 627.2 | **8,987.5** | 9,749.4 ± 17.7 | 1,680.5 | 19.61× / 1.09× | **`2.38e-7`** |
-| **`T3_hybrid_triton_rollout_hardened_graph`** | 4 (`r=2..5`) | **3.9** | **248.0** | **8,987.0** | **9,238.9 ± 38.1** | **1,773.4** | **20.69× / 1.15×** | **`9.13e-5`** |
+| Variant | Timed Rounds Scope | Capture Time | CPU `pack_worlds` (ms) | GPU `collect+gae` (ms) | GPU `optimize` (ms) | Total Round (ms) | Env-Steps/s | Ratio vs. T0 Round 1 (`n=1`) | Steady Speedup vs. T1 (`r=2..5`) | Round-1 Max Param Diff vs. T0 |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `T0_eager` | Round 1 only (`n=1`) | N/A (eager) | 173.7 | 12,858.7 | 178,156.5 | 191,188.9 | 85.7 | 1.00× | — | `0.0` (ref) |
+| `T1_existing_window_graph` | Steady `r=2..5` (`n=4`) | Not measured separately (Round 1 total w/ lazy capture: `18,602.24 ms`; historical JSON field `4.001 s` is a legacy estimate) | 138.8 | 637.7 | 9,814.9 | 10,591.4 ± 11.2 | 1,546.9 | 18.05× | 1.00× | `0.0` |
+| `T2_hardened_cuda_graph` | Steady `r=2..5` (`n=4`) | `12.577 s` (measured pre-capture: includes warmup, excludes first replay) | 134.6 | 627.2 | **8,987.5** | 9,749.4 ± 17.7 | 1,680.5 | 19.61× | **1.09×** | **`2.38e-7`** |
+| **`T3_hybrid_triton_rollout_hardened_graph`** | Steady `r=2..5` (`n=4`) | `10.293 s` (measured pre-capture: includes warmup, excludes first replay; `+17.777 s` Triton compile) | **3.9** | **248.0** | **8,987.0** | **9,238.9 ± 38.1** | **1,773.4** | 20.69× | **1.15×** | **`9.13e-5`** |
+
+> **Capture-Time Accounting Note (`T1` Historical Archive)**: In the preserved historical archive (`results/cuda_graphs_benchmark/p2_ppo_training_decomposition.json`), `T1_existing_window_graph.capture_time_s = 4.001` was produced by a legacy hardcoded subtraction (`(gpu_total_ms - 14400.0) / 1000.0`) and is **an estimate, not a separate measurement**. The preserved Round 1 total including lazy first capture is `18,602.24 ms`. Current `drosonav/bench_cuda.py` removes the hardcoded subtraction, records `capture_time_s = null` (`capture_time_status = "not_measured_separately"`) alongside `round1_total_ms_with_first_capture`, and ensures reporting helpers never treat missing or legacy estimated capture values as measured or zero.
 
 ![Experiment P2 Parity and Trajectories](../results/cuda_graphs_benchmark/figures/fig3_parity_and_trajectories.png)
 
-### Honest Amdahl's Law & PyTorch 2.6 Limitation Analysis
+### Honest Amdahl's Law, Attribution & PyTorch 2.6 Limitation Analysis
 
-1. **What improved dramatically**:
-   - Async CPU `ParallelWorldPrefetcher` reduced visible `pack_worlds` stall by **`36×`** (`138.8 ms → 3.9 ms`).
-   - Triton-fused `collect` CUDA Graph cut `collect+gae` by **`2.57×`** vs. `T1` (`637.7 ms → 248.0 ms`, **`51.8×`** vs. Eager).
-   - Moving `zero_grad`, `clip_grad_norm_`, and `Adam(fused=True, capturable=True)` (with in-place 0-D tensor LR updates) inside `g_opt` cut `optimize` by **`827 ms/round`** (`9,815 ms → 8,987 ms`, `-8.4%`) with exact Round-1 parameter parity (`2.38e-7` max, `2.32e-9` mean).
-2. **Why total round speedup vs. `T1` is bounded at `1.15×` (`20.69×` vs. Eager)**:
+1. **Attribution of combined `T3` gains (`1.15×` steady vs. `T1`) — NOT solely CUDA Graphs**:
+   - **`T2` (`1.09×` steady vs. `T1`)** isolates the pure CUDA Graph + in-graph Adam contribution: hoisting the invariant `World` buffers and moving `zero_grad`, `clip_grad_norm_`, and `Adam(fused=True, capturable=True)` (with in-place 0-D tensor LR updates) inside `g_opt` cut `optimize` by **`827 ms/round`** (`9,814.9 ms → 8,987.5 ms`, `-8.4%`) with exact Round-1 parameter parity (`2.38e-7` max, `2.32e-9` mean).
+   - **`T3` (`1.15×` steady vs. `T1`)** combines **three distinct mechanisms**: (a) the `T2` hardened CUDA Graph + in-graph Adam (`-827.9 ms/round`), (b) **Triton kernel fusion** during `no_grad` rollout collection (`collect+gae` `637.7 ms → 248.0 ms`, `2.57×` faster than `T1`), and (c) **asynchronous CPU world prefetching** via `ParallelWorldPrefetcher` (`pack_worlds` stall `138.8 ms → 3.9 ms`, `36×` lower exposed CPU wait). The combined `1.15×` steady speedup must therefore be attributed to all three optimizations jointly, never to CUDA Graphs alone.
+2. **Why total steady round speedup vs. `T1` is bounded at `1.15×` (observed `20.69×` ratio vs. `T0` Round 1)**:
    - By Amdahl's Law, **`optimize` (64 minibatches of 32-step unfused ATen BPTT) now accounts for `97.3%` (`8.99 s / 9.24 s`)** of total round wall-clock time.
    - Attempting manual `torch.cuda.graph()` capture around Triton-compiled 32-step BPTT backward in PyTorch `2.6.0+cu124` triggers `CUDA error: operation would make the legacy stream depend on a capturing blocking stream` inside `Variable._execution_engine.run_backward`. Accordingly, `T3` pairs Triton+CUDAGraph for rollout collection with Hardened ATen CUDAGraph for BPTT optimization and documents this framework boundary honestly rather than claiming unsupported backward fusion.
-3. **Multi-round chaotic RL divergence**: Round-1 (`3.65107` across all four variants) and Round-2 (`3.19519` `T1` vs. `3.19519` `T2` vs. `3.19517` `T3`) match closely; by Round 5, discrete obstacle-contact boundary crossings naturally amplify `1e-7` rounding into `0.26` max (`0.0038` mean) parameter separation along statistically equivalent learning curves.
+3. **Multi-round chaotic RL divergence**: Round-1 (`3.65107` across all four variants) and Round-2 (`3.19519` `T1` vs. `3.19519` `T2` vs. `3.19517` `T3`) match closely; by Round 5, discrete obstacle-contact boundary crossings naturally amplify `1e-7` rounding into `0.26` max (`0.0038` mean) parameter separation along statistically equivalent learning curves. No 200-round retrain was run in this benchmark study.
 
 ---
 
